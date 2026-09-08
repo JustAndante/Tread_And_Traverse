@@ -1,0 +1,432 @@
+{
+  "t80-track-components": {
+    "ru": {
+      "title": "Компоненты гусениц Т‑80",
+      "text": "В примере показан автоматический маршрут: у бортов свои Spline, Builder и Solver. Для ручного контура Solver не требуется. На панели включён фильтр Track."
+    },
+    "en": {
+      "title": "T‑80 track components",
+      "text": "This example shows the automatic route: each side has its own Spline, Builder and Solver. An authored loop does not require Solver. The panel uses the Track filter."
+    }
+  },
+  "t80-track-startup": {
+    "ru": {
+      "title": "Автоматический запуск Solver",
+      "text": "Solver находит свой сплайн и Builder, создаёт контур при запуске и передаёт ему результат. Отдельная цепочка BeginPlay в BP для этого примера не нужна."
+    },
+    "en": {
+      "title": "Automatic Solver startup",
+      "text": "The Solver resolves its spline and Builder, creates the loop at startup and forwards the result. This example needs no separate Blueprint BeginPlay chain."
+    }
+  },
+  "t80-track-road-wheels": {
+    "ru": {
+      "title": "Опорные катки: левая сторона Т‑80",
+      "text": "Источник — Mesh; кости выбираются по LM_Wheel_, начиная с 1, с двумя цифрами в индексе. Радиус показан в сантиметрах."
+    },
+    "en": {
+      "title": "Road wheels: T‑80 left side",
+      "text": "Mesh supplies the wheel bones. LM_Wheel_ uses two-digit indices starting at 1; the radius is in centimetres."
+    }
+  },
+  "t80-track-end-wheels": {
+    "ru": {
+      "title": "Концевые колёса Т‑80",
+      "text": "Передняя и задняя кости задаются отдельно. Их радиусы и количество точек обхвата не берутся из количества звеньев."
+    },
+    "en": {
+      "title": "T‑80 end wheels",
+      "text": "Front and rear bones are assigned separately. Their radii and wrap-point counts are independent of the link count."
+    }
+  },
+  "t80-track-top-rollers": {
+    "ru": {
+      "title": "Поддерживающие ролики Т‑80",
+      "text": "Префикс и суффикс выбирают верхние кости левого борта. Allow Top Roller Detach и Top Run Physics отвечают за верхнюю ветвь."
+    },
+    "en": {
+      "title": "T‑80 top rollers",
+      "text": "The prefix and suffix select the left-side upper bones. Allow Top Roller Detach and Top Run Physics control the upper run."
+    }
+  },
+  "t80-track-ground": {
+    "ru": {
+      "title": "Контакт с поверхностью",
+      "text": "Пример Т‑80: World Static Only, ширина 44 см, смещение 3 см и Sphere-трассировка радиусом 4 см. Это настройки модели, не универсальный пресет."
+    },
+    "en": {
+      "title": "Ground contact",
+      "text": "T‑80 example: World Static Only, 44 cm width, 3 cm offset and a 4 cm sphere trace. These are model settings, not a universal preset."
+    }
+  },
+  "t80-track-quality": {
+    "ru": {
+      "title": "Качество по владельцу машины",
+      "text": "Local Ownership выбирает Full Physical для управляемой машины и Cheap Remote для удалённой. Такая политика задана у всех трёх примеров."
+    },
+    "en": {
+      "title": "Quality by vehicle ownership",
+      "text": "Local Ownership selects Full Physical for the locally controlled vehicle and Cheap Remote for remote vehicles. All three examples use this policy."
+    }
+  },
+  "t80-track-mesh": {
+    "ru": {
+      "title": "Звенья и ориентация Builder",
+      "text": "Левый борт Т‑80: SM_Track, 82 звена, равномерное размещение, оси X/Z. Для другого меша количество и оси могут отличаться."
+    },
+    "en": {
+      "title": "Builder links and orientation",
+      "text": "T‑80 left side: SM_Track, 82 evenly distributed links and X/Z mesh axes. A different mesh may need another count or orientation."
+    }
+  },
+  "t80-track-connectors": {
+    "ru": {
+      "title": "Отдельный слой коннекторов",
+      "text": "Пример Т‑80: отдельный SM_TrackConnector, Build Connector Layer включён, продольная фаза 8 см. Остальные offsets нулевые, scale 1. Значение подбирается по pivot меша; это не обязательная половина шага."
+    },
+    "en": {
+      "title": "Separate connector layer",
+      "text": "T‑80 example: separate SM_TrackConnector, Build Connector Layer enabled, 8 cm travel offset, other offsets zero and scale 1. Choose phase for the mesh pivot; it is not necessarily half a pitch."
+    }
+  },
+  "t80-track-drive": {
+    "ru": {
+      "title": "Движение от кости колеса",
+      "text": "У Т‑80 Builder читает Skeletal Bone LM_Wheel_01. Solver обновляет форму, а вращение колеса задаёт продвижение звеньев."
+    },
+    "en": {
+      "title": "Motion from a wheel bone",
+      "text": "The T‑80 Builder reads Skeletal Bone LM_Wheel_01. The Solver updates the shape; wheel rotation advances the links."
+    }
+  },
+  "t80-steering-ratio": {
+    "ru": {
+      "title": "Где настроить силу поворота",
+      "text": "Turn Gear Ratio находится в Tank Variant → Movement → Tracked Steering. Он умножает поворотный момент, а не скорость визуальных звеньев."
+    },
+    "en": {
+      "title": "Where to adjust steering strength",
+      "text": "Turn Gear Ratio is in Tank Variant → Movement → Tracked Steering. It multiplies steering torque, not visual link speed."
+    }
+  },
+  "t80-weapon-profile": {
+    "ru": {
+      "title": "Профиль на компоненте машины",
+      "text": "Выберите WeaponAimSystem в child Blueprint. В Т‑80 назначен DA_TankVariant_T80U и включён импорт настройки осей из профиля."
+    },
+    "en": {
+      "title": "The vehicle component's profile",
+      "text": "Select WeaponAimSystem in the child Blueprint. T‑80 assigns DA_TankVariant_T80U and imports aiming setup from that profile."
+    }
+  },
+  "t80-tank-profile": {
+    "ru": {
+      "title": "Tank Variant указывает на Armament Profile",
+      "text": "Это первая связь между профилями. При копировании примера замените её своей копией, а не оставляйте исходный asset."
+    },
+    "en": {
+      "title": "Tank Variant points to Armament Profile",
+      "text": "This is the first profile link. When duplicating an example, assign your own copied asset here."
+    }
+  },
+  "t80-armament-links": {
+    "ru": {
+      "title": "Две части профиля вооружения",
+      "text": "Aiming / Turret Setup содержит геометрию и оси; Weapon Loadouts — стрельбу, перезарядку, эффекты и звук."
+    },
+    "en": {
+      "title": "The two armament profile links",
+      "text": "Aiming / Turret Setup owns geometry and axes; Weapon Loadouts owns firing, reload, effects and audio."
+    }
+  },
+  "t80-main-axes": {
+    "ru": {
+      "title": "Основная группа осей Т‑80",
+      "text": "MainTurretAxes использует Mesh как основу, SK_Tower для yaw и SK_MainGun для pitch. Имена компонентов и Axis Group ID — разные вещи."
+    },
+    "en": {
+      "title": "T‑80 main axis group",
+      "text": "MainTurretAxes uses Mesh as its reference, SK_Tower for yaw and SK_MainGun for pitch. Component names and Axis Group ID are different bindings."
+    }
+  },
+  "t80-main-limits": {
+    "ru": {
+      "title": "Углы и скорость наведения",
+      "text": "В обычном диапазоне Т‑80 pitch ограничен от −4° до 15°. Скорости задаются в градусах в секунду; отдельные ограничения по сектору раскрываются в этой же структуре."
+    },
+    "en": {
+      "title": "Aim limits and speeds",
+      "text": "The T‑80 base pitch range is −4° to 15°. Speeds use degrees per second; additional yaw-sector limits are in the same structure."
+    }
+  },
+  "t80-commander-axes": {
+    "ru": {
+      "title": "Командирская установка Т‑80",
+      "text": "MachineGunAxes выдаёт yaw/pitch для AnimBP. Прямое вращение pivot-компонентов здесь выключено, чтобы один и тот же поворот не применялся дважды."
+    },
+    "en": {
+      "title": "T‑80 commander-mounted weapon",
+      "text": "MachineGunAxes outputs yaw/pitch for the AnimBP. Direct pivot rotation is disabled here so the same rotation is not applied twice."
+    }
+  },
+  "t80-installations": {
+    "ru": {
+      "title": "Как Weapon ID связан с осями",
+      "text": "В Т‑80 MainGun, CoaxMG и InTowerMG указывают на три разные группы. Само имя CoaxMG не гарантирует спаренную установку."
+    },
+    "en": {
+      "title": "How Weapon IDs bind to axes",
+      "text": "In T‑80, MainGun, CoaxMG and InTowerMG reference three different groups. The saved name CoaxMG does not guarantee a coaxial installation."
+    }
+  },
+  "t90-fixed-mg": {
+    "ru": {
+      "title": "Неподвижный MG Т‑90",
+      "text": "У InTowerMG выключено Weapon Is Aimed By An Axis Group, но включено Require Muzzle Setup. Для этого оружия не нужны отдельные кости наведения."
+    },
+    "en": {
+      "title": "T‑90 fixed MG",
+      "text": "InTowerMG disables Weapon Is Aimed By An Axis Group but keeps Require Muzzle Setup enabled. This weapon needs no separate aiming bones."
+    }
+  },
+  "t80-main-muzzle": {
+    "ru": {
+      "title": "Дульная точка основного орудия",
+      "text": "MainGun использует MainGunMuzzleSocket на SK_MainGun. В текущем примере Trace Channel — Visibility; выбирайте канал под коллизии своего проекта."
+    },
+    "en": {
+      "title": "Main-gun muzzle binding",
+      "text": "MainGun uses MainGunMuzzleSocket on SK_MainGun. This example's Trace Channel is Visibility; choose a channel that matches your project's collision setup."
+    }
+  },
+  "t90-fixed-mg-muzzle": {
+    "ru": {
+      "title": "Сокет неподвижного MG",
+      "text": "У Т‑90 InTowerMG стреляет из InTowerGunMuzzleSocket на SK_Tower. Сокет остаётся нужен даже без отдельной группы осей."
+    },
+    "en": {
+      "title": "Fixed-MG socket",
+      "text": "T‑90 InTowerMG fires from InTowerGunMuzzleSocket on SK_Tower. A muzzle socket is still required without a separate axis group."
+    }
+  },
+  "t80-main-trigger": {
+    "ru": {
+      "title": "Перезарядка и повтор выстрела",
+      "text": "MainGun у Т‑80 использует Repeat After Reload While Held и перезарядку 6,7 с. Отдельная кривая перезарядки не требуется."
+    },
+    "en": {
+      "title": "Reload and held fire",
+      "text": "T‑80 MainGun uses Repeat After Reload While Held and a 6.7 s reload. No separate reload curve is required."
+    }
+  },
+  "t80-mg-heat": {
+    "ru": {
+      "title": "Перегрев пулемёта",
+      "text": "Пример CoaxMG Т‑80: нагрев за выстрел, предел, охлаждение в секунду и длительность блокировки настраиваются в его Loadout."
+    },
+    "en": {
+      "title": "MG heat settings",
+      "text": "T‑80 CoaxMG example: per-shot heat, maximum heat, cooling per second and lockout duration belong to that weapon's loadout."
+    }
+  },
+  "t80-smoke-banks": {
+    "ru": {
+      "title": "Дымовые залпы и удержание",
+      "text": "У Т‑80 четыре Launcher Banks. Automatic While Held с интервалом 0,5 с запускает следующие банки, пока кнопка удерживается и есть готовые залпы."
+    },
+    "en": {
+      "title": "Smoke banks and held fire",
+      "text": "T‑80 has four Launcher Banks. Automatic While Held with a 0.5 s interval launches subsequent banks while the trigger is held and ready salvos remain."
+    }
+  },
+  "t90-case-timing": {
+    "ru": {
+      "title": "Задержка гильзы Т‑90",
+      "text": "Ejection Delay = 2 с отсчитывается от выстрела. Это время создания гильзы, а не задержка начала анимации люка."
+    },
+    "en": {
+      "title": "T‑90 case-ejection delay",
+      "text": "Ejection Delay = 2 s is measured from the shot. It controls case spawning, not the start of the hatch animation."
+    }
+  },
+  "t80-shot-presentation": {
+    "ru": {
+      "title": "Отдача, звук, вспышка и Camera Shake",
+      "text": "Настройки относятся к одному Weapon ID. Vehicle Body Recoil Strength задаёт физический импульс корпусу, а Camera Shake — отдельный эффект камеры."
+    },
+    "en": {
+      "title": "Recoil, sound, muzzle flash and camera shake",
+      "text": "These settings belong to one Weapon ID. Vehicle Body Recoil Strength controls the physical kick; Camera Shake is a separate camera effect."
+    }
+  },
+  "t80-weapon-channels": {
+    "ru": {
+      "title": "Один канал может включать два MG",
+      "text": "Канал MachineGun у Т‑80 содержит CoaxMG и InTowerMG. Для раздельного выбора создайте отдельные каналы; один лишь номер кнопки состав канала не меняет."
+    },
+    "en": {
+      "title": "One channel can contain two MGs",
+      "text": "T‑80's MachineGun channel contains CoaxMG and InTowerMG. Separate selection needs separate channels; a different input key does not change channel membership."
+    }
+  },
+  "t80-axis-replication": {
+    "ru": {
+      "title": "Настройки передачи углов",
+      "text": "На WeaponAimSystem уже включена оптимизированная репликация. Частота, порог изменения и сглаживание настраиваются здесь, а не во второй цепочке RPC."
+    },
+    "en": {
+      "title": "Axis replication settings",
+      "text": "Optimized replication is already enabled on WeaponAimSystem. Adjust send rate, angle threshold and smoothing here, not in a second RPC chain."
+    }
+  },
+  "t80-projectile-speed": {
+    "ru": {
+      "title": "Скорость — в классе снаряда",
+      "text": "У APFSDS Т‑80 Initial Speed равен 176000 см/с. Откройте Class Defaults → Projectile → Tuning; это значение читает прогноз траектории."
+    },
+    "en": {
+      "title": "Speed belongs to the projectile class",
+      "text": "T‑80 APFSDS Initial Speed is 176000 cm/s. Open Class Defaults → Projectile → Tuning; trajectory prediction reads this value."
+    }
+  },
+  "t80-ammo-type": {
+    "ru": {
+      "title": "Тип боеприпаса в AmmoSystem",
+      "text": "Пара MainGun + APFSDS связывает запись с Projectile Class. Здесь же задаются начальный и максимальный запас."
+    },
+    "en": {
+      "title": "Ammo type in AmmoSystem",
+      "text": "MainGun + APFSDS identifies the entry and its Projectile Class. Starting and maximum reserve counts are set here."
+    }
+  },
+  "master-event-entry": {
+    "ru": {
+      "title": "Входы общего мастера",
+      "text": "Event Tick и BeginPlay передают выполнение во вложенные графы. Откройте соответствующий collapsed graph, чтобы увидеть саму работу."
+    },
+    "en": {
+      "title": "Shared-master entry points",
+      "text": "Event Tick and BeginPlay delegate to collapsed graphs. Open those graphs to inspect the actual work."
+    }
+  },
+  "master-trigger-approval": {
+    "ru": {
+      "title": "Проверка выстрела в готовом мастере",
+      "text": "Фрагмент EventGraph: AmmoSystem разрешает или отклоняет выстрел; Weapon System получает результат. Создание снаряда и планирование перезарядки продолжаются справа за пределами снимка."
+    },
+    "en": {
+      "title": "Shot approval in the supplied master",
+      "text": "EventGraph fragment: AmmoSystem accepts or rejects the shot and reports the result to Weapon System. Projectile creation and reload scheduling continue to the right, outside this capture."
+    }
+  },
+  "master-reload-completion": {
+    "ru": {
+      "title": "Завершение перезарядки",
+      "text": "Reload Due передаёт Weapon ID в Complete Weapon Reload. На успешной ветке дальше обновляется и синхронизируется боезапас."
+    },
+    "en": {
+      "title": "Reload completion",
+      "text": "Reload Due passes its Weapon ID to Complete Weapon Reload. The success branch then updates and synchronizes ammunition."
+    }
+  },
+  "master-smoke-trigger": {
+    "ru": {
+      "title": "Настоящий press/release граф Smoke",
+      "text": "Started передаёт Trigger Held = true, Completed — false. Повтор залпов выполняет выбранный Trigger Behavior, а не Tick этого Input Action."
+    },
+    "en": {
+      "title": "Actual Smoke press/release graph",
+      "text": "Started sends Trigger Held = true; Completed sends false. The selected Trigger Behavior repeats salvos, not the input action's Tick."
+    }
+  },
+  "master-aim-axis-update": {
+    "ru": {
+      "title": "Выбор каналов уже есть в EventTick",
+      "text": "Фрагмент для AuxTurretAxes: Resolve Auxiliary Weapon Aim Channels передаёт отдельные yaw/pitch каналы в Configure Weapon Axis Aim And Stabilization."
+    },
+    "en": {
+      "title": "Channel selection already exists in EventTick",
+      "text": "AuxTurretAxes fragment: Resolve Auxiliary Weapon Aim Channels feeds separate yaw/pitch channels into Configure Weapon Axis Aim And Stabilization."
+    }
+  },
+  "t90-ejection-animation": {
+    "ru": {
+      "title": "Анимация выброса — в варианте Т‑90",
+      "text": "После выстрела первый Delay ждёт 1 с и включает Client Ejection Anim Play. Второй Delay сбрасывает флаг через 3 с. Задержка создания самой гильзы отдельно лежит в Loadout."
+    },
+    "en": {
+      "title": "Ejection animation is in the T‑90 variant",
+      "text": "After the shot, the first Delay waits 1 s and enables Client Ejection Anim Play. The second resets the flag 3 s later. The case-spawn delay is a separate loadout setting."
+    }
+  },
+  "t80-anim-axis-consumer": {
+    "ru": {
+      "title": "Готовые углы в AnimBP",
+      "text": "ABP_T80U_ComTower читает yaw группы AuxTurretAxes через Get Configured Axis Group Rotations. Это реальный фрагмент примера, не схема для повторного добавления."
+    },
+    "en": {
+      "title": "Resolved angles in the AnimBP",
+      "text": "ABP_T80U_ComTower reads AuxTurretAxes yaw through Get Configured Axis Group Rotations. This is an existing example fragment, not a new graph to add."
+    }
+  },
+  "master-hud-screen-data": {
+    "ru": {
+      "title": "Данные прицела в BP_UI_Base",
+      "text": "Get Weapon HUD Screen Data для MainGun возвращает разные точки: луч наведения, muzzle trace и баллистический маркер. Выбирайте нужный выход, не смешивайте их назначение."
+    },
+    "en": {
+      "title": "Reticle data in BP_UI_Base",
+      "text": "Get Weapon HUD Screen Data for MainGun returns distinct aim-ray, muzzle-trace and ballistic positions. Use the matching output for each marker."
+    }
+  },
+  "t80-link-mesh-preview": {
+    "ru": {
+      "title": "Основное звено: пример Т‑80",
+      "text": "Реальная геометрия SM_Track в отдельной preview-сцене Unreal. Это один повторяемый элемент, не вся гусеница. Масштаб кадра подобран для просмотра детали."
+    },
+    "en": {
+      "title": "Main link: T‑80 example",
+      "text": "Actual SM_Track geometry rendered in a separate Unreal preview scene. This is one repeated element, not the whole track. Framing fits this part independently."
+    }
+  },
+  "t80-connector-mesh-preview": {
+    "ru": {
+      "title": "Коннектор: пример Т‑80",
+      "text": "SM_TrackConnector — отдельный парный элемент между звеньями. Назначается в Connector Mesh, а не в Track Link Mesh. Исходный меш показан отдельно; его масштаб кадра не задаёт масштаб сборки."
+    },
+    "en": {
+      "title": "Connector: T‑80 example",
+      "text": "SM_TrackConnector is a separate paired element between links. Assign it to Connector Mesh, not Track Link Mesh. This isolated view does not specify assembly scale."
+    }
+  },
+  "t80-chaos-wheel": {
+    "ru": {
+      "title": "Физическое колесо Chaos: пример Т‑80",
+      "text": "Радиус, привод и подвеска класса BP_T80UWheel. Эти значения относятся к конкретной машине; переносить их на другой вес и геометрию без настройки нельзя."
+    },
+    "en": {
+      "title": "Physical Chaos wheel: T‑80 example",
+      "text": "Radius, drive and suspension in BP_T80UWheel. These values belong to this vehicle; another mass and geometry need their own tuning."
+    }
+  },
+  "t80-chaos-wheel-binding": {
+    "ru": {
+      "title": "Связь Chaos с костью: пример Т‑80",
+      "text": "Wheel Setups[6] использует BP_T80UWheel и LM_Wheel_01_Virtual. Индекс массива начинается с 0; Solver читает другой центр — LM_Wheel_01."
+    },
+    "en": {
+      "title": "Chaos bone binding: T‑80 example",
+      "text": "Wheel Setups[6] uses BP_T80UWheel and LM_Wheel_01_Virtual. Array indices start at 0; Solver reads a different center, LM_Wheel_01."
+    }
+  },
+  "t80-chaos-engine": {
+    "ru": {
+      "title": "Двигатель и коробка Chaos: пример Т‑80",
+      "text": "Здесь задаются момент, диапазон RPM и пороги автомата. Это настройки движения корпуса, не параметры визуальных звеньев. Кривая и передачи раскрываются в своих структурах."
+    },
+    "en": {
+      "title": "Chaos engine and transmission: T‑80 example",
+      "text": "Torque, RPM range and automatic shift thresholds belong to chassis movement, not visual links. Expand the curve and transmission structures to edit their contents."
+    }
+  }
+}

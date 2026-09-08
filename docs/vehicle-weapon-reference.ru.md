@@ -11,17 +11,23 @@ doc_section: reference
 # Vehicle Weapon System: подробный справочник
 
 `TurretSystemRuntime` не зависит от Track Spline Builder. Машина использует
-один видимый компонент `Vehicle Weapon System` как общий фасад для осей,
-наведения, muzzle traces, баллистики, настроенного оружия, presentation и
-опциональной репликации.
+один компонент `Vehicle Weapon System` для наведения, проверки направления
+ствола, баллистики, стрельбы, эффектов и сетевой синхронизации осей.
 
 Для первого результата используйте
 [короткое руководство]({{ '/docs/vehicle-weapon-system.ru.html' | relative_url }}).
-Эта страница фиксирует нормальный контракт данных и runtime. Точные поисковые
+Здесь описано, где хранятся настройки и как связать систему со своим Pawn. Точные поисковые
 имена Core и Advanced API находятся в
 [справочнике Blueprint-нод]({{ '/docs/vehicle-weapon-blueprint-nodes.ru.html' | relative_url }}).
 
 ## Runtime-контракт
+
+<a id="runtime-contract"></a>
+
+В собственном Pawn
+необходимо связать Weapon System с системой боеприпасов, настроенными
+профилями, источниками прицеливания и вводом; добавление одного компонента
+не заменяет эту работу. Раздел ниже описывает порядок вызовов для такого пути.
 
 Обычный Blueprint-кадр состоит из трёх вызовов в фиксированном порядке:
 
@@ -29,13 +35,13 @@ doc_section: reference
 2. `Update Vehicle Aim Sources`;
 3. `Update Vehicle Weapon System`.
 
-Компонент кэширует подробные результаты. Обычный граф не должен каждый Tick
-пересобирать registries, копировать большие массивы definitions, передавать
-legacy trace samples или вручную применять pending axis commands.
+Компонент хранит результаты для повторного чтения. Не пересоздавайте список
+осей, установок и дульных точек каждый кадр; не копируйте большие массивы
+настроек вместо использования готовых update-нод.
 
-`Set Weapon System Active` является единым lifecycle-gate для уничтоженной,
-выключенной или отремонтированной машины. В неактивном состоянии компонент
-пропускает aim, traces, баллистику, UI, стабилизацию и native replication, даже
+`Set Weapon System Active` включает или отключает вооружение целиком —
+например, при уничтожении или восстановлении машины. В неактивном состоянии компонент
+пропускает наведение, трассировки, баллистику, UI, стабилизацию и репликацию, даже
 если владелец продолжает вызывать компактные update-ноды.
 
 ## Один владелец каждой настройки
@@ -54,52 +60,61 @@ Vehicle Ammo System
 
 | Место | Чем владеет |
 | --- | --- |
-| Aiming / Turret Setup | оси, установки, component/socket bindings muzzle и traces |
-| Weapon Loadout | trigger, feed, cadence, reload, heat, recoil, launcher banks, гильзы, эффекты и звук |
-| Ammo Type Definition | projectile class, запас, prediction settings кроме скорости, иконка и input |
-| Projectile Blueprint | `Initial Speed`, damage, impact/trail и optional sabot |
+| Aiming / Turret Setup | оси, установки, компоненты и сокеты стволов, трассировки |
+| Weapon Loadout | режим огня, подача боеприпасов, темп, перезарядка, нагрев, отдача, дымовые залпы, гильзы, эффекты и звук |
+| Ammo Type Definition | класс снаряда, запас, настройки прогноза кроме скорости, иконка и действие выбора |
+| Projectile Blueprint | `Initial Speed`, урон, эффект попадания и след; при необходимости — отделяемый поддон |
 
-Скорость projectile имеет одного владельца:
-`Projectile Movement -> Initial Speed` загруженного Projectile Class.
-Баллистика читает это значение. Второй fallback скорости в профиле машины не
-используется.
+Скорость снаряда задаётся в одном месте:
+`Initial Speed` загруженного Projectile Class. В поставляемых снарядах поле
+находится в `Class Defaults → Projectile → Tuning`.
+Баллистика читает это значение. Запасная скорость в профиле машины не используется.
 
-Smoke является обычным `Weapon ID`. Его launcher geometry и timing принадлежат
-loadout, а projectile и запас — Ammo Type. Отдельный Smoke-профиль или
-compatibility getter не нужны.
+Smoke — обычный `Weapon ID`. Сокеты залпов и их интервалы задаются в Loadout,
+снаряд и запас — в Ammo Type. Отдельный Smoke-профиль не нужен.
 
-## Выберите один authoring path
+{% include unreal-shot.html id='t80-tank-profile' %}
+
+<a id="authoring-path"></a>
+
+<a id="выберите-один-authoring-path"></a>
+
+## Выберите источник настроек
 
 Если назначен `Tank Variant Profile`, оставьте
 `Use Aiming / Turret Setup From Tank Profile` включённым. Компонент импортирует
-оси, установки и muzzle/trace definitions из вложенного профиля и скрывает
-локальные override-массивы.
+оси, установки и дульные точки из вложенного профиля и скрывает локальные массивы.
 
-Выключайте тумблер только для рига, где эти три набора definitions должны
-принадлежать локальным массивам. Tank Variant всё равно может задавать loadout
-и остальные настройки машины. Не заполняйте оба пути как конкурирующие
-production-источники.
+Выключите тумблер, если хотите настраивать эти три массива прямо на компоненте
+машины. Tank Variant при этом может по-прежнему задавать Loadout и остальные
+настройки. Выберите один источник осей: профиль или локальные массивы.
 
-`Direct Weapon System Profile (Advanced)` предназначен для прямого authoring и
+`Direct Weapon System Profile (Advanced)` предназначен для прямого назначения профиля и
 совместимости. `Direct Armament Profile (Fallback)` используется только без
-Tank Variant. В обычном Tank Variant workflow оставляйте оба поля пустыми.
+Tank Variant. При обычной настройке через Tank Variant оставляйте оба поля пустыми.
 
 Выполните `Initialize Vehicle Armament Profile`, затем
-`Validate Vehicle Weapon System Configuration`. Профильные assets и физические
-bindings разрешаются и кэшируются при инициализации. Во время выстрела assets
-не загружаются, а компоненты Actor не сканируются.
+`Validate Vehicle Weapon System Configuration`. Ссылки на assets, компоненты
+и сокеты проверяются и запоминаются при инициализации. Во время выстрела
+профильные assets не загружаются заново, а компоненты Actor не перебираются.
+
+{% include unreal-shot.html id='t80-weapon-profile' %}
 
 ## Стабильные ID
 
 Используйте ролевые ID, не зависящие от конкретного Skeletal Mesh:
 
-- Axis Group ID: `MainTurretAxes`, `CommanderTurretAxes`, `InTowerMGAxes`;
+- Axis Group ID: `MainTurretAxes`, `AuxTurretAxes`, `InTowerMGAxes`;
 - Weapon ID: `MainGun`, `CoaxMG`, `InTowerMG`, `Smoke`;
 - Ammo Type ID: `APFSDS`, `HE`, `HEAT`, `Default`.
 
-Один Weapon ID связывает installation, muzzle, loadout, ammo types, HUD-запросы
-и optional selectable channel. Имена компонентов, костей и сокетов являются
-bindings конкретной модели и могут отличаться между машинами.
+Один Weapon ID связывает установку, дульную точку, Loadout, типы боеприпасов,
+HUD и канал выбора оружия. Имена компонентов, костей и сокетов относятся к
+конкретной модели и могут отличаться между машинами.
+
+Имена Weapon ID не задают механику. Например, сохранённый `CoaxMG` в
+примере Т‑80 связан с отдельной командирской установкой. Для спаренного оружия
+назначьте общую Axis Group; [пример привязок]({{ '/docs/weapon-installations.ru.html#supplied-tanks' | relative_url }}).
 
 <a id="installations"></a>
 
@@ -108,16 +123,20 @@ bindings конкретной модели и могут отличаться м
 ### Основное орудие и спаренный MG
 
 - одна общая группа осей, обычно `MainTurretAxes`;
-- отдельные installations `MainGun` и `CoaxMG`;
-- отдельная muzzle-запись для каждого оружия, даже если component общий.
+- отдельные записи установки `MainGun` и `CoaxMG`;
+- отдельная дульная точка для каждого оружия, даже если компонент общий.
 
-Они используют одну физическую позу, но имеют независимые traces, ammo,
-cadence, heat, presentation и HUD state.
+Они движутся вместе, но сохраняют отдельные трассировки, боезапас, темп,
+нагрев, эффекты и данные HUD.
+
+{% include unreal-shot.html id='t80-main-muzzle' %}
 
 ### Независимая командирская башня
 
-Создайте отдельную Axis Group со своими yaw/pitch pivots и commander aim source.
-Привяжите командирское оружие и muzzle к этой группе.
+Создайте отдельную Axis Group со своими компонентами поворота и источником
+наведения командира. Привяжите оружие и его дульную точку к этой группе.
+
+{% include unreal-shot.html id='t80-commander-axes' %}
 
 ### Parent-mounted или pitch-only MG
 
@@ -128,41 +147,85 @@ cadence, heat, presentation и HUD state.
 
 ### Неподвижное оружие
 
-Выключите `Uses Axis Group`, сохранив валидную muzzle definition. Неподвижное
-оружие использует те же loadout, trigger, ammo, presentation и HUD API.
+Выключите `Weapon Is Aimed By An Axis Group`, но оставьте правильную дульную
+точку. Неподвижное оружие использует те же настройки стрельбы, боеприпасов,
+эффектов и HUD.
 
-Фиксированного количества оружия нет. Для нового Weapon ID добавьте installation,
-muzzle и loadout, не расширяя C++ или master Blueprint API.
+Фиксированного количества оружия нет. Для нового Weapon ID добавьте установку,
+дульную точку и Loadout; расширять C++ или API мастера для этого не требуется.
 
 ## Loadout, ammo и стрельба
 
-Типичные сочетания feed и trigger:
+### Режим огня и перезарядка {#fire-reload}
 
-| Оружие | Feed | Trigger behavior |
+Типичные сочетания подачи боеприпасов и режима огня:
+
+| Оружие | Ammo Feed Mode | Trigger Behavior |
 | --- | --- | --- |
 | Main gun | `Chamber / Ready Round` | `Single Shot On Press` или `Repeat After Reload While Held` |
 | MG/autocannon | `Magazine / Belt` | `Automatic While Held` |
 | Smoke launcher | `Round Bank / Launcher Bank` | одиночный или автоматический while held |
 
-В loadout задаются `Initial Ammo Type ID`, ready capacity,
-`Time Between Shots` и `Reload Duration`. Heat включается только для оружия,
-которому он нужен. `Vehicle Body Recoil Strength` задаёт физический толчок
-корпусу от конкретного оружия; ноль отключает его.
+В Loadout задаются `Initial Ammo Type ID`, вместимость готовых боеприпасов,
+`Time Between Shots` и `Reload Duration`.
 
-Передавайте press/release через
-`Request Configured Weapon Trigger State(Weapon ID, Trigger Held)`. Стандартное
-настроенное оружие расходует заряженный ammo, создаёт chambered Projectile Class
-из resolved muzzle, воспроизводит recoil/effects/audio и завершает одну reload-
-транзакцию этого Weapon ID. Не добавляйте второй Timeline выстрела.
+{% include unreal-shot.html id='t80-main-trigger' %}
 
-`Blueprint Custom` — явное исключение для необычной launch-транзакции. Custom
-Blueprint выполняет authoritative shot и только после принятия транзакции
-вызывает настроенное presentation.
+### Подтверждённый выстрел и боезапас {#shot-approval}
+
+Передавайте нажатие и отпускание через
+`Request Configured Weapon Trigger State(Weapon ID, Trigger Held)`. В примере интеграции `BP_Tank_Master` событие `On Configured Weapon Trigger Pulse` сначала вызывает
+`AmmoSystem → Try Fire Weapon`. Результат передаётся в
+`Report Configured Weapon Trigger Result`; после успеха
+`Execute Configured Standard Weapon Shot` создаёт снаряд либо дымовой залп
+и воспроизводит эффекты; сама эта нода боезапас не списывает. Отдельные
+вызовы `Start Weapon Reload` и `Schedule Configured Weapon Reload Completion`
+запускают перезарядку; `On Configured Weapon Reload Due` завершает её через
+`Complete Weapon Reload`. В своём Pawn нужен такой же мост к вашей системе
+боеприпасов. Одного trigger-вызова недостаточно.
+
+{% include unreal-shot.html id='master-trigger-approval' %}
+
+{% include unreal-shot.html id='master-reload-completion' %}
+
+`Blueprint Custom` нужен только для собственной реализации выстрела. Такой
+Blueprint выполняет выстрел на сервере, затем запускает эффекты только при успехе.
+
+### Нагрев пулемёта {#heat}
+
+Включайте `Use Heat / Overheat` только у оружия, которому нужен перегрев.
+Нагрев, охлаждение и блокировка не заменяют обычную перезарядку магазина.
+
+{% include unreal-shot.html id='t80-mg-heat' %}
+
+### Дымовые залпы {#smoke-banks}
+
+В `Smoke → Launcher Banks` каждый элемент — один залп со своим списком
+сокетов. Для последовательных залпов от удержания выберите
+`Automatic While Held` и задайте `Time Between Shots`. Одного нажатия
+достаточно, пока остаются готовые залпы; отпускание прекращает повтор.
+
+{% include unreal-shot.html id='t80-smoke-banks' %}
+
+### Каналы выбора оружия {#weapon-channels}
 
 Переключаемые группы используют `Set Active Weapon Channel`,
 `Set Weapon Channel Active`, `Set Active Weapon Channels` или
 `Cycle Weapon Channel`. `Request Weapon Channel Trigger State` передаёт один
-press/release всем оружиям выбранного channel.
+сигнал нажатия/отпускания всем оружиям выбранного канала.
+
+{% include unreal-shot.html id='t80-weapon-channels' %}
+
+### Отдача и эффекты {#shot-effects}
+
+`Vehicle Body Recoil Strength` задаёт физический толчок корпусу от конкретного
+оружия; ноль отключает его. Звук, вспышка и тряска камеры находятся в
+`Effects & Audio`. Это отдельные эффекты, а не настройки механики перезарядки.
+
+{% include unreal-shot.html id='t80-shot-presentation' %}
+
+Задержки гильзы и её анимации разобраны на
+[реальном примере Т‑90]({{ '/docs/weapon-troubleshooting.ru.html#t90-ejection-timing' | relative_url }}).
 
 <a id="aiming-stabilization"></a>
 
@@ -170,8 +233,10 @@ press/release всем оружиям выбранного channel.
 
 `Update Vehicle Aim Sources` подготавливает настроенные External, Gunner,
 Commander и auxiliary aim sources. Вызывайте
-`Configure Weapon Axis Aim And Stabilization` только при смене камеры, режима
-оружия или стабилизации; не пересобирайте definitions каждый Tick.
+`Configure Weapon Axis Aim And Stabilization` при смене камеры, режима оружия
+или стабилизации в своём Pawn. В готовом мастере эта нода уже вызывается из
+`EventTick` для основной и дополнительной групп. Не дублируйте его вызовы
+и не пересоздавайте настройки осей каждый кадр.
 
 Для ручного управления вызывайте `Submit Manual Weapon Axis Input` из input-
 события. Yaw-only и pitch-only input должны идти отдельными линиями. Значения
@@ -181,6 +246,8 @@ Commander и auxiliary aim sources. Вызывайте
 AnimBP или Control Rig может читать `Get Configured Axis Group Rotations`, но
 писать один физический pivot должна только одна система. Не накладывайте поверх
 world stabilization компонента вторую компенсацию вращения корпуса.
+
+{% include unreal-shot.html id='t80-anim-axis-consumer' %}
 
 <a id="ui-frame"></a>
 
@@ -199,6 +266,8 @@ world stabilization компонента вторую компенсацию в�
 `Refresh Vehicle Weapon HUD Cache (Advanced)` нужен только для явного custom
 Player Controller, projection mode или независимого UI schedule.
 
+{% include unreal-shot.html id='master-hud-screen-data' %}
+
 ## Правила производительности
 
 - включайте continuous traces только для оружия или HUD, которым они нужны;
@@ -213,9 +282,9 @@ Player Controller, projection mode или независимого UI schedule.
 
 ## Репликация
 
-Native axis replication включается явно через
-`Set Optimized Turret Replication Enabled`. Не запускайте рядом второй rotation
-RPC path для тех же осей.
+Для синхронизации осей включите `Enable Optimized Axis Replication` на
+`WeaponAimSystem`. Нода `Set Optimized Turret Replication Enabled` нужна для
+переключения во время игры. Не синхронизируйте те же оси вторым набором RPC.
 
 Порядок проверки:
 

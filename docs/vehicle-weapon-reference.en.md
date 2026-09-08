@@ -11,16 +11,18 @@ doc_section: reference
 # Vehicle Weapon System: detailed reference
 
 `TurretSystemRuntime` is independent from Track Spline Builder. A vehicle uses
-one visible `Vehicle Weapon System` component as the reusable facade for axes,
-aiming, muzzle traces, ballistics, configured weapons, presentation, and
-optional replication.
+one `Vehicle Weapon System` component for aiming, muzzle traces, ballistics,
+firing, effects and optional axis replication.
 
 Use the [short guide]({{ '/docs/vehicle-weapon-system.en.html' | relative_url }})
-for the first setup. This page defines the normal ownership and runtime
-contracts. The [Blueprint node reference]({{ '/docs/vehicle-weapon-blueprint-nodes.en.html' | relative_url }})
+for the first setup. This page explains where settings live and how to connect your own Pawn. The [Blueprint node reference]({{ '/docs/vehicle-weapon-blueprint-nodes.en.html' | relative_url }})
 contains the exact searchable Core and Advanced API names.
 
 ## Runtime contract
+
+Connect your Pawn’s Weapon System to ammunition, profiles, aim sources and input;
+adding the component alone does not perform that integration. `BP_Tank_Master`
+is an example consumer of this contract, not a required parent class.
 
 The normal Blueprint frame has three calls in a fixed order:
 
@@ -32,8 +34,8 @@ The component caches detailed results. Normal graphs do not rebuild registries,
 copy large definition arrays, submit legacy trace samples, or apply pending
 axis commands every Tick.
 
-`Set Weapon System Active` is the single lifecycle gate for a destroyed,
-disabled, or repaired vehicle. When inactive, the component skips aim, trace,
+`Set Weapon System Active` enables or disables armament as a whole — for
+example, when a vehicle is destroyed or repaired. When inactive, the component skips aim, trace,
 ballistic, UI, stabilization, and native replication work even if the owner
 continues to call the compact update nodes.
 
@@ -58,15 +60,21 @@ Vehicle Ammo System
 | Ammo Type Definition | projectile class, reserve, prediction settings except launch speed, icon and input |
 | Projectile Blueprint | `Initial Speed`, damage, impact/trail and optional sabot |
 
-Projectile speed has one owner: `Projectile Movement -> Initial Speed` on the
-loaded Projectile Class. Ballistic prediction reads that value. There is no
+Projectile speed has one owner: `Initial Speed` on the loaded Projectile Class. In the supplied projectiles,
+open `Class Defaults → Projectile → Tuning`. Ballistic prediction reads that value. There is no
 second fallback velocity in the vehicle profile.
 
 Smoke is a normal `Weapon ID`. Its launcher geometry and timing belong to the
 loadout; its projectile and reserve belong to an Ammo Type. It does not need a
 special Smoke profile or compatibility getter.
 
-## Choose one authoring path
+{% include unreal-shot.html id='t80-tank-profile' %}
+
+<a id="authoring-path"></a>
+
+<a id="choose-one-authoring-path"></a>
+
+## Choose the settings source
 
 With a `Tank Variant Profile` assigned, keep
 `Use Aiming / Turret Setup From Tank Profile` enabled. The component imports
@@ -87,17 +95,23 @@ Run `Initialize Vehicle Armament Profile`, then
 bindings are resolved and cached during initialization. Firing does not load
 assets or rescan actor components.
 
+{% include unreal-shot.html id='t80-weapon-profile' %}
+
 ## Stable IDs
 
 Use role IDs that do not depend on one skeletal mesh:
 
-- Axis Group IDs: `MainTurretAxes`, `CommanderTurretAxes`, `InTowerMGAxes`;
+- Axis Group IDs: `MainTurretAxes`, `AuxTurretAxes`, `InTowerMGAxes`;
 - Weapon IDs: `MainGun`, `CoaxMG`, `InTowerMG`, `Smoke`;
 - Ammo Type IDs: `APFSDS`, `HE`, `HEAT`, `Default`.
 
 The same Weapon ID connects its installation, muzzle, loadout, ammo types, HUD
 queries, and optional selectable channel. Component, bone, and socket names are
 model-specific bindings and may differ between vehicles.
+
+Weapon IDs do not define mechanics. For example, saved `CoaxMG` in T‑80
+binds a separate commander installation. Coaxial weapons must share an Axis Group.
+See the [binding example]({{ '/docs/weapon-installations.en.html#supplied-tanks' | relative_url }}).
 
 <a id="installations"></a>
 
@@ -112,10 +126,14 @@ model-specific bindings and may differ between vehicles.
 They share the physical pose but retain independent traces, ammo, cadence,
 heat, presentation, and HUD state.
 
+{% include unreal-shot.html id='t80-main-muzzle' %}
+
 ### Independent commander turret
 
 Create a separate Axis Group with its own yaw/pitch pivots and commander aim
 source. Bind the commander weapon and muzzle to that group.
+
+{% include unreal-shot.html id='t80-commander-axes' %}
 
 ### Parent-mounted or pitch-only MG
 
@@ -125,13 +143,15 @@ yaw-only mount. Parallax between a separate muzzle and the main gun is normal.
 
 ### Fixed weapon
 
-Disable `Uses Axis Group` and keep a valid muzzle definition. A fixed weapon
+Disable `Weapon Is Aimed By An Axis Group` and keep a valid muzzle definition. A fixed weapon
 still uses the same loadout, trigger, ammo, presentation, and HUD APIs.
 
 There is no fixed weapon count. Add one installation, muzzle, and loadout per
 new Weapon ID instead of extending the C++ or master Blueprint API.
 
 ## Loadout, ammo, and firing
+
+### Fire mode and reload {#fire-reload}
 
 Typical feed and trigger combinations:
 
@@ -142,24 +162,65 @@ Typical feed and trigger combinations:
 | Smoke launcher | `Round Bank / Launcher Bank` | single or automatic while held |
 
 Set `Initial Ammo Type ID`, ready capacity, `Time Between Shots`, and
-`Reload Duration` in the loadout. Enable heat only for weapons that use it.
-`Vehicle Body Recoil Strength` is the per-weapon physical kick applied to the
-vehicle body; zero disables it.
+`Reload Duration` in the loadout.
+
+{% include unreal-shot.html id='t80-main-trigger' %}
+
+### Shot approval and ammunition {#shot-approval}
 
 Send press and release through
-`Request Configured Weapon Trigger State(Weapon ID, Trigger Held)`. Standard
-configured weapons consume the loaded ammo, spawn the chambered Projectile
-Class from the resolved muzzle, play recoil/effects/audio, and complete one
-reload transaction for that Weapon ID. Do not add another fire Timeline.
+`Request Configured Weapon Trigger State(Weapon ID, Trigger Held)`. In the
+supplied master, `On Configured Weapon Trigger Pulse` asks `BPC_AmmoSystem`
+to run `Try Fire Weapon`, reports the result to Weapon System, and calls
+`Execute Configured Standard Weapon Shot` only for an accepted shot. That node
+handles the projectile or launcher bank, recoil, effects and audio; it does not
+consume ammunition itself. The master starts the reload and schedules its
+completion; `On Configured Weapon Reload Due` calls `Complete Weapon Reload`
+and synchronizes ammunition. Keep this existing route; do not add a second
+fire or reload Timeline.
 
-`Blueprint Custom` is the explicit exception for an unusual launch transaction.
-The custom Blueprint performs its authoritative shot, then calls the configured
-presentation only after that transaction is accepted.
+{% include unreal-shot.html id='master-trigger-approval' %}
+
+{% include unreal-shot.html id='master-reload-completion' %}
+
+`Blueprint Custom` is for your own shot implementation. That Blueprint fires
+on the server and plays configured effects only after the shot succeeds.
+
+### MG heat {#heat}
+
+Enable `Use Heat / Overheat` only for weapons that need it. Heat, cooling and
+overheat lockout do not replace magazine reloading.
+
+{% include unreal-shot.html id='t80-mg-heat' %}
+
+### Smoke salvos {#smoke-banks}
+
+Each entry in `Smoke → Launcher Banks` is one salvo with its own socket list.
+Choose `Automatic While Held` and set `Time Between Shots` to repeat salvos
+from held input. One press is enough while ready salvos remain; releasing the
+input stops repetition.
+
+{% include unreal-shot.html id='t80-smoke-banks' %}
+
+### Selectable weapon channels {#weapon-channels}
 
 Selectable groups use `Set Active Weapon Channel`,
 `Set Weapon Channel Active`, `Set Active Weapon Channels`, or
 `Cycle Weapon Channel`. `Request Weapon Channel Trigger State` applies one
 press/release to every weapon assigned to the selected channel.
+
+{% include unreal-shot.html id='t80-weapon-channels' %}
+
+### Recoil and effects {#shot-effects}
+
+`Vehicle Body Recoil Strength` is the per-weapon physical kick applied to the
+vehicle body; zero disables it. Sound, muzzle flash and camera shake are in
+`Effects & Audio`. They are separate effects, not reload-mechanism settings.
+
+{% include unreal-shot.html id='t80-shot-presentation' %}
+
+Case-spawn and animation delays are explained using the
+[actual T‑90 example]({{ '/docs/weapon-troubleshooting.en.html#t90-ejection-timing' | relative_url }}).
 
 <a id="aiming-stabilization"></a>
 
@@ -167,8 +228,11 @@ press/release to every weapon assigned to the selected channel.
 
 `Update Vehicle Aim Sources` prepares the configured External, Gunner,
 Commander, and auxiliary aim sources. Call
-`Configure Weapon Axis Aim And Stabilization` only when the camera/weapon mode
-or stabilization setting changes; do not rebuild definitions every Tick.
+`Configure Weapon Axis Aim And Stabilization` when the camera/weapon mode
+or stabilization setting changes in your own Pawn. The supplied
+`BP_Tank_Master → EventTick` already resolves and configures these channels
+before the weapon update; do not add a second route. Configuration assets and
+definition arrays do not need rebuilding every Tick.
 
 For manual player drive, call `Submit Manual Weapon Axis Input` from the input
 event. Keep yaw-only and pitch-only input on separate lanes. The values arm the
@@ -178,6 +242,8 @@ stabilization correction.
 An AnimBP or Control Rig may consume `Get Configured Axis Group Rotations`, but
 only one system should write a given physical pivot. Do not layer a second hull
 rotation compensation over the component's world stabilization.
+
+{% include unreal-shot.html id='t80-anim-axis-consumer' %}
 
 <a id="ui-frame"></a>
 
@@ -196,6 +262,8 @@ ballistic simulation.
 Use `Refresh Vehicle Weapon HUD Cache (Advanced)` only for an explicit custom
 Player Controller, projection mode, or independent UI schedule.
 
+{% include unreal-shot.html id='master-hud-screen-data' %}
+
 ## Performance rules
 
 - enable continuous traces only for weapons or HUD elements that need them;
@@ -206,13 +274,12 @@ Player Controller, projection mode, or independent UI schedule.
 - gate vehicle-specific camera/UI preparation with
   `Should Evaluate Local Weapon Runtime` on proxies.
 
-<a id="replication"></a>
-
 ## Replication
 
-Native axis replication is opt-in through
-`Set Optimized Turret Replication Enabled`. Do not run it beside another
-rotation RPC path for the same axes.
+Native axis replication is enabled by `Enable Optimized Axis Replication` on
+the component.
+`Set Optimized Turret Replication Enabled` changes this at runtime when needed.
+Do not run a second rotation RPC path for the same axes.
 
 Verify in this order:
 

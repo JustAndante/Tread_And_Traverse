@@ -11,7 +11,7 @@ permalink: /ru/
   <div class="hub-hero__copy">
     <p class="eyebrow">TREAD & TRAVERSE · ДОКУМЕНТАЦИЯ</p>
     <h1>Документация</h1>
-    <p>Выберите плагин и соберите первый рабочий результат. Подробные настройки и Blueprint-ноды вынесены в справочник и не мешают быстрому старту.</p>
+    <p>Выберите систему и соберите первый рабочий результат. Подробные настройки и Blueprint-ноды вынесены в справочник; реальные снимки Unreal показывают, где искать нужные поля.</p>
   </div>
   <aside class="hub-hero__aside">
     <strong>English version</strong>
@@ -23,9 +23,9 @@ permalink: /ru/
   <article class="system-card">
     <span class="system-number">01 · ГУСЕНИЦЫ</span>
     <h2>Track Spline Builder</h2>
-    <p>Строит визуальный контур по костям колёс, деформирует его по подвеске и поверхности и распределяет звенья и коннекторы.</p>
+    <p>Размещает звенья и коннекторы по ручному сплайну или контуру Solver. Автоматическая форма следует колёсам и поверхности; движение корпуса настраивается отдельно.</p>
     <div class="tag-row">
-      <span class="tag">5 шагов до PIE</span>
+      <span class="tag">6 шагов от Chaos до гусеницы</span>
       <span class="tag">Задачи</span>
       <span class="tag">Диагностика</span>
     </div>

@@ -3,107 +3,137 @@ layout: default
 lang: en
 page_kind: reference
 title: "Track Spline Builder — Guide"
-description: "Short setup and practical Track Spline Builder tasks"
+description: "From Chaos vehicle movement to visual track shape and travel"
 product: track
 doc_section: guide
 ---
 
 # Track Spline Builder
 
-Builds a closed visual track from running-gear bones, deforms it against the
-suspension and terrain, and places a constant number of links.
+Builder places links and optional connectors along a spline. Solver can generate
+and deform that spline around wheels and terrain. **Neither drives the chassis:**
+traction, brakes and suspension belong to a movement system, here Chaos Vehicles.
 
-<figure class="doc-figure doc-figure--wide">
-  <img src="{{ '/assets/images/track/component-flow.svg' | relative_url }}" alt="Wheel bones feed the Solver, the Solver writes a spline, and the Builder places links">
-  <figcaption>Minimum component flow for one track side. The other side uses its own matching set.</figcaption>
-</figure>
+{% include track-dependencies.html %}
 
-<div class="guide-callout" markdown="1">
-**Recommended path:** build one side with the quick start below. Once it works in
-PIE, copy the components to the other side and change only bone names, direction,
-and visual meshes.
-</div>
+This guide describes your own vehicle. **T‑80 is the labelled settings example**
+in screenshots, not a required parent Blueprint or a universal set of values.
+Build one side first, then repeat with the other side's references and direction.
 
-<a id="quick-start"></a>
+## Quick start {#quick-start}
 
-## Quick start
+### 1. Set up Chaos movement first {#vehicle-motion}
 
-### 1. Prepare the vehicle Actor
+Prepare a `WheeledVehiclePawn`, Skeletal Mesh, Physics Asset, wheel classes,
+`Wheel Setups`, engine/transmission and input. Otherwise the links may scroll
+while the chassis does not move.
 
-For each side, add:
+Follow [Chaos setup]({{ '/docs/track-chaos-vehicle.en.html' | relative_url }})
+and test acceleration, braking and suspension **before** adding visual tracks.
+Keep an existing alternative movement system: Builder can accept linear side
+speed from Blueprint instead.
 
-- one `Spline Component`;
-- one `Track Spline Builder`;
-- one `Track Physics Solver`.
+<a id="1-prepare-the-vehicle-actor"></a>
 
-The Skeletal Mesh must contain consistently numbered road-wheel bones. End wheels
-and support rollers can be bound separately.
+### 2. Add a spline and Builder {#prepare-components}
 
-### 2. Configure visual links
+One side needs a `Spline Component` and `Track Spline Builder`.
+Add Solver only for automatic wheel-based shape.
+The spline follows the chassis; left and right sides have separate splines and Builders.
 
-In `Track Spline Builder`:
+{% include unreal-shot.html id='t80-track-components' %}
 
-1. Select the new spline in `Source Spline`.
-2. Assign `Track Link Mesh` and the connector mesh when used.
-3. Set a fixed link count or spacing.
-4. Keep `Orientation Mode = Planar Track` for a conventional tank track.
+<a id="3-generate-the-wheel-loop"></a>
 
-### 3. Generate the wheel loop
+### 3. Choose the shape source {#shape-route}
 
-In `Track Physics Solver`:
+| Route | Setup | Spline owner |
+| --- | --- | --- |
+| Authored loop, no wheel rig | Close and edit the spline in Blueprint; do not add Solver. | You or your code. No automatic wheel/terrain fitting. |
+| Automatic loop | Add Solver, select `Target Spline`, the source and wheel-center names. | Solver writes the shape; Builder reads it. |
 
-1. Select the same spline in `Target Spline`.
-2. Set `Source Mesh Component`.
-3. Enter the road-wheel bone prefix and end-wheel bones.
-4. Verify the wheel contact radii.
-5. Keep `Generate Controls On BeginPlay` enabled. With a custom schedule, call
-   the `Generate Controls From Wheel Rig` Blueprint node explicitly.
+Here **wheel rig means accessible wheel centers**, not a requirement to install
+Control Rig or a separate Wheel Rig plugin. Solver's automatic route needs at
+least two matched road-wheel centers.
+[Bone roles, prefixes and hierarchy]({{ '/docs/track-wheel-shape.en.html#bone-hierarchy' | relative_url }}).
 
-### 4. Connect Solver and Builder
+For the automatic route set `Source Mesh Component`, road-wheel prefix/indices,
+end-wheel bones and contact radii. Enable `Generate Controls On BeginPlay`.
 
-1. Select the matching `Track Builder`.
-2. Enable `Update Track Builder After Solve`.
-3. Run `Validate Setup`.
-4. Resolve errors until the configuration is ready.
+{% include unreal-shot.html id='t80-track-road-wheels' %}
 
-### 5. Verify in PIE
+<a id="2-configure-visual-links"></a>
 
-A working result has:
+### 4. Assign a link and optional connector {#visual-links}
 
-- a closed loop;
-- a constant link count;
-- even link distribution;
-- direction and speed matching the vehicle;
-- terrain response without reacting to the vehicle body;
-- no expensive visual solve on a dedicated server unless explicitly required.
+In Builder select `Source Spline` and `Track Link Mesh`. Enable
+`Use Fixed Link Count`, choose the count and enable `Distribute Evenly Around Spline`
+so deformation does not change track composition. Choose the count for your model.
 
-Keep `Surface Query Mode = World Static Only` for a conventional vehicle.
+`Planar Track` suits a closed loop on one vehicle side: it derives link frames
+along the loop without unwanted twist from spline roll. It **does not** disable
+sag or deformation. Use `Spline Rotation` for deliberately twisted paths.
+[Choosing an orientation mode]({{ '/docs/track-links-motion.en.html#orientation' | relative_url }}).
 
-<div class="guide-next" markdown="1">
-**Working?** Continue with the task you need below. Fields are split into
-[Builder settings]({{ '/docs/track-builder-settings.en.html' | relative_url }})
-and [Solver settings]({{ '/docs/track-settings-reference.en.html' | relative_url }}).
-</div>
+{% include unreal-shot.html id='t80-track-mesh' %}
+
+For a separate connector mesh enable `Build Connector Layer`, assign
+`Connector Mesh` and tune `Connector Distance Offset` for its pivot.
+If the connector is already part of the link mesh, a second layer is unnecessary.
+
+{% include unreal-shot.html id='t80-track-connectors' %}
+
+[View the meshes and connector explanation]({{ '/docs/track-links-motion.en.html#mesh-roles' | relative_url }}).
+
+<a id="4-connect-solver-and-builder"></a>
+
+### 5. Assign one startup and motion path {#startup-and-drive}
+
+| Assembly | Startup |
+| --- | --- |
+| Builder without Solver | Enable Builder `Build Links On BeginPlay`. The authored loop must already exist. |
+| Builder with Solver | Disable Builder `Build Links On BeginPlay`. In Solver select `Track Builder`; enable `Solve Track On BeginPlay`, `Solve Every Tick`, `Update Track Builder After Solve`. |
+
+{% include unreal-shot.html id='t80-track-startup' %}
+
+For wheel-driven travel enable `Drive Offset From Wheel Rotation`, choose
+`Rotation Source` and a valid `Chaos Wheel Index`; disable `Animate From Track Speed`.
+**This mode reads radius from the runtime Chaos wheel even when `Skeletal Bone`
+supplies the angle.** Chaos must therefore already be initialized.
+
+Alternatively disable wheel drive, enable `Animate From Track Speed` and pass
+side speed to `Track Speed` (cm/s). This scrolls visual links; it does not apply traction.
+[Speed sources]({{ '/docs/track-links-motion.en.html#drive-source' | relative_url }}).
+
+<a id="5-verify-in-pie"></a>
+
+### 6. Verify the result {#verify}
+
+- Chassis movement, braking and suspension work without the visual links.
+- The spline is closed; count stays fixed; the seam and connectors line up.
+- Each side's travel matches acceleration, reverse and turning motion.
+- With Solver, the loop responds to wheels and selected surfaces.
+- When using Solver, run `Validate Setup` and resolve binding errors.
+
+Use `World Static Only` for stationary geometry; moving platforms need another
+filter. Solver contact settings do not apply to an authored static loop.
 
 ## Choose the next task
 
 <div class="task-grid">
-  <a class="task-card" href="{{ '/docs/track-wheel-shape.en.html' | relative_url }}"><strong>1. Shape around wheels</strong><span>Bones, radii, end wheels, and top rollers.</span></a>
-  <a class="task-card" href="{{ '/docs/track-ground-contact.en.html' | relative_url }}"><strong>2. Ground contact</strong><span>Traces, filtering, and rough-terrain behavior.</span></a>
-  <a class="task-card" href="{{ '/docs/track-links-motion.en.html' | relative_url }}"><strong>3. Links and motion</strong><span>Count, orientation, direction, and speed.</span></a>
-  <a class="task-card" href="{{ '/docs/track-quality-network.en.html' | relative_url }}"><strong>4. Quality and network</strong><span>Local quality, remote vehicles, and dedicated server.</span></a>
-  <a class="task-card" href="{{ '/docs/track-troubleshooting.en.html' | relative_url }}"><strong>Fix a problem</strong><span>Short checks organized by visible symptom.</span></a>
+  <a class="task-card" href="{{ '/docs/track-chaos-vehicle.en.html' | relative_url }}"><strong>0. Chaos movement</strong><span>Chassis, wheels, suspension, transmission and input.</span></a>
+  <a class="task-card" href="{{ '/docs/track-wheel-shape.en.html' | relative_url }}"><strong>1. Wheel shape</strong><span>Hierarchy, prefixes, end wheels and rollers.</span></a>
+  <a class="task-card" href="{{ '/docs/track-ground-contact.en.html' | relative_url }}"><strong>2. Ground contact</strong><span>Traces and rough terrain.</span></a>
+  <a class="task-card" href="{{ '/docs/track-links-motion.en.html' | relative_url }}"><strong>3. Links and motion</strong><span>Meshes, connectors, orientation and speed.</span></a>
+  <a class="task-card" href="{{ '/docs/track-quality-network.en.html' | relative_url }}"><strong>4. Quality and network</strong><span>Local, remote and server instances.</span></a>
 </div>
 
 ## How this section is organized
 
-- **Guide** — only the first working result.
-- **Build the track** — short pages for shape, terrain, and links.
-- **Run and ship** — quality for local, remote, and server copies.
-- **Reference** — separate Builder, Solver, diagnostics, and Blueprint-node pages.
-
-<div class="guide-next" markdown="1">
-**Continue in order:** [configure the wheel shape]({{ '/docs/track-wheel-shape.en.html' | relative_url }}).
-</div>
+Quick start establishes order. Task pages explain choices;
+[Builder]({{ '/docs/track-builder-settings.en.html' | relative_url }}) and
+[Solver]({{ '/docs/track-settings-reference.en.html' | relative_url }}) references
+describe fields. For unexpected results start with the
+[symptom]({{ '/docs/track-troubleshooting.en.html' | relative_url }}).
 
 

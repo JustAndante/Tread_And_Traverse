@@ -11,60 +11,28 @@ doc_section: nodes
 
 # Blueprint-ноды гусеницы
 
-Этот справочник описывает публичные Blueprint-ноды компонентов `Track Spline Builder` и `Track Physics Solver`. Служебные функции редактора и старый reference-loop workflow намеренно скрыты из палитры и здесь не описываются.
-
-> Визуальный блок в каждой строке ниже строится по актуальной публичной `UFUNCTION`-сигнатуре: показаны реальное имя ноды, все exec/data-пины и параметры `AdvancedDisplay` в развёрнутом виде.
-
-<section class="bp-showcase" aria-label="Пример Blueprint-графа гусеницы">
-  <div class="bp-showcase__copy">
-    <span class="bp-showcase__eyebrow">БЫСТРЫЙ МАРШРУТ</span>
-    <strong>Три знакомые ноды вместо стены текста</strong>
-    <p>Сначала создайте точки по колёсам, затем перестройте визуальные звенья. Скорость задавайте отдельно, только если движение трака управляется вручную.</p>
-    <span class="bp-showcase__note">Пины строятся по актуальным UFUNCTION-сигнатурам; это стилизованная схема, а не снимок редактора.</span>
-  </div>
-  <div class="bp-graph" role="img" aria-label="Последовательность Generate Controls From Wheel Rig, Rebuild Track и Set Track Speed">
-    <div class="bp-graph__flow">
-      <div class="bp-node">
-        <span class="bp-node__phase">01 · SETUP</span>
-        <div class="bp-node__header">Generate Controls From Wheel Rig</div>
-        <div class="bp-node__ports">
-          <div class="bp-node__port-row"><span class="bp-port bp-port--exec"><i class="bp-port__dot"></i>Exec</span><span class="bp-port bp-port--exec bp-port--out"><i class="bp-port__dot"></i>Then</span></div>
-          <div class="bp-node__port-row"><span class="bp-port"><i class="bp-port__dot"></i>Target</span></div>
-        </div>
-      </div>
-      <span class="bp-wire" aria-hidden="true"></span>
-      <div class="bp-node">
-        <span class="bp-node__phase">02 · AFTER CHANGES</span>
-        <div class="bp-node__header">Rebuild Track</div>
-        <div class="bp-node__ports">
-          <div class="bp-node__port-row"><span class="bp-port bp-port--exec"><i class="bp-port__dot"></i>Exec</span><span class="bp-port bp-port--exec bp-port--out"><i class="bp-port__dot"></i>Then</span></div>
-          <div class="bp-node__port-row"><span class="bp-port"><i class="bp-port__dot"></i>Target</span><span class="bp-port bp-port--number bp-port--out"><i class="bp-port__dot"></i>Link Count</span></div>
-        </div>
-      </div>
-      <span class="bp-wire" aria-hidden="true"></span>
-      <div class="bp-node">
-        <span class="bp-node__phase">03 · OPTIONAL RUNTIME</span>
-        <div class="bp-node__header">Set Track Speed</div>
-        <div class="bp-node__ports">
-          <div class="bp-node__port-row"><span class="bp-port bp-port--exec"><i class="bp-port__dot"></i>Exec</span><span class="bp-port bp-port--exec bp-port--out"><i class="bp-port__dot"></i>Then</span></div>
-          <div class="bp-node__port-row"><span class="bp-port bp-port--number"><i class="bp-port__dot"></i>New Track Speed</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+Ноды для ручной настройки и управления компонентами `Track Spline Builder`
+и `Track Physics Solver`. Раскрывайте схему у нужной ноды, чтобы увидеть пины.
 
 ## Что обычно нужно в графе
 
-В штатной конфигурации физический solver и builder обновляются автоматически. Обычный Blueprint чаще всего использует только:
+Универсальной обязательной цепочки
+`Generate Controls From Wheel Rig → Rebuild Track → Set Track Speed` нет.
+Автоматический запуск включается в Details. Builder без Solver использует
+готовый сплайн; генерация из wheel rig относится только к маршруту с Solver.
 
-1. `Generate Controls From Wheel Rig` — один раз после настройки костей и радиусов;
-2. `Rebuild Track` — после изменения сетки, количества звеньев или топологии;
-3. `Set Track Speed` либо `Set Distance Offset` — если движение трака задаётся вручную.
+Настройка находится в компонентах. Ручные ноды нужны для отдельных задач:
 
-При включённых `Solve Every Tick` у Solver, `Animate From Track Speed` у Builder
-и связи между компонентами вызывать solve и обновление инстансов каждый кадр из
-Blueprint не требуется.
+| Задача | Когда вызывать |
+| --- | --- |
+| `Generate Controls From Wheel Rig` | Пересоздать точки после изменения костей или радиусов, если вы управляете генерацией вручную. |
+| `Rebuild Track` | Пересоздать звенья после изменения меша, количества или настроек сборки. Не каждый кадр. |
+| `Set Track Speed` / `Set Distance Offset` | Задать движение вручную вместо чтения вращения колеса. |
+
+Это разные действия, а не последовательность запуска. Для своей машины начните
+с [настройки компонентов]({{ '/docs/track-physics-solver.ru.html#quick-start' | relative_url }}).
+
+{% include unreal-shot.html id='t80-track-startup' %}
 
 <a id="builder-nodes"></a>
 

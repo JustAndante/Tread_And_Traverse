@@ -12,22 +12,39 @@ doc_section: aiming
 
 # Aiming and stabilization
 
-The component should receive one selected target source and apply it to the
-physical axes already described by configuration.
+<div class="task-outcome" markdown="1">
+**Result:** The weapon follows its selected target while respecting mechanical limits.
+</div>
+
+## Before you start {#prerequisites}
+
+An installation with assigned axes, a working muzzle, and an aim source such as a camera or your targeting logic.
+[Installation patterns]({{ '/docs/weapon-installations.en.html' | relative_url }}).
+
+
+Choose which camera or target drives each axis. The main and commander turrets
+can follow different sources.
 
 ## Normal order
 
-1. `Update Vehicle Aim Sources` produces External, Gunner, Commander, and
-   held/sub-gunner sources.
-2. Call `Configure Weapon Axis Aim And Stabilization` when the control mode
-   changes.
-3. For manual mechanical movement, call `Submit Manual Weapon Axis Input`
-   from the input event.
-4. Pass yaw and pitch independently: `(YawDelta, 0)` and `(0, PitchDelta)`.
+1. Refresh traces/ballistics through `Update Weapon Traces And Ballistics`.
+2. Submit your camera/target sources to `Update Vehicle Aim Sources`.
+3. When the mode changes, set axis groups and stabilization with
+   `Configure Weapon Axis Aim And Stabilization`.
+4. Call `Update Vehicle Weapon System` with current Delta Time.
 
-Do not rebuild definition arrays every Tick. Cameras and project-specific
-damage policy remain vehicle-owned; standard trigger state and presentation
-come from the per-Weapon-ID loadout.
+`Submit Manual Weapon Axis Input` identifies axes with manual input; it does
+not add an angle itself. The selected target sets direction.
+Submit yaw and pitch separately: `(YawDelta, 0)` and `(0, PitchDelta)`.
+
+Do not recreate axis definitions every frame. Mechanical settings stay in VWS;
+changing cameras and input stay in the vehicle graph.
+
+{% include unreal-shot.html id='t80-main-axes' %}
+
+{% include unreal-shot.html id='t80-main-limits' %}
+
+{% include unreal-shot.html id='master-aim-axis-update' %}
 
 ## Verify
 
@@ -37,6 +54,11 @@ come from the per-Weapon-ID loadout.
 - coaxial installations share one physical pose.
 
 Details: [Aiming and Stabilization]({{ '/docs/vehicle-weapon-reference.en.html#aiming-stabilization' | relative_url }}).
+
+## If it does not work {#troubleshooting}
+
+Check the aim source and axis owner first; do not change sensitivity and limits together.
+[Symptom-based troubleshooting]({{ '/docs/weapon-troubleshooting.en.html' | relative_url }}).
 
 <div class="page-nav" markdown="1">
 [← Installation patterns]({{ '/docs/weapon-installations.en.html' | relative_url }})

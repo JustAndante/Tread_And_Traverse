@@ -12,21 +12,39 @@ doc_section: aiming
 
 # Наведение и стабилизация
 
-Компонент должен получать один выбранный источник цели и применять его к уже
-описанным физическим осям.
+<div class="task-outcome" markdown="1">
+**Результат:** Оружие следует за выбранной целью и сохраняет механические ограничения.
+</div>
+
+## Что потребуется {#prerequisites}
+
+Установка с назначенными осями, рабочая дульная точка и источник цели — камера или ваша логика наведения.
+[Схемы установки]({{ '/docs/weapon-installations.ru.html' | relative_url }}).
+
+
+Сначала выберите, чья камера или цель управляет каждой осью. У основной и
+командирской башни могут быть разные источники.
 
 ## Обычный порядок
 
-1. `Update Vehicle Aim Sources` формирует External, Gunner, Commander и
-   held/sub-gunner sources.
-2. При смене режима вызовите `Configure Weapon Axis Aim And Stabilization`.
-3. Для ручного механического движения вызовите
-   `Submit Manual Weapon Axis Input` из события ввода.
-4. Передавайте yaw и pitch раздельно: `(YawDelta, 0)` и `(0, PitchDelta)`.
+1. Обновите трассировки и баллистику через `Update Weapon Traces And Ballistics`.
+2. Передайте свои камеры/цели в `Update Vehicle Aim Sources`.
+3. При изменении режима передайте группы осей и стабилизацию в
+   `Configure Weapon Axis Aim And Stabilization`.
+4. Вызовите `Update Vehicle Weapon System` с текущим Delta Time.
 
-Не пересобирайте массивы definition-структур каждый Tick. Камеры и
-специфичная для проекта политика урона остаются логикой машины; стандартные
-trigger state и presentation приходят из loadout нужного Weapon ID.
+`Submit Manual Weapon Axis Input` сообщает, по какой оси есть ручной ввод;
+сама нода не прибавляет угол. Направление задаётся выбранной целью.
+Передавайте yaw и pitch раздельно: `(YawDelta, 0)` и `(0, PitchDelta)`.
+
+Не пересоздавайте настройки осей каждый кадр. Параметры механики остаются в VWS,
+а меняющиеся камеры и ввод — в графе машины.
+
+{% include unreal-shot.html id='t80-main-axes' %}
+
+{% include unreal-shot.html id='t80-main-limits' %}
+
+{% include unreal-shot.html id='master-aim-axis-update' %}
 
 ## Проверка
 
@@ -36,6 +54,11 @@ trigger state и presentation приходят из loadout нужного Weapo
 - спаренные установки используют одну физическую позу.
 
 Подробности: [Aiming and Stabilization]({{ '/docs/vehicle-weapon-reference.ru.html#aiming-stabilization' | relative_url }}).
+
+## Если не работает {#troubleshooting}
+
+Сначала проверьте источник цели и владельца осей; не меняйте одновременно чувствительность и лимиты.
+[Диагностика по симптомам]({{ '/docs/weapon-troubleshooting.ru.html' | relative_url }}).
 
 <div class="page-nav" markdown="1">
 [← Схемы установки]({{ '/docs/weapon-installations.ru.html' | relative_url }})

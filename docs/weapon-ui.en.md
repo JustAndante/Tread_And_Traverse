@@ -12,8 +12,30 @@ doc_section: ui
 
 # Reticle and UI
 
+<div class="task-outcome" markdown="1">
+**Result:** The reticle displays cached data for the intended weapon without recalculating it in the widget.
+</div>
+
+## Before you start {#prerequisites}
+
+Working aiming, a known Weapon ID, and your local UMG widget.
+[Aiming]({{ '/docs/weapon-aiming.en.html' | relative_url }}).
+
+
 UI should read the prepared runtime cache. Do not start a second trace or
 ballistic calculation from a widget.
+
+## Connect the widget {#connect-widget}
+
+Connect your widget to the intended vehicle's system; no specific UI Blueprint
+is required. The screenshot shows one consumer example in `BP_UI_Base`.
+
+1. Use `Find Vehicle Weapon System` for the intended vehicle. Cache that
+   reference and refresh it when the controlled vehicle changes.
+2. After the Weapon System update, request the chosen `Weapon ID` through
+   `Get Weapon HUD Screen Data`.
+3. Pass the returned screen points and availability flags to your UMG widget.
+   Do not present a marker as valid when its corresponding data is unavailable.
 
 ## Use prepared data
 
@@ -26,6 +48,8 @@ ballistic calculation from a widget.
 `Refresh Vehicle Weapon HUD Cache (Advanced)` is only needed by a project with
 an explicit Player Controller or an independent UI schedule.
 
+{% include unreal-shot.html id='master-hud-screen-data' %}
+
 ## Verify
 
 1. Runtime updates before the UI cache is read.
@@ -34,6 +58,11 @@ an explicit Player Controller or an independent UI schedule.
 4. A simulated proxy does not use the owner's local camera.
 
 Details: [Modular UI Frame]({{ '/docs/vehicle-weapon-reference.en.html#ui-frame' | relative_url }}).
+
+## If it does not work {#troubleshooting}
+
+If the point is stale, check update order and the selected Weapon ID.
+[Symptom-based troubleshooting]({{ '/docs/weapon-troubleshooting.en.html' | relative_url }}).
 
 <div class="page-nav" markdown="1">
 [← Aiming]({{ '/docs/weapon-aiming.en.html' | relative_url }})

@@ -11,7 +11,7 @@ doc_section: settings
 
 # Track Physics Solver settings
 
-This page collects the release-facing fields of the `Track Physics Solver`. Use the
+This page collects the settings of the `Track Physics Solver`. Use the
 [short guide]({{ '/docs/track-physics-solver.en.html' | relative_url }}) for
 first setup and task-based help. Callable actions are listed separately in the
 [Blueprint node reference]({{ '/docs/track-blueprint-nodes.en.html' | relative_url }}).
@@ -36,7 +36,7 @@ centimeters unless stated otherwise.
 
 | Setting | Default | Purpose |
 | --- | ---: | --- |
-| `Closed Track Loop` (Advanced) | On | Connects the first and last solved points. Keep a continuous tank track closed. |
+| `Closed Track Loop` (Advanced) | On | Connects the first and last solved points. Keep a continuous track loop closed. |
 | `Source Mesh Component` | None | Skeletal or scene component that owns the configured wheel bones. It is also the authoritative source used for runtime suspension-motion sampling. |
 | `Auto Detect Wheel Counts` | On | Searches sequential bone names and stops when the numbered road-wheel or top-roller sequence ends. |
 | `Wheel Auto-Detection Limit` (Advanced) | 32 | Maximum numbered bones checked for each road-wheel and top-roller prefix. Visible only while automatic count detection is enabled. |
@@ -64,6 +64,8 @@ normal controls.
 | `Trace Ground Between Road Wheels` | On | Ground-traces the generated lower detail points between neighboring road-wheel centers. Disable only when a rigid/interpolated lower run is desired. |
 | `Road Wheel Contact Radius` | 39 cm | Radius used only for solver shape and road-wheel contact. Link travel speed is calculated separately by `Track Spline Builder` from the selected Chaos wheel's runtime radius. |
 
+{% include unreal-shot.html id='t80-track-road-wheels' %}
+
 ## Setup: top rollers
 
 All child settings in this section hide when `Generate Top Rollers` is disabled.
@@ -89,6 +91,8 @@ All child settings in this section hide when `Generate Top Rollers` is disabled.
 | `Speed Tension Full` (Advanced) | 950 cm/s | Speed where tension reaches full strength. |
 | `Speed Tension Strength` (Advanced) | 0.85 | Fraction of upper sag removed at full speed. |
 
+{% include unreal-shot.html id='t80-track-top-rollers' %}
+
 ## Setup: end wheels
 
 `End Wheels` covers the front idler/end wheel and the rear drive wheel. The
@@ -111,6 +115,8 @@ as long as the configured bones and radii match the loop order.
 | `Transition Detail Points` (Advanced) | 2 | Trace-point count on each lower transition. |
 | `Transition Sag To Next` (Advanced) | 0 cm | Extra lower-transition sag before the next control. |
 
+{% include unreal-shot.html id='t80-track-end-wheels' %}
+
 ## Setup: shape
 
 | Setting | Default | Purpose |
@@ -122,6 +128,13 @@ as long as the configured bones and radii match the loop order.
 | `Unsupported Span Sag Ratio` | 0.08 | Sag depth as a fraction of unsupported span length. It also scales the physical-chain slack and extra-sag limits, so large changes affect both the generated target and physical response. |
 | `Contact Solve Iterations` (Advanced) | 4 | Local passes used to refine unsupported-span contact. |
 | `Runtime Point Merge Radius` (Advanced) | 2 cm | Merges nearly coincident runtime points after loop generation to prevent tiny segments. |
+
+### Base detail generation
+
+| Setting | Default | Purpose |
+| --- | ---: | --- |
+| `Auto Subdivisions to Next` | 1 | Base intermediate-point count between road wheels; spacing-based generation can add more. Not the number of visible links. |
+| `Auto Sag to Next` | 0 cm | Authored sag between road wheels during shape generation; separate from dynamic Physical Chain sag. |
 
 <a id="surface-tracing"></a>
 
@@ -151,6 +164,31 @@ The surface query filter affects only the visual track solver. It does not
 change Chaos vehicle collision. Choose `Object Types` or `Trace Channel` when
 tracks must follow movable platforms or another explicitly configured surface;
 otherwise keep the release default `World Static Only`.
+
+{% include unreal-shot.html id='t80-track-ground' %}
+
+### Thickness, width and accepted surfaces {#trace-filtering}
+
+| Setting | Default | Purpose |
+| --- | ---: | --- |
+| `Ground Contact Offset` | 0 cm | Raises ground-supported points above the hit by the shoe thickness below the centerline. Does not shift wheel wraps or the upper run. |
+| `Auto Trace Fan Count` | 1 | Lateral probes across Track Contact Width. 1 is center-only; more probes resolve obstacle edges at additional query cost. |
+| `Min Surface Up Dot` | 0.35 | Minimum dot product of the hit normal and vehicle up; toward 1 accepts only more upward-facing surfaces. |
+| `Fan Edge Lift Threshold` | 3 cm | Height difference between lateral probes that identifies a raised obstacle edge. |
+| `Fan Edge Lift Bias` | 1.0 | Bias toward the raised sample after Fan Edge Lift Threshold is exceeded, rather than averaging evenly. |
+| `Ignore Attached Actors` | On | Excludes actors attached to the owner from surface queries, so attached equipment is not treated as terrain. |
+| `Reject Initial Penetration` | On | Rejects a hit whose query began inside collision. |
+| `Recover Initial Penetration` | On | Attempts a follow-up surface query after starting inside collision; does not permit penetration. |
+| `Trace Complex` | Off | Uses triangle rather than simple collision for Solver queries. Can increase cost; does not change Chaos collision. |
+
+### Contact retention and memory {#contact-memory}
+
+| Setting | Default | Purpose |
+| --- | ---: | --- |
+| `Ground Contact Release Hysteresis` | 6 cm | Extra distance before releasing an accepted contact while a trace still sees the surface. Reduces chatter around Maximum Ground Snap Distance. |
+| `Trace Hit Memory` | On | Briefly reuses a recent hit when the current probe misses. Does not permanently pin the track. |
+| `Trace Memory Time` | 0.12 s | Maximum age of a hit eligible for reuse. |
+| `Trace Memory Max Distance` | 45 cm | Maximum point travel before a remembered hit is discarded. |
 
 ## Diagnostics use a separate component
 
@@ -186,6 +224,63 @@ component. These are not Solver settings; the component is excluded from cooked 
 | `Wheel Surface Following` (Advanced) | 0 | Guides nearby physical points along the wheel circumference after the outside-wheel limit. |
 | `Traced Point Physics Weight` (Advanced) | 0.2 | Physics participation assigned to points created from ground traces. It does not change trace alignment or contact hold strength. |
 
+### Physical Chain stepping and constraints {#physical-constraints}
+
+| Setting | Default | Purpose |
+| --- | ---: | --- |
+| `Constraint Iterations` | 12 | Distance/bend constraint passes per physical substep. More passes improve constraint convergence at higher CPU cost. |
+| `Max Substep Time` | 0.016 s | Largest physical integration step before the solve time is subdivided. |
+| `Max Substeps` | 4 | Substep limit per solve; bounds work during a long frame. |
+| `Length Stiffness` | 0.85 | Strength of neighboring-segment length constraints. Higher reduces stretch, not increases vehicle traction. |
+| `Bend Stiffness` | 0.18 | Resistance to sharp bends between neighboring segments. |
+| `Max Slack Per Segment` | 8 cm | Absolute cap on extra rest-length slack for one segment. |
+| `Ground Contact Slack Scale` | 0.25 | Fraction of configured slack retained by a ground-supported segment. |
+| `Rest Length Adapt Speed` | 12.0 | Rate at which segment rest lengths converge toward the current target loop. |
+| `Max Point Speed (cm/s)` | 2200 | Safety cap on physical point velocity; not a vehicle speed limit. |
+| `Max Constraint Correction` | 35 cm | Maximum position correction a constraint applies to a point per pass. |
+| `Ground Contact Friction` | 0.5 | Damps a contacting point’s tangential velocity. Does not replace Chaos wheel traction settings. |
+| `Ground Normal Damping` | 0.85 | Damps velocity directed into the support surface. |
+| `Extra Sag Limit Strength` | 0.65 | Return strength for points exceeding Maximum Extra Sag. |
+
+### Wheel guides and track plane {#wheel-guides}
+
+| Setting | Default | Purpose |
+| --- | ---: | --- |
+| `Wheel Surface Guide Band` | 18 cm | Radial band near a wheel in which nearby points receive Wheel Surface Following guidance. |
+| `Guides Affect Nearby Points` | On | Extends wheel guidance from generated wheel anchors to neighboring physical points. |
+| `Wheel Limits Use Track Plane` | On | Evaluates radial wheel limits in the track plane so lateral motion does not create false wheel clearance. |
+| `Track Plane Strength` | 0.85 | Strength retaining physical points in the authored track plane. Not Builder’s Orientation Mode. |
+
+### Fast Follow / Spring modes and free points {#guided-modes}
+
+| Setting | Default | Purpose |
+| --- | ---: | --- |
+| `Fast Follow Speed` | 80.0 | Fast Follow convergence rate, not a linear cm/s speed. Higher converges faster; 0 snaps immediately. |
+| `Downward Speed Multiplier` | 3.0 | Fast Follow multiplier while a point moves downward toward support. |
+| `Spring Strength` | 45.0 | Acceleration strength toward the target shape in Spring mode. |
+| `Spring Max Point Speed` | 2500 cm/s | Spring-mode point speed cap; not a Physical Chain setting. |
+| `Pin Non-Trace Points (Guided)` | On | Pins non-traced points to generated guide positions in guided modes. |
+| `Free Point Physics Weight` | 0.35 | Physics participation of non-traced points when guided pinning is disabled. |
+
+### Owner movement and inertia {#owner-inertia}
+
+| Setting | Default | Purpose |
+| --- | ---: | --- |
+| `Carry Simulation With Owner` | On | Transforms retained state with owner motion before the next solve. A frame-of-reference update, not an extra impulse. |
+| `Owner Inertia On Free Points` | On | Transfers owner linear and angular motion into points free to simulate. |
+| `Linear Inertia Scale` | 0.12 | Fraction of owner linear acceleration transferred to free points. |
+| `Angular Inertia Scale` | 0.08 | Scale of owner angular-motion influence on free points. |
+| `Max Inertia Kick Speed` | 220 cm/s | Caps velocity injected into a point by owner-frame inertia per update. |
+
+### Geometry guards {#geometry-guard}
+
+| Setting | Default | Purpose |
+| --- | ---: | --- |
+| `Guard Bad Geometry` | On | Rejects results with overly long or stretched segments. Does not fix wrong bone names. |
+| `Snap Recover Bad Geometry` | On | Retries a rejected shape as a clean snap; on failure retains the previous valid spline. |
+| `Max Segment Length` | 180 cm | Absolute segment-length limit for Guard Bad Geometry. |
+| `Max Segment Stretch Ratio` | 6.0 | Maximum solved-to-reference segment-length ratio. |
+
 ## Output: solved spline and Track Builder
 
 | Setting | Default | Purpose |
@@ -195,6 +290,8 @@ component. These are not Solver settings; the component is excluded from cooked 
 | `Skip Stable Builder Updates` (Advanced) | On | Avoids rebuilding link transforms when the solved spline has not moved enough to produce a visible change. |
 | `Builder Update Movement Threshold` (Advanced) | 0.15 cm | Maximum point movement below which a stable Builder update may be skipped. |
 | `Track Builder` | None | Name of the `Track Spline Builder` component driven by this solver. If unassigned, setup helpers can resolve a matching builder on the same actor. |
+
+{% include unreal-shot.html id='t80-track-startup' %}
 
 ## Runtime
 

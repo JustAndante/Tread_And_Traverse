@@ -12,6 +12,17 @@ doc_section: wheel-shape
 
 # Форма по колёсам
 
+<div class="task-outcome" markdown="1">
+**Результат:** Замкнутый контур огибает правильные колёса; подвеска меняет форму без смены числа точек.
+</div>
+
+## Что потребуется {#prerequisites}
+
+Эта страница — для автоматического маршрута: Spline, Solver, Builder и источник
+центров колёс. Ручному сплайну без Solver эти привязки не нужны.
+[Быстрый старт]({{ '/docs/track-physics-solver.ru.html' | relative_url }}).
+
+
 <figure class="doc-figure">
   <img src="{{ '/assets/images/track/wheel-shape.svg' | relative_url }}" alt="Переднее и заднее крайние колёса, опорные катки и верхние ролики">
   <figcaption>Сначала сопоставьте роли колёс с костями рига, затем настраивайте радиусы обвода.</figcaption>
@@ -20,14 +31,18 @@ doc_section: wheel-shape
 Здесь задаётся исходный контур гусеницы. Сначала добейтесь правильной формы без
 контакта с землёй и только затем настраивайте поверхность.
 
+{% include track-bone-hierarchy.md %}
+
 ## Подготовьте кости
 
 1. Используйте последовательные имена опорных катков.
 2. Задайте отдельные префиксы для левой и правой стороны.
 3. Укажите крайние колёса и поддерживающие ролики отдельно.
-4. Runtime обновит controls автоматически. При собственном расписании вызовите
-   `Generate Controls From Wheel Rig` после изменения имён, количества или
-   порядка костей.
+4. Для автоматического запуска включите `Generate Controls On BeginPlay`.
+   `Generate Controls From Wheel Rig` нужен для явной регенерации после
+   изменения имён или топологии, а не как обязательная Tick-нода.
+
+{% include unreal-shot.html id='t80-track-road-wheels' %}
 
 ## Проверьте радиусы
 
@@ -37,6 +52,10 @@ doc_section: wheel-shape
 - Добавляйте поддерживающий ролик только там, где верхняя ветвь действительно
   должна иметь опору.
 
+{% include unreal-shot.html id='t80-track-end-wheels' %}
+
+{% include unreal-shot.html id='t80-track-top-rollers' %}
+
 ## Результат
 
 - контур проходит по ожидаемой стороне каждого колеса;
@@ -45,6 +64,11 @@ doc_section: wheel-shape
 - изменение подвески двигает контур без смены количества точек.
 
 Полный список полей: [Geometry Source и Wheels]({{ '/docs/track-settings-reference.ru.html#geometry-source' | relative_url }}).
+
+## Если не работает {#troubleshooting}
+
+Проверьте имена и порядок костей до изменения радиусов и контакта с землёй.
+[Диагностика по симптомам]({{ '/docs/track-troubleshooting.ru.html' | relative_url }}).
 
 <div class="page-nav" markdown="1">
 [← Руководство]({{ '/docs/track-physics-solver.ru.html' | relative_url }})

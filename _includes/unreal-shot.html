@@ -1,0 +1,14 @@
+{% assign shot = site.data.unreal_shots[include.id] %}
+{% assign caption = shot[page.lang] %}
+<figure class="doc-figure unreal-shot" data-unreal-shot="{{ include.id }}" style="max-width: {{ shot.width | plus: 20 }}px">
+  <a class="unreal-shot__image" href="{{ shot.image | relative_url }}" target="_blank" rel="noopener" aria-label="{{ caption.title | escape }} — {% if page.lang == 'ru' %}открыть полный размер{% else %}open full size{% endif %}">
+    <img src="{{ shot.image | relative_url }}" alt="{{ caption.title | escape }}" width="{{ shot.width }}" height="{{ shot.height }}" loading="lazy" decoding="async">
+  </a>
+  <figcaption><strong>{{ caption.title }}.</strong> {{ caption.text }}
+    <span class="unreal-shot__hint">{% if page.lang == 'ru' %}Нажмите на снимок, чтобы открыть полный размер.{% else %}Select the image to open it at full size.{% endif %}</span>
+    <details class="unreal-shot__source"><summary>{% if page.lang == 'ru' %}Где открыть в Unreal{% else %}Where to find it in Unreal{% endif %}</summary>
+      <code>{{ shot.asset }}</code><br>{{ shot.location }}<br>
+      {% if page.lang == 'ru' %}Unreal Engine 5.4 · реальные данные примера · 6 сентября 2026. {% if shot.kind == 'mesh' %}Исходный меш с его материалами в отдельной preview-сцене Unreal.{% else %}На снимках Details показаны только относящиеся к шагу поля.{% endif %}{% else %}Unreal Engine 5.4 · actual example data · 6 September 2026. {% if shot.kind == 'mesh' %}Original mesh and materials in a separate Unreal preview scene.{% else %}Details captures show only fields relevant to the step.{% endif %}{% endif %}
+    </details>
+  </figcaption>
+</figure>

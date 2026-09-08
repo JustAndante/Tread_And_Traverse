@@ -1,286 +1,390 @@
+/* Reader navigation and plugin-scoped search. No runtime/plugin API logic. */
 (function () {
   "use strict";
-
   var article = document.querySelector("[data-doc-article]");
+  if (!article) return;
+  document.documentElement.classList.add("has-doc-navigation");
+  var ru = document.documentElement.lang.indexOf("ru") === 0;
   var outline = document.querySelector("[data-doc-outline]");
   var outlinePanel = document.querySelector("[data-doc-sidebar]");
   var productPanel = document.querySelector("[data-product-sidebar]");
-  if (!article) return;
-
-  var productLinks = Array.prototype.slice.call(document.querySelectorAll(".product-nav a"));
-
-  function normalizedPath(pathname) {
-    return pathname.replace(/\/index\.html$/, "/").replace(/\/$/, "");
+  var narrow = window.matchMedia("(max-width: 58rem)");
+  var stacked = window.matchMedia("(max-width: 82rem)");
+  var productLinks = Array.from(document.querySelectorAll(".product-nav a"));
+  var currentUrl = new URL(location.href);
+  currentUrl.hash = "";
+  var pageCache = new Map();
+  function clean(value) { return value.replace(/\s+/g, " ").trim(); }
+  function normalized(value) { return clean(value).toLocaleLowerCase().replace(/ё/g, "е"); }
+  function slug(value) { return normalized(value).replace(/[^a-z0-9\u0400-\u04ff]+/g, "-").replace(/^-|-$/g, ""); }
+  function textOf(element) {
+    var copy = element.cloneNode(true);
+    copy.querySelectorAll(".bp-mini-node,.bp-node-preview,.doc-permalink,[data-search-ignore]").forEach(function (el) { el.remove(); });
+    return clean(copy.textContent);
   }
-
-  function updateProductActiveLink() {
-    var currentPath = normalizedPath(window.location.pathname);
-    var candidates = productLinks.filter(function (link) {
-      return normalizedPath(new URL(link.href, window.location.href).pathname) === currentPath;
+  function prepare(root) {
+    var used = new Set(Array.from(root.querySelectorAll("[id]")).map(function (e) { return e.id; }));
+    root.querySelectorAll("h1,h2,h3,tbody tr").forEach(function (element, index) {
+      if (element.id) return;
+      var first = element.matches("tr") ? element.cells[0] : element;
+      var label = textOf(first);
+      var base = (element.matches("tr") ? "entry-" : "section-") + (slug(label) || index);
+      var id = base, suffix = 2;
+      while (used.has(id)) id = base + "-" + suffix++;
+      element.id = id;
+      used.add(id);
     });
-
-    productLinks.forEach(function (link) {
-      link.classList.remove("is-active");
-    });
-    if (!candidates.length) return;
-
-    var active = candidates[0];
-    candidates.forEach(function (link) {
-      var url = new URL(link.href, window.location.href);
-      var targetId = decodeURIComponent(url.hash.slice(1));
-      var target = targetId ? document.getElementById(targetId) : null;
-      if (target && target.getBoundingClientRect().top <= 170) active = link;
-    });
-    active.classList.add("is-active");
+    return root;
   }
-
-  var sectionHeadings = Array.prototype.slice.call(article.querySelectorAll("h2"));
-  sectionHeadings.forEach(function (heading, index) {
-    if (!heading.id) heading.id = "section-" + (index + 1);
-  });
-
-  function splitLabel(label) {
-    var separators = [" — ", ": "];
-    for (var index = 0; index < separators.length; index += 1) {
-      var separator = separators[index];
-      var position = label.indexOf(separator);
-      if (position > 0 && position < label.length - separator.length) {
-        return {
-          prefix: label.slice(0, position).trim(),
-          suffix: label.slice(position + separator.length).trim()
-        };
-      }
+  function fetchArticle(url) {
+    if (!pageCache.has(url)) {
+      pageCache.set(url, fetch(url, {credentials:"same-origin"}).then(function (response) {
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        return response.text();
+      }).then(function (html) {
+        var root = new DOMParser().parseFromString(html, "text/html").querySelector("[data-doc-article]");
+        if (!root) throw new Error("Missing article");
+        return prepare(root);
+      }));
     }
-    return null;
+    return pageCache.get(url);
   }
-
-  var splitCounts = {};
-  sectionHeadings.forEach(function (heading) {
-    var parts = splitLabel(heading.textContent.trim());
-    if (parts) splitCounts[parts.prefix] = (splitCounts[parts.prefix] || 0) + 1;
+  prepare(article);
+  article.querySelectorAll("h2,h3,tbody tr").forEach(function (element) {
+    var anchor = document.createElement("a");
+    anchor.className = "doc-permalink";
+    anchor.href = "#" + element.id;
+    anchor.textContent = "#";
+    anchor.setAttribute("aria-label", (ru ? "Ссылка на: " : "Link to: ") + textOf(element.matches("tr") ? element.cells[0] : element));
+    anchor.title = ru ? "Прямая ссылка — можно скопировать адрес ссылки" : "Permalink — copy link address to share";
+    var container=element.matches("tr") ? element.cells[0] : element;
+    container.insertBefore(anchor,container.querySelector(".bp-node-preview"));
   });
 
-  var linkById = {};
-  var familyByPrefix = {};
+  // Preserve authored IDs. Language switching copies only anchors that actually
+  // exist in the counterpart, never a guessed heading index or translation.
+  var languageRevision = 0;
+  function updateLanguageLinks() {
+    var revision = ++languageRevision;
+    var hash;
+    try { hash = decodeURIComponent(location.hash.slice(1)); } catch (_) { hash = ""; }
+    return Promise.all(Array.from(document.querySelectorAll("[data-language-link]")).map(function (link) {
+      var url = link.dataset.languageBase || link.href.split("#")[0];
+      link.dataset.languageBase = url;
+      link.href = url;
+      if (!hash) return;
+      if (new URL(url).pathname === location.pathname) { link.hash = hash; return; }
+      var candidates = [hash];
+      var source = document.getElementById(hash);
+      if (source && source.previousElementSibling && source.previousElementSibling.matches("a[id]")) {
+        candidates.push(source.previousElementSibling.id);
+      }
+      return fetchArticle(url).then(function (root) {
+        if (revision !== languageRevision) return;
+        var ids = new Set(Array.from(root.querySelectorAll("[id]")).map(function (e) { return e.id; }));
+        var match = candidates.find(function (id) { return ids.has(id); });
+        if (match) link.hash = match;
+      }).catch(function () { /* The server-rendered counterpart remains usable. */ });
+    }));
+  }
+  document.querySelectorAll("[data-language-link]").forEach(function (link) {
+    link.addEventListener("click",function (event) {
+      if(!location.hash || event.button!==0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)return;
+      event.preventDefault();
+      updateLanguageLinks().then(function () { location.assign(link.href); });
+    });
+  });
+
+  var headings = Array.from(article.querySelectorAll("h2,h3"));
+  var topHeadings = headings.filter(function (h) { return h.tagName === "H2"; });
+  var tocLinks = new Map();
+  function tocLink(heading, label) {
+    var link = document.createElement("a");
+    link.className = "doc-nav-link";
+    link.href = "#" + heading.id;
+    link.textContent = label || textOf(heading);
+    link.dataset.headingId = heading.id;
+    tocLinks.set(heading.id, link);
+    return link;
+  }
+  function group(parent, label) {
+    var details = document.createElement("details");
+    details.className = "doc-nav-group";
+    var summary = document.createElement("summary");
+    summary.textContent = label;
+    var children = document.createElement("div");
+    children.className = "doc-nav-group__children";
+    details.append(summary, children);
+    parent.appendChild(details);
+    return children;
+  }
+  function splitLabel(value) {
+    var match = /^(.*?) (?:—|:) (.+)$/.exec(value) || /^(.*?): (.+)$/.exec(value);
+    return match && {prefix:match[1],suffix:match[2]};
+  }
   if (outline && outlinePanel) {
-    sectionHeadings.forEach(function (heading, index) {
-      var label = heading.textContent.trim();
-      var parts = splitLabel(label);
-      var grouped = parts && splitCounts[parts.prefix] > 1;
-      var link = document.createElement("a");
-      link.href = "#" + heading.id;
-      link.textContent = grouped ? parts.suffix : label;
-      link.dataset.headingId = heading.id;
-      linkById[heading.id] = link;
-
-      if (grouped) {
-        var family = familyByPrefix[parts.prefix];
-        if (!family) {
-          var details = document.createElement("details");
-          details.className = "doc-nav-group";
-          if (Object.keys(familyByPrefix).length === 0 && index < 3) details.open = true;
-
-          var summary = document.createElement("summary");
-          var title = document.createElement("span");
-          title.textContent = parts.prefix;
-          summary.appendChild(title);
-          details.appendChild(summary);
-
-          var children = document.createElement("div");
-          children.className = "doc-nav-group__children";
-          details.appendChild(children);
-          outline.appendChild(details);
-
-          family = { details: details, children: children };
-          familyByPrefix[parts.prefix] = family;
-        }
-        family.children.appendChild(link);
-      } else {
-        link.className = "doc-nav-link";
-        outline.appendChild(link);
+    var counts = {}, families = {};
+    topHeadings.forEach(function (heading) {
+      var part = splitLabel(textOf(heading));
+      if (part) counts[part.prefix] = (counts[part.prefix] || 0) + 1;
+    });
+    topHeadings.forEach(function (heading) {
+      var start = headings.indexOf(heading) + 1, sub = [];
+      while (start < headings.length && headings[start].tagName === "H3") sub.push(headings[start++]);
+      var part = splitLabel(textOf(heading));
+      var parent = outline;
+      var label = textOf(heading);
+      if (part && counts[part.prefix] > 1) {
+        parent = families[part.prefix] || (families[part.prefix] = group(outline, part.prefix));
+        label = part.suffix;
       }
+      if (sub.length) {
+        var children = group(parent, label);
+        children.appendChild(tocLink(heading, ru ? "Обзор раздела" : "Section overview"));
+        sub.forEach(function (child) { children.appendChild(tocLink(child)); });
+      } else parent.appendChild(tocLink(heading, label));
     });
-
-    if (sectionHeadings.length < 2) outlinePanel.parentNode.hidden = true;
+    if (headings.length < 2) {
+      outlinePanel.parentElement.hidden = true;
+      var tocButton = document.querySelector('[data-doc-toggle="outline"]');
+      if (tocButton) tocButton.hidden = true;
+    }
   }
 
-  var compact = window.matchMedia("(max-width: 58rem)");
-  function applySidebarMode() {
-    [outlinePanel, productPanel].forEach(function (panel) {
+  // Compact toolbar opens the original accessible details panels; no duplicate
+  // menu/search DOM, modal focus trap or hidden second search index.
+  var panels = {product:productPanel,outline:outlinePanel};
+  var opener = null;
+  function closePanels(restoreFocus) {
+    Object.keys(panels).forEach(function (key) {
+      var panel = panels[key];
+      if (!panel || !panel.classList.contains("doc-mobile-open")) return;
+      panel.classList.remove("doc-mobile-open");
+      panel.open = false;
+    });
+    document.querySelectorAll("[data-doc-toggle]").forEach(function (b) { b.setAttribute("aria-expanded","false"); });
+    if (restoreFocus && opener) opener.focus();
+    opener = null;
+  }
+  Object.values(panels).filter(Boolean).forEach(function (panel) {
+    panel.addEventListener("toggle",function () {
+      if(!panel.open && panel.classList.contains("doc-mobile-open"))closePanels(true);
+    });
+  });
+  document.querySelectorAll("[data-doc-toggle]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      var panel = panels[button.dataset.docToggle];
       if (!panel) return;
-      if (compact.matches) panel.removeAttribute("open");
-      else panel.setAttribute("open", "");
+      var wasOpen = panel.classList.contains("doc-mobile-open");
+      closePanels(false);
+      if (wasOpen) return;
+      opener = button;
+      panel.open = true;
+      panel.classList.add("doc-mobile-open");
+      button.setAttribute("aria-expanded","true");
+      (panel.querySelector("input") || panel.querySelector("summary")).focus();
     });
+  });
+  document.addEventListener("pointerdown", function (event) {
+    if (opener && !event.target.closest(".doc-mobile-open,[data-doc-toggle]")) closePanels(false);
+  });
+  document.addEventListener("focusin", function (event) {
+    if (opener && !event.target.closest(".doc-mobile-open,[data-doc-toggle]")) closePanels(false);
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && opener) { event.preventDefault(); closePanels(true); }
+  });
+  function sidebarMode() {
+    closePanels(false);
+    if (productPanel) productPanel.open = !narrow.matches;
+    if (outlinePanel) outlinePanel.open = !stacked.matches;
   }
-  applySidebarMode();
-  if (compact.addEventListener) compact.addEventListener("change", applySidebarMode);
+  narrow.addEventListener("change",sidebarMode);
+  stacked.addEventListener("change",sidebarMode);
+  sidebarMode();
+  var header = document.querySelector(".site-header");
+  function headerSize() {
+    document.documentElement.style.setProperty("--doc-header-height", Math.ceil(header.getBoundingClientRect().height) + "px");
+  }
+  new ResizeObserver(headerSize).observe(header);
+  headerSize();
 
-  var ticking = false;
-  function updateActiveLink() {
-    ticking = false;
-    updateProductActiveLink();
-    if (!sectionHeadings.length) return;
-    var active = sectionHeadings[0];
-    for (var index = 0; index < sectionHeadings.length; index += 1) {
-      if (sectionHeadings[index].getBoundingClientRect().top <= 150) active = sectionHeadings[index];
-      else break;
-    }
-    Object.keys(linkById).forEach(function (id) {
-      linkById[id].classList.toggle("is-active", id === active.id);
+  var previousActive = "";
+  function updateActive() {
+    productLinks.forEach(function (link) {
+      var active = new URL(link.href).pathname === location.pathname;
+      link.classList.toggle("is-active",active);
+      if (active) link.setAttribute("aria-current","page"); else link.removeAttribute("aria-current");
     });
-    var activeLink = linkById[active.id];
-    if (activeLink) {
-      var family = activeLink.closest(".doc-nav-group");
-      if (family) family.open = true;
+    var active = headings[0], threshold = header.getBoundingClientRect().height + 36;
+    headings.forEach(function (heading) { if (heading.getBoundingClientRect().top <= threshold) active = heading; });
+    if (!active) return;
+    tocLinks.forEach(function (link,id) {
+      link.classList.toggle("is-active",id === active.id);
+      if (id === active.id) link.setAttribute("aria-current","location"); else link.removeAttribute("aria-current");
+    });
+    if (previousActive !== active.id) {
+      var link = tocLinks.get(active.id);
+      for (var p = link && link.parentElement; p && p !== outline; p = p.parentElement) {
+        if (p.tagName === "DETAILS") p.open = true;
+      }
+      previousActive = active.id;
     }
   }
-  window.addEventListener("scroll", function () {
-    if (!ticking) {
-      ticking = true;
-      window.requestAnimationFrame(updateActiveLink);
+  var queued = false;
+  window.addEventListener("scroll",function () {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function () { queued=false; updateActive(); });
+  },{passive:true});
+  function revealHash() {
+    var target;
+    try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (_) {}
+    if (!target || !article.contains(target)) return;
+    for (var parent = target.parentElement; parent && parent !== article; parent = parent.parentElement) {
+      if (parent.tagName === "DETAILS") parent.open = true;
     }
-  }, { passive: true });
-  document.addEventListener("tt:content-visibility-changed", updateActiveLink);
-  window.addEventListener("hashchange", updateActiveLink);
-  updateActiveLink();
+    requestAnimationFrame(function () {
+      target.setAttribute("tabindex","-1");
+      target.focus({preventScroll:true});
+      target.scrollIntoView({block:"start"});
+    });
+  }
+  window.addEventListener("hashchange",function () { closePanels(false); updateLanguageLinks(); revealHash(); updateActive(); });
+  document.addEventListener("tt:content-visibility-changed", updateActive);
+  updateLanguageLinks();
+  updateActive();
+  if (location.hash) document.fonts.ready.then(revealHash);
 
   var searchInput = document.querySelector("[data-doc-search]");
   var searchResults = document.querySelector("[data-doc-search-results]");
+  var searchStatus = document.querySelector("[data-doc-search-status]");
   if (!searchInput || !searchResults) return;
-
-  function cleanText(value) {
-    return value.replace(/\s+/g, " ").trim();
-  }
-  function normalized(value) {
-    return cleanText(value).toLocaleLowerCase();
-  }
-
-  function indexArticle(root, pageUrl) {
-    var pageTitleNode = root.querySelector("h1");
-    var pageTitle = pageTitleNode ? cleanText(pageTitleNode.textContent) : "";
-    return Array.prototype.slice.call(root.querySelectorAll("h2")).map(function (heading, index) {
-      var parts = [heading.textContent];
-      var cursor = heading.nextElementSibling;
-      while (cursor && cursor.tagName !== "H2") {
-        parts.push(cursor.textContent || "");
-        cursor = cursor.nextElementSibling;
-      }
-      var text = cleanText(parts.join(" "));
-      return {
-        id: heading.id || "section-" + (index + 1),
-        pageTitle: pageTitle,
-        title: cleanText(heading.textContent),
-        text: text,
-        normalized: normalized(pageTitle + " " + text),
-        order: index,
-        url: pageUrl
-      };
-    });
-  }
-
-  var currentUrl = new URL(window.location.href);
-  currentUrl.hash = "";
-  var searchIndex = indexArticle(article, currentUrl.href);
-  var searchablePages = Array.prototype.slice.call(document.querySelectorAll("[data-search-page]"))
-    .map(function (link) {
-      var url = new URL(link.href, window.location.href);
-      url.hash = "";
-      return url.href;
-    })
-    .filter(function (url, index, all) {
-      return normalizedPath(new URL(url).pathname) !== normalizedPath(currentUrl.pathname) &&
-        all.indexOf(url) === index;
-    });
-  var searchPagesRequested = false;
-  var searchPagesLoading = false;
-
-  function loadSearchablePages() {
-    if (searchPagesRequested) return;
-    searchPagesRequested = true;
-    searchPagesLoading = true;
-
-    Promise.all(searchablePages.map(function (url) {
-      return fetch(url, { credentials: "same-origin" })
-        .then(function (response) {
-          if (!response.ok) throw new Error("HTTP " + response.status);
-          return response.text();
-        })
-        .then(function (html) {
-          var documentCopy = new DOMParser().parseFromString(html, "text/html");
-          var remoteArticle = documentCopy.querySelector("[data-doc-article]");
-          return remoteArticle ? indexArticle(remoteArticle, url) : [];
-        })
-        .catch(function () {
-          return [];
-        });
-    })).then(function (pageIndexes) {
-      pageIndexes.forEach(function (items) {
-        searchIndex = searchIndex.concat(items);
-      });
-      searchPagesLoading = false;
-      renderSearch();
-    });
-  }
-
-  function renderSearch() {
-    var query = normalized(searchInput.value);
-    searchResults.textContent = "";
-    if (query.length < 2) {
-      searchResults.hidden = true;
-      return;
+  function indexArticle(root,url) {
+    var title = textOf(root.querySelector("h1") || root);
+    var entries=[], section=null;
+    function flush() {
+      if (section) { section.text=clean(section.parts.join(" ")); delete section.parts; entries.push(section); }
     }
-    loadSearchablePages();
-
-    var matches = searchIndex.filter(function (item) {
-      return item.normalized.indexOf(query) !== -1;
-    }).slice(0, 10);
-
-    if (!matches.length) {
-      var empty = document.createElement("span");
-      empty.className = "doc-search-results__empty";
-      if (searchPagesLoading) {
-        empty.textContent = document.documentElement.lang.indexOf("ru") === 0 ? "Ищем по разделу…" : "Searching this plugin…";
+    root.querySelectorAll("h1,h2,h3,p,li,pre,tbody tr,.api-member-card").forEach(function (element) {
+      if (element.closest(".bp-mini-node,.bp-node-preview,[data-search-ignore]")) return;
+      if (!element.matches(".api-member-card") && element.closest(".api-member-card")) return;
+      if (element.matches("p,li,pre") && element.closest("tr")) return;
+      if (element.matches("p") && element.closest("li")) return;
+      if (element.matches("li") && element.querySelector("li")) return;
+      if (element.matches("h1,h2,h3")) {
+        flush();
+        section={id:element.id,title:textOf(element),pageTitle:title,url:url,parts:[],kind:"section"};
+      } else if (element.matches("tr,.api-member-card")) {
+        var name = element.matches("tr") ? textOf(element.cells[0]) : textOf(element.querySelector("code") || element);
+        entries.push({id:element.id,title:name,pageTitle:title,url:url,text:textOf(element),kind:"entry"});
       } else {
-        empty.textContent = document.documentElement.lang.indexOf("ru") === 0 ? "Ничего не найдено" : "No results";
+        if (!section) section={id:"",title:title,pageTitle:title,url:url,parts:[],kind:"section"};
+        section.parts.push(textOf(element));
       }
-      searchResults.appendChild(empty);
-      searchResults.hidden = false;
-      return;
+    });
+    flush();
+    return entries.map(function (entry) {
+      entry.normalTitle=normalized(entry.title);
+      entry.normalText=normalized(entry.text);
+      return entry;
+    });
+  }
+  var searchIndex=indexArticle(article,currentUrl.href);
+  var urls=Array.from(new Set(Array.from(document.querySelectorAll("[data-search-page]")).map(function (link) {
+    var url=new URL(link.href); url.hash=""; return url.href;
+  }))).filter(function (url) { return url!==currentUrl.href; });
+  var requested=false, loading=false, failed=0;
+  function loadSearch() {
+    if (requested) return;
+    requested=true; loading=true;
+    Promise.all(urls.map(function (url) {
+      return fetchArticle(url).then(function (root) { return indexArticle(root,url); }).catch(function () { failed++; return []; });
+    })).then(function (indexes) {
+      indexes.forEach(function (entries) { searchIndex=searchIndex.concat(entries); });
+      loading=false; renderSearch();
+    });
+  }
+  var aliases=[
+    ["перезаряд","reload"],["пополн","replenish"],["перегрев","overheat"],["отдач","recoil"],
+    ["гильз","ejection","ejected"],["дым","smoke"],["сокет","socket"],["прицел","aim","reticle"],
+    ["скорост","speed"],["гусениц","track"],["каток","wheel"],["наведен","aiming"],["профил","profile"]
+  ];
+  function queryTerms(query) {
+    return query.split(/\s+/).map(function (token) {
+      var group=aliases.find(function (items) { return items.some(function (stem) { return token.indexOf(stem)===0; }); });
+      return group ? [token].concat(group) : [token];
+    });
+  }
+  function renderSearch() {
+    var query=normalized(searchInput.value);
+    searchResults.dataset.query=query;
+    searchResults.replaceChildren();
+    if (query.length<2) { searchResults.hidden=true; if(searchStatus)searchStatus.textContent=""; return; }
+    loadSearch();
+    var terms=queryTerms(query);
+    var ranked=searchIndex.map(function (entry,index) {
+      var text=entry.normalTitle+" "+entry.normalText;
+      if (!terms.every(function (variants) { return variants.some(function (term) { return text.indexOf(term)!==-1; }); })) return null;
+      var score=entry.normalTitle===query ? 1000 : entry.normalTitle.indexOf(query)!==-1 ? 300 : 30;
+      if(entry.kind==="entry")score+=20;
+      if(entry.url===currentUrl.href)score+=5;
+      return {entry:entry,score:score,index:index};
+    }).filter(Boolean).sort(function (a,b) { return b.score-a.score || a.index-b.index; });
+    var matches=ranked.slice(0,10);
+    if (searchStatus) {
+      searchStatus.textContent=loading ? (ru?"Ищем по разделу…":"Searching this plugin…") :
+        failed ? (ru?"Часть страниц недоступна; показаны доступные результаты.":"Some pages are unavailable; showing available results.") :
+        (ru?"Найдено: ":"Results: ")+ranked.length+(ranked.length>10 ? (ru?" · показаны первые 10":" · showing first 10") : "");
     }
-
-    matches.forEach(function (item) {
-      var link = document.createElement("a");
-      link.href = item.url + "#" + item.id;
-
-      var title = document.createElement("strong");
-      title.textContent = item.pageTitle ? item.pageTitle + " · " + item.title : item.title;
-      link.appendChild(title);
-
-      var rawPosition = item.normalized.indexOf(query);
-      var start = Math.max(0, rawPosition - 45);
-      var snippetText = item.text.slice(start, start + 145);
-      if (start > 0) snippetText = "…" + snippetText;
-      if (start + 145 < item.text.length) snippetText += "…";
-
-      var snippet = document.createElement("span");
-      snippet.textContent = snippetText;
-      link.appendChild(snippet);
-      link.addEventListener("click", function () {
-        searchInput.value = "";
-        searchResults.hidden = true;
-        if (compact.matches && productPanel) productPanel.removeAttribute("open");
+    if (!matches.length) {
+      var empty=document.createElement("span");
+      empty.className="doc-search-results__empty";
+      empty.textContent=loading ? (ru?"Ищем…":"Searching…") :
+        failed ? (ru?"Не удалось проверить весь раздел.":"Could not search the whole plugin.") : (ru?"Ничего не найдено":"No results");
+      searchResults.appendChild(empty);
+    }
+    matches.forEach(function (match) {
+      var item=match.entry;
+      var link=document.createElement("a");
+      link.href=item.url+(item.id?"#"+item.id:"");
+      var strong=document.createElement("strong"); strong.textContent=item.title;
+      var context=document.createElement("small"); context.textContent=item.pageTitle;
+      var position=item.normalText.indexOf(query), start=Math.max(0,position-40);
+      var snippet=document.createElement("span");
+      snippet.textContent=(start?"…":"")+item.text.slice(start,start+155)+(item.text.length>start+155?"…":"");
+      link.append(strong,context,snippet);
+      link.addEventListener("click",function () {
+        searchInput.value=""; searchResults.hidden=true;
+        if(searchStatus)searchStatus.textContent="";
+        closePanels(false);
+        if(narrow.matches && productPanel)productPanel.open=false;
       });
       searchResults.appendChild(link);
     });
-    searchResults.hidden = false;
+    searchResults.hidden=false;
   }
-
-  searchInput.addEventListener("input", renderSearch);
-  searchInput.addEventListener("keydown", function (event) {
-    if (event.key === "Escape") {
-      searchInput.value = "";
-      searchResults.hidden = true;
-      searchInput.blur();
-    }
+  var debounce;
+  searchInput.addEventListener("input",function () {
+    clearTimeout(debounce);
+    searchResults.replaceChildren(); searchResults.hidden=true;
+    if(searchStatus)searchStatus.textContent="";
+    debounce=setTimeout(renderSearch,120);
   });
+  function searchKeys(event) {
+    var links=Array.from(searchResults.querySelectorAll("a"));
+    if(event.key==="Escape") {
+      searchInput.value=""; searchResults.hidden=true; if(searchStatus)searchStatus.textContent="";
+      searchInput.focus();
+    } else if((event.key==="ArrowDown"||event.key==="ArrowUp") && links.length) {
+      event.preventDefault();
+      var index=links.indexOf(document.activeElement);
+      index=event.key==="ArrowDown" ? (index+1)%links.length : index<=0 ? links.length-1 : index-1;
+      links[index].focus();
+    } else if(event.key==="Enter" && event.target===searchInput && links.length && !searchResults.hidden) {
+      event.preventDefault(); links[0].click();
+    }
+  }
+  searchInput.addEventListener("keydown",searchKeys);
+  searchResults.addEventListener("keydown",searchKeys);
 }());

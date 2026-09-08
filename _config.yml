@@ -1,7 +1,17 @@
 title: "Tread & Traverse"
-description: "Advanced armored vehicle systems for Unreal Engine"
+description: "Vehicle systems for Unreal Engine"
 theme: jekyll-theme-cayman
 show_downloads: false
 lang: en
+url: "https://justandante.github.io"
+baseurl: "/Tread_And_Traverse"
+repository: "JustAndante/Tread_And_Traverse"
+exclude:
+  - tests
+  - test-results
+  - scripts
+  - package.json
+  - package-lock.json
+  - DEVELOPMENT.md
 plugins:
   - jekyll-seo-tag

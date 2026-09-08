@@ -10,103 +10,148 @@ doc_section: guide
 
 # Vehicle Weapon System
 
-One component owns turret axes, stabilization, aim sources, muzzle traces,
-ballistics, configured weapon triggers, presentation, and optional replication.
-The paired vehicle Ammo System owns projectile types, reserves, chamber/feed,
-and reload transactions.
+Cannons, machine guns, and smoke launchers use one configuration system.
+Start with one working gun; add other installations, reticles, and networking
+after that first check succeeds.
 
-<div class="guide-callout" markdown="1">
-**Recommended path:** configure a reusable Tank Variant Profile and one
-`Weapon ID` first. Add coaxial, commander, fixed, and launcher weapons only
-after that setup validates and fires correctly.
+<div class="task-outcome" markdown="1">
+**Result:** the vehicle fires from the intended muzzle, consumes the selected
+ammunition, and becomes ready to fire again after reloading.
 </div>
 
-<a id="quick-start"></a>
+## Before you start {#before-you-start}
+
+You need your Actor/Pawn, muzzle meshes/sockets, a projectile class and an
+ammunition system. Add `Vehicle Weapon System`; no particular tank or
+`BP_Tank_Master` is a plugin dependency.
+
+Connect profiles, aim sources, runtime updates and a shot-request consumer.
+The ammo system authorizes shots, consumes ammunition and completes reloads.
+`BPC_AmmoSystem` in VehicleCore is an example, not a required implementation.
+
+Screenshots use T‑80 as the labelled primary example. Reuse existing integration
+graphs if you choose that example; do not duplicate its update or ammo paths.
 
 ## Quick start
 
-### 1. Add the component
+<a id="1-add-the-component"></a>
 
-Add `Vehicle Weapon System` to the vehicle Blueprint. Create real muzzle
-sockets on the weapon meshes before authoring bindings.
+### 1. Prepare your vehicle {#prepare-vehicle}
 
-### 2. Select one configuration source
+Add `Vehicle Weapon System` to your vehicle. Identify yaw/pitch components
+(for example `TurretPivot` and `GunPivot`) and create a muzzle socket.
+Component name and socket name are separate fields.
 
-For the complete vehicle workflow:
+For AnimBP-driven motion use the axis group's animation output; for component
+motion bind the pivots. [Installation options]({{ '/docs/weapon-installations.en.html' | relative_url }}).
 
-1. Assign a `Tank Variant Profile`.
-2. Keep `Use Aiming / Turret Setup From Tank Profile` enabled.
-3. Leave `Direct Weapon System Profile (Advanced)` and
-   `Direct Armament Profile (Fallback)` empty.
+<a id="2-select-one-configuration-source"></a>
 
-The Tank Variant composes an Armament Profile containing:
+### 2. Create and connect profiles {#profiles}
 
-- `Aiming / Turret Setup` — axes, installations, muzzle sockets, and traces;
-- `Weapon Loadouts` — feed, trigger, cadence, reload, heat, recoil, launcher
-  banks, case ejection, effects, audio, and selectable channels.
+Create Data Assets of the classes below, or duplicate the **T‑80 example**
+and replace its bindings. `Tank Variant Profile` is the actual API class/field
+name, not a requirement to use a tank.
 
-Turn the profile toggle off only when the local axis/installation/muzzle arrays
-must be authoritative for a custom rig. Do not maintain the profile and local
-arrays as two competing production configurations.
-
-### 3. Keep ownership and IDs unambiguous
-
-Use stable role IDs rather than mesh names:
-
-```text
-Axis Group IDs: MainTurretAxes, CommanderTurretAxes, InTowerMGAxes
-Weapon IDs:     MainGun, CoaxMG, InTowerMG, Smoke
-Ammo Type IDs:  APFSDS, HE, HEAT, Default
-```
-
-| Owner | Configuration |
+ Asset / class to create | What to configure |
 | --- | --- |
-| Aiming / Turret Setup | physical axes, installations, muzzle component/socket, traces |
-| Weapon Loadout | trigger, feed, timing, heat, recoil, launcher geometry, effects and audio |
-| Ammo Type Definition | projectile class, reserve, trajectory settings, icon and input |
-| Projectile Blueprint | `Initial Speed`, damage, impact/trail and optional sabot |
+| `DA_VWS_MyVehicle` — Vehicle Weapon System Profile | Turret axes, installations, and muzzle points. |
+| `DA_WeaponLoadout_MyVehicle` — Vehicle Weapon Loadout Setup | Weapons, reload, recoil, effects, and sound. |
+| `DA_ArmamentProfile_MyVehicle` — Vehicle Armament Profile | `Aiming / Turret Setup` → your VWS copy; `Weapon Loadouts` → your Loadout copy. |
+| `DA_TankVariant_MyVehicle` — Tank Variant Profile | Assign your Armament Profile copy. |
 
-Do not duplicate projectile speed, reload duration, effects, or reserve counts
-in a second location. Smoke is a normal `Weapon ID`; it does not need a
-separate Smoke profile.
+Select your `Vehicle Weapon System` component and assign
+`Tank Variant Profile = DA_TankVariant_MyVehicle`. Keep
+`Use Aiming / Turret Setup From Tank Profile` enabled and both
+`Direct Weapon System Profile (Advanced)` and `Direct Armament Profile (Fallback)`
+fields empty. Local configuration is a different workflow,
+described in the [reference]({{ '/docs/vehicle-weapon-reference.en.html#authoring-path' | relative_url }}).
 
-### 4. Initialize and connect runtime
+{% include unreal-shot.html id='t80-weapon-profile' %}
 
-Run `Initialize Vehicle Armament Profile`, then
-`Validate Vehicle Weapon System Configuration`. Resolve the first blocking
-error before changing another group.
+{% include unreal-shot.html id='t80-armament-links' %}
 
-The normal frame order is:
+<a id="3-keep-ownership-and-ids-unambiguous"></a>
 
-1. `Update Weapon Traces And Ballistics`;
-2. `Update Vehicle Aim Sources`;
-3. `Update Vehicle Weapon System`.
+### 3. Configure one gun and its ammunition {#first-weapon}
 
-Send input press/release to
-`Request Configured Weapon Trigger State(Weapon ID, Trigger Held)`. The
-configured runtime owns cadence, held-fire behavior, reload scheduling, heat,
-projectile spawning, recoil, and presentation. Do not build a second Timeline
-or standard fire path beside it.
+Start with `Weapon ID = MainGun`. This shared identifier must match in the
+installation, muzzle, Loadout, and Ammo Type. Do not replace it with a mesh name.
 
-### 5. Verify in PIE
+1. In `DA_VWS_MyVehicle`, check your yaw/pitch pivots, weapon
+   component, and exact muzzle socket name. The installation references its Axis Group.
+2. In `DA_WeaponLoadout_MyVehicle`, find `MainGun`. For a conventional gun use
+   `Ammo Feed Mode = Chamber / Ready Round`. Set `Reload Duration` and
+   `Initial Ammo Type ID`. That ammo type must exist in the next step.
+3. Add a type in your ammo system (the example uses `AmmoSystem → Ammo Type Definitions`). For the same
+   `Weapon ID + Ammo Type ID` pair, assign `Projectile Class` and a positive
+   initial reserve. For example: `MainGun + APFSDS`.
+4. Set launch speed in the Projectile Blueprint:
+   `Class Defaults → Projectile → Tuning → Initial Speed` in the supplied
+   projectile classes. Do not duplicate it in a vehicle profile.
 
-A ready setup has:
+Do not add new MGs or salvos yet. However, **every enabled entry** in the
+copied profile must have valid links and assets: do not leave half the example
+configured. Other mechanical layouts have a
+[separate task page]({{ '/docs/weapon-installations.en.html' | relative_url }}).
 
-- matching configured and ready IDs with no blocking validation errors;
-- every trace and projectile starting at the intended socket;
-- correct yaw/pitch limits and stabilization ownership;
-- independent ammo, reload, heat, and replenish state per `Weapon ID`;
-- the selected projectile's `Initial Speed` driving both flight and ballistics;
-- HUD queries reading the prepared cache instead of running extra traces;
-- debug drawing disabled after setup.
+{% include unreal-shot.html id='t80-ammo-type' %}
 
-Test single-player first, then listen server plus one client before shipping.
+{% include unreal-shot.html id='t80-projectile-speed' %}
 
-<div class="guide-next" markdown="1">
-**Working?** Choose the next task below. Exact ownership, profile composition,
-input, HUD, and networking contracts are in the
-[detailed reference]({{ '/docs/vehicle-weapon-reference.en.html' | relative_url }}).
-</div>
+<a id="4-initialize-and-connect-runtime"></a>
+
+### 4. Check readiness and input {#initialize-input}
+
+Call `Initialize Vehicle Armament Profile` at startup. Maintain one runtime
+path: `Update Weapon Traces And Ballistics` → `Update Vehicle Aim Sources` →
+`Update Vehicle Weapon System`. Pass current inputs and Delta Time rather than
+recreating mechanical definitions every frame.
+
+On the server consume `On Configured Weapon Trigger Pulse`: ask your ammo
+system to authorize/consume the shot, send the result through
+`Report Configured Weapon Trigger Result`, then on success call
+`Execute Configured Standard Weapon Shot` and start reload in your ammo system. Call
+`Schedule Configured Weapon Reload Completion` with its duration.
+`On Configured Weapon Reload Due` must complete reload in the ammo system.
+Trigger input alone is insufficient without these consumers.
+[Contract and real graph example]({{ '/docs/vehicle-weapon-reference.en.html#shot-approval' | relative_url }}).
+
+Use `Validate Vehicle Weapon System Configuration` and resolve the first
+blocking error. An invalid assigned profile disables configured armament as a
+whole; the previous profile is not retained as a hidden fallback.
+After correcting settings during play, call
+`Initialize Vehicle Armament Profile` with `Force Reinitialize`.
+
+For a custom input event, send **both press and release** to
+`Request Configured Weapon Trigger State(Weapon ID, Trigger Held)`.
+`Single Shot On Press` requires a new press;
+`Repeat After Reload While Held` fires again after reloading while held.
+
+<a id="5-verify-in-pie"></a>
+
+### 5. Get the first result in PIE {#verify-first-result}
+
+1. Configuration validation has no blocking errors.
+2. A projectile appears at your muzzle and ammunition decreases.
+3. After reloading, the next shot works again.
+4. Releasing the button stops repeated shots.
+
+Test single-player first. Reticles, additional installations, and networking
+are next tasks, not extra systems required for that first shot. Turn debug
+drawing off after setup.
+
+## If it does not work {#first-troubleshooting}
+
+| Symptom | Start here |
+| --- | --- |
+| No shot | Initialization result, matching Weapon ID, and ammo type. |
+| Projectile appears in the wrong place | VWS component and muzzle socket bindings. |
+| Holding does not repeat fire | Trigger Behavior and press/release input. |
+| Validation names another weapon | Check every enabled entry in the copied profile. |
+
+Use [symptom-based troubleshooting]({{ '/docs/weapon-troubleshooting.en.html' | relative_url }})
+instead of changing all settings at once.
 
 ## Choose the next task
 

@@ -12,10 +12,24 @@ doc_section: replication
 
 # Replication
 
-Enable the optional native axis path through
-`Set Optimized Turret Replication Enabled` only when this component should
-synchronize the axes. Do not run another rotation RPC path for the same axes.
-Cameras, local HUD, and cosmetic preparation remain local.
+<div class="task-outcome" markdown="1">
+**Result:** The owner controls the weapon while other players see consistent pose and firing.
+</div>
+
+## Before you start {#prerequisites}
+
+A working single-player setup and a test map for a listen server and client.
+[Reticle and UI]({{ '/docs/weapon-ui.en.html' | relative_url }}).
+
+
+Find `Enable Optimized Axis Replication` under `Vehicle Weapon System → Replication`.
+
+In your own integration, enable this setting when Weapon System should
+synchronize the axes. Use `Set Optimized Turret Replication Enabled` to change
+it during play. Do not send the same rotations through a second RPC path.
+Each player updates their own cameras and HUD locally.
+
+{% include unreal-shot.html id='t80-axis-replication' %}
 
 ## Verification order
 
@@ -35,6 +49,11 @@ Use `Should Evaluate Local Weapon Runtime` to gate vehicle-specific camera,
 AimCube, and widget preparation on proxies.
 
 Details: [Replication]({{ '/docs/vehicle-weapon-reference.en.html#replication' | relative_url }}).
+
+## If it does not work {#troubleshooting}
+
+Record the role showing the mismatch: server, owning client, or observing client.
+[Symptom-based troubleshooting]({{ '/docs/weapon-troubleshooting.en.html' | relative_url }}).
 
 <div class="page-nav" markdown="1">
 [← Reticle and UI]({{ '/docs/weapon-ui.en.html' | relative_url }})

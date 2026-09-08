@@ -11,7 +11,7 @@ permalink: /en/
   <div class="hub-hero__copy">
     <p class="eyebrow">TREAD & TRAVERSE · DOCUMENTATION</p>
     <h1>Documentation</h1>
-    <p>Choose a plugin and build the first working result. Detailed settings and Blueprint nodes stay in reference pages instead of blocking the quick start.</p>
+    <p>Choose a system and build the first working result. Detailed settings and Blueprint nodes stay in reference pages; real Unreal captures show where to find the fields.</p>
   </div>
   <aside class="hub-hero__aside">
     <strong>Русская версия</strong>
@@ -23,9 +23,9 @@ permalink: /en/
   <article class="system-card">
     <span class="system-number">01 · TRACKS</span>
     <h2>Track Spline Builder</h2>
-    <p>Builds the visual track loop from wheel bones, deforms it against suspension and terrain, and distributes links and connectors.</p>
+    <p>Places links and connectors on an authored spline or a Solver-generated loop. Automatic shape follows wheels and terrain; chassis movement is configured separately.</p>
     <div class="tag-row">
-      <span class="tag">5 steps to PIE</span>
+      <span class="tag">6 steps from Chaos to tracks</span>
       <span class="tag">Tasks</span>
       <span class="tag">Troubleshooting</span>
     </div>

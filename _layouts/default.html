@@ -17,6 +17,7 @@
     <meta name="theme-color" content="#111316">
     <link rel="icon" type="image/svg+xml" href="{{ '/assets/favicon.svg' | relative_url }}">
     <link rel="stylesheet" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/reader.css?v=' | append: site.github.build_revision | relative_url }}">
     {% include head-custom.html %}
   </head>
   <body>
@@ -32,16 +33,36 @@
           </span>
         </a>
 
+        {% assign ru_path = page.path | replace: '.en.md', '.ru.md' %}
+        {% assign en_path = page.path | replace: '.ru.md', '.en.md' %}
+        {% assign ru_page = site.pages | where: 'path', ru_path | first %}
+        {% assign en_page = site.pages | where: 'path', en_path | first %}
+        {% assign ru_url = '/ru/' %}{% assign en_url = '/en/' %}
+        {% if ru_page.lang == 'ru' %}{% assign ru_url = ru_page.url %}{% endif %}
+        {% if en_page.lang == 'en' %}{% assign en_url = en_page.url %}{% endif %}
         <nav class="site-nav" aria-label="{% if page.lang == 'ru' %}Основная навигация{% else %}Main navigation{% endif %}">
-          <a class="site-nav__link {% if page.lang == 'ru' %}is-active{% endif %}" href="{{ '/ru/' | relative_url }}">Русский</a>
-          <a class="site-nav__link {% if page.lang == 'en' %}is-active{% endif %}" href="{{ '/en/' | relative_url }}">English</a>
-          <a class="site-nav__link {% if page.doc_section == 'roadmap' %}is-active{% endif %}" href="{% if page.lang == 'ru' %}{{ '/docs/roadmap.ru.html' | relative_url }}{% else %}{{ '/docs/roadmap.en.html' | relative_url }}{% endif %}">{% if page.lang == 'ru' %}Roadmap{% else %}Roadmap{% endif %}</a>
-          <a class="site-nav__link" href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=bug_report.yml">{% if page.lang == 'ru' %}Сообщить об ошибке{% else %}Report a bug{% endif %}</a>
+          <a data-language-link hreflang="ru" lang="ru" class="site-nav__link {% if page.lang == 'ru' %}is-active{% endif %}" href="{{ ru_url | relative_url }}">Русский</a>
+          <a data-language-link hreflang="en" lang="en" class="site-nav__link {% if page.lang == 'en' %}is-active{% endif %}" href="{{ en_url | relative_url }}">English</a>
+          <a class="site-nav__link site-nav__utility {% if page.doc_section == 'roadmap' %}is-active{% endif %}" href="{% if page.lang == 'ru' %}{{ '/docs/roadmap.ru.html' | relative_url }}{% else %}{{ '/docs/roadmap.en.html' | relative_url }}{% endif %}">Roadmap</a>
+          <a class="site-nav__link site-nav__utility" href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=bug_report.yml">{% if page.lang == 'ru' %}Сообщить об ошибке{% else %}Report a bug{% endif %}</a>
+          <details class="site-more">
+            <summary>{% if page.lang == 'ru' %}Ещё{% else %}More{% endif %}</summary>
+            <div>
+              <a href="{% if page.lang == 'ru' %}{{ '/docs/roadmap.ru.html' | relative_url }}{% else %}{{ '/docs/roadmap.en.html' | relative_url }}{% endif %}">Roadmap</a>
+              <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=bug_report.yml">{% if page.lang == 'ru' %}Сообщить об ошибке{% else %}Report a bug{% endif %}</a>
+            </div>
+          </details>
           <button class="theme-toggle" type="button" data-theme-toggle aria-label="{% if page.lang == 'ru' %}Переключить тему{% else %}Toggle theme{% endif %}">
             <span class="theme-toggle__icon" data-theme-icon aria-hidden="true">◐</span>
             <span data-theme-label>{% if page.lang == 'ru' %}Тема{% else %}Theme{% endif %}</span>
           </button>
         </nav>
+        {% if page.page_kind == 'reference' %}
+        <div class="doc-tools">
+          {% if page.product %}<button type="button" data-doc-toggle="product" aria-controls="product-panel" aria-expanded="false">{% if page.lang == 'ru' %}Разделы и поиск{% else %}Sections & search{% endif %}</button>{% endif %}
+          <button type="button" data-doc-toggle="outline" aria-controls="outline-panel" aria-expanded="false">{% if page.lang == 'ru' %}На странице{% else %}On this page{% endif %}</button>
+        </div>
+        {% endif %}
       </div>
     </header>
 
@@ -50,7 +71,7 @@
       <div class="reference-shell {% if page.product %}has-product{% endif %}">
         {% if page.product %}
         <aside class="product-sidebar" aria-label="{% if page.lang == 'ru' %}Разделы плагина{% else %}Plugin sections{% endif %}">
-          <details class="product-sidebar__panel" data-product-sidebar open>
+          <details id="product-panel" class="product-sidebar__panel" data-product-sidebar open>
             <summary>
               <span>{% if page.product == 'track' %}Track Spline Builder{% else %}Vehicle Weapon System{% endif %}</span>
               <span class="doc-sidebar__chevron" aria-hidden="true"></span>
@@ -65,6 +86,7 @@
                 <input type="search" data-doc-search autocomplete="off" placeholder="{% if page.lang == 'ru' %}Настройка, задача или нода…{% else %}Setting, task, or node…{% endif %}">
               </label>
               <div class="doc-search-results" data-doc-search-results hidden></div>
+              <p class="doc-search-status" data-doc-search-status role="status" aria-live="polite"></p>
 
               {% if page.product == 'track' %}
               <nav class="product-nav">
@@ -74,6 +96,7 @@
                 </section>
                 <section class="product-nav__group">
                   <strong>{% if page.lang == 'ru' %}Сборка гусеницы{% else %}Build the track{% endif %}</strong>
+                  <a data-search-page href="{% if page.lang == 'ru' %}{{ '/docs/track-chaos-vehicle.ru.html' | relative_url }}{% else %}{{ '/docs/track-chaos-vehicle.en.html' | relative_url }}{% endif %}">{% if page.lang == 'ru' %}0. Движение в Chaos{% else %}0. Chaos movement{% endif %}</a>
                   <a data-search-page href="{% if page.lang == 'ru' %}{{ '/docs/track-wheel-shape.ru.html' | relative_url }}{% else %}{{ '/docs/track-wheel-shape.en.html' | relative_url }}{% endif %}">{% if page.lang == 'ru' %}1. Форма по колёсам{% else %}1. Wheel shape{% endif %}</a>
                   <a data-search-page href="{% if page.lang == 'ru' %}{{ '/docs/track-ground-contact.ru.html' | relative_url }}{% else %}{{ '/docs/track-ground-contact.en.html' | relative_url }}{% endif %}">{% if page.lang == 'ru' %}2. Контакт с поверхностью{% else %}2. Ground contact{% endif %}</a>
                   <a data-search-page href="{% if page.lang == 'ru' %}{{ '/docs/track-links-motion.ru.html' | relative_url }}{% else %}{{ '/docs/track-links-motion.en.html' | relative_url }}{% endif %}">{% if page.lang == 'ru' %}3. Звенья и движение{% else %}3. Links and motion{% endif %}</a>
@@ -129,7 +152,7 @@
           {{ content }}
         </article>
         <aside class="doc-sidebar" aria-label="{% if page.lang == 'ru' %}Содержание страницы{% else %}On this page{% endif %}">
-          <details class="doc-sidebar__panel" data-doc-sidebar open>
+          <details id="outline-panel" class="doc-sidebar__panel" data-doc-sidebar open>
             <summary>
               <span>{% if page.lang == 'ru' %}На этой странице{% else %}On this page{% endif %}</span>
               <span class="doc-sidebar__chevron" aria-hidden="true"></span>

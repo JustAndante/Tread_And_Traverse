@@ -1,0 +1,1580 @@
+{
+  "t80-track-components": {
+    "image": "/assets/images/unreal/t80-track-components.png",
+    "width": 1000,
+    "height": 560,
+    "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
+    "location": "Components",
+    "kind": "components",
+    "date": "2026-09-06",
+    "engine": "5.4",
+    "sha256": "92d3cb86af39d19a45e09624cd3cb516e824cd54851d10c35746253d5e665e74",
+    "sourceObject": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant.Default__BP_T80U_Variant_C",
+    "request": {
+      "id": "t80-track-components",
+      "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
+      "kind": "components",
+      "filter": "Track",
+      "width": 1000,
+      "height": 560,
+      "scale": 1.5
+    },
+    "ru": {
+      "title": "Компоненты гусениц Т‑80",
+      "text": "В примере показан автоматический маршрут: у бортов свои Spline, Builder и Solver. Для ручного контура Solver не требуется. На панели включён фильтр Track."
+    },
+    "en": {
+      "title": "T‑80 track components",
+      "text": "This example shows the automatic route: each side has its own Spline, Builder and Solver. An authored loop does not require Solver. The panel uses the Track filter."
+    }
+  },
+  "t80-track-startup": {
+    "image": "/assets/images/unreal/t80-track-startup.png",
+    "width": 1280,
+    "height": 480,
+    "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
+    "location": "Component: TrackPhysicsSolver_L → Details",
+    "kind": "details",
+    "date": "2026-09-06",
+    "engine": "5.4",
+    "sha256": "00861c36fd4ba2405623d3bd06a467dfb04c1a1fae722525647e3727ad107912",
+    "sourceObject": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant.BP_T80U_Variant_C:TrackPhysicsSolver_L_GEN_VARIABLE",
+    "request": {
+      "id": "t80-track-startup",
+      "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
+      "component": "TrackPhysicsSolver_L",
+      "fields": [
+        "TargetSplineComponentName",
+        "TrackBuilderComponentName",
+        "bUpdateTrackBuilderAfterSolve",
+        "bRebuildOnBeginPlay",
+        "bGenerateControlsOnBeginPlay",
+        "bUpdateEveryTick"
+      ],
+      "width": 1280,
+      "height": 480,
+      "scale": 1.5
+    },
+    "ru": {
+      "title": "Автоматический запуск Solver",
+      "text": "Solver находит свой сплайн и Builder, создаёт контур при запуске и передаёт ему результат. Отдельная цепочка BeginPlay в BP для этого примера не нужна."
+    },
+    "en": {
+      "title": "Automatic Solver startup",
+      "text": "The Solver resolves its spline and Builder, creates the loop at startup and forwards the result. This example needs no separate Blueprint BeginPlay chain."
+    }
+  },
+  "t80-track-road-wheels": {
+    "image": "/assets/images/unreal/t80-track-road-wheels.png",
+    "width": 1280,
+    "height": 580,
+    "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
+    "location": "Component: TrackPhysicsSolver_L → Details",
+    "kind": "details",
+    "date": "2026-09-06",
+    "engine": "5.4",
+    "sha256": "97e2f988f376f91968f482c867fed97aa21f14a6207059b05081563129dcf449",
+    "sourceObject": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant.BP_T80U_Variant_C:TrackPhysicsSolver_L_GEN_VARIABLE",
+    "request": {
+      "id": "t80-track-road-wheels",
+      "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
+      "component": "TrackPhysicsSolver_L",
+      "fields": [
+        "AutoSourceComponentName",
+        "bAutoDetectWheelCounts",
+        "AutoBonePrefix",
+        "AutoBoneSuffix",
+        "AutoStartIndex",
+        "AutoIndexDigits",
+        "RoadWheelFallbackRadius"
+      ],
+      "width": 1280,
+      "height": 580,
+      "scale": 1.5
+    },
+    "ru": {
+      "title": "Опорные катки: левая сторона Т‑80",
+      "text": "Источник — Mesh; кости выбираются по LM_Wheel_, начиная с 1, с двумя цифрами в индексе. Радиус показан в сантиметрах."
+    },
+    "en": {
+      "title": "Road wheels: T‑80 left side",
+      "text": "Mesh supplies the wheel bones. LM_Wheel_ uses two-digit indices starting at 1; the radius is in centimetres."
+    }
+  },
+  "t80-track-end-wheels": {
+    "image": "/assets/images/unreal/t80-track-end-wheels.png",
+    "width": 1280,
+    "height": 570,
+    "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
+    "location": "Component: TrackPhysicsSolver_L → Details",
+    "kind": "details",
+    "date": "2026-09-06",
+    "engine": "5.4",
+    "sha256": "a0f38617723710843b6fd0725431f787019160c377ccbfa33c4965827f7d731a",
+    "sourceObject": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant.BP_T80U_Variant_C:TrackPhysicsSolver_L_GEN_VARIABLE",
+    "request": {
+      "id": "t80-track-end-wheels",
+      "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
+      "component": "TrackPhysicsSolver_L",
+      "fields": [
+        "bGenerateEndRollers",
+        "FrontEndRollerBoneName",
+        "RearEndRollerBoneName",
+        "EndRollerWrapRadius",
+        "RearEndRollerWrapRadius",
+        "EndRollerWrapPointCount",
+        "EndRoadWheelGuardPointCount"
+      ],
+      "width": 1280,
+      "height": 570,
+      "scale": 1.5
+    },
+    "ru": {
+      "title": "Концевые колёса Т‑80",
+      "text": "Передняя и задняя кости задаются отдельно. Их радиусы и количество точек обхвата не берутся из количества звеньев."
+    },
+    "en": {
+      "title": "T‑80 end wheels",
+      "text": "Front and rear bones are assigned separately. Their radii and wrap-point counts are independent of the link count."
+    }
+  },
+  "t80-track-top-rollers": {
+    "image": "/assets/images/unreal/t80-track-top-rollers.png",
+    "width": 1280,
+    "height": 600,
+    "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
+    "location": "Component: TrackPhysicsSolver_L → Details",
+    "kind": "details",
+    "date": "2026-09-06",
+    "engine": "5.4",
+    "sha256": "1c38c3ebf2dc11524bdbca18dea5f4b3009525793313823a2f1a8e695a48ce0b",
+    "sourceObject": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant.BP_T80U_Variant_C:TrackPhysicsSolver_L_GEN_VARIABLE",
+    "request": {
+      "id": "t80-track-top-rollers",
+      "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
+      "component": "TrackPhysicsSolver_L",
+      "fields": [
+        "bGenerateTopRollers",
+        "TopRollerBonePrefix",
+        "TopRollerBoneSuffix",
+        "TopRollerStartIndex",
+        "TopRollerIndexDigits",
+        "TopRollerContactRadius",
+        "bAllowTopRollerDetach",
+        "bEnableTopRunPhysics"
+      ],
+      "width": 1280,
+      "height": 600,
+      "scale": 1.5
+    },
+    "ru": {
+      "title": "Поддерживающие ролики Т‑80",
+      "text": "Префикс и суффикс выбирают верхние кости левого борта. Allow Top Roller Detach и Top Run Physics отвечают за верхнюю ветвь."
+    },
+    "en": {
+      "title": "T‑80 top rollers",
+      "text": "The prefix and suffix select the left-side upper bones. Allow Top Roller Detach and Top Run Physics control the upper run."
+    }
+  },
+  "t80-track-ground": {
+    "image": "/assets/images/unreal/t80-track-ground.png",
+    "width": 1280,
+    "height": 660,
+    "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
+    "location": "Component: TrackPhysicsSolver_L → Details",
+    "kind": "details",
+    "date": "2026-09-06",
+    "engine": "5.4",
+    "sha256": "9eb6bd051b9f25d9775a69ff50ccb23ac885fc70a4235d9a42333be237d8c405",
+    "sourceObject": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant.BP_T80U_Variant_C:TrackPhysicsSolver_L_GEN_VARIABLE",
+    "request": {
+      "id": "t80-track-ground",
+      "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
+      "component": "TrackPhysicsSolver_L",
+      "fields": [
+        "SurfaceQueryMode",
+        "bAutoTraceGround",
+        "bHardGroundAlign",
+        "AutoTraceLength",
+        "AutoTraceStartHeight",
+        "TrackContactWidth",
+        "GroundContactOffset",
+        "GroundTraceShape",
+        "GroundTraceRadius"
+      ],
+      "width": 1280,
+      "height": 660,
+      "scale": 1.5
+    },
+    "ru": {
+      "title": "Контакт с поверхностью",
+      "text": "Пример Т‑80: World Static Only, ширина 44 см, смещение 3 см и Sphere-трассировка радиусом 4 см. Это настройки модели, не универсальный пресет."
+    },
+    "en": {
+      "title": "Ground contact",
+      "text": "T‑80 example: World Static Only, 44 cm width, 3 cm offset and a 4 cm sphere trace. These are model settings, not a universal preset."
+    }
+  },
+  "t80-track-quality": {
+    "image": "/assets/images/unreal/t80-track-quality.png",
+    "width": 1280,
+    "height": 400,
+    "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
+    "location": "Component: TrackPhysicsSolver_L → Details",
+    "kind": "details",
+    "date": "2026-09-06",
+    "engine": "5.4",
+    "sha256": "6a0d490086c44274de8e7cc540fba49db5705bdb87409386e350b4e26b560be7",
+    "sourceObject": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant.BP_T80U_Variant_C:TrackPhysicsSolver_L_GEN_VARIABLE",
+    "request": {
+      "id": "t80-track-quality",
+      "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
+      "component": "TrackPhysicsSolver_L",
+      "fields": [
+        "RuntimeQualitySelectionPolicy",
+        "LocallyControlledRuntimeQualityMode",
+        "RemoteRuntimeQualityMode",
+        "RuntimeQualitySelectionInterval"
+      ],
+      "width": 1280,
+      "height": 400,
+      "scale": 1.5
+    },
+    "ru": {
+      "title": "Качество по владельцу машины",
+      "text": "Local Ownership выбирает Full Physical для управляемой машины и Cheap Remote для удалённой. Такая политика задана у всех трёх примеров."
+    },
+    "en": {
+      "title": "Quality by vehicle ownership",
+      "text": "Local Ownership selects Full Physical for the locally controlled vehicle and Cheap Remote for remote vehicles. All three examples use this policy."
+    }
+  },
+  "t80-track-mesh": {
+    "image": "/assets/images/unreal/t80-track-mesh.png",
+    "width": 1280,
+    "height": 610,
+    "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
+    "location": "Component: TrackSplineBuilder_L → Details",
+    "kind": "details",
+    "date": "2026-09-06",
+    "engine": "5.4",
+    "sha256": "6930879cbccc5b024c8b76854e3c340bd3932916b29a433828fe48ea56f8f412",
+    "sourceObject": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant.BP_T80U_Variant_C:TrackSplineBuilder_L_GEN_VARIABLE",
+    "request": {
+      "id": "t80-track-mesh",
+      "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
+      "component": "TrackSplineBuilder_L",
+      "fields": [
+        "SourceSplineComponentName",
+        "TrackLinkMesh",
+        "bAutoCreateInstancedMesh",
+        "Settings"
+      ],
+      "width": 1280,
+      "height": 610,
+      "scale": 1.5,
+      "only": [
+        "bUseFixedLinkCount",
+        "FixedLinkCount",
+        "bDistributeEvenly",
+        "OrientationMode",
+        "MeshForwardAxis",
+        "MeshNormalAxis"
+      ],
+      "expand": [
+        "Settings"
+      ]
+    },
+    "ru": {
+      "title": "Звенья и ориентация Builder",
+      "text": "Левый борт Т‑80: SM_Track, 82 звена, равномерное размещение, оси X/Z. Для другого меша количество и оси могут отличаться."
+    },
+    "en": {
+      "title": "Builder links and orientation",
+      "text": "T‑80 left side: SM_Track, 82 evenly distributed links and X/Z mesh axes. A different mesh may need another count or orientation."
+    }
+  },
+  "t80-track-connectors": {
+    "image": "/assets/images/unreal/t80-track-connectors.png",
+    "width": 1280,
+    "height": 480,
+    "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
+    "location": "Component: TrackSplineBuilder_L → Details",
+    "kind": "details",
+    "date": "2026-09-06",
+    "engine": "5.4",
+    "sha256": "b74fa7e960d2f7fd272f5427a93ee17c19d5843b7a3ee14dcb8a8f2806a82c91",
+    "sourceObject": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant.BP_T80U_Variant_C:TrackSplineBuilder_L_GEN_VARIABLE",
+    "request": {
+      "id": "t80-track-connectors",
+      "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
+      "component": "TrackSplineBuilder_L",
+      "fields": [
+        "bBuildConnectorLayer",
+        "ConnectorMesh",
+        "ConnectorDistanceOffset",
+        "ConnectorLocalOffset",
+        "ConnectorRotationOffset",
+        "ConnectorScale"
+      ],
+      "width": 1280,
+      "height": 480,
+      "scale": 1.5
+    },
+    "ru": {
+      "title": "Отдельный слой коннекторов",
+      "text": "Пример Т‑80: отдельный SM_TrackConnector, Build Connector Layer включён, продольная фаза 8 см. Остальные offsets нулевые, scale 1. Значение подбирается по pivot меша; это не обязательная половина шага."
+    },
+    "en": {
+      "title": "Separate connector layer",
+      "text": "T‑80 example: separate SM_TrackConnector, Build Connector Layer enabled, 8 cm travel offset, other offsets zero and scale 1. Choose phase for the mesh pivot; it is not necessarily half a pitch."
+    }
+  },
+  "t80-track-drive": {
+    "image": "/assets/images/unreal/t80-track-drive.png",
+    "width": 1280,
+    "height": 680,
+    "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
+    "location": "Component: TrackSplineBuilder_L → Details",
+    "kind": "details",
+    "date": "2026-09-06",
+    "engine": "5.4",
+    "sha256": "572f9c1215e98030aae67838a684c7aa1672e16f49eb5f2af202d0c743ac9b39",
+    "sourceObject": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant.BP_T80U_Variant_C:TrackSplineBuilder_L_GEN_VARIABLE",
+    "request": {
+      "id": "t80-track-drive",
+      "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
+      "component": "TrackSplineBuilder_L",
+      "fields": [
+        "bRebuildOnBeginPlay",
+        "bUpdateEveryTick",
+        "bDriveDistanceOffsetFromWheel",
+        "DriveRotationSource",
+        "DriveSourceComponentName",
+        "DriveSocketOrBoneName",
+        "DriveRotationAxis",
+        "DriveChaosWheelIndex",
+        "bReverseDirection"
+      ],
+      "width": 1280,
+      "height": 680,
+      "scale": 1.5
+    },
+    "ru": {
+      "title": "Движение от кости колеса",
+      "text": "У Т‑80 Builder читает Skeletal Bone LM_Wheel_01. Solver обновляет форму, а вращение колеса задаёт продвижение звеньев."
+    },
+    "en": {
+      "title": "Motion from a wheel bone",
+      "text": "The T‑80 Builder reads Skeletal Bone LM_Wheel_01. The Solver updates the shape; wheel rotation advances the links."
+    }
+  },
+  "t80-steering-ratio": {
+    "image": "/assets/images/unreal/t80-steering-ratio.png",
+    "width": 1280,
+    "height": 320,
+    "asset": "/Game/T_80U/Blueprint/Profiles/DA_TankVariant_T80U",
+    "location": "Asset / Class Defaults → Details",
+    "kind": "details",
+    "date": "2026-09-06",
+    "engine": "5.4",
+    "sha256": "cd019f208ec02507dd1735958ba8af9f94446b798bea1a3afdfe5835f6f3f605",
+    "sourceObject": "/Game/T_80U/Blueprint/Profiles/DA_TankVariant_T80U.DA_TankVariant_T80U",
+    "request": {
+      "id": "t80-steering-ratio",
+      "asset": "/Game/T_80U/Blueprint/Profiles/DA_TankVariant_T80U",
+      "component": "",
+      "fields": [
+        "TurnGearRatio"
+      ],
+      "width": 1280,
+      "height": 320,
+      "scale": 1.5
+    },
+    "ru": {
+      "title": "Где настроить силу поворота",
+      "text": "Turn Gear Ratio находится в Tank Variant → Movement → Tracked Steering. Он умножает поворотный момент, а не скорость визуальных звеньев."
+    },
+    "en": {
+      "title": "Where to adjust steering strength",
+      "text": "Turn Gear Ratio is in Tank Variant → Movement → Tracked Steering. It multiplies steering torque, not visual link speed."
+    }
+  },
+  "t80-weapon-profile": {
+    "image": "/assets/images/unreal/t80-weapon-profile.png",
+    "width": 1280,
+    "height": 470,
+    "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
+    "location": "Component: WeaponAimSystem → Details",
+    "kind": "details",
+    "date": "2026-09-06",
+    "engine": "5.4",
+    "sha256": "018d9c2b0122b3f7377aac071803672d0257b7e33e4c11c1d9f853f8e06f61c1",
+    "sourceObject": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant.BP_T80U_Variant_C:WeaponAimSystem_GEN_VARIABLE",
+    "request": {
+      "id": "t80-weapon-profile",
+      "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
+      "component": "WeaponAimSystem",
+      "fields": [
+        "TankVariantProfile",
+        "bApplyArmamentWeaponSystemProfileAtBeginPlay"
+      ],
+      "width": 1280,
+      "height": 470,
+      "scale": 1.5
+    },
+    "ru": {
+      "title": "Профиль на компоненте машины",
+      "text": "Выберите WeaponAimSystem в child Blueprint. В Т‑80 назначен DA_TankVariant_T80U и включён импорт настройки осей из профиля."
+    },
+    "en": {
+      "title": "The vehicle component's profile",
+      "text": "Select WeaponAimSystem in the child Blueprint. T‑80 assigns DA_TankVariant_T80U and imports aiming setup from that profile."
+    }
+  },
+  "t80-tank-profile": {
+    "image": "/assets/images/unreal/t80-tank-profile.png",
+    "width": 1280,
+    "height": 330,
+    "asset": "/Game/T_80U/Blueprint/Profiles/DA_TankVariant_T80U",
+    "location": "Asset / Class Defaults → Details",
+    "kind": "details",
+    "date": "2026-09-06",
+    "engine": "5.4",
+    "sha256": "c8c6f4bfa03cc187c7bff3a9c7c51605b890bc8391a460357d0fb85cc1a5dc31",
+    "sourceObject": "/Game/T_80U/Blueprint/Profiles/DA_TankVariant_T80U.DA_TankVariant_T80U",
+    "request": {
+      "id": "t80-tank-profile",
+      "asset": "/Game/T_80U/Blueprint/Profiles/DA_TankVariant_T80U",
+      "component": "",
+      "fields": [
+        "VariantId",
+        "ArmamentProfile"
+      ],
+      "width": 1280,
+      "height": 330,
+      "scale": 1.5
+    },
+    "ru": {
+      "title": "Tank Variant указывает на Armament Profile",
+      "text": "Это первая связь между профилями. При копировании примера замените её своей копией, а не оставляйте исходный asset."
+    },
+    "en": {
+      "title": "Tank Variant points to Armament Profile",
+      "text": "This is the first profile link. When duplicating an example, assign your own copied asset here."
+    }
+  },
+  "t80-armament-links": {
+    "image": "/assets/images/unreal/t80-armament-links.png",
+    "width": 1280,
+    "height": 390,
+    "asset": "/Game/T_80U/Blueprint/Profiles/DA_ArmamentProfile_T80U",
+    "location": "Asset / Class Defaults → Details",
+    "kind": "details",
+    "date": "2026-09-06",
+    "engine": "5.4",
+    "sha256": "e5e4eb57451da7d15481007baeff816c5c91c4586613da6acd92dd6064a7a019",
+    "sourceObject": "/Game/T_80U/Blueprint/Profiles/DA_ArmamentProfile_T80U.DA_ArmamentProfile_T80U",
+    "request": {
+      "id": "t80-armament-links",
+      "asset": "/Game/T_80U/Blueprint/Profiles/DA_ArmamentProfile_T80U",
+      "component": "",
+      "fields": [
+        "WeaponSystemProfile",
+        "WeaponLoadout"
+      ],
+      "width": 1280,
+      "height": 390,
+      "scale": 1.5
+    },
+    "ru": {
+      "title": "Две части профиля вооружения",
+      "text": "Aiming / Turret Setup содержит геометрию и оси; Weapon Loadouts — стрельбу, перезарядку, эффекты и звук."
+    },
+    "en": {
+      "title": "The two armament profile links",
+      "text": "Aiming / Turret Setup owns geometry and axes; Weapon Loadouts owns firing, reload, effects and audio."
+    }
+  },
+  "t80-main-axes": {
+    "image": "/assets/images/unreal/t80-main-axes.png",
+    "width": 1280,
+    "height": 650,
+    "asset": "/Game/T_80U/Blueprint/Profiles/DA_VWS_T80U",
+    "location": "Asset / Class Defaults → Details",
+    "kind": "details",
+    "date": "2026-09-06",
+    "engine": "5.4",
+    "sha256": "e955bce81ad5d5ca810cfe4eadd054bb47f3dfe963871774841f6dd7b7925643",
+    "sourceObject": "/Game/T_80U/Blueprint/Profiles/DA_VWS_T80U.DA_VWS_T80U",
+    "request": {
+      "id": "t80-main-axes",
+      "asset": "/Game/T_80U/Blueprint/Profiles/DA_VWS_T80U",
+      "component": "",
+      "fields": [
+        "AxisDefinitions"
+      ],
+      "width": 1280,
+      "height": 650,
+      "scale": 1.5,
+      "only": [
+        "AxisGroupId",
+        "AimRole",
+        "AimBasisComponentName",
+        "YawPivotComponentName",
+        "PitchPivotComponentName"
+      ],
+      "expand": [
+        "AxisDefinitions",
+        "AxisDefinitions[1]"
+      ]
+    },
+    "ru": {
+      "title": "Основная группа осей Т‑80",
+      "text": "MainTurretAxes использует Mesh как основу, SK_Tower для yaw и SK_MainGun для pitch. Имена компонентов и Axis Group ID — разные вещи."
+    },
+    "en": {
+      "title": "T‑80 main axis group",
+      "text": "MainTurretAxes uses Mesh as its reference, SK_Tower for yaw and SK_MainGun for pitch. Component names and Axis Group ID are different bindings."
+    }
+  },
+  "t80-main-limits": {
+    "image": "/assets/images/unreal/t80-main-limits.png",
+    "width": 1280,
+    "height": 720,
+    "asset": "/Game/T_80U/Blueprint/Profiles/DA_VWS_T80U",
+    "location": "Asset / Class Defaults → Details",
+    "kind": "details",
+    "date": "2026-09-06",
+    "engine": "5.4",
+    "sha256": "2bae9713fc1aec52cb53744acbff276294c746e698667bba0865654f4b823614",
+    "sourceObject": "/Game/T_80U/Blueprint/Profiles/DA_VWS_T80U.DA_VWS_T80U",
+    "request": {
+      "id": "t80-main-limits",
+      "asset": "/Game/T_80U/Blueprint/Profiles/DA_VWS_T80U",
+      "component": "",
+      "fields": [
+        "AxisDefinitions"
+      ],
+      "width": 1280,
+      "height": 720,
+      "scale": 1.5,
+      "only": [
+        "AxisGroupId",
+        "bLimitYaw",
+        "MinimumPitchDegrees",
+        "MaximumPitchDegrees",
+        "MaximumYawSpeedDegreesPerSecond",
+        "MaximumPitchSpeedDegreesPerSecond"
+      ],
+      "expand": [
+        "AxisDefinitions",
+        "AxisDefinitions[1]",
+        "AxisDefinitions[1].SolverSettings"
+      ]
+    },
+    "ru": {
+      "title": "Углы и скорость наведения",
+      "text": "В обычном диапазоне Т‑80 pitch ограничен от −4° до 15°. Скорости задаются в градусах в секунду; отдельные ограничения по сектору раскрываются в этой же структуре."
+    },
+    "en": {
+      "title": "Aim limits and speeds",
+      "text": "The T‑80 base pitch range is −4° to 15°. Speeds use degrees per second; additional yaw-sector limits are in the same structure."
+    }
+  },
+  "t80-commander-axes": {
+    "image": "/assets/images/unreal/t80-commander-axes.png",
+    "width": 1280,
+    "height": 700,
+    "asset": "/Game/T_80U/Blueprint/Profiles/DA_VWS_T80U",
+    "location": "Asset / Class Defaults → Details",
+    "kind": "details",
+    "date": "2026-09-06",
+    "engine": "5.4",
+    "sha256": "ba4689725c100cde8e8426c552c2341ae21f39cbf53a72194541f2ff98492b0c",
+    "sourceObject": "/Game/T_80U/Blueprint/Profiles/DA_VWS_T80U.DA_VWS_T80U",
+    "request": {
+      "id": "t80-commander-axes",
+      "asset": "/Game/T_80U/Blueprint/Profiles/DA_VWS_T80U",
+      "component": "",
+      "fields": [
+        "AxisDefinitions"
+      ],
+      "width": 1280,
+      "height": 700,
+      "scale": 1.5,
+      "only": [
+        "AxisGroupId",
+        "AimRole",
+        "CommanderMountedFreeCameraPitchMode",
+        "AimBasisComponentName",
+        "YawPivotComponentName",
+        "bApplyYaw",
+        "bApplyPitch",
+        "bUseYawAnimationOutput",
+        "bUsePitchAnimationOutput"
+      ],
+      "expand": [
+        "AxisDefinitions",
+        "AxisDefinitions[2]"
+      ]
+    },
+    "ru": {
+      "title": "Командирская установка Т‑80",
+      "text": "MachineGunAxes выдаёт yaw/pitch для AnimBP. Прямое вращение pivot-компонентов здесь выключено, чтобы один и тот же поворот не применялся дважды."
+    },
+    "en": {
+      "title": "T‑80 commander-mounted weapon",
+      "text": "MachineGunAxes outputs yaw/pitch for the AnimBP. Direct pivot rotation is disabled here so the same rotation is not applied twice."
+    }
+  },
+  "t80-installations": {
+    "image": "/assets/images/unreal/t80-installations.png",
+    "width": 1280,
+    "height": 890,
+    "asset": "/Game/T_80U/Blueprint/Profiles/DA_VWS_T80U",
+    "location": "Asset / Class Defaults → Details",
+    "kind": "details",
+    "date": "2026-09-06",
+    "engine": "5.4",
+    "sha256": "6b3a9eccab8de4ce68a492a994f801943eaf2e9ec42a5f9aaa499886cc405ba4",
+    "sourceObject": "/Game/T_80U/Blueprint/Profiles/DA_VWS_T80U.DA_VWS_T80U",
+    "request": {
+      "id": "t80-installations",
+      "asset": "/Game/T_80U/Blueprint/Profiles/DA_VWS_T80U",
+      "component": "",
+      "fields": [
+        "WeaponInstallations"
+      ],
+      "width": 1280,
+      "height": 890,
+      "scale": 1.5,
+      "only": [
+        "WeaponId",
+        "AxisGroupId",
+        "bUsesAxisGroup",
+        "bRequiresMuzzle"
+      ],
+      "expand": [
+        "WeaponInstallations",
+        "WeaponInstallations[0]",
+        "WeaponInstallations[1]",
+        "WeaponInstallations[2]"
+      ]
+    },
+    "ru": {
+      "title": "Как Weapon ID связан с осями",
+      "text": "В Т‑80 MainGun, CoaxMG и InTowerMG указывают на три разные группы. Само имя CoaxMG не гарантирует спаренную установку."
+    },
+    "en": {
+      "title": "How Weapon IDs bind to axes",
+      "text": "In T‑80, MainGun, CoaxMG and InTowerMG reference three different groups. The saved name CoaxMG does not guarantee a coaxial installation."
+    }
+  },
+  "t90-fixed-mg": {
+    "image": "/assets/images/unreal/t90-fixed-mg.png",
+    "width": 1280,
+    "height": 510,
+    "asset": "/Game/T_90/Blueprint/Profiles/DA_VWS_T90",
+    "location": "Asset / Class Defaults → Details",
+    "kind": "details",
+    "date": "2026-09-06",
+    "engine": "5.4",
+    "sha256": "0aa9e5e2fe9d1f56d312576bec2d3e55b196b17d22374a0808c31b9ff8c63f2d",
+    "sourceObject": "/Game/T_90/Blueprint/Profiles/DA_VWS_T90.DA_VWS_T90",
+    "request": {
+      "id": "t90-fixed-mg",
+      "asset": "/Game/T_90/Blueprint/Profiles/DA_VWS_T90",
+      "component": "",
+      "fields": [
+        "WeaponInstallations"
+      ],
+      "width": 1280,
+      "height": 510,
+      "scale": 1.5,
+      "expand": [
+        "WeaponInstallations",
+        "WeaponInstallations[2]"
+      ]
+    },
+    "ru": {
+      "title": "Неподвижный MG Т‑90",
+      "text": "У InTowerMG выключено Weapon Is Aimed By An Axis Group, но включено Require Muzzle Setup. Для этого оружия не нужны отдельные кости наведения."
+    },
+    "en": {
+      "title": "T‑90 fixed MG",
+      "text": "InTowerMG disables Weapon Is Aimed By An Axis Group but keeps Require Muzzle Setup enabled. This weapon needs no separate aiming bones."
+    }
+  },
+  "t80-main-muzzle": {
+    "image": "/assets/images/unreal/t80-main-muzzle.png",
+    "width": 1280,
+    "height": 870,
+    "asset": "/Game/T_80U/Blueprint/Profiles/DA_VWS_T80U",
+    "location": "Asset / Class Defaults → Details",
+    "kind": "details",
+    "date": "2026-09-06",
+    "engine": "5.4",
+    "sha256": "dd6948239d375e0753206d102d2a185ce019516878da0c8706be3ba100343226",
+    "sourceObject": "/Game/T_80U/Blueprint/Profiles/DA_VWS_T80U.DA_VWS_T80U",
+    "request": {
+      "id": "t80-main-muzzle",
+      "asset": "/Game/T_80U/Blueprint/Profiles/DA_VWS_T80U",
+      "component": "",
+      "fields": [
+        "MuzzleDefinitions"
+      ],
+      "width": 1280,
+      "height": 870,
+      "scale": 1.5,
+      "expand": [
+        "MuzzleDefinitions",
+        "MuzzleDefinitions[1]"
+      ]
+    },
+    "ru": {
+      "title": "Дульная точка основного орудия",
+      "text": "MainGun использует MainGunMuzzleSocket на SK_MainGun. В текущем примере Trace Channel — Visibility; выбирайте канал под коллизии своего проекта."
+    },
+    "en": {
+      "title": "Main-gun muzzle binding",
+      "text": "MainGun uses MainGunMuzzleSocket on SK_MainGun. This example's Trace Channel is Visibility; choose a channel that matches your project's collision setup."
+    }
+  },
+  "t90-fixed-mg-muzzle": {
+    "image": "/assets/images/unreal/t90-fixed-mg-muzzle.png",
+    "width": 1280,
+    "height": 580,
+    "asset": "/Game/T_90/Blueprint/Profiles/DA_VWS_T90",
+    "location": "Asset / Class Defaults → Details",
+    "kind": "details",
+    "date": "2026-09-06",
+    "engine": "5.4",
+    "sha256": "9634bfb828bea2abce83146d2ec815e52c971900c8caee24dc28a0c9f5029598",
+    "sourceObject": "/Game/T_90/Blueprint/Profiles/DA_VWS_T90.DA_VWS_T90",
+    "request": {
+      "id": "t90-fixed-mg-muzzle",
+      "asset": "/Game/T_90/Blueprint/Profiles/DA_VWS_T90",
+      "component": "",
+      "fields": [
+        "MuzzleDefinitions"
+      ],
+      "width": 1280,
+      "height": 580,
+      "scale": 1.5,
+      "only": [
+        "WeaponId",
+        "MuzzleComponentName",
+        "MuzzleSocketName",
+        "bEnableNativeShadowTrace",
+        "bIgnoreOwningVehicle"
+      ],
+      "expand": [
+        "MuzzleDefinitions",
+        "MuzzleDefinitions[2]"
+      ]
+    },
+    "ru": {
+      "title": "Сокет неподвижного MG",
+      "text": "У Т‑90 InTowerMG стреляет из InTowerGunMuzzleSocket на SK_Tower. Сокет остаётся нужен даже без отдельной группы осей."
+    },
+    "en": {
+      "title": "Fixed-MG socket",
+      "text": "T‑90 InTowerMG fires from InTowerGunMuzzleSocket on SK_Tower. A muzzle socket is still required without a separate axis group."
+    }
+  },
+  "t80-main-trigger": {
+    "image": "/assets/images/unreal/t80-main-trigger.png",
+    "width": 1280,
+    "height": 620,
+    "asset": "/Game/T_80U/Blueprint/Profiles/DA_WeaponLoadout_T80U",
+    "location": "Asset / Class Defaults → Details",
+    "kind": "details",
+    "date": "2026-09-06",
+    "engine": "5.4",
+    "sha256": "7b6985e813695822683fcd69cf8d10a3d2246cf83de1f92d90a0383373c8d7cf",
+    "sourceObject": "/Game/T_80U/Blueprint/Profiles/DA_WeaponLoadout_T80U.DA_WeaponLoadout_T80U",
+    "request": {
+      "id": "t80-main-trigger",
+      "asset": "/Game/T_80U/Blueprint/Profiles/DA_WeaponLoadout_T80U",
+      "component": "",
+      "fields": [
+        "Weapons"
+      ],
+      "width": 1280,
+      "height": 620,
+      "scale": 1.5,
+      "only": [
+        "WeaponId",
+        "AmmoFeedMode",
+        "TriggerBehavior",
+        "FireIntervalSeconds",
+        "ReloadDurationSeconds",
+        "InitialLoadedRounds",
+        "LoadedRoundCapacity"
+      ],
+      "expand": [
+        "Weapons",
+        "Weapons[0]"
+      ]
+    },
+    "ru": {
+      "title": "Перезарядка и повтор выстрела",
+      "text": "MainGun у Т‑80 использует Repeat After Reload While Held и перезарядку 6,7 с. Отдельная кривая перезарядки не требуется."
+    },
+    "en": {
+      "title": "Reload and held fire",
+      "text": "T‑80 MainGun uses Repeat After Reload While Held and a 6.7 s reload. No separate reload curve is required."
+    }
+  },
+  "t80-mg-heat": {
+    "image": "/assets/images/unreal/t80-mg-heat.png",
+    "width": 1280,
+    "height": 620,
+    "asset": "/Game/T_80U/Blueprint/Profiles/DA_WeaponLoadout_T80U",
+    "location": "Asset / Class Defaults → Details",
+    "kind": "details",
+    "date": "2026-09-06",
+    "engine": "5.4",
+    "sha256": "da68455efbb41b957941feeb349cdf8c083ffdbbae1b757a6ac6ea8c73027cbf",
+    "sourceObject": "/Game/T_80U/Blueprint/Profiles/DA_WeaponLoadout_T80U.DA_WeaponLoadout_T80U",
+    "request": {
+      "id": "t80-mg-heat",
+      "asset": "/Game/T_80U/Blueprint/Profiles/DA_WeaponLoadout_T80U",
+      "component": "",
+      "fields": [
+        "Weapons"
+      ],
+      "width": 1280,
+      "height": 620,
+      "scale": 1.5,
+      "only": [
+        "WeaponId",
+        "TriggerBehavior",
+        "bUsesHeat",
+        "HeatPerShot",
+        "MaximumHeat",
+        "CoolingPerSecond",
+        "OverheatLockoutSeconds"
+      ],
+      "expand": [
+        "Weapons",
+        "Weapons[1]"
+      ]
+    },
+    "ru": {
+      "title": "Перегрев пулемёта",
+      "text": "Пример CoaxMG Т‑80: нагрев за выстрел, предел, охлаждение в секунду и длительность блокировки настраиваются в его Loadout."
+    },
+    "en": {
+      "title": "MG heat settings",
+      "text": "T‑80 CoaxMG example: per-shot heat, maximum heat, cooling per second and lockout duration belong to that weapon's loadout."
+    }
+  },
+  "t80-smoke-banks": {
+    "image": "/assets/images/unreal/t80-smoke-banks.png",
+    "width": 1280,
+    "height": 1060,
+    "asset": "/Game/T_80U/Blueprint/Profiles/DA_WeaponLoadout_T80U",
+    "location": "Asset / Class Defaults → Details",
+    "kind": "details",
+    "date": "2026-09-06",
+    "engine": "5.4",
+    "sha256": "0ce558c5ac582a4a5c652fb695374107b58e42e92532447a4bd643a7522a25ae",
+    "sourceObject": "/Game/T_80U/Blueprint/Profiles/DA_WeaponLoadout_T80U.DA_WeaponLoadout_T80U",
+    "request": {
+      "id": "t80-smoke-banks",
+      "asset": "/Game/T_80U/Blueprint/Profiles/DA_WeaponLoadout_T80U",
+      "component": "",
+      "fields": [
+        "Weapons"
+      ],
+      "width": 1280,
+      "height": 1060,
+      "scale": 1.5,
+      "only": [
+        "WeaponId",
+        "TriggerBehavior",
+        "FireIntervalSeconds",
+        "LauncherComponentName",
+        "LauncherBanks"
+      ],
+      "expand": [
+        "Weapons",
+        "Weapons[2]",
+        "Weapons[2].LauncherBanks",
+        "Weapons[2].LauncherBanks[0]",
+        "Weapons[2].LauncherBanks[0].SocketNames"
+      ]
+    },
+    "ru": {
+      "title": "Дымовые залпы и удержание",
+      "text": "У Т‑80 четыре Launcher Banks. Automatic While Held с интервалом 0,5 с запускает следующие банки, пока кнопка удерживается и есть готовые залпы."
+    },
+    "en": {
+      "title": "Smoke banks and held fire",
+      "text": "T‑80 has four Launcher Banks. Automatic While Held with a 0.5 s interval launches subsequent banks while the trigger is held and ready salvos remain."
+    }
+  },
+  "t90-case-timing": {
+    "image": "/assets/images/unreal/t90-case-timing.png",
+    "width": 1280,
+    "height": 630,
+    "asset": "/Game/T_90/Blueprint/Profiles/DA_WeaponLoadout_T90",
+    "location": "Asset / Class Defaults → Details",
+    "kind": "details",
+    "date": "2026-09-06",
+    "engine": "5.4",
+    "sha256": "3bd67fb0bab440fdb4f7745b04b049ffb8405185a6e51d33cef5a2e3b52085fe",
+    "sourceObject": "/Game/T_90/Blueprint/Profiles/DA_WeaponLoadout_T90.DA_WeaponLoadout_T90",
+    "request": {
+      "id": "t90-case-timing",
+      "asset": "/Game/T_90/Blueprint/Profiles/DA_WeaponLoadout_T90",
+      "component": "",
+      "fields": [
+        "Weapons"
+      ],
+      "width": 1280,
+      "height": 630,
+      "scale": 1.5,
+      "only": [
+        "WeaponId",
+        "bEjectSpentCases",
+        "EjectedCaseClass",
+        "EjectionSocketName",
+        "EjectionDelaySeconds"
+      ],
+      "expand": [
+        "Weapons",
+        "Weapons[0]"
+      ]
+    },
+    "ru": {
+      "title": "Задержка гильзы Т‑90",
+      "text": "Ejection Delay = 2 с отсчитывается от выстрела. Это время создания гильзы, а не задержка начала анимации люка."
+    },
+    "en": {
+      "title": "T‑90 case-ejection delay",
+      "text": "Ejection Delay = 2 s is measured from the shot. It controls case spawning, not the start of the hatch animation."
+    }
+  },
+  "t80-shot-presentation": {
+    "image": "/assets/images/unreal/t80-shot-presentation.png",
+    "width": 1280,
+    "height": 850,
+    "asset": "/Game/T_80U/Blueprint/Profiles/DA_WeaponLoadout_T80U",
+    "location": "Asset / Class Defaults → Details",
+    "kind": "details",
+    "date": "2026-09-06",
+    "engine": "5.4",
+    "sha256": "7331ef84fde402227129be8ac01fdf347594a904812c836a069228aa3ae7c8ed",
+    "sourceObject": "/Game/T_80U/Blueprint/Profiles/DA_WeaponLoadout_T80U.DA_WeaponLoadout_T80U",
+    "request": {
+      "id": "t80-shot-presentation",
+      "asset": "/Game/T_80U/Blueprint/Profiles/DA_WeaponLoadout_T80U",
+      "component": "",
+      "fields": [
+        "Weapons"
+      ],
+      "width": 1280,
+      "height": 850,
+      "scale": 1.5,
+      "only": [
+        "WeaponId",
+        "RecoilMomentum",
+        "FireSound",
+        "ReloadSound",
+        "MuzzleFlashEffect",
+        "CameraShakeClass",
+        "CameraShakeInnerRadius",
+        "CameraShakeOuterRadius"
+      ],
+      "expand": [
+        "Weapons",
+        "Weapons[0]",
+        "Weapons[0].Presentation"
+      ]
+    },
+    "ru": {
+      "title": "Отдача, звук, вспышка и Camera Shake",
+      "text": "Настройки относятся к одному Weapon ID. Vehicle Body Recoil Strength задаёт физический импульс корпусу, а Camera Shake — отдельный эффект камеры."
+    },
+    "en": {
+      "title": "Recoil, sound, muzzle flash and camera shake",
+      "text": "These settings belong to one Weapon ID. Vehicle Body Recoil Strength controls the physical kick; Camera Shake is a separate camera effect."
+    }
+  },
+  "t80-weapon-channels": {
+    "image": "/assets/images/unreal/t80-weapon-channels.png",
+    "width": 1280,
+    "height": 660,
+    "asset": "/Game/T_80U/Blueprint/Profiles/DA_WeaponLoadout_T80U",
+    "location": "Asset / Class Defaults → Details",
+    "kind": "details",
+    "date": "2026-09-06",
+    "engine": "5.4",
+    "sha256": "223585db3c0640ce196c63d1b21366794feb6673a652cec00ebd1d664a1f1e64",
+    "sourceObject": "/Game/T_80U/Blueprint/Profiles/DA_WeaponLoadout_T80U.DA_WeaponLoadout_T80U",
+    "request": {
+      "id": "t80-weapon-channels",
+      "asset": "/Game/T_80U/Blueprint/Profiles/DA_WeaponLoadout_T80U",
+      "component": "",
+      "fields": [
+        "WeaponChannels"
+      ],
+      "width": 1280,
+      "height": 660,
+      "scale": 1.5,
+      "expand": [
+        "WeaponChannels",
+        "WeaponChannels[1]",
+        "WeaponChannels[1].WeaponIds"
+      ]
+    },
+    "ru": {
+      "title": "Один канал может включать два MG",
+      "text": "Канал MachineGun у Т‑80 содержит CoaxMG и InTowerMG. Для раздельного выбора создайте отдельные каналы; один лишь номер кнопки состав канала не меняет."
+    },
+    "en": {
+      "title": "One channel can contain two MGs",
+      "text": "T‑80's MachineGun channel contains CoaxMG and InTowerMG. Separate selection needs separate channels; a different input key does not change channel membership."
+    }
+  },
+  "t80-axis-replication": {
+    "image": "/assets/images/unreal/t80-axis-replication.png",
+    "width": 1280,
+    "height": 460,
+    "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
+    "location": "Component: WeaponAimSystem → Details",
+    "kind": "details",
+    "date": "2026-09-06",
+    "engine": "5.4",
+    "sha256": "bfd26be9f1eb96d59ab579b8660e878a610eea8e97861dddd06e273eb5f1a46a",
+    "sourceObject": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant.BP_T80U_Variant_C:WeaponAimSystem_GEN_VARIABLE",
+    "request": {
+      "id": "t80-axis-replication",
+      "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
+      "component": "WeaponAimSystem",
+      "fields": [
+        "bEnableNativeAxisReplication",
+        "NativeAxisReplicationRateHz",
+        "NativeAxisReplicationAngleThresholdDegrees",
+        "NativeAxisReplicationMaximumSilenceSeconds",
+        "RemoteAxisInterpolationSpeed"
+      ],
+      "width": 1280,
+      "height": 460,
+      "scale": 1.5
+    },
+    "ru": {
+      "title": "Настройки передачи углов",
+      "text": "На WeaponAimSystem уже включена оптимизированная репликация. Частота, порог изменения и сглаживание настраиваются здесь, а не во второй цепочке RPC."
+    },
+    "en": {
+      "title": "Axis replication settings",
+      "text": "Optimized replication is already enabled on WeaponAimSystem. Adjust send rate, angle threshold and smoothing here, not in a second RPC chain."
+    }
+  },
+  "t80-projectile-speed": {
+    "image": "/assets/images/unreal/t80-projectile-speed.png",
+    "width": 1280,
+    "height": 300,
+    "asset": "/Game/T_80U/Blueprint/Projectile/BPI_MainGunProjectile_APFSDS_T80U",
+    "location": "Asset / Class Defaults → Details",
+    "kind": "details",
+    "date": "2026-09-06",
+    "engine": "5.4",
+    "sha256": "2f8120a4729b41288598daa43905a1e2d6cd2a2970b580d0145c37bc45f8427a",
+    "sourceObject": "/Game/T_80U/Blueprint/Projectile/BPI_MainGunProjectile_APFSDS_T80U.Default__BPI_MainGunProjectile_APFSDS_T80U_C",
+    "request": {
+      "id": "t80-projectile-speed",
+      "asset": "/Game/T_80U/Blueprint/Projectile/BPI_MainGunProjectile_APFSDS_T80U",
+      "component": "",
+      "fields": [
+        "InitialSpeed",
+        "Initial Speed"
+      ],
+      "width": 1280,
+      "height": 300,
+      "scale": 1.5
+    },
+    "ru": {
+      "title": "Скорость — в классе снаряда",
+      "text": "У APFSDS Т‑80 Initial Speed равен 176000 см/с. Откройте Class Defaults → Projectile → Tuning; это значение читает прогноз траектории."
+    },
+    "en": {
+      "title": "Speed belongs to the projectile class",
+      "text": "T‑80 APFSDS Initial Speed is 176000 cm/s. Open Class Defaults → Projectile → Tuning; trajectory prediction reads this value."
+    }
+  },
+  "t80-ammo-type": {
+    "image": "/assets/images/unreal/t80-ammo-type.png",
+    "width": 1280,
+    "height": 680,
+    "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
+    "location": "Component: AmmoSystem → Details",
+    "kind": "details",
+    "date": "2026-09-06",
+    "engine": "5.4",
+    "sha256": "2102d195d8adcfca4d6f4cd24a2b2444fb04413185739bc7b7e4adf83ebe8f05",
+    "sourceObject": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant.BP_T80U_Variant_C:AmmoSystem_GEN_VARIABLE",
+    "request": {
+      "id": "t80-ammo-type",
+      "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
+      "component": "AmmoSystem",
+      "fields": [
+        "AmmoTypeDefinitions"
+      ],
+      "width": 1280,
+      "height": 680,
+      "scale": 1.5,
+      "only": [
+        "WeaponID_3_D6BBD13646FEFBCF92D615876931BD87",
+        "AmmoTypeID_5_015179204A37B5563A383E85E4F62C2C",
+        "ProjectileClass_9_70FC82E94D3DD340AF1777AA681A5FAE",
+        "StartingCount_15_0C0FB2C44FC040D3857E8BB610E7495A",
+        "MaximumCount_17_95352F574CEC4AD7AD6E45909B3D5E51"
+      ],
+      "expand": [
+        "AmmoTypeDefinitions",
+        "AmmoTypeDefinitions[0]"
+      ]
+    },
+    "ru": {
+      "title": "Тип боеприпаса в AmmoSystem",
+      "text": "Пара MainGun + APFSDS связывает запись с Projectile Class. Здесь же задаются начальный и максимальный запас."
+    },
+    "en": {
+      "title": "Ammo type in AmmoSystem",
+      "text": "MainGun + APFSDS identifies the entry and its Projectile Class. Starting and maximum reserve counts are set here."
+    }
+  },
+  "master-event-entry": {
+    "image": "/assets/images/unreal/master-event-entry.png",
+    "width": 600,
+    "height": 690,
+    "asset": "/Game/VehicleCore/Blueprint/Pawn/BP_Tank_Master",
+    "location": "Graph: EventGraph",
+    "kind": "graph",
+    "date": "2026-09-06",
+    "engine": "5.4",
+    "sha256": "d5624199e4881040594294517c715dc49e0fc18bd19e74f3122f9f955b066007",
+    "sourceObject": "/Game/VehicleCore/Blueprint/Pawn/BP_Tank_Master.Default__BP_Tank_Master_C",
+    "request": {
+      "id": "master-event-entry",
+      "asset": "/Game/VehicleCore/Blueprint/Pawn/BP_Tank_Master",
+      "kind": "graph",
+      "graph": "EventGraph",
+      "x": 850,
+      "y": -1155,
+      "width": 600,
+      "height": 690,
+      "scale": 1,
+      "zoom": 1
+    },
+    "ru": {
+      "title": "Входы общего мастера",
+      "text": "Event Tick и BeginPlay передают выполнение во вложенные графы. Откройте соответствующий collapsed graph, чтобы увидеть саму работу."
+    },
+    "en": {
+      "title": "Shared-master entry points",
+      "text": "Event Tick and BeginPlay delegate to collapsed graphs. Open those graphs to inspect the actual work."
+    }
+  },
+  "master-trigger-approval": {
+    "image": "/assets/images/unreal/master-trigger-approval.png",
+    "width": 2130,
+    "height": 590,
+    "asset": "/Game/VehicleCore/Blueprint/Pawn/BP_Tank_Master",
+    "location": "Graph: EventGraph",
+    "kind": "graph",
+    "date": "2026-09-06",
+    "engine": "5.4",
+    "sha256": "d2d264a2edfb78446da54cc6a64c2d75426407de1ab63da9eaf9ba0d4cda1f02",
+    "sourceObject": "/Game/VehicleCore/Blueprint/Pawn/BP_Tank_Master.Default__BP_Tank_Master_C",
+    "request": {
+      "id": "master-trigger-approval",
+      "asset": "/Game/VehicleCore/Blueprint/Pawn/BP_Tank_Master",
+      "kind": "graph",
+      "graph": "EventGraph",
+      "x": 810,
+      "y": -60,
+      "width": 2130,
+      "height": 590,
+      "scale": 1,
+      "zoom": 1
+    },
+    "ru": {
+      "title": "Проверка выстрела в готовом мастере",
+      "text": "Фрагмент EventGraph: AmmoSystem разрешает или отклоняет выстрел; Weapon System получает результат. Создание снаряда и планирование перезарядки продолжаются справа за пределами снимка."
+    },
+    "en": {
+      "title": "Shot approval in the supplied master",
+      "text": "EventGraph fragment: AmmoSystem accepts or rejects the shot and reports the result to Weapon System. Projectile creation and reload scheduling continue to the right, outside this capture."
+    }
+  },
+  "master-reload-completion": {
+    "image": "/assets/images/unreal/master-reload-completion.png",
+    "width": 1230,
+    "height": 490,
+    "asset": "/Game/VehicleCore/Blueprint/Pawn/BP_Tank_Master",
+    "location": "Graph: EventGraph",
+    "kind": "graph",
+    "date": "2026-09-06",
+    "engine": "5.4",
+    "sha256": "955de0fafb19fd3e76a75b9901f82f633152d901664860e864f4781cdedcd33b",
+    "sourceObject": "/Game/VehicleCore/Blueprint/Pawn/BP_Tank_Master.Default__BP_Tank_Master_C",
+    "request": {
+      "id": "master-reload-completion",
+      "asset": "/Game/VehicleCore/Blueprint/Pawn/BP_Tank_Master",
+      "kind": "graph",
+      "graph": "EventGraph",
+      "x": 820,
+      "y": 540,
+      "width": 1230,
+      "height": 490,
+      "scale": 1,
+      "zoom": 1
+    },
+    "ru": {
+      "title": "Завершение перезарядки",
+      "text": "Reload Due передаёт Weapon ID в Complete Weapon Reload. На успешной ветке дальше обновляется и синхронизируется боезапас."
+    },
+    "en": {
+      "title": "Reload completion",
+      "text": "Reload Due passes its Weapon ID to Complete Weapon Reload. The success branch then updates and synchronizes ammunition."
+    }
+  },
+  "master-smoke-trigger": {
+    "image": "/assets/images/unreal/master-smoke-trigger.png",
+    "width": 850,
+    "height": 640,
+    "asset": "/Game/VehicleCore/Blueprint/Pawn/BP_Tank_Master",
+    "location": "Graph: Server_Input",
+    "kind": "graph",
+    "date": "2026-09-06",
+    "engine": "5.4",
+    "sha256": "556a1ab131cf29c85bdc1a9536ad48345e2262437fc2790552328e70ad2576fb",
+    "sourceObject": "/Game/VehicleCore/Blueprint/Pawn/BP_Tank_Master.Default__BP_Tank_Master_C",
+    "request": {
+      "id": "master-smoke-trigger",
+      "asset": "/Game/VehicleCore/Blueprint/Pawn/BP_Tank_Master",
+      "kind": "graph",
+      "graph": "Server_Input",
+      "x": 1500,
+      "y": 1165,
+      "width": 850,
+      "height": 640,
+      "scale": 1,
+      "zoom": 1
+    },
+    "ru": {
+      "title": "Настоящий press/release граф Smoke",
+      "text": "Started передаёт Trigger Held = true, Completed — false. Повтор залпов выполняет выбранный Trigger Behavior, а не Tick этого Input Action."
+    },
+    "en": {
+      "title": "Actual Smoke press/release graph",
+      "text": "Started sends Trigger Held = true; Completed sends false. The selected Trigger Behavior repeats salvos, not the input action's Tick."
+    }
+  },
+  "master-aim-axis-update": {
+    "image": "/assets/images/unreal/master-aim-axis-update.png",
+    "width": 1150,
+    "height": 650,
+    "asset": "/Game/VehicleCore/Blueprint/Pawn/BP_Tank_Master",
+    "location": "Graph: EventTick",
+    "kind": "graph",
+    "date": "2026-09-06",
+    "engine": "5.4",
+    "sha256": "2d5dbde6c2812cb36673368938f081b7b1d0828885175d1c0cf70ae23f75fd3b",
+    "sourceObject": "/Game/VehicleCore/Blueprint/Pawn/BP_Tank_Master.Default__BP_Tank_Master_C",
+    "request": {
+      "id": "master-aim-axis-update",
+      "asset": "/Game/VehicleCore/Blueprint/Pawn/BP_Tank_Master",
+      "kind": "graph",
+      "graph": "EventTick",
+      "x": -2470,
+      "y": -1030,
+      "width": 1150,
+      "height": 650,
+      "scale": 1,
+      "zoom": 1
+    },
+    "ru": {
+      "title": "Выбор каналов уже есть в EventTick",
+      "text": "Фрагмент для AuxTurretAxes: Resolve Auxiliary Weapon Aim Channels передаёт отдельные yaw/pitch каналы в Configure Weapon Axis Aim And Stabilization."
+    },
+    "en": {
+      "title": "Channel selection already exists in EventTick",
+      "text": "AuxTurretAxes fragment: Resolve Auxiliary Weapon Aim Channels feeds separate yaw/pitch channels into Configure Weapon Axis Aim And Stabilization."
+    }
+  },
+  "t90-ejection-animation": {
+    "image": "/assets/images/unreal/t90-ejection-animation.png",
+    "width": 1670,
+    "height": 325,
+    "asset": "/Game/T_90/Blueprint/Pawn/BP_T90_Variant",
+    "location": "Graph: Variant Main Gun Fire",
+    "kind": "graph",
+    "date": "2026-09-06",
+    "engine": "5.4",
+    "sha256": "90e4f57fc2f9dd5cb20fedf28116880ed2600cfeb7f4d3daeba0fa4d2916afcd",
+    "sourceObject": "/Game/T_90/Blueprint/Pawn/BP_T90_Variant.Default__BP_T90_Variant_C",
+    "request": {
+      "id": "t90-ejection-animation",
+      "asset": "/Game/T_90/Blueprint/Pawn/BP_T90_Variant",
+      "kind": "graph",
+      "graph": "Variant Main Gun Fire",
+      "x": -1430,
+      "y": 5050,
+      "width": 1670,
+      "height": 325,
+      "scale": 1,
+      "zoom": 1
+    },
+    "ru": {
+      "title": "Анимация выброса — в варианте Т‑90",
+      "text": "После выстрела первый Delay ждёт 1 с и включает Client Ejection Anim Play. Второй Delay сбрасывает флаг через 3 с. Задержка создания самой гильзы отдельно лежит в Loadout."
+    },
+    "en": {
+      "title": "Ejection animation is in the T‑90 variant",
+      "text": "After the shot, the first Delay waits 1 s and enables Client Ejection Anim Play. The second resets the flag 3 s later. The case-spawn delay is a separate loadout setting."
+    }
+  },
+  "t80-anim-axis-consumer": {
+    "image": "/assets/images/unreal/t80-anim-axis-consumer.png",
+    "width": 1470,
+    "height": 510,
+    "asset": "/Game/T_80U/Mesh/ComTower/ABP_T80U_ComTower",
+    "location": "Graph: EventGraph",
+    "kind": "graph",
+    "date": "2026-09-06",
+    "engine": "5.4",
+    "sha256": "f610806af02f463022152b7850f9e7e600b1c86e5bbb40c1e3c06343a28d7cd2",
+    "sourceObject": "/Game/T_80U/Mesh/ComTower/ABP_T80U_ComTower.Default__ABP_T80U_ComTower_C",
+    "request": {
+      "id": "t80-anim-axis-consumer",
+      "asset": "/Game/T_80U/Mesh/ComTower/ABP_T80U_ComTower",
+      "kind": "graph",
+      "graph": "EventGraph",
+      "x": 1370,
+      "y": 1020,
+      "width": 1470,
+      "height": 510,
+      "scale": 1,
+      "zoom": 1
+    },
+    "ru": {
+      "title": "Готовые углы в AnimBP",
+      "text": "ABP_T80U_ComTower читает yaw группы AuxTurretAxes через Get Configured Axis Group Rotations. Это реальный фрагмент примера, не схема для повторного добавления."
+    },
+    "en": {
+      "title": "Resolved angles in the AnimBP",
+      "text": "ABP_T80U_ComTower reads AuxTurretAxes yaw through Get Configured Axis Group Rotations. This is an existing example fragment, not a new graph to add."
+    }
+  },
+  "master-hud-screen-data": {
+    "image": "/assets/images/unreal/master-hud-screen-data.png",
+    "width": 900,
+    "height": 790,
+    "asset": "/Game/VehicleCore/Blueprint/UI/Base/BP_UI_Base",
+    "location": "Graph: EventGraph",
+    "kind": "graph",
+    "date": "2026-09-06",
+    "engine": "5.4",
+    "sha256": "ec034646c88a2e70077084ba3f8a4b993586ba1ccaa131a0494cd99c7f475b0d",
+    "sourceObject": "/Game/VehicleCore/Blueprint/UI/Base/BP_UI_Base.Default__BP_UI_Base_C",
+    "request": {
+      "id": "master-hud-screen-data",
+      "asset": "/Game/VehicleCore/Blueprint/UI/Base/BP_UI_Base",
+      "kind": "graph",
+      "graph": "EventGraph",
+      "x": 1760,
+      "y": 1510,
+      "width": 900,
+      "height": 790,
+      "scale": 1,
+      "zoom": 1
+    },
+    "ru": {
+      "title": "Данные прицела в BP_UI_Base",
+      "text": "Get Weapon HUD Screen Data для MainGun возвращает разные точки: луч наведения, muzzle trace и баллистический маркер. Выбирайте нужный выход, не смешивайте их назначение."
+    },
+    "en": {
+      "title": "Reticle data in BP_UI_Base",
+      "text": "Get Weapon HUD Screen Data for MainGun returns distinct aim-ray, muzzle-trace and ballistic positions. Use the matching output for each marker."
+    }
+  },
+  "t80-link-mesh-preview": {
+    "image": "/assets/images/unreal/t80-link-mesh-preview.png",
+    "width": 960,
+    "height": 640,
+    "asset": "/Game/T_80U/Mesh/Mesh/SM_Track",
+    "location": "Static Mesh asset → preview scene",
+    "kind": "mesh",
+    "date": "2026-09-06",
+    "engine": "5.4",
+    "sha256": "fea926fe3d66c7743ca9c85c88b46c2fc35e68cdbeeb5085aac1bef620ab1ad0",
+    "sourceObject": "/Game/T_80U/Mesh/Mesh/SM_Track.SM_Track",
+    "request": {
+      "id": "t80-link-mesh-preview",
+      "asset": "/Game/T_80U/Mesh/Mesh/SM_Track",
+      "kind": "mesh",
+      "width": 960,
+      "height": 640
+    },
+    "ru": {
+      "title": "Основное звено: пример Т‑80",
+      "text": "Реальная геометрия SM_Track в отдельной preview-сцене Unreal. Это один повторяемый элемент, не вся гусеница. Масштаб кадра подобран для просмотра детали."
+    },
+    "en": {
+      "title": "Main link: T‑80 example",
+      "text": "Actual SM_Track geometry rendered in a separate Unreal preview scene. This is one repeated element, not the whole track. Framing fits this part independently."
+    }
+  },
+  "t80-connector-mesh-preview": {
+    "image": "/assets/images/unreal/t80-connector-mesh-preview.png",
+    "width": 960,
+    "height": 640,
+    "asset": "/Game/T_80U/Mesh/Mesh/SM_TrackConnector",
+    "location": "Static Mesh asset → preview scene",
+    "kind": "mesh",
+    "date": "2026-09-06",
+    "engine": "5.4",
+    "sha256": "08c5de8bee0cfade43139ef8511ec42ecd0a6f6b6fca2a61170705ca7bd7e1cb",
+    "sourceObject": "/Game/T_80U/Mesh/Mesh/SM_TrackConnector.SM_TrackConnector",
+    "request": {
+      "id": "t80-connector-mesh-preview",
+      "asset": "/Game/T_80U/Mesh/Mesh/SM_TrackConnector",
+      "kind": "mesh",
+      "width": 960,
+      "height": 640
+    },
+    "ru": {
+      "title": "Коннектор: пример Т‑80",
+      "text": "SM_TrackConnector — отдельный парный элемент между звеньями. Назначается в Connector Mesh, а не в Track Link Mesh. Исходный меш показан отдельно; его масштаб кадра не задаёт масштаб сборки."
+    },
+    "en": {
+      "title": "Connector: T‑80 example",
+      "text": "SM_TrackConnector is a separate paired element between links. Assign it to Connector Mesh, not Track Link Mesh. This isolated view does not specify assembly scale."
+    }
+  },
+  "t80-chaos-wheel": {
+    "image": "/assets/images/unreal/t80-chaos-wheel.png",
+    "width": 1280,
+    "height": 710,
+    "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80UWheel",
+    "location": "Asset / Class Defaults → Details",
+    "kind": "details",
+    "date": "2026-09-06",
+    "engine": "5.4",
+    "sha256": "65c41e4e341845d8963505a028d51e97f6d15d45db1354c3c9440ad501bdebf3",
+    "sourceObject": "/Game/T_80U/Blueprint/Pawn/BP_T80UWheel.Default__BP_T80UWheel_C",
+    "request": {
+      "id": "t80-chaos-wheel",
+      "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80UWheel",
+      "fields": [
+        "WheelRadius",
+        "WheelWidth",
+        "bAffectedByEngine",
+        "bAffectedBySteering",
+        "SuspensionMaxRaise",
+        "SuspensionMaxDrop",
+        "SpringRate",
+        "SpringPreload",
+        "SuspensionDampingRatio"
+      ],
+      "width": 1280,
+      "height": 710,
+      "scale": 1.5
+    },
+    "ru": {
+      "title": "Физическое колесо Chaos: пример Т‑80",
+      "text": "Радиус, привод и подвеска класса BP_T80UWheel. Эти значения относятся к конкретной машине; переносить их на другой вес и геометрию без настройки нельзя."
+    },
+    "en": {
+      "title": "Physical Chaos wheel: T‑80 example",
+      "text": "Radius, drive and suspension in BP_T80UWheel. These values belong to this vehicle; another mass and geometry need their own tuning."
+    }
+  },
+  "t80-chaos-wheel-binding": {
+    "image": "/assets/images/unreal/t80-chaos-wheel-binding.png",
+    "width": 1280,
+    "height": 650,
+    "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
+    "location": "Component: VehicleMovementComp → Details",
+    "kind": "details",
+    "date": "2026-09-06",
+    "engine": "5.4",
+    "sha256": "c39607e14327e8e0b298eb20e99ad467576306eda3082f4e18e093cd3aca0bd7",
+    "sourceObject": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant.Default__BP_T80U_Variant_C:VehicleMovementComp",
+    "request": {
+      "id": "t80-chaos-wheel-binding",
+      "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
+      "component": "VehicleMovementComp",
+      "fields": [
+        "WheelSetups"
+      ],
+      "expand": [
+        "WheelSetups",
+        "WheelSetups[6]"
+      ],
+      "width": 1280,
+      "height": 650,
+      "scale": 1.5
+    },
+    "ru": {
+      "title": "Связь Chaos с костью: пример Т‑80",
+      "text": "Wheel Setups[6] использует BP_T80UWheel и LM_Wheel_01_Virtual. Индекс массива начинается с 0; Solver читает другой центр — LM_Wheel_01."
+    },
+    "en": {
+      "title": "Chaos bone binding: T‑80 example",
+      "text": "Wheel Setups[6] uses BP_T80UWheel and LM_Wheel_01_Virtual. Array indices start at 0; Solver reads a different center, LM_Wheel_01."
+    }
+  },
+  "t80-chaos-engine": {
+    "image": "/assets/images/unreal/t80-chaos-engine.png",
+    "width": 1280,
+    "height": 560,
+    "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
+    "location": "Component: VehicleMovementComp → Details",
+    "kind": "details",
+    "date": "2026-09-06",
+    "engine": "5.4",
+    "sha256": "0c54ddb9862ead32ae867a84a45d8cd53488b4853c93ceb797e1a78ea8e8a2bb",
+    "sourceObject": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant.Default__BP_T80U_Variant_C:VehicleMovementComp",
+    "request": {
+      "id": "t80-chaos-engine",
+      "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
+      "component": "VehicleMovementComp",
+      "fields": [
+        "EngineSetup",
+        "TransmissionSetup"
+      ],
+      "only": [
+        "TorqueCurve",
+        "MaxTorque",
+        "MaxRPM",
+        "bUseAutomaticGears",
+        "ChangeUpRPM",
+        "ChangeDownRPM",
+        "FinalRatio"
+      ],
+      "expand": [
+        "EngineSetup",
+        "TransmissionSetup"
+      ],
+      "width": 1280,
+      "height": 560,
+      "scale": 1.5
+    },
+    "ru": {
+      "title": "Двигатель и коробка Chaos: пример Т‑80",
+      "text": "Здесь задаются момент, диапазон RPM и пороги автомата. Это настройки движения корпуса, не параметры визуальных звеньев. Кривая и передачи раскрываются в своих структурах."
+    },
+    "en": {
+      "title": "Chaos engine and transmission: T‑80 example",
+      "text": "Torque, RPM range and automatic shift thresholds belong to chassis movement, not visual links. Expand the curve and transmission structures to edit their contents."
+    }
+  }
+}

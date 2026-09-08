@@ -11,59 +11,28 @@ doc_section: nodes
 
 # Track Blueprint nodes
 
-This reference covers the public Blueprint nodes exposed by `Track Spline Builder` and `Track Physics Solver`. Editor-only helpers and the retired reference-loop workflow are intentionally hidden from the palette and omitted here.
-
-> The visual block in every row below is generated from the current public `UFUNCTION` signature, including every exec/data pin and expanded `AdvancedDisplay` parameters.
-
-<section class="bp-showcase" aria-label="Example track Blueprint graph">
-  <div class="bp-showcase__copy">
-    <span class="bp-showcase__eyebrow">QUICK PATH</span>
-    <strong>Three recognizable nodes before the full reference</strong>
-    <p>Generate the wheel-based control points first, then rebuild the visible links. Set track speed separately only when belt travel is driven manually.</p>
-    <span class="bp-showcase__note">Pins come from the current UFUNCTION signatures; this is a styled diagram rather than an editor screenshot.</span>
-  </div>
-  <div class="bp-graph" role="img" aria-label="Generate Controls From Wheel Rig, Rebuild Track, and Set Track Speed workflow">
-    <div class="bp-graph__flow">
-      <div class="bp-node">
-        <span class="bp-node__phase">01 · SETUP</span>
-        <div class="bp-node__header">Generate Controls From Wheel Rig</div>
-        <div class="bp-node__ports">
-          <div class="bp-node__port-row"><span class="bp-port bp-port--exec"><i class="bp-port__dot"></i>Exec</span><span class="bp-port bp-port--exec bp-port--out"><i class="bp-port__dot"></i>Then</span></div>
-          <div class="bp-node__port-row"><span class="bp-port"><i class="bp-port__dot"></i>Target</span></div>
-        </div>
-      </div>
-      <span class="bp-wire" aria-hidden="true"></span>
-      <div class="bp-node">
-        <span class="bp-node__phase">02 · AFTER CHANGES</span>
-        <div class="bp-node__header">Rebuild Track</div>
-        <div class="bp-node__ports">
-          <div class="bp-node__port-row"><span class="bp-port bp-port--exec"><i class="bp-port__dot"></i>Exec</span><span class="bp-port bp-port--exec bp-port--out"><i class="bp-port__dot"></i>Then</span></div>
-          <div class="bp-node__port-row"><span class="bp-port"><i class="bp-port__dot"></i>Target</span><span class="bp-port bp-port--number bp-port--out"><i class="bp-port__dot"></i>Link Count</span></div>
-        </div>
-      </div>
-      <span class="bp-wire" aria-hidden="true"></span>
-      <div class="bp-node">
-        <span class="bp-node__phase">03 · OPTIONAL RUNTIME</span>
-        <div class="bp-node__header">Set Track Speed</div>
-        <div class="bp-node__ports">
-          <div class="bp-node__port-row"><span class="bp-port bp-port--exec"><i class="bp-port__dot"></i>Exec</span><span class="bp-port bp-port--exec bp-port--out"><i class="bp-port__dot"></i>Then</span></div>
-          <div class="bp-node__port-row"><span class="bp-port bp-port--number"><i class="bp-port__dot"></i>New Track Speed</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+Nodes for manual setup and control of `Track Spline Builder` and
+`Track Physics Solver`. Expand a node preview to inspect its pins.
 
 ## Normal graph
 
-With automatic updates enabled, the solver and builder run without a per-frame Blueprint graph. A typical setup only needs:
+There is no universal required
+`Generate Controls From Wheel Rig → Rebuild Track → Set Track Speed` chain.
+Automatic startup is configured in Details. Builder without Solver reads an
+authored spline; wheel-rig generation belongs only to the Solver route.
 
-1. `Generate Controls From Wheel Rig` after configuring bones and wheel radii;
-2. `Rebuild Track` after changing mesh, link count, or topology;
-3. `Set Track Speed` or `Set Distance Offset` when track travel is driven explicitly.
+Configure the components first. Manual calls serve separate purposes:
 
-Do not call manual solve/update nodes every frame while Solver `Solve Every Tick`
-or Builder `Animate From Track Speed` already performs the matching update.
+| Task | When to call |
+| --- | --- |
+| `Generate Controls From Wheel Rig` | Recreate control points after changing bones or radii when you manage generation manually. |
+| `Rebuild Track` | Recreate links after changing the mesh, count or build settings. Not every frame. |
+| `Set Track Speed` / `Set Distance Offset` | Drive link travel explicitly instead of reading wheel rotation. |
+
+These are separate actions, not a startup sequence. For your own vehicle, start
+with [component setup]({{ '/docs/track-physics-solver.en.html#quick-start' | relative_url }}).
+
+{% include unreal-shot.html id='t80-track-startup' %}
 
 <a id="builder-nodes"></a>
 

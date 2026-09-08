@@ -22,7 +22,7 @@ description: "Public release roadmap for Track Spline Builder and Vehicle Weapon
 <div class="guide-callout" markdown="1">
 The roadmap communicates direction, not fixed dates. Priorities may change
 after compatibility testing, performance measurements, and user reports.
-Updated: **31 August 2026**.
+Updated: **6 September 2026**.
 </div>
 
 ## Available now
@@ -32,29 +32,28 @@ Updated: **31 August 2026**.
 - profile-driven multi-turret Vehicle Weapon System with stabilization,
   traces, ballistics, configurable weapons, HUD data, and opt-in replication;
 - curated buyer-facing Blueprint API and validation tools;
+- event- and timer-driven ammunition replenishment, without master per-frame polling;
 - current pre-release target: Unreal Engine 5.4, plugin version `0.2.0-pre`.
 
 ## Now — first customer-ready release
 
-- finish the manual Leopard/T-80/T-90 weapon, UI, effects, reload, and smoke
+- finish manual example-vehicle weapon, UI, effects, reload, and smoke
   acceptance pass after the latest profile migration;
-- finish the T-80 Track visual/physics acceptance pass after Solver
-  decomposition;
+- finish tuning the remaining demonstration vehicles and keep intermediate
+  values out of generic setup recommendations;
 - complete listen-server plus client checks for axis state, firing, held
   triggers, reload, heat, smoke banks, and duplicate presentation;
 - produce a clean BuildPlugin archive and verify it in a newly created project;
 - finalize publisher metadata, support links, licensing review, screenshots,
   and the Fab listing package.
 
-The release is ready only when these gates pass together. A green build alone
+The release is ready only when all these checks pass. A successful build alone
 does not replace visual and multiplayer acceptance.
 
 ## Next — performance and usability
 
 - reduce the cost of remote or offscreen track simulation without changing the
   accepted local vehicle physics;
-- move inactive/replenishment weapon work from per-frame polling to
-  state-driven updates;
 - repeat the same one-versus-four vehicle benchmark after each isolated change;
 - improve example profiles, validation messages, and onboarding from real bug
   reports.

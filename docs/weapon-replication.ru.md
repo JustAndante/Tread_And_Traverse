@@ -12,10 +12,25 @@ doc_section: replication
 
 # Репликация
 
-Включайте optional native axis path через
-`Set Optimized Turret Replication Enabled` только если именно компонент должен
-синхронизировать оси. Не запускайте рядом второй rotation RPC path для тех же
-осей. Камеры, локальный HUD и косметическая подготовка остаются локальными.
+<div class="task-outcome" markdown="1">
+**Результат:** Владелец управляет оружием, а другие игроки видят согласованную позу и стрельбу.
+</div>
+
+## Что потребуется {#prerequisites}
+
+Рабочий single-player вариант и тестовая карта для listen server с клиентом.
+[Прицел и UI]({{ '/docs/weapon-ui.ru.html' | relative_url }}).
+
+
+Параметр `Enable Optimized Axis Replication` находится в разделе
+`Replication` компонента `Vehicle Weapon System`.
+
+В своей интеграции включите этот параметр, если оси должен синхронизировать
+Weapon System. Для переключения во время игры есть
+`Set Optimized Turret Replication Enabled`. Не отправляйте те же углы вторым
+набором RPC. Камеры и HUD каждый игрок обновляет только для себя.
+
+{% include unreal-shot.html id='t80-axis-replication' %}
 
 ## Порядок проверки
 
@@ -35,6 +50,11 @@ doc_section: replication
 через `Should Evaluate Local Weapon Runtime`.
 
 Подробности: [Replication]({{ '/docs/vehicle-weapon-reference.ru.html#replication' | relative_url }}).
+
+## Если не работает {#troubleshooting}
+
+Запишите, на какой роли возникает отличие: сервер, владелец или наблюдающий клиент.
+[Диагностика по симптомам]({{ '/docs/weapon-troubleshooting.ru.html' | relative_url }}).
 
 <div class="page-nav" markdown="1">
 [← Прицел и UI]({{ '/docs/weapon-ui.ru.html' | relative_url }})

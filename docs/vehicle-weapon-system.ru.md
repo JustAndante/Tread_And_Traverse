@@ -10,104 +10,155 @@ doc_section: guide
 
 # Vehicle Weapon System
 
-Один компонент управляет осями башен, стабилизацией, источниками прицеливания,
-дульными трассами, баллистикой, настроенными trigger-маршрутами, эффектами и
-опциональной репликацией. Связанный Ammo System машины хранит типы снарядов,
-запас, chamber/feed и транзакции перезарядки.
+Орудия, пулемёты и дым используют одну систему настроек. Начните с одного
+рабочего орудия; дополнительные установки, прицел и сеть подключайте после
+первой успешной проверки.
 
-<div class="guide-callout" markdown="1">
-**Рекомендуемый путь:** сначала настройте один Tank Variant Profile и один
-`Weapon ID`. Спаренные, командирские, неподвижные и launcher-установки
-добавляйте только после успешной проверки первого оружия.
+<div class="task-outcome" markdown="1">
+**Результат:** машина стреляет из правильной дульной точки, расходует выбранный
+боеприпас и снова готова к выстрелу после перезарядки.
 </div>
+
+## Перед началом {#before-you-start}
+
+Потребуются ваш Actor/Pawn, меши с дульными сокетами, класс снаряда и
+система боеприпасов. Добавьте `Vehicle Weapon System`. Конкретный танк или
+`BP_Tank_Master` не являются зависимостью плагина.
+
+Компоненту нужны профиль, источники цели, регулярное обновление и обработчик
+запроса выстрела. Система боеприпасов решает, разрешён ли выстрел, списывает
+патрон и завершает перезарядку. Пример `BPC_AmmoSystem` находится в VehicleCore;
+в своём проекте можно реализовать этот контракт иначе.
+
+Скриншоты настроек ниже используют Т‑80 как пример. Если вы берёте готовую
+интеграцию, её графы можно переиспользовать; создание второго пути обновления
+или списания боеприпасов не требуется.
 
 <a id="quick-start"></a>
 
 ## Быстрый старт
 
-### 1. Добавьте компонент
+<a id="1-добавьте-компонент"></a>
 
-Добавьте `Vehicle Weapon System` в Blueprint машины. До настройки bindings
-создайте реальные muzzle sockets на мешах оружия.
+### 1. Подготовьте свою машину {#prepare-vehicle}
 
-### 2. Выберите один источник конфигурации
+Добавьте `Vehicle Weapon System` на свою машину. Выберите компоненты поворота
+по горизонтали и вертикали (например, `TurretPivot` и `GunPivot`), создайте
+дульный сокет и запишите его имя. Компонент и сокет задаются разными полями.
 
-Для полного vehicle workflow:
+Если углы применяет AnimBP, используйте соответствующий animation output
+группы осей; если движутся компоненты — укажите pivots.
+[Варианты установки]({{ '/docs/weapon-installations.ru.html' | relative_url }}).
 
-1. Назначьте `Tank Variant Profile`.
-2. Оставьте `Use Aiming / Turret Setup From Tank Profile` включённым.
-3. Оставьте `Direct Weapon System Profile (Advanced)` и
-   `Direct Armament Profile (Fallback)` пустыми.
+<a id="2-выберите-один-источник-конфигурации"></a>
 
-Tank Variant содержит Armament Profile с двумя частями:
+### 2. Создайте и свяжите профили {#profiles}
 
-- `Aiming / Turret Setup` — оси, установки, muzzle sockets и traces;
-- `Weapon Loadouts` — feed, trigger, cadence, reload, heat, recoil, launcher
-  banks, гильзы, эффекты, звук и selectable channels.
+В Content Browser создайте Data Assets следующих классов или дублируйте
+подходящий **пример Т‑80**, затем замените его привязки своими.
+`Tank Variant Profile` — настоящее имя класса/поля в API, не требование использовать танк.
 
-Выключайте профильный тумблер только тогда, когда локальные массивы осей,
-установок и muzzle должны быть авторитетными для нестандартного рига. Не
-поддерживайте профиль и локальные массивы как две конкурирующие production-
-конфигурации.
-
-### 3. Не дублируйте владельцев данных и ID
-
-Используйте стабильные ролевые ID, а не имена мешей:
-
-```text
-Axis Group IDs: MainTurretAxes, CommanderTurretAxes, InTowerMGAxes
-Weapon IDs:     MainGun, CoaxMG, InTowerMG, Smoke
-Ammo Type IDs:  APFSDS, HE, HEAT, Default
-```
-
-| Владелец | Настройка |
+ Ваша копия | Что настроить |
 | --- | --- |
-| Aiming / Turret Setup | физические оси, установки, component/socket muzzle и traces |
-| Weapon Loadout | trigger, feed, timing, heat, recoil, launcher geometry, эффекты и звук |
-| Ammo Type Definition | projectile class, запас, trajectory settings, иконка и input |
-| Projectile Blueprint | `Initial Speed`, damage, impact/trail и optional sabot |
+| `DA_VWS_MyVehicle` — Vehicle Weapon System Profile | Оси башни, установки и дульные точки. |
+| `DA_WeaponLoadout_MyVehicle` — Vehicle Weapon Loadout Setup | Оружие, перезарядка, отдача, эффекты и звук. |
+| `DA_ArmamentProfile_MyVehicle` — Vehicle Armament Profile | `Aiming / Turret Setup` → ваша копия VWS; `Weapon Loadouts` → ваша копия Loadout. |
+| `DA_TankVariant_MyVehicle` — Tank Variant Profile | Назначьте вашу копию Armament Profile. |
 
-Не дублируйте скорость projectile, reload duration, эффекты или запас во второй
-точке. Smoke является обычным `Weapon ID` и не требует отдельного Smoke-
-профиля.
+Выберите добавленный компонент `Vehicle Weapon System` и назначьте
+`Tank Variant Profile = DA_TankVariant_MyVehicle`. Оставьте
+`Use Aiming / Turret Setup From Tank Profile` включённым, а оба поля
+`Direct Weapon System Profile (Advanced)` и `Direct Armament Profile (Fallback)` —
+пустыми. Локальная конфигурация нужна для другого
+сценария и описана в [справочнике]({{ '/docs/vehicle-weapon-reference.ru.html#authoring-path' | relative_url }}).
 
-### 4. Инициализируйте и подключите runtime
+{% include unreal-shot.html id='t80-weapon-profile' %}
 
-Выполните `Initialize Vehicle Armament Profile`, затем
-`Validate Vehicle Weapon System Configuration`. Сначала исправляйте первую
-blocking error, а уже потом следующую группу.
+{% include unreal-shot.html id='t80-armament-links' %}
 
-Обычный порядок кадра:
+<a id="3-не-дублируйте-владельцев-данных-и-id"></a>
 
-1. `Update Weapon Traces And Ballistics`;
-2. `Update Vehicle Aim Sources`;
-3. `Update Vehicle Weapon System`.
+### 3. Настройте одно оружие и его боеприпас {#first-weapon}
 
-Передавайте press/release в
-`Request Configured Weapon Trigger State(Weapon ID, Trigger Held)`. Настроенный
-runtime владеет cadence, held-fire, reload scheduling, heat, созданием
-projectile, recoil и presentation. Не стройте рядом второй Timeline или второй
-стандартный путь выстрела.
+Начните с `Weapon ID = MainGun`. Это общий идентификатор: он должен совпадать
+в установке, дульной точке, Loadout и Ammo Type. Не заменяйте его именем меша.
 
-### 5. Проверьте в PIE
+1. В `DA_VWS_MyVehicle` назначьте свои yaw/pitch pivots, компонент
+   оружия и точное имя дульного сокета. Установка ссылается на свою Axis Group.
+2. В `DA_WeaponLoadout_MyVehicle` найдите запись `MainGun`. Для обычного орудия:
+   `Ammo Feed Mode = Chamber / Ready Round`. Задайте `Reload Duration` и
+   `Initial Ammo Type ID`. Выбранный тип должен существовать на следующем шаге.
+3. В системе боеприпасов добавьте тип (в примере это `AmmoSystem → Ammo Type Definitions`). Для той же пары
+   `Weapon ID + Ammo Type ID` назначьте `Projectile Class` и положительный
+   начальный запас. Например: `MainGun + APFSDS`.
+4. Скорость снаряда задаётся в его Blueprint:
+   `Class Defaults → Projectile → Tuning → Initial Speed` в поставляемых
+   projectile-классах. Не дублируйте её в профиле машины.
 
-У готовой конфигурации:
+Не добавляйте пока новые MG и залпы. При этом **все включённые записи**
+скопированного профиля должны иметь корректные связи и assets: не оставляйте
+половину примера настроенной. Дополнительные механические схемы разобраны
+[отдельно]({{ '/docs/weapon-installations.ru.html' | relative_url }}).
 
-- configured и ready ID совпадают, blocking validation errors отсутствуют;
-- каждый trace и projectile начинаются из нужного socket;
-- yaw/pitch limits и владелец стабилизации определены однозначно;
-- ammo, reload, heat и replenish независимы для каждого `Weapon ID`;
-- `Initial Speed` выбранного projectile управляет и полётом, и баллистикой;
-- HUD читает готовый кэш, а не запускает дополнительные traces;
-- debug drawing выключен после настройки.
+{% include unreal-shot.html id='t80-ammo-type' %}
 
-Сначала проверьте single-player, затем listen server с одним клиентом.
+{% include unreal-shot.html id='t80-projectile-speed' %}
 
-<div class="guide-next" markdown="1">
-**Работает?** Выберите следующую задачу. Точный контракт владельцев данных,
-профилей, input, HUD и сети находится в
-[подробном справочнике]({{ '/docs/vehicle-weapon-reference.ru.html' | relative_url }}).
-</div>
+<a id="4-инициализируйте-и-подключите-runtime"></a>
+
+### 4. Проверьте готовность и ввод {#initialize-input}
+
+При старте вызовите `Initialize Vehicle Armament Profile`.
+Организуйте один runtime-путь: `Update Weapon Traces And Ballistics` →
+`Update Vehicle Aim Sources` → `Update Vehicle Weapon System`.
+Передавайте текущие источники и `Delta Time`; список механических настроек
+не пересоздавайте каждый кадр.
+
+На сервере обработайте `On Configured Weapon Trigger Pulse`: запросите
+разрешение у вашей ammo-системы, передайте результат через
+`Report Configured Weapon Trigger Result`, а при успехе выполните
+`Execute Configured Standard Weapon Shot` и запустите перезарядку в ammo-системе. Вызовите
+`Schedule Configured Weapon Reload Completion` с её длительностью.
+`On Configured Weapon Reload Due` должен завершать reload в ammo-системе.
+Без этих обработчиков одного trigger input недостаточно.
+[Контракт и реальный пример графа]({{ '/docs/vehicle-weapon-reference.ru.html#shot-approval' | relative_url }}).
+
+Используйте `Validate Vehicle Weapon System Configuration` и исправьте
+первую blocking error. Ошибочный назначенный профиль отключает настроенное
+вооружение целиком — старый профиль не остаётся скрытым запасным вариантом.
+После исправления настроек во время игры повторите
+`Initialize Vehicle Armament Profile` с `Force Reinitialize`.
+
+При собственном событии ввода передавайте **и нажатие, и отпускание** в
+`Request Configured Weapon Trigger State(Weapon ID, Trigger Held)`.
+Режим `Single Shot On Press` требует нового нажатия;
+`Repeat After Reload While Held` повторяет выстрел после перезарядки,
+если кнопка удерживается.
+
+<a id="5-проверьте-в-pie"></a>
+
+### 5. Получите первый результат в PIE {#verify-first-result}
+
+1. Проверка конфигурации не содержит blocking errors.
+2. Снаряд появляется из вашего сокета и запас уменьшается.
+3. По окончании перезарядки следующий выстрел снова работает.
+4. Отпускание кнопки останавливает повторные выстрелы.
+
+Сначала проверьте single-player. Прицел, дополнительные установки и сетевой
+прогон — следующие задачи, а не обязательные дополнительные системы для
+первого выстрела. Выключите debug drawing после настройки.
+
+## Если не получилось {#first-troubleshooting}
+
+| Симптом | Где начать |
+| --- | --- |
+| Нет выстрела | Результат инициализации, совпадение Weapon ID и тип боеприпаса. |
+| Снаряд появляется не там | Компонент и дульный сокет в VWS. |
+| Не работает повтор от удержания | Trigger Behavior и передача press/release. |
+| Валидация сообщает о другом оружии | Проверьте все включённые записи скопированного профиля. |
+
+[Диагностика по симптомам]({{ '/docs/weapon-troubleshooting.ru.html' | relative_url }})
+поможет продолжить без перебора всех настроек сразу.
 
 ## Выберите следующую задачу
 

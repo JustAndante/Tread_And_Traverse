@@ -1,0 +1,13 @@
+<div class="track-contract">
+  <section><strong>01 · {% if page.lang == 'ru' %}Движение машины{% else %}Vehicle movement{% endif %}</strong>
+  <p><code>Chaos Vehicles</code> → {% if page.lang == 'ru' %}корпус, подвеска, вращение колёс{% else %}chassis, suspension, wheel rotation{% endif %}</p>
+  <small>{% if page.lang == 'ru' %}Предусловие для ездящей машины в этом маршруте. Другая система движения тоже допустима.{% else %}Prerequisite for the drivable route below. Another movement system is also possible.{% endif %}</small></section>
+  <section><strong>02 · {% if page.lang == 'ru' %}Форма: выберите один маршрут{% else %}Shape: choose one route{% endif %}</strong>
+  <div class="track-contract__routes">
+    <div><b>{% if page.lang == 'ru' %}Автоматический{% else %}Automatic{% endif %}</b><p>{% if page.lang == 'ru' %}Центры колёс{% else %}Wheel centers{% endif %} → <code>Solver</code> → <code>Spline</code></p><small>{% if page.lang == 'ru' %}Форма по подвеске и поверхности.{% else %}Shape from suspension and terrain.{% endif %}</small></div>
+    <div><b>{% if page.lang == 'ru' %}Ручной{% else %}Authored{% endif %}</b><p>{% if page.lang == 'ru' %}Редактируемый замкнутый{% else %}Authored closed{% endif %} <code>Spline</code></p><small>{% if page.lang == 'ru' %}Без wheel rig и Solver. Формой управляете вы.{% else %}No wheel rig or Solver. You own shape changes.{% endif %}</small></div>
+  </div></section>
+  <section><strong>03 · {% if page.lang == 'ru' %}Отображение и прокрутка{% else %}Rendering and travel{% endif %}</strong>
+  <p><code>Spline</code> → <code>Builder</code> → {% if page.lang == 'ru' %}звенья + необязательные коннекторы{% else %}links + optional connectors{% endif %}</p>
+  <small>{% if page.lang == 'ru' %}Отдельный вход движения: колесо Chaos либо линейная скорость из Blueprint. Builder не создаёт тягу.{% else %}Separate travel input: Chaos wheel drive or Blueprint linear speed. Builder produces no traction.{% endif %}</small></section>
+</div>

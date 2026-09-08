@@ -10,7 +10,7 @@ doc_section: nodes
 
 # Vehicle Weapon System Blueprint nodes
 
-This is the curated buyer-facing Vehicle Weapon System Blueprint API. Every table name is the exact name to search in the Blueprint Palette.
+This is the Vehicle Weapon System node reference. Search the table names in the Blueprint Palette. Expandable previews show a single node's pins, not the wiring of your vehicle.
 
 - `Vehicle | Weapon System | Core` — normal vehicle integration, input, firing, HUD, and profiles;
 - `Vehicle | Weapon System | Advanced` — custom schedulers, explicit channels/registries, and detailed diagnostics.
@@ -25,6 +25,8 @@ This is the curated buyer-facing Vehicle Weapon System Blueprint API. Every tabl
 
 Fire through `Request Configured Weapon Trigger State(Weapon ID, Trigger Held)`. Query HUD data by any `Weapon ID`; the API has no primary/secondary weapon limit.
 
+{% include unreal-shot.html id='master-smoke-trigger' %}
+
 <a id="core-nodes"></a>
 
 ## Core
@@ -33,16 +35,18 @@ Fire through `Request Configured Weapon Trigger State(Weapon ID, Trigger Held)`.
 
 | Node | Purpose |
 |---|---|
-| `Configure Weapon Axis Aim And Stabilization` | Changes one configured axis input without rebuilding controllers. Normally call this only when camera/weapon mode or stabilization changes. |
+| `Configure Weapon Axis Aim And Stabilization` | Changes one configured axis input without rebuilding controllers. In a custom Pawn, normally call on mode changes. The supplied master already calls it from EventTick; do not add another route. |
 | `Get Configured Axis Group Rotations` | Reads the real configured yaw/pitch component rotations for a stable Axis Group ID. AnimBP, sound, networking, and custom presentation may consume these values; the function never runs another solver or writes a transform. |
 | `Get Weapon Axis Aim And Stabilization Settings` | Reads the current aim-source and stabilization settings for one Axis Group ID. |
 | `Reset Weapon Axis Aim And Stabilization` | Restores one Axis Group to the aim-source and stabilization values imported from its profile. |
 | `Submit Manual Weapon Axis Input` | Reports manual yaw and pitch input activity for this axis group. The current routed aim target determines direction; these values only activate the corresponding mechanical drive plane and are never added to stabilization compensation. Use independent yaw-only and pitch-only input event lanes. |
+
 ### Ballistics
 
 | Node | Purpose |
 |---|---|
 | `Apply Ammo Type Ballistics` | Applies one Ammo Type to ballistic prediction for this Weapon ID. Launch speed is read only from the loaded Projectile Class Initial Speed property; all other trajectory settings come only from the Ammo Type. Disabled prediction clears the runtime state. The call fails when enabled prediction has no valid class speed. |
+
 ### Configuration
 
 | Node | Purpose |
@@ -53,17 +57,20 @@ Fire through `Request Configured Weapon Trigger State(Weapon ID, Trigger Held)`.
 | `Initialize Vehicle Armament Profile` | Validates, resolves, and caches the assigned top-level armament profile. |
 | `Validate Direct Weapon System Profile Compatibility` | Checks profile IDs, references, settings, and preservable vehicle bindings without applying it. |
 | `Validate Vehicle Weapon System Configuration` | Rebuilds registries and returns the complete readiness report. |
+
 ### Effects
 
 | Node | Purpose |
 |---|---|
 | `Play Configured Weapon Camera Shake` | Plays the configured per-Weapon-ID camera feedback without Blueprint asset literals. |
 | `Play Configured Weapon Presentation` | Replicates one profile-driven presentation event for any Weapon ID. Standard weapons call this automatically. A Blueprint Custom weapon calls it only after its own authoritative shot/reload transaction is accepted, so custom salvos do not need hard-coded sound or FX assets. |
+
 ### Integration
 
 | Node | Purpose |
 |---|---|
 | `Find Vehicle Weapon System` | Finds the facade component on a vehicle Actor. |
+
 ### Profiles
 
 | Node | Purpose |
@@ -76,21 +83,24 @@ Fire through `Request Configured Weapon Trigger State(Weapon ID, Trigger Held)`.
 | `Validate Tank Variant Profile` | Validates the top-level Tank Variant and every referenced armament profile. |
 | `Validate Vehicle Armament Profile` | Validates the links from an Armament Profile to its aiming and loadout profiles. |
 | `Validate Weapon Loadout Profile` | Validates IDs, feed settings, timing, ammo defaults, launcher banks, and presentation in one loadout profile. |
+
 ### Replication
 
 | Node | Purpose |
 |---|---|
 | `Set Optimized Turret Replication Enabled` | Enables/disables the optional controlled-rate native network path. |
 | `Should Evaluate Local Weapon Runtime` | Gates local aim, trace, ballistic, and vehicle-specific visual preparation. |
+
 ### Runtime
 
 | Node | Purpose |
 |---|---|
-| `Is Weapon System Active` | Reads the component-wide lifecycle gate used for destroyed, disabled, or repaired vehicles. |
-| `Set Weapon System Active` | One lifecycle gate for destroyed, disabled, or repaired vehicles. Inactive systems skip aim rays, axis solving, traces, ballistics, UI projection, stabilization, and native replication work even if the owning Blueprint continues to call its compact update nodes. |
+| `Is Weapon System Active` | Checks whether the weapon system is enabled. |
+| `Set Weapon System Active` | Enables or disables the vehicle's armament as a whole. Inactive systems skip aim rays, axis solving, traces, ballistics, UI projection, stabilization, and native replication work even if the owning Blueprint continues to call its compact update nodes. |
 | `Update Vehicle Aim Sources` | Converts configured camera/AimCube inputs into the coherent aim-source cache. |
 | `Update Vehicle Weapon System` | Solves and routes all configured axes from the cached sources. |
 | `Update Weapon Traces And Ballistics` | Updates muzzle transforms, continuous weapon traces, and the optional ballistic cache. |
+
 ### UI
 
 | Node | Purpose |
@@ -107,6 +117,7 @@ Fire through `Request Configured Weapon Trigger State(Weapon ID, Trigger Held)`.
 | `Get Weapon HUD Screen Data` | Returns HUD screen data for one Weapon ID. Aim Ray outputs describe the assigned camera/sight source. Muzzle Trace outputs describe the named weapon's own barrel. Resolved outputs follow hits; Maximum-Range outputs ignore them. |
 | `Get Weapon HUD State` | Generic actor-facing query for any configured weapon ID. |
 | `Get Weapon Muzzle Trace HUD Data` | One-node actor-facing trace query for custom widgets and vehicle Blueprints. |
+
 ### Weapon Channels
 
 | Node | Purpose |
@@ -121,12 +132,13 @@ Fire through `Request Configured Weapon Trigger State(Weapon ID, Trigger Held)`.
 | `Set Active Weapon Channel` | Selects one channel exclusively and disables the others. |
 | `Set Active Weapon Channels` | Replaces the complete active set in one call. |
 | `Set Weapon Channel Active` | Adds or removes one channel without changing the rest; use it for combined fire groups. |
+
 ### Weapons
 
 | Node | Purpose |
 |---|---|
 | `Cancel Configured Weapon Reload Completion` | Cancels a pending configured reload timer without changing ammo state. |
-| `Execute Configured Standard Weapon Shot` | Spawns one normal projectile from the configured muzzle and broadcasts profile-driven fire presentation. Ammo validation and consumption stay in the Blueprint ammo component and supply the resolved projectile class. Composite shells and salvos remain Blueprint Custom. |
+| `Execute Configured Standard Weapon Shot` | Spawns a projectile from the configured muzzle, or a salvo from the next Launcher Bank, and plays its effects. Ammo validation and consumption remain in the ammo component. |
 | `Get Configured Weapon Fire Data` | Collects the profile, installation, and live muzzle binding for any Weapon ID. One generic Blueprint fire route can consume this result for MainGun, any number of MGs, or a user-defined standard projectile weapon. |
 | `Get Configured Weapon Muzzle` | Resolves the exact configured component/socket used by traces, firing, muzzle FX, and custom Blueprint integrations. This avoids maintaining a second mesh selector beside the Weapon System profile. |
 | `Is Configured Weapon Reload Scheduled` | Returns true while this Weapon ID has a pending reload-completion pulse. |
@@ -135,7 +147,7 @@ Fire through `Request Configured Weapon Trigger State(Weapon ID, Trigger Held)`.
 | `Request Configured Weapon Replenishment Update` | Broadcasts one server-side replenishment update to the vehicle variant. Call after the common replenishment-zone state has been refreshed. |
 | `Request Configured Weapon Trigger State` | Network-safe trigger entry point for an owning vehicle Blueprint. It may be called on the owning client or directly on the server. The active profile decides whether the Weapon ID uses the standard runtime route or a child Blueprint custom handler. |
 | `Schedule Configured Weapon Reload Completion` | Starts one per-Weapon-ID reload timer using the duration in the active loadout profile. Repeated calls do not restart an existing timer. |
-| `Set Configured Weapon Trigger Held` | Starts or stops a configured weapon trigger. Call this on the server after the owning Blueprint's input RPC. Single-shot weapons pulse once on press; automatic weapons keep pulsing at their configured interval. Blueprint Custom weapons are routed to the vehicle Blueprint without requiring the standard… |
+| `Set Configured Weapon Trigger Held` | Server-side trigger state setter. Single-shot weapons pulse on press; automatic weapons repeat while held. Blueprint Custom weapons forward the input to their Blueprint handler. |
 
 <a id="advanced-nodes"></a>
 
@@ -155,12 +167,14 @@ Fire through `Request Configured Weapon Trigger State(Weapon ID, Trigger Held)`.
 | `Set Named Aim Channel Target` | Writes a target to a custom named channel. |
 | `Set Standard Aim Channel Target` | Writes a target to a standard channel. |
 | `Submit Standard Aim Sources` | Updates all four standard channels with one shared revision. |
+
 ### Aim Sources
 
 | Node | Purpose |
 |---|---|
 | `Get Cached Vehicle Aim Data` | Returns the compact camera/AimCube frame already cached by the shared Weapon System update. |
 | `Update Vehicle Aim Sources (Advanced / Detailed)` | Detailed version of the normal aim-source update. Use it only when a custom Blueprint needs the full result structure; the Core node is the normal integration path. |
+
 ### Aim Routing
 
 | Node | Purpose |
@@ -174,6 +188,7 @@ Fire through `Request Configured Weapon Trigger State(Weapon ID, Trigger Held)`.
 | `Route Standard Aim Channel To Configured Turret` | Routes one standard enum channel. |
 | `Route Standard Split Aim Channels To Configured Turret` | Routes different standard yaw and pitch channels. |
 | `Update Standard Aim Sources And Turret Solution` | Convenience path for a single primary turret: submit all channels, select one, and route it. |
+
 ### Axis Application
 
 | Node | Purpose |
@@ -181,17 +196,20 @@ Fire through `Request Configured Weapon Trigger State(Weapon ID, Trigger Held)`.
 | `Apply Pending Turret Axis Commands (Advanced / Detailed)` | Applies and consumes the commands queued by the previous coherent frame. |
 | `Apply Pending Vehicle Turret Commands (Advanced)` | Compact bool wrapper for manual pending-command application. |
 | `Evaluate And Queue All Turret Axis Commands (Advanced)` | Evaluates every requested routed axis and queues relative rotations for embedded definitions explicitly set to deferred application. |
+
 ### Axis Routing
 
 | Node | Purpose |
 |---|---|
 | `Route Standard Axis Group Solutions` | Solves an axis-request array from already submitted channels. |
 | `Update Standard Aim Sources And Axis Groups` | One-call path for future multi-installation graphs: submit frame and route every request. |
+
 ### Ballistics
 
 | Node | Purpose |
 |---|---|
 | `Update All Weapon Ballistic Predictions` | Calculates every enabled embedded ballistic definition from its registered muzzle. |
+
 ### Configuration / Installations
 
 | Node | Purpose |
@@ -199,11 +217,13 @@ Fire through `Request Configured Weapon Trigger State(Weapon ID, Trigger Held)`.
 | `Apply Built-In Weapon Installation Change (Advanced)` | Rebinds one logical weapon to another axis and optionally another muzzle. |
 | `Get Resolved Weapon Installation` | Returns the runtime axis/muzzle binding resolved for one Weapon ID. |
 | `Refresh Weapon Installation Registry` | Rebuilds Weapon ID to axis/muzzle mappings. |
+
 ### Configuration / Runtime Setup
 
 | Node | Purpose |
 |---|---|
 | `Rebuild Runtime From Built-In Configuration (Advanced)` | Rebuilds registries directly from the component's Local Configuration arrays. Use only when the local workflow is authoritative. |
+
 ### Custom Aim
 
 | Node | Purpose |
@@ -211,12 +231,14 @@ Fire through `Request Configured Weapon Trigger State(Weapon ID, Trigger Held)`.
 | `Make World Direction Aim Target (Advanced)` | Creates an aim target from a world origin and direction without requiring a hit point. |
 | `Make World Point Aim Target (Advanced)` | Creates an aim target from a world point and records whether it came from a blocking hit. |
 | `Solve Two-Axis Weapon Aim (Advanced)` | Solves yaw and pitch for an explicit target, basis, current angles, limits, and drive settings. |
+
 ### Muzzles
 
 | Node | Purpose |
 |---|---|
 | `Get Configured Weapon Skeletal Muzzle (Advanced)` | Returns the configured muzzle as a Skeletal Mesh for integrations that explicitly require that component type. |
 | `Resolve All Configured Weapon Muzzles (Advanced)` | Resolves every registered muzzle pose/ray; still performs no collision traces. |
+
 ### Registry
 
 | Node | Purpose |
@@ -226,28 +248,33 @@ Fire through `Request Configured Weapon Trigger State(Weapon ID, Trigger Held)`.
 | `Get Registered Weapon Muzzle` | Gets a low-level muzzle by Weapon ID. |
 | `Refresh Turret Axis Registry` | Rescans all universal turret controllers on the owning vehicle. No ticking is enabled. |
 | `Refresh Weapon Muzzle Registry` | Rescans muzzle components. |
+
 ### Runtime
 
 | Node | Purpose |
 |---|---|
 | `Update Vehicle Weapon System (Advanced / Detailed Result)` | Final one-component path: routes the coherent frame cached by Update Vehicle Aim Source Frame. |
 | `Update Vehicle Weapon System (Advanced / Explicit Aim Sources)` | Final compact facade call. It submits the camera/AimCube frame and builds all axis requests from Axis Control States; no Blueprint request or legacy-trace arrays are required. |
+
 ### Runtime Frame
 
 | Node | Purpose |
 |---|---|
 | `Update Muzzle Traces And Ballistics (Advanced / Detailed)` | One early node for continuous rays plus optional projectile prediction. |
+
 ### Presentation
 
 | Node | Purpose |
 |---|---|
 | `Refresh Turret Animation Update Order (Advanced)` | Reapplies the configured skeletal-mesh tick prerequisites after a variant changes turret or gun presentation components at runtime. Normal profile-driven vehicles do not call it every frame. |
+
 ### UI
 
 | Node | Purpose |
 |---|---|
 | `Get Cached Vehicle Weapon HUD Snapshot` | Returns the complete cached collection when a UI needs to enumerate every weapon. |
 | `Refresh Vehicle Weapon HUD Cache (Advanced)` | Rebuilds the scalable UI cache from the already coherent aim, trace, installation, and ballistic caches. It performs no collision trace or projectile prediction. |
+
 ### Weapon Traces
 
 | Node | Purpose |
