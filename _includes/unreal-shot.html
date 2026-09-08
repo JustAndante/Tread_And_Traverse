@@ -8,7 +8,8 @@
     <span class="unreal-shot__hint">{% if page.lang == 'ru' %}Нажмите на снимок, чтобы открыть полный размер.{% else %}Select the image to open it at full size.{% endif %}</span>
     <details class="unreal-shot__source"><summary>{% if page.lang == 'ru' %}Где открыть в Unreal{% else %}Where to find it in Unreal{% endif %}</summary>
       <code>{{ shot.asset }}</code><br>{{ shot.location }}<br>
-      {% if page.lang == 'ru' %}Unreal Engine 5.4 · реальные данные примера · 6 сентября 2026. {% if shot.kind == 'mesh' %}Исходный меш с его материалами в отдельной preview-сцене Unreal.{% else %}На снимках Details показаны только относящиеся к шагу поля.{% endif %}{% else %}Unreal Engine 5.4 · actual example data · 6 September 2026. {% if shot.kind == 'mesh' %}Original mesh and materials in a separate Unreal preview scene.{% else %}Details captures show only fields relevant to the step.{% endif %}{% endif %}
+      Unreal Engine {{ shot.engine }} · {{ shot.date }}.<br>
+      {% if page.lang == 'ru' %}{% if shot.kind == 'class-defaults' %}Исходные значения класса, не настройки машины.{% elsif shot.kind == 'mesh' %}Исходный меш с его материалами в отдельной preview-сцене Unreal.{% elsif shot.kind == 'graph' %}Фрагмент настоящего графа примера; соединения и положение нод не менялись.{% else %}Реальные данные примера. На снимках Details показаны только относящиеся к шагу поля.{% endif %}{% else %}{% if shot.kind == 'class-defaults' %}Native class defaults, not a vehicle configuration.{% elsif shot.kind == 'mesh' %}Original mesh and materials in a separate Unreal preview scene.{% elsif shot.kind == 'graph' %}Part of the actual example graph; node positions and connections are unchanged.{% else %}Actual example data. Details captures show only fields relevant to the step.{% endif %}{% endif %}
     </details>
   </figcaption>
 </figure>

@@ -22,6 +22,8 @@ doc_section: diagnostics
 5. Воспроизведите проблему и скопируйте `Copy-Ready Diagnostic Log`.
 6. После проверки удалите компонент.
 
+{% include unreal-shot.html id='track-diagnostics-defaults' %}
+
 `Apply Track Diagnostic Settings` нужен, когда настройки менялись во время PIE
 и их требуется немедленно передать выбранному Solver.
 

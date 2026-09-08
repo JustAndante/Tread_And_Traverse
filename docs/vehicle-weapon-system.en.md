@@ -32,6 +32,16 @@ The ammo system authorizes shots, consumes ammunition and completes reloads.
 Screenshots use T‑80 as the labelled primary example. Reuse existing integration
 graphs if you choose that example; do not duplicate its update or ammo paths.
 
+<div class="guide-callout" markdown="1">
+**Current-version boundary:** the server-side ammo bridge uses the internal
+`Report Configured Weapon Trigger Result`, hidden from the Blueprint Palette.
+The supplied integration already contains this call. A custom ammo system can
+use a C++ adapter; rebuilding that bridge from scratch using only searchable
+Palette nodes is not currently supported. The steps below explain profile
+setup and the bridge contract, not an entirely Blueprint-only blank-graph workflow.
+[Details]({{ '/docs/vehicle-weapon-reference.en.html#shot-approval' | relative_url }}).
+</div>
+
 ## Quick start
 
 <a id="1-add-the-component"></a>
@@ -53,7 +63,7 @@ Create Data Assets of the classes below, or duplicate the **T‑80 example**
 and replace its bindings. `Tank Variant Profile` is the actual API class/field
 name, not a requirement to use a tank.
 
- Asset / class to create | What to configure |
+| Asset / class to create | What to configure |
 | --- | --- |
 | `DA_VWS_MyVehicle` — Vehicle Weapon System Profile | Turret axes, installations, and muzzle points. |
 | `DA_WeaponLoadout_MyVehicle` — Vehicle Weapon Loadout Setup | Weapons, reload, recoil, effects, and sound. |
@@ -108,11 +118,14 @@ path: `Update Weapon Traces And Ballistics` → `Update Vehicle Aim Sources` →
 `Update Vehicle Weapon System`. Pass current inputs and Delta Time rather than
 recreating mechanical definitions every frame.
 
-On the server consume `On Configured Weapon Trigger Pulse`: ask your ammo
-system to authorize/consume the shot, send the result through
-`Report Configured Weapon Trigger Result`, then on success call
-`Execute Configured Standard Weapon Shot` and start reload in your ammo system. Call
-`Schedule Configured Weapon Reload Completion` with its duration.
+On the server, the supplied bridge consumes `On Configured Weapon Trigger Pulse`:
+the ammo system accepts/rejects the shot, the internal
+`Report Configured Weapon Trigger Result` sends feedback to the scheduler,
+and an accepted shot calls `Execute Configured Standard Weapon Shot`
+and starts the ammo-system reload.
+`Schedule Configured Weapon Reload Completion` takes only `Weapon ID`:
+it reads `Reload Duration` from the active Loadout. The ammo system must use
+that same duration, not an independently configured time.
 `On Configured Weapon Reload Due` must complete reload in the ammo system.
 Trigger input alone is insufficient without these consumers.
 [Contract and real graph example]({{ '/docs/vehicle-weapon-reference.en.html#shot-approval' | relative_url }}).

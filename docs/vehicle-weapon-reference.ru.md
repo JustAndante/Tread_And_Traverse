@@ -102,6 +102,14 @@ Tank Variant. При обычной настройке через Tank Variant �
 
 ## Стабильные ID
 
+| Термин | Простыми словами |
+| --- | --- |
+| `Axis Group ID` | Одна механическая пара yaw/pitch; её может делить несколько оружий. |
+| `Weapon ID` | Одно логическое оружие со своими боеприпасами, темпом и состоянием. |
+| `Ammo Type ID` | Тип боеприпаса внутри оружия; вместе с Weapon ID задаёт пару выбора. |
+| `Weapon Channel` | Группа выбора/огня, объединяющая один или несколько Weapon ID. Это не группа осей. |
+| `Loadout` | Набор настроек стрельбы. Не физический компонент и не текущий боезапас. |
+
 Используйте ролевые ID, не зависящие от конкретного Skeletal Mesh:
 
 - Axis Group ID: `MainTurretAxes`, `AuxTurretAxes`, `InTowerMGAxes`;
@@ -173,6 +181,14 @@ HUD и канал выбора оружия. Имена компонентов, 
 
 ### Подтверждённый выстрел и боезапас {#shot-approval}
 
+**Служебный мост, а не Palette-рецепт.** В текущем API функция
+`ReportConfiguredWeaponTriggerResult` помечена `BlueprintInternalUseOnly`.
+Поэтому на снимке готового мастера её видно, но добавить её поиском в новом
+графе нельзя. Сохраняйте готовый мост примера; для своей реализации ammo
+потребуется C++-адаптер, вызывающий эту функцию после авторитетной проверки.
+Сам компонент не зависит от `BP_Tank_Master`; ограничение относится к
+сборке нового ammo-моста только средствами публичной Blueprint Palette.
+
 Передавайте нажатие и отпускание через
 `Request Configured Weapon Trigger State(Weapon ID, Trigger Held)`. В примере интеграции `BP_Tank_Master` событие `On Configured Weapon Trigger Pulse` сначала вызывает
 `AmmoSystem → Try Fire Weapon`. Результат передаётся в
@@ -183,6 +199,10 @@ HUD и канал выбора оружия. Имена компонентов, 
 запускают перезарядку; `On Configured Weapon Reload Due` завершает её через
 `Complete Weapon Reload`. В своём Pawn нужен такой же мост к вашей системе
 боеприпасов. Одного trigger-вызова недостаточно.
+
+У `Schedule Configured Weapon Reload Completion` нет пина длительности:
+он получает только Weapon ID и читает `Reload Duration` из Loadout.
+Не задавайте для связанной ammo-перезарядки другое время.
 
 {% include unreal-shot.html id='master-trigger-approval' %}
 
@@ -283,8 +303,10 @@ Player Controller, projection mode или независимого UI schedule.
 ## Репликация
 
 Для синхронизации осей включите `Enable Optimized Axis Replication` на
-`WeaponAimSystem`. Нода `Set Optimized Turret Replication Enabled` нужна для
+компоненте `Vehicle Weapon System`. Нода `Set Optimized Turret Replication Enabled` нужна для
 переключения во время игры. Не синхронизируйте те же оси вторым набором RPC.
+
+Сначала проверьте [репликацию Actor и сетевого владельца]({{ '/docs/weapon-replication.ru.html#network-prerequisites' | relative_url }}).
 
 Порядок проверки:
 

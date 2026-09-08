@@ -62,7 +62,7 @@ normal controls.
 | `Pin Edge Road Wheel Anchors (Guided)` (Advanced) | Off | Hard-pins generated edge anchors to wheel-center radius positions in guided modes. Physical Chain may still move normal road-wheel points. |
 | `Trace Free Wheel Anchors` (Advanced) | On | Lets free wheel anchors query an accepted surface instead of unconditionally following interpolation. |
 | `Trace Ground Between Road Wheels` | On | Ground-traces the generated lower detail points between neighboring road-wheel centers. Disable only when a rigid/interpolated lower run is desired. |
-| `Road Wheel Contact Radius` | 39 cm | Radius used only for solver shape and road-wheel contact. Link travel speed is calculated separately by `Track Spline Builder` from the selected Chaos wheel's runtime radius. |
+| `Road Wheel Contact Radius` | 39 cm | Solver shape and road-wheel contact radius, not link speed. Builder uses a runtime Chaos radius only for wheel drive; manual travel uses `Track Speed`. |
 
 {% include unreal-shot.html id='t80-track-road-wheels' %}
 

@@ -15,7 +15,7 @@ doc_section: nodes
 - `Vehicle | Weapon System | Core` — обычная интеграция машины, input, fire, HUD и профили;
 - `Vehicle | Weapon System | Advanced` — собственный scheduler, ручные каналы/реестры и подробная диагностика.
 
-> Начинайте с Core. Advanced не требуется для стандартного профильного workflow. Deprecated/Migration, Diagnostics/Internal и соседние общие vehicle-утилиты намеренно не перечисляются, даже если они остаются публичными ради совместимости или developer tooling.
+> Начинайте с Core. При готовом ammo-мосте стандартный профильный workflow не требует Advanced. Deprecated/Migration, Diagnostics/Internal и соседние общие vehicle-утилиты намеренно не перечисляются, даже если они остаются публичными ради совместимости или developer tooling.
 
 ## Обычный runtime-порядок
 
@@ -26,6 +26,10 @@ doc_section: nodes
 Стрельбу вызывайте через `Request Configured Weapon Trigger State(Weapon ID, Trigger Held)`. HUD запрашивайте по произвольному `Weapon ID`; в API нет ограничения «основное + вторичное оружие».
 
 {% include unreal-shot.html id='master-smoke-trigger' %}
+
+Служебный `Report Configured Weapon Trigger Result` из готового ammo-моста
+скрыт из Palette и не входит в Core-таблицу. При собственной ammo-интеграции
+учитывайте [это ограничение текущего API]({{ '/docs/vehicle-weapon-reference.ru.html#shot-approval' | relative_url }}).
 
 <a id="core-nodes"></a>
 
@@ -51,7 +55,7 @@ doc_section: nodes
 
 | Нода | Назначение |
 |---|---|
-| `Apply Direct Weapon System Profile` | Импортирует профиль, назначенный в `Configuration Profile`; доступна также как editor-кнопка. |
+| `Apply Direct Weapon System Profile` | Импортирует профиль из поля `Direct Weapon System Profile (Advanced)`; доступна также как editor-кнопка. |
 | `Apply Weapon System Profile` | Применяет переданный профиль; может сохранить vehicle-specific bindings и сразу перестроить runtime. |
 | `Export Built-In Setup To Direct Weapon System Profile` | Копирует текущие Local Configuration массивы в назначенный Data Asset. |
 | `Initialize Vehicle Armament Profile` | Разрешает и кэширует назначенную профильную цепочку машины. |

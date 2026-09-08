@@ -47,8 +47,9 @@ ground contact.
 ## Verify the radii
 
 - Solver radius describes wheel-to-spline contact geometry.
-- Link speed comes from the selected drive source and its Chaos wheel radius,
-  not from the Solver geometry radius.
+- Wheel-driven travel uses angle and the runtime Chaos wheel radius, not the
+  Solver geometry radius. Manual travel uses `Track Speed` in cm/s and needs
+  no Chaos radius.
 - Add a support roller only where the upper run should actually be supported.
 
 {% include unreal-shot.html id='t80-track-end-wheels' %}

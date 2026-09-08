@@ -82,7 +82,11 @@ node scripts/import-unreal-shots.mjs path/to/captures path/to/newer-captures
 ```
 
 This copies original PNGs without image edits and generates
-`_data/unreal_shots.json` with dimensions and SHA-256 provenance. Place
+`_data/unreal_shots.json` with dimensions, SHA-256 provenance and capture dates.
+Set `date: YYYY-MM-DD` in each new capture request when possible; otherwise the
+importer retains an existing date or uses the original PNG timestamp for a new ID.
+Native class-default captures must identify their `/Script/...Default__...`
+source and explain that they are defaults, not an accepted vehicle setup. Place
 `{% raw %}{% include unreal-shot.html id='t80-track-startup' %}{% endraw %}` beside
 the relevant instruction in both locales. The include provides full-size access,
 localized captions and the exact Unreal location. Clearly label example values;

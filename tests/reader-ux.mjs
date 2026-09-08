@@ -28,6 +28,11 @@ try {
       const ids=[...document.querySelectorAll('[id]')].map(e=>e.id);
       return {ids,duplicates:ids.filter((id,i)=>ids.indexOf(id)!==i),width:document.documentElement.scrollWidth,
         tables:root.querySelectorAll('table').length,
+        tableColumnMismatches:[...root.querySelectorAll('table')].flatMap((table,index)=>{
+          const columns=row=>[...row.cells].reduce((n,c)=>n+c.colSpan,0);
+          const header=table.tHead?.rows[0];
+          return header?[...table.tBodies].flatMap(body=>[...body.rows].filter(row=>columns(row)!==columns(header)).map(row=>({table:index,header:columns(header),body:columns(row),text:row.innerText.slice(0,100)}))):[];
+        }),
         rawTables:[...root.querySelectorAll('p')].filter(p=>/^\s*\|\s*(Node|Нода|Setting|Параметр)\s*\|/.test(p.textContent)).length,
         languages:[...document.querySelectorAll('[data-language-link]')].map(a=>({lang:a.hreflang,href:a.href})),
         links:[...root.querySelectorAll('a[href]')].map(a=>a.href)};
@@ -35,6 +40,7 @@ try {
     evidence.pages.push({path,...result});
     if(result.duplicates.length)evidence.failures.push({path,duplicateIds:result.duplicates});
     if(result.rawTables)evidence.failures.push({path,rawTables:result.rawTables});
+    if(result.tableColumnMismatches.length)evidence.failures.push({path,tableColumnMismatches:result.tableColumnMismatches});
     if(result.width>1440)evidence.failures.push({path,overflow:result.width});
     if(/vehicle-weapon-blueprint-nodes/.test(path))assert.equal(result.tables,27);
     if(/\.(ru|en)\.html/.test(path))for(const link of result.languages)assert.equal(new URL(link.href).pathname,new URL(base+path.replace(/\.(ru|en)\.html/,'.'+link.lang+'.html')).pathname);

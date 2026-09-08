@@ -419,6 +419,36 @@
       "text": "Wheel Setups[6] uses BP_T80UWheel and LM_Wheel_01_Virtual. Array indices start at 0; Solver reads a different center, LM_Wheel_01."
     }
   },
+  "t80-chaos-animation-class": {
+    "ru": {
+      "title": "Назначение AnimBP: пример Т‑80",
+      "text": "На Mesh (внутреннее имя VehicleMesh) выбран Use Animation Blueprint и назначен ABP_T80U_Body. Для своей машины выберите AnimBP совместимого скелета."
+    },
+    "en": {
+      "title": "Assigning the AnimBP: T‑80 example",
+      "text": "Mesh (internal name VehicleMesh) uses Use Animation Blueprint with ABP_T80U_Body assigned. Select an AnimBP compatible with your own skeleton."
+    }
+  },
+  "t80-chaos-wheel-controller": {
+    "ru": {
+      "title": "Передача колёс в позу: пример Т‑80",
+      "text": "Настоящий фрагмент AnimGraph: Mesh Space Ref Pose передаёт компонентную позу в Wheel Controller. Дальше граф продолжает обработку ходовой; на снимке показан только вход этого процесса."
+    },
+    "en": {
+      "title": "Wheel state to pose: T‑80 example",
+      "text": "Actual AnimGraph fragment: Mesh Space Ref Pose supplies a component-space pose to Wheel Controller. Running-gear processing continues beyond this entry fragment."
+    }
+  },
+  "track-diagnostics-defaults": {
+    "ru": {
+      "title": "Где включить диагностику",
+      "text": "Исходная панель Track Physics Diagnostics, не настроенная машина и не результат теста. После временного добавления компонента на Actor выберите Solver Component и включите Draw Debug; подробную запись включайте только для короткого воспроизведения."
+    },
+    "en": {
+      "title": "Where to enable diagnostics",
+      "text": "Native Track Physics Diagnostics defaults, not a configured vehicle or test result. Temporarily add it to the Actor, select Solver Component and enable Draw Debug; use detailed recording only for a short reproduction."
+    }
+  },
   "t80-chaos-engine": {
     "ru": {
       "title": "Двигатель и коробка Chaos: пример Т‑80",

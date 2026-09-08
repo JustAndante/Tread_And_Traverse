@@ -1532,6 +1532,105 @@
       "text": "Wheel Setups[6] uses BP_T80UWheel and LM_Wheel_01_Virtual. Array indices start at 0; Solver reads a different center, LM_Wheel_01."
     }
   },
+  "t80-chaos-animation-class": {
+    "image": "/assets/images/unreal/t80-chaos-animation-class.png",
+    "width": 1180,
+    "height": 350,
+    "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
+    "location": "Component: VehicleMesh → Details",
+    "kind": "details",
+    "date": "2026-09-08",
+    "engine": "5.4",
+    "sha256": "7a4b0b6495ca25e6fde268dc8e21c713ac6ab98ab2b6be0b4c9ec5445b08ac75",
+    "sourceObject": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant.Default__BP_T80U_Variant_C:VehicleMesh",
+    "request": {
+      "id": "t80-chaos-animation-class",
+      "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
+      "component": "VehicleMesh",
+      "kind": "details",
+      "fields": [
+        "AnimationMode",
+        "AnimClass"
+      ],
+      "width": 1180,
+      "height": 350,
+      "scale": 1.5
+    },
+    "ru": {
+      "title": "Назначение AnimBP: пример Т‑80",
+      "text": "На Mesh (внутреннее имя VehicleMesh) выбран Use Animation Blueprint и назначен ABP_T80U_Body. Для своей машины выберите AnimBP совместимого скелета."
+    },
+    "en": {
+      "title": "Assigning the AnimBP: T‑80 example",
+      "text": "Mesh (internal name VehicleMesh) uses Use Animation Blueprint with ABP_T80U_Body assigned. Select an AnimBP compatible with your own skeleton."
+    }
+  },
+  "t80-chaos-wheel-controller": {
+    "image": "/assets/images/unreal/t80-chaos-wheel-controller.png",
+    "width": 760,
+    "height": 300,
+    "asset": "/Game/T_80U/Mesh/Corpus/Rollers/ABP_T80U_Body",
+    "location": "Graph: AnimGraph",
+    "kind": "graph",
+    "date": "2026-09-08",
+    "engine": "5.4",
+    "sha256": "ee9bfe45408693a178ae695df75d821de13c88685c0b12d455f2b7e6e3090920",
+    "sourceObject": "/Game/T_80U/Mesh/Corpus/Rollers/ABP_T80U_Body.Default__ABP_T80U_Body_C",
+    "request": {
+      "id": "t80-chaos-wheel-controller",
+      "asset": "/Game/T_80U/Mesh/Corpus/Rollers/ABP_T80U_Body",
+      "kind": "graph",
+      "graph": "AnimGraph",
+      "x": -3860,
+      "y": -10,
+      "width": 760,
+      "height": 300,
+      "scale": 1.35,
+      "zoom": 1,
+      "date": "2026-09-08"
+    },
+    "ru": {
+      "title": "Передача колёс в позу: пример Т‑80",
+      "text": "Настоящий фрагмент AnimGraph: Mesh Space Ref Pose передаёт компонентную позу в Wheel Controller. Дальше граф продолжает обработку ходовой; на снимке показан только вход этого процесса."
+    },
+    "en": {
+      "title": "Wheel state to pose: T‑80 example",
+      "text": "Actual AnimGraph fragment: Mesh Space Ref Pose supplies a component-space pose to Wheel Controller. Running-gear processing continues beyond this entry fragment."
+    }
+  },
+  "track-diagnostics-defaults": {
+    "image": "/assets/images/unreal/track-diagnostics-defaults.png",
+    "width": 1080,
+    "height": 445,
+    "asset": "/Script/TrackSplineBuilder.Default__TrackPhysicsDiagnosticsComponent",
+    "location": "Native Class Defaults → Details",
+    "kind": "class-defaults",
+    "date": "2026-09-08",
+    "engine": "5.4",
+    "sha256": "66d3105e49f6244a855fbb9a59a8d2e8a20ef49fce93e4664f7d4b03f16c987e",
+    "sourceObject": "/Script/TrackSplineBuilder.Default__TrackPhysicsDiagnosticsComponent",
+    "request": {
+      "id": "track-diagnostics-defaults",
+      "asset": "/Script/TrackSplineBuilder.Default__TrackPhysicsDiagnosticsComponent",
+      "kind": "details",
+      "fields": [
+        "SolverComponentName",
+        "bDrawDebug",
+        "bEnableDetailedRuntimeDiagnostics"
+      ],
+      "width": 1080,
+      "height": 445,
+      "scale": 1.5
+    },
+    "ru": {
+      "title": "Где включить диагностику",
+      "text": "Исходная панель Track Physics Diagnostics, не настроенная машина и не результат теста. После временного добавления компонента на Actor выберите Solver Component и включите Draw Debug; подробную запись включайте только для короткого воспроизведения."
+    },
+    "en": {
+      "title": "Where to enable diagnostics",
+      "text": "Native Track Physics Diagnostics defaults, not a configured vehicle or test result. Temporarily add it to the Actor, select Solver Component and enable Draw Debug; use detailed recording only for a short reproduction."
+    }
+  },
   "t80-chaos-engine": {
     "image": "/assets/images/unreal/t80-chaos-engine.png",
     "width": 1280,

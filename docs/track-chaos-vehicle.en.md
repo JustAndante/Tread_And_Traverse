@@ -68,8 +68,22 @@ If your external steering/RPM Blueprint divides the array into left and right
 groups, its order must match that split. This is an integration contract,
 not a universal Chaos restriction.
 
-In a `VehicleAnimationInstance` AnimBP, the standard `Wheel Controller`
-transfers wheel state to the skeleton pose. Additional arms and visual wheels
+Create a `VehicleAnimationInstance` AnimBP for the running-gear skeleton.
+On the mesh component, open `Animation`, select
+`Animation Mode = Use Animation Blueprint` and assign that AnimBP in `Anim Class`.
+Creating the graph alone does not make it update the mesh.
+
+{% include unreal-shot.html id='t80-chaos-animation-class' %}
+
+In its AnimGraph, `Wheel Controller` transfers wheel state to the skeleton pose.
+It operates in Component Space: a local-pose route needs `Local To Component`
+before it and `Component To Local` before output. The example fragment below
+starts directly with `Mesh Space Ref Pose`; it is not the complete animation
+graph or a requirement to copy the rest of T‑80's running gear.
+
+{% include unreal-shot.html id='t80-chaos-wheel-controller' %}
+
+Additional arms and visual wheels
 may use separate animation. Solver must read its chosen centers **after**
 the required pose update. Chaos and visual road-wheel bones need not have the same name.
 

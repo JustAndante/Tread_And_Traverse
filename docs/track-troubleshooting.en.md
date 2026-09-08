@@ -35,7 +35,7 @@ Start from the visible symptom. Do not change several setting groups at once.
 | Link speed does not match the vehicle | Wheel drive: source, Chaos index and runtime radius. Manual speed: cm/s value and no second travel source. |
 | Track reacts to the hull | `World Static Only` and the surface collision profile. |
 | Links flip | Mesh local axes/pivot and `Orientation Mode`. |
-| Spacing changes | `Use Fixed Link Count`, a closed loop and no per-frame recreation of the link instances. |
+| Gaps between adjacent links are uneven | `Distribute Evenly Around Spline`, a closed loop and mesh pivots. With fixed count, uniform pitch changes as the loop length deforms are expected. |
 | Idle jitter | Ground-hit stability and competing surfaces. |
 
 ### Separately: T‑80 side-control example {#example-steering}
@@ -55,7 +55,7 @@ another movement system does not require it.
 1. Restore the last working setting group.
 2. Reproduce the issue on one side of the vehicle.
 3. Find the exact field with plugin-wide search.
-4. Only then enable editor-only diagnostics.
+4. Only then enable [editor-only diagnostics]({{ '/docs/track-diagnostics-reference.en.html' | relative_url }}).
 
 [Open the complete settings reference]({{ '/docs/track-settings-reference.en.html' | relative_url }}).
 

@@ -68,8 +68,22 @@ movement component. Для Builder используйте ручную лине�
 его порядок должен совпадать с этим делением. Это контракт интеграции,
 а не универсальное ограничение Chaos.
 
-В AnimBP на базе `VehicleAnimationInstance` стандартный `Wheel Controller`
-передаёт состояние колёс в позу скелета. Дополнительные рычаги и визуальные
+Создайте AnimBP для скелета ходовой на базе `VehicleAnimationInstance`.
+На компоненте меша откройте `Animation`, выберите
+`Animation Mode = Use Animation Blueprint` и назначьте этот AnimBP в `Anim Class`.
+Без назначения созданный граф не будет обновлять этот меш.
+
+{% include unreal-shot.html id='t80-chaos-animation-class' %}
+
+В его AnimGraph стандартный `Wheel Controller` передаёт состояние колёс
+в позу скелета. Он работает в Component Space: при пути из локальной позы
+нужен переход `Local To Component`, а перед выходом — `Component To Local`.
+Фрагмент примера ниже начинает сразу с `Mesh Space Ref Pose`;
+это не полный граф анимации и не требование копировать остальную ходовую Т‑80.
+
+{% include unreal-shot.html id='t80-chaos-wheel-controller' %}
+
+Дополнительные рычаги и визуальные
 колёса можно анимировать отдельно. Solver читает выбранные центры **после**
 обновления нужной позы: движущаяся Chaos-кость и кость визуального катка
 не обязаны называться одинаково.

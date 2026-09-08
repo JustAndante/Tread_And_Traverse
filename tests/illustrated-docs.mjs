@@ -18,7 +18,8 @@ for(const [id,shot] of Object.entries(shots)) {
   assert.equal(crypto.createHash('sha256').update(png).digest('hex'),shot.sha256,`${id}: original image changed`);
   assert.equal(png.readUInt32BE(16),shot.width);
   assert.equal(png.readUInt32BE(20),shot.height);
-  assert(shot.asset.startsWith('/Game/'),`${id}: missing project asset`);
+  assert(shot.asset.startsWith('/Game/')||(shot.kind==='class-defaults'&&/^\/Script\/\w+\.Default__\w+$/.test(shot.asset)),`${id}: missing native asset/default-object provenance`);
+  assert(/^\d{4}-\d{2}-\d{2}$/.test(shot.date),`${id}: invalid capture date`);
   assert(shot.ru.title && shot.en.title && shot.ru.text && shot.en.text);
   assert([...uses.values()].some(ids=>ids.includes(id)),`${id}: unused image`);
 }
@@ -52,6 +53,7 @@ try {
       assert.equal(f.href,f.src,`${file}: full-size target`);
       assert.equal(f.target,'_blank');
       assert.equal(f.width,shots[f.id].width);assert.equal(f.height,shots[f.id].height);
+      assert(f.text.includes(shots[f.id].date),`${file}: incorrect displayed capture date`);
       assert(Math.abs(f.renderRatio-f.width/f.height)<0.01,`${file}: image distorted`);
       assert(f.imageWidth<=f.figureWidth+1,`${file}: image overflows its figure`);
       assert(f.imageWidth<=f.width+1,`${file}: screenshot is upscaled beyond the original`);
@@ -66,6 +68,8 @@ try {
     await page.setViewportSize({width:1440,height:1000});
   }
   const examples=[
+    ['track-chaos-vehicle.ru','t80-chaos-animation-class'],['track-chaos-vehicle.en','t80-chaos-wheel-controller'],
+    ['track-diagnostics-reference.ru','track-diagnostics-defaults'],
     ['track-physics-solver.ru','t80-track-components'],['track-wheel-shape.ru','t80-track-road-wheels'],
     ['track-links-motion.en','t80-track-drive'],['vehicle-weapon-system.ru','t80-weapon-profile'],
     ['weapon-installations.en','t90-fixed-mg'],['weapon-aiming.ru','master-aim-axis-update'],

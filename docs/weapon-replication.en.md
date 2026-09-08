@@ -21,6 +21,23 @@ doc_section: replication
 A working single-player setup and a test map for a listen server and client.
 [Reticle and UI]({{ '/docs/weapon-ui.en.html' | relative_url }}).
 
+## Actor and ownership first {#network-prerequisites}
+
+Enable `Replicates` on the vehicle Actor. Spawn the controlled Pawn on the
+server and possess it with the intended Player Controller to establish the
+controlling client's network ownership. The component's axis toggle cannot
+make a local, non-replicated Actor synchronize by itself.
+
+| Role | Meaning in this test |
+| --- | --- |
+| Authority | The server's vehicle copy; accepts shots and changes ammunition. |
+| Owning client | The player controlling this vehicle; sends input. |
+| Simulated proxy | Another player's vehicle copy on an observing client; displays received pose. |
+
+The listen-server host's vehicle is both locally controlled and authoritative.
+Test the connected client's vehicle separately as well.
+
+## Enable axis synchronization
 
 Find `Enable Optimized Axis Replication` under `Vehicle Weapon System → Replication`.
 
@@ -47,6 +64,8 @@ Each player updates their own cameras and HUD locally.
 
 Use `Should Evaluate Local Weapon Runtime` to gate vehicle-specific camera,
 AimCube, and widget preparation on proxies.
+This gate is for local camera/UI preparation, not server-side firing,
+ammunition transactions or reload completion.
 
 Details: [Replication]({{ '/docs/vehicle-weapon-reference.en.html#replication' | relative_url }}).
 

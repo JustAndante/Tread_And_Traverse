@@ -22,6 +22,8 @@ Do not add it to a production vehicle class: it is excluded from cooked builds.
 5. Reproduce the problem and copy `Copy-Ready Diagnostic Log`.
 6. Remove the component after troubleshooting.
 
+{% include unreal-shot.html id='track-diagnostics-defaults' %}
+
 Use `Apply Track Diagnostic Settings` after changing settings during PIE when
 they must be pushed to the selected Solver immediately.
 

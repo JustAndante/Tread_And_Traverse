@@ -15,7 +15,7 @@ This is the Vehicle Weapon System node reference. Search the table names in the 
 - `Vehicle | Weapon System | Core` — normal vehicle integration, input, firing, HUD, and profiles;
 - `Vehicle | Weapon System | Advanced` — custom schedulers, explicit channels/registries, and detailed diagnostics.
 
-> Start with Core. A profile-driven vehicle does not need Advanced nodes. Deprecated/Migration, Diagnostics/Internal helpers, and adjacent generic vehicle utilities are intentionally omitted even when they remain public for compatibility or developer tooling.
+> Start with Core. With an existing ammo bridge, the normal profile-driven workflow does not need Advanced nodes. Deprecated/Migration, Diagnostics/Internal helpers, and adjacent generic vehicle utilities are intentionally omitted even when they remain public for compatibility or developer tooling.
 
 ## Normal runtime order
 
@@ -26,6 +26,10 @@ This is the Vehicle Weapon System node reference. Search the table names in the 
 Fire through `Request Configured Weapon Trigger State(Weapon ID, Trigger Held)`. Query HUD data by any `Weapon ID`; the API has no primary/secondary weapon limit.
 
 {% include unreal-shot.html id='master-smoke-trigger' %}
+
+The supplied ammo bridge's internal `Report Configured Weapon Trigger Result`
+is hidden from the Palette and excluded from the Core table. A custom ammo
+integration must account for [this current API boundary]({{ '/docs/vehicle-weapon-reference.en.html#shot-approval' | relative_url }}).
 
 <a id="core-nodes"></a>
 
@@ -51,7 +55,7 @@ Fire through `Request Configured Weapon Trigger State(Weapon ID, Trigger Held)`.
 
 | Node | Purpose |
 |---|---|
-| `Apply Direct Weapon System Profile` | Imports the profile selected in Configuration Profile. Also works as an editor button. |
+| `Apply Direct Weapon System Profile` | Imports the profile in `Direct Weapon System Profile (Advanced)`. Also works as an editor button. |
 | `Apply Weapon System Profile` | Applies an explicit profile with optional binding preservation and runtime rebuild. |
 | `Export Built-In Setup To Direct Weapon System Profile` | Copies the current embedded arrays into the assigned Data Asset. |
 | `Initialize Vehicle Armament Profile` | Validates, resolves, and caches the assigned top-level armament profile. |

@@ -10,8 +10,8 @@ doc_section: settings
 
 # Track Spline Builder settings
 
-The Builder does not solve the physical shape. It reads a solved spline, places
-links and optional connectors on an authored or solved spline, and advances them around the loop.
+Builder does not solve the physical shape. It reads an authored or Solver-generated
+spline, places links and optional connectors, and advances them around the loop.
 
 <figure class="doc-figure">
   <img src="{{ '/assets/images/track/links-motion.svg' | relative_url }}" alt="Constant link count and motion around the solved spline">
@@ -22,7 +22,7 @@ links and optional connectors on an authored or solved spline, and advances them
 
 | Setting | Purpose |
 | --- | --- |
-| `Source Spline` | The solved loop spline for this side. |
+| `Source Spline` | This side's authored or Solver-generated spline. |
 | `Track Output` | ISM/HISM component receiving the main links. |
 | `Track Link Mesh` | Mesh for one shoe or link. |
 | `Build Links On BeginPlay` | Enable when Builder runs alone. Disable when paired with Solver: Solver owns startup through `Solve Track On BeginPlay` and `Update Track Builder After Solve`. |
@@ -33,7 +33,8 @@ each. Runtime overrides are Blueprint operations, not competing editable fields.
 
 ## Link count and pitch
 
-These fields are inside `Settings`.
+These fields are inside `Settings`. The table lists native class defaults,
+not the T‑80 example values shown in the screenshot below.
 
 | Setting | Default | Purpose |
 | --- | ---: | --- |
@@ -48,9 +49,9 @@ These fields are inside `Settings`.
 | `Skip Links At Closed-Loop Seam` (Advanced) | Off | Omits links near the closed-loop seam. |
 | `Closed-Loop Seam Padding` (Advanced) | 1 cm | Half-width of the seam gap when the previous option is enabled. |
 
-With `Use Fixed Link Count`, the number of links never changes at runtime. Only
-the actual pitch changes because the same chain is distributed over a new solved
-loop length.
+With fixed count and even distribution, deformation changes actual pitch,
+not the requested link count. `Max Instances` and seam-skipping settings can
+reduce the visible count.
 
 {% include unreal-shot.html id='t80-track-mesh' %}
 
@@ -65,7 +66,7 @@ These settings change mesh frames, not vehicle movement physics.
 | `Rotation Offset` | Mesh rotation applied after orientation calculation. |
 | `Instance Scale` | Instance mesh scale; does not change link count. |
 | `Inherit Spline Scale` (Advanced) | Passes spline scale to instances. Normally disabled for rigid links. |
-| `Orientation Mode` | `Planar Track` keeps links in the track plane; `Spline Rotation` uses full spline rotation. |
+| `Orientation Mode` | `Planar Track` derives orientation from the loop plane; `Spline Rotation` uses full spline rotation. This field does not constrain the loop's shape. |
 | `Mesh Forward Axis` | Source-mesh local axis along chain travel. |
 | `Mesh Normal Axis` | Source-mesh local axis normal to the shoe surface. Must differ from the forward axis. |
 | `Face Spline Center` | Selects the normal side relative to the closed-loop center. |
@@ -114,8 +115,9 @@ Seam-skipping settings can make the actual visible counts differ.
 | `Reverse Track Direction` | The only normal manual direction flip. |
 | `Wrap Distance Offset` (Advanced) | Wraps accumulated phase within loop length; it does not change speed. |
 
-To verify speed, drive straight without slip. Phase travel must match wheel angle
-multiplied by the runtime Chaos wheel radius.
+For wheel drive, compare link travel with the angle change in radians multiplied
+by the runtime Chaos radius. For manual speed, compare it with `Track Speed × time`.
+Compare either result to chassis travel on a straight, slip-free run.
 
 {% include unreal-shot.html id='t80-track-drive' %}
 

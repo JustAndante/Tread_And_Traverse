@@ -29,7 +29,7 @@ doc_section: troubleshooting
 | --- | --- |
 | Runtime не готов | Связи Tank Variant/Armament, дубли ID, отсутствующие bindings и инициализацию профиля. |
 | Выстрел не повторяется от удержания | `Trigger Behavior` в Loadout и передачу `Trigger Held` при нажатии и отпускании. |
-| Снаряд расходуется, но нет выстрела или reload | Общую цепочку `On Configured Weapon Trigger Pulse` в мастере; не добавляйте вторую цепочку списания боезапаса. |
+| Снаряд расходуется, но нет выстрела или reload | Обработчик `On Configured Weapon Trigger Pulse` и обратную связь ammo-моста; не добавляйте вторую цепочку списания боезапаса. |
 | Башня не движется | Axis Group ID, yaw/pitch pivots, режим оси и порядок runtime-вызовов. |
 | Прицел уходит после смены камеры | Активный aim source и `Aim Target Policy`. |
 | Спаренное оружие смотрит отдельно | Обе установки должны ссылаться на одну Axis Group. |

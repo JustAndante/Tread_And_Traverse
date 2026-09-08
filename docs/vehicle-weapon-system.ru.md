@@ -34,6 +34,16 @@ doc_section: guide
 интеграцию, её графы можно переиспользовать; создание второго пути обновления
 или списания боеприпасов не требуется.
 
+<div class="guide-callout" markdown="1">
+**Граница текущей версии:** серверный мост к боеприпасам использует служебный
+`Report Configured Weapon Trigger Result`, скрытый из Blueprint Palette.
+В готовой интеграции примера этот вызов уже есть. Свою ammo-систему можно
+подключить через C++-адаптер; собрать тот же мост с нуля только из доступных
+Palette-нод пока нельзя. Ниже описаны настройка профилей и контракт такого
+моста, а не обещание полностью Blueprint-only сборки с пустого графа.
+[Подробности]({{ '/docs/vehicle-weapon-reference.ru.html#shot-approval' | relative_url }}).
+</div>
+
 <a id="quick-start"></a>
 
 ## Быстрый старт
@@ -58,7 +68,7 @@ doc_section: guide
 подходящий **пример Т‑80**, затем замените его привязки своими.
 `Tank Variant Profile` — настоящее имя класса/поля в API, не требование использовать танк.
 
- Ваша копия | Что настроить |
+| Ваша копия | Что настроить |
 | --- | --- |
 | `DA_VWS_MyVehicle` — Vehicle Weapon System Profile | Оси башни, установки и дульные точки. |
 | `DA_WeaponLoadout_MyVehicle` — Vehicle Weapon Loadout Setup | Оружие, перезарядка, отдача, эффекты и звук. |
@@ -114,11 +124,14 @@ doc_section: guide
 Передавайте текущие источники и `Delta Time`; список механических настроек
 не пересоздавайте каждый кадр.
 
-На сервере обработайте `On Configured Weapon Trigger Pulse`: запросите
-разрешение у вашей ammo-системы, передайте результат через
-`Report Configured Weapon Trigger Result`, а при успехе выполните
-`Execute Configured Standard Weapon Shot` и запустите перезарядку в ammo-системе. Вызовите
-`Schedule Configured Weapon Reload Completion` с её длительностью.
+На сервере готовый мост обрабатывает `On Configured Weapon Trigger Pulse`:
+ammo-система разрешает/отклоняет выстрел, служебный
+`Report Configured Weapon Trigger Result` передаёт результат планировщику,
+а после успеха вызываются `Execute Configured Standard Weapon Shot`
+и запуск перезарядки в ammo-системе.
+`Schedule Configured Weapon Reload Completion` принимает только `Weapon ID`:
+длительность берётся из `Reload Duration` активного Loadout. Ammo-система
+должна использовать ту же длительность, а не отдельное несогласованное время.
 `On Configured Weapon Reload Due` должен завершать reload в ammo-системе.
 Без этих обработчиков одного trigger input недостаточно.
 [Контракт и реальный пример графа]({{ '/docs/vehicle-weapon-reference.ru.html#shot-approval' | relative_url }}).

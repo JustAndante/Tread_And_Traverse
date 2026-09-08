@@ -14,6 +14,18 @@ Names must resolve on `Source Mesh Component`. Simple rigs can parent wheels
 to the chassis; complex rigs can parent them to suspension arms.
 {% endif %}
 
+{% if page.lang == 'ru' %}
+```text
+Корень машины
+└─ Корпус
+   ├─ Центр переднего концевого колеса
+   ├─ Рычаг подвески (необязательно)
+   │  └─ Центр опорного катка
+   ├─ Центры остальных катков
+   ├─ Центр заднего концевого колеса
+   └─ Центры верхних роликов (если есть)
+```
+{% else %}
 ```text
 Vehicle root
 └─ Chassis
@@ -24,6 +36,7 @@ Vehicle root
    ├─ Rear end-wheel center
    └─ Top-roller centers (optional)
 ```
+{% endif %}
 
 {% if page.lang == 'ru' %}
 Это схема ролей, **не обязательный скелет**. Префикс не создаёт физику:

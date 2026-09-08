@@ -31,7 +31,8 @@ own axis group and which muzzle binding it uses.
 | Independent turret | A separate Axis Group and its bound installations. |
 | Parent-mounted weapon | `Parent Mounted (Limited Cone)` and a mechanical cone. |
 | Fixed weapon | Disable `Weapon Is Aimed By An Axis Group`; keep the muzzle definition. |
-| Multiple barrels | Separate installation and muzzle definition for each Weapon ID. |
+| Multiple independently controlled weapons | Separate installation and muzzle definition for each Weapon ID. |
+| Multiple launcher sockets in one salvo | One Weapon ID, socket lists in its Loadout `Launcher Banks`; [salvo example]({{ '/docs/vehicle-weapon-reference.en.html#smoke-banks' | relative_url }}). |
 
 ## Configure the weapon entry {#configure-installation}
 

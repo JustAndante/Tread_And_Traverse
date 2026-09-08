@@ -99,6 +99,14 @@ assets or rescan actor components.
 
 ## Stable IDs
 
+| Term | Plain-language meaning |
+| --- | --- |
+| `Axis Group ID` | One mechanical yaw/pitch pair, possibly shared by several weapons. |
+| `Weapon ID` | One logical weapon with its own ammunition, cadence and state. |
+| `Ammo Type ID` | An ammunition type within a weapon; combine it with Weapon ID for selection. |
+| `Weapon Channel` | A selection/fire group containing one or more Weapon IDs, not an axis group. |
+| `Loadout` | Firing settings, not a physical component or the live ammunition count. |
+
 Use role IDs that do not depend on one skeletal mesh:
 
 - Axis Group IDs: `MainTurretAxes`, `AuxTurretAxes`, `InTowerMGAxes`;
@@ -168,6 +176,14 @@ Set `Initial Ammo Type ID`, ready capacity, `Time Between Shots`, and
 
 ### Shot approval and ammunition {#shot-approval}
 
+**Internal bridge, not a Palette recipe.** The current API marks
+`ReportConfiguredWeaponTriggerResult` as `BlueprintInternalUseOnly`.
+It therefore appears in the authored master screenshot but cannot be added
+through search in a new graph. Retain the supplied bridge; a custom ammo
+implementation needs a C++ adapter calling this function after authoritative
+validation. The component does not depend on `BP_Tank_Master`; the limitation
+is building a new ammo bridge using only the public Blueprint Palette.
+
 Send press and release through
 `Request Configured Weapon Trigger State(Weapon ID, Trigger Held)`. In the
 supplied master, `On Configured Weapon Trigger Pulse` asks `BPC_AmmoSystem`
@@ -178,6 +194,10 @@ consume ammunition itself. The master starts the reload and schedules its
 completion; `On Configured Weapon Reload Due` calls `Complete Weapon Reload`
 and synchronizes ammunition. Keep this existing route; do not add a second
 fire or reload Timeline.
+
+`Schedule Configured Weapon Reload Completion` has no duration pin:
+it takes only Weapon ID and reads `Reload Duration` from the Loadout.
+Do not configure a different duration for the corresponding ammo reload.
 
 {% include unreal-shot.html id='master-trigger-approval' %}
 
@@ -280,6 +300,8 @@ Native axis replication is enabled by `Enable Optimized Axis Replication` on
 the component.
 `Set Optimized Turret Replication Enabled` changes this at runtime when needed.
 Do not run a second rotation RPC path for the same axes.
+
+First check [Actor replication and network ownership]({{ '/docs/weapon-replication.en.html#network-prerequisites' | relative_url }}).
 
 Verify in this order:
 

@@ -31,7 +31,8 @@ doc_section: installations
 | Независимая башня | Отдельная Axis Group и связанные с ней установки. |
 | Установка на родителе | `Parent Mounted (Limited Cone)` и механический конус. |
 | Неподвижное оружие | `Weapon Is Aimed By An Axis Group` выключено, muzzle definition сохранён. |
-| Несколько стволов | Отдельные installation и muzzle definition для каждого Weapon ID. |
+| Несколько независимо управляемых оружий | Отдельные installation и muzzle definition для каждого Weapon ID. |
+| Несколько пусковых сокетов в одном залпе | Один Weapon ID, список сокетов в `Launcher Banks` его Loadout; [пример залпов]({{ '/docs/vehicle-weapon-reference.ru.html#smoke-banks' | relative_url }}). |
 
 ## Настройте запись оружия {#configure-installation}
 
