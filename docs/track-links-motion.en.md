@@ -89,6 +89,30 @@ Set mesh axes first, then mode and normal direction, then offsets.
 
 ## Configure link motion {#drive-source}
 
+### What Chaos Wheel Index selects {#wheel-index}
+
+`Chaos Wheel Index` is a zero-based entry in `Wheel Setups`. Builder uses that
+wheel's runtime rolling radius. In `Chaos Wheel` mode it also supplies the
+rotation angle; in `Skeletal Bone` mode the angle comes from `Drive Wheel Name`
+on `Drive Source Component`.
+
+One Builder advances every link on its side by the same distance, so one
+consistent rotation source is sufficient. This index neither selects the
+vehicle's only driven wheel nor synchronizes its physical Chaos wheels.
+
+In the T‑80, traction and ground contact are calculated at the lower physical
+Chaos road wheels. The visible rear sprocket and other wheels are animated from
+side data: this adapts Chaos' wheeled model to a tracked undercarriage. Their
+angles need not be equal; at the same linear speed, angular speed depends on radius.
+
+The left Builder reads the angle of `LM_Wheel_01` and the radius of Chaos wheel
+`6`, bound to `LM_Wheel_01_Virtual`. Travel is the angle change in radians
+multiplied by the selected wheel's radius. Reading a differently sized rear
+wheel's angle while retaining a road-wheel radius produces incorrect track speed.
+Use a matching angle/radius pair on a custom model.
+
+### Rotation-source settings
+
 - For wheel-driven travel enable `Drive Offset From Wheel Rotation` and disable
   `Animate From Track Speed`.
 - Choose `Rotation Source`: `Chaos Wheel` reads the physical wheel angle;
@@ -133,23 +157,9 @@ the whole transmission rather than side steering only.
 
 ## T‑80 example: RPM and automatic downshifting {#rpm-and-automatic-downshifting}
 
-The following component is an optional helper for this Chaos integration,
-not a prerequisite for visual track assembly.
-
-The `Tracked Vehicle Engine RPM` component samples both track sides so a
-braked inner track cannot make the gearbox falsely drop straight to first gear.
-The optional guard is controlled by `Protect Automatic Downshifts While Turning`
-in `Tracked Vehicle RPM → Advanced Compatibility`. Disable it if another
-system owns runtime gear selection; visual RPM remains active. Its purpose is:
-
-- a normal turn keeps the current appropriate gear;
-- real vehicle slowdown still downshifts sequentially using the authored
-  `Change Down RPM`;
-- after steering input is released, control returns fully to the native Chaos
-  automatic selector.
-
-Use one such component on the Actor. Driven Chaos wheels must be arranged as two
-contiguous side groups in the wheel array.
+`Tracked Vehicle Engine RPM` is recommended for independent side control with
+Chaos. See [RPM component setup]({{ '/docs/track-chaos-vehicle.en.html#rpm-component' | relative_url }})
+for its purpose, wheel grouping and connection to RPM consumers.
 
 ## Expected result
 

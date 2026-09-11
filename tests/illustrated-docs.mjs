@@ -8,8 +8,14 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const shots=JSON.parse(fs.readFileSync('_data/unreal_shots.json','utf8'));
 const files=fs.readdirSync('docs').filter(f=>/\.(en|ru)\.md$/.test(f));
 const uses=new Map();
+function expandIncludes(text,parents=[]){
+  return text.replace(/{%\s*include\s+([\w.-]+)\s*%}/g,(tag,file)=>{
+    if(parents.includes(file))throw new Error('Recursive include: '+file);
+    return expandIncludes(fs.readFileSync('_includes/'+file,'utf8'),[...parents,file]);
+  });
+}
 for(const file of files) {
-  const ids=[...fs.readFileSync(`docs/${file}`,'utf8').matchAll(/unreal-shot\.html id='([^']+)'/g)].map(m=>m[1]);
+  const ids=[...expandIncludes(fs.readFileSync(`docs/${file}`,'utf8')).matchAll(/unreal-shot\.html id='([^']+)'/g)].map(m=>m[1]);
   if(ids.length) uses.set(file,ids);
   for(const id of ids) assert(shots[id],`${file}: missing image ${id}`);
 }

@@ -5,7 +5,7 @@
   "scripts": {
     "check": "node scripts/check-content.mjs",
     "preview": "node scripts/preview.mjs",
-    "test": "node tests/reader-ux.mjs && node tests/illustrated-docs.mjs && node tests/generic-docs.mjs"
+    "test": "node tests/reader-ux.mjs && node tests/illustrated-docs.mjs && node tests/generic-docs.mjs && node tests/track-quickstart.mjs"
   },
   "devDependencies": { "playwright": "1.62.1" }
 }

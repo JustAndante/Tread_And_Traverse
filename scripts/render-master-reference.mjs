@@ -33,7 +33,7 @@ const desc={
   'Replenish And Sync Weapon Ammo':['Пополняет выбранное оружие и синхронизирует его боезапас.','Replenishes the selected weapon and synchronizes ammunition.'],
   'Update Configured Weapon Replenishment':['Обновляет пополнение настроенного вооружения через общую систему боеприпасов.','Updates replenishment through the shared ammunition system.'],
   'Value Change Tracker':['Проверяет изменение значения.','Detects a value change.'],
-  CalculateTruckTransform:['Вспомогательный расчёт положения звеньев в Blueprint-пути.','Helper for link transforms in the Blueprint track route.'],
+  CalculateTruckTransform:['Вспомогательный расчёт положения траков в Blueprint.','Helper for link transforms in the Blueprint track route.'],
   DebugSwitch:['Включает или выключает отладочное отображение.','Toggles debug display.'],
   SafeClampInterp:['Ограничивает и сглаживает значение.','Clamps and interpolates a value.'],
   ParabolicMarco:['Вспомогательное вычисление параболической зависимости.','Parabolic interpolation helper.'],

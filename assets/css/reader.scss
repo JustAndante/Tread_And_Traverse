@@ -3,16 +3,10 @@
 
 /* Navigation is quiet until needed; existing diagrams and theme colors remain. */
 :root { --doc-header-height: 74px; }
-.track-contract { margin: 1.5rem 0; border: 1px solid var(--tt-line); border-radius: .6rem; overflow: hidden; }
-.track-contract > section { padding: 1rem 1.2rem; border-left: 4px solid var(--tt-accent); background: var(--tt-surface-soft); }
-.track-contract > section + section { border-top: 1px solid var(--tt-line); }
-.track-contract p { margin: .45rem 0; }
-.track-contract small { display: block; color: var(--tt-muted); }
-.track-contract__routes { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: .7rem; }
-.track-contract__routes > div { padding: .8rem; border: 1px solid var(--tt-line); border-radius: .3rem; background: var(--tt-surface); }
+.track-component-roles { margin: 1.5rem 0; }
 .mesh-role-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; }
 .mesh-role-pair .doc-figure.unreal-shot { margin-block: .7rem; min-width: 0; }
-@media (max-width: 680px) { .track-contract__routes, .mesh-role-pair { grid-template-columns: 1fr; } }
+@media (max-width: 680px) { .mesh-role-pair { grid-template-columns: 1fr; } }
 .doc-article h1, .doc-article h2, .doc-article h3, .doc-article [id] {
   scroll-margin-top: calc(var(--doc-header-height) + 24px);
 }

@@ -18,8 +18,8 @@ doc_section: wheel-shape
 
 ## Before you start {#prerequisites}
 
-This page covers the automatic route: Spline, Solver, Builder and accessible
-wheel centers. An authored spline without Solver does not need these bindings.
+This page configures Solver to read wheel-bone positions and build a spline
+around the wheels. An authored spline without Solver does not need these bindings.
 [Quick start]({{ '/docs/track-physics-solver.en.html' | relative_url }}).
 
 
@@ -38,9 +38,9 @@ ground contact.
 1. Use consistently numbered road-wheel bones.
 2. Use separate prefixes for the left and right sides.
 3. Bind end wheels and support rollers separately.
-4. Enable `Generate Controls On BeginPlay` for automatic startup.
-   `Generate Controls From Wheel Rig` explicitly regenerates after naming or
-   topology changes; it is not a required Tick node.
+4. `Generate Controls On BeginPlay` is enabled by default: initial control points
+   are generated at startup. See the [node reference]({{ '/docs/track-blueprint-nodes.en.html' | relative_url }})
+   for explicit regeneration after structural changes.
 
 {% include unreal-shot.html id='t80-track-road-wheels' %}
 

@@ -14,7 +14,7 @@ const decisions={
   'track-diagnostics-reference':'Generic editor-only diagnostic procedure; no vehicle-specific dependency.',
   'track-ground-contact':'Automatic Solver route only; independent from Chaos collision and authored spline.',
   'track-links-motion':'Real link/connector pair; Planar rationale; Chaos/manual speed; labelled steering example.',
-  'track-physics-solver':'Generic six-step route with explicit movement/shape/render ownership and optional rig.',
+  'track-physics-solver':'Five-step T-80 Solver example, concrete component bindings, native defaults, RPM and representative wheel drive.',
   'track-quality-network':'Generic local ownership policy; T-80 screenshot is example, not all-vehicle preset.',
   'track-settings-reference':'Editable Solver fields covered; source defaults distinguished from T-80 settings.',
   'track-troubleshooting':'Generic symptoms; optional T-80 steering/RPM integration separated.',
@@ -44,15 +44,15 @@ const context=await browser.newContext({viewport:{width:1440,height:1000},reduce
 const page=await context.newPage();
 fs.mkdirSync('test-results/generic',{recursive:true});
 try{
-  const targets=[['track-physics-solver','.track-contract'],['track-chaos-vehicle','[data-unreal-shot="t80-chaos-wheel-binding"]'],['track-links-motion','.mesh-role-pair'],['track-wheel-shape','#bone-hierarchy']];
+  const targets=[['track-physics-solver','.track-component-roles'],['track-chaos-vehicle','[data-unreal-shot="t80-chaos-wheel-binding"]'],['track-links-motion','.mesh-role-pair'],['track-wheel-shape','#bone-hierarchy']];
   for(const lang of ['ru','en'])for(const [stem,selector] of targets){
     await page.goto(`${base}/docs/${stem}.${lang}.html`,{waitUntil:'load'});
     const article=page.locator('[data-doc-article]');
     assert(await article.locator(selector).count(),stem+': missing new section');
     assert(await page.locator(`[data-product-sidebar] a[href$="track-chaos-vehicle.${lang}.html"]`).count(),stem+': Chaos navigation missing');
     if(stem==='track-physics-solver'){
-      assert.equal(await page.locator('.track-contract > section').count(),3);
-      assert.equal(await page.locator('.track-contract__routes > div').count(),2);
+      assert.equal(await page.locator('.track-component-roles table tbody tr').count(),4);
+      assert.equal(await page.locator('.track-contract').count(),0);
     }
     if(stem==='track-links-motion')assert.equal(await page.locator('.mesh-role-pair [data-unreal-shot]').count(),2);
     for(const width of [1440,390])for(const theme of ['light','dark']){
@@ -62,7 +62,7 @@ try{
       // Align the reviewed section, not merely the nearest already-visible pixel.
       await page.locator(selector).first().evaluate(e=>e.scrollIntoView({block:'start'}));
       await page.evaluate(()=>scrollBy(0,-90));
-      const bounds=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,bad:[...document.querySelectorAll('.track-contract section,.track-contract__routes > div,.mesh-role-pair figure')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).length}));
+      const bounds=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,bad:[...document.querySelectorAll('.track-component-roles,.mesh-role-pair figure')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).length}));
       assert(bounds.scroll<=width&&!bounds.bad,`${stem}.${lang} ${width}: overflow ${JSON.stringify(bounds)}`);
       report.layoutChecks.push({page:stem+'.'+lang,width,theme,status:'PASS'});
       if(lang==='ru'){

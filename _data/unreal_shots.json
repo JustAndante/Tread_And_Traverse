@@ -21,11 +21,11 @@
     },
     "ru": {
       "title": "Компоненты гусениц Т‑80",
-      "text": "В примере показан автоматический маршрут: у бортов свои Spline, Builder и Solver. Для ручного контура Solver не требуется. На панели включён фильтр Track."
+      "text": "Сплайны AutoSplineTrack_L/R прикреплены к Mesh. На каждом борту — отдельные Builder и Solver; TrackedVehicleEngineRPM используется один на машину. На панели включён фильтр Track."
     },
     "en": {
       "title": "T‑80 track components",
-      "text": "This example shows the automatic route: each side has its own Spline, Builder and Solver. An authored loop does not require Solver. The panel uses the Track filter."
+      "text": "AutoSplineTrack_L/R are parented to Mesh. Each side has its own Builder and Solver; one TrackedVehicleEngineRPM serves the vehicle. The panel uses the Track filter."
     }
   },
   "t80-track-startup": {
@@ -57,11 +57,11 @@
     },
     "ru": {
       "title": "Автоматический запуск Solver",
-      "text": "Solver находит свой сплайн и Builder, создаёт контур при запуске и передаёт ему результат. Отдельная цепочка BeginPlay в BP для этого примера не нужна."
+      "text": "Target Spline и Track Builder назначены компонентам левого борта. Генерация контура при запуске, расчёт каждый кадр и обновление Builder включены."
     },
     "en": {
       "title": "Automatic Solver startup",
-      "text": "The Solver resolves its spline and Builder, creates the loop at startup and forwards the result. This example needs no separate Blueprint BeginPlay chain."
+      "text": "Target Spline and Track Builder reference the left-side components. Startup generation, per-frame solving and Builder updates are enabled."
     }
   },
   "t80-track-road-wheels": {
@@ -93,12 +93,12 @@
       "scale": 1.5
     },
     "ru": {
-      "title": "Опорные катки: левая сторона Т‑80",
-      "text": "Источник — Mesh; кости выбираются по LM_Wheel_, начиная с 1, с двумя цифрами в индексе. Радиус показан в сантиметрах."
+      "title": "Привязки катков левого борта",
+      "text": "Source Mesh Component = Mesh: из этого компонента считываются кости LM_Wheel_01, LM_Wheel_02 и далее. Contact Radius задаёт радиус обвода катка сплайном, в сантиметрах."
     },
     "en": {
-      "title": "Road wheels: T‑80 left side",
-      "text": "Mesh supplies the wheel bones. LM_Wheel_ uses two-digit indices starting at 1; the radius is in centimetres."
+      "title": "Left-side road-wheel bindings",
+      "text": "Source Mesh Component = Mesh: Solver reads LM_Wheel_01, LM_Wheel_02 and subsequent bones from this component. Contact Radius specifies the spline's wheel-wrap radius in centimetres."
     }
   },
   "t80-track-end-wheels": {
@@ -131,7 +131,7 @@
     },
     "ru": {
       "title": "Концевые колёса Т‑80",
-      "text": "Передняя и задняя кости задаются отдельно. Их радиусы и количество точек обхвата не берутся из количества звеньев."
+      "text": "Передняя и задняя кости задаются отдельно. Их радиусы и количество точек обхвата не берутся из количества траков."
     },
     "en": {
       "title": "T‑80 end wheels",
@@ -286,12 +286,12 @@
       ]
     },
     "ru": {
-      "title": "Звенья и ориентация Builder",
-      "text": "Левый борт Т‑80: SM_Track, 82 звена, равномерное размещение, оси X/Z. Для другого меша количество и оси могут отличаться."
+      "title": "Меш трака и ориентация",
+      "text": "Левый борт Т‑80: SM_Track, 82 трака, равномерное размещение, оси X/Z."
     },
     "en": {
-      "title": "Builder links and orientation",
-      "text": "T‑80 left side: SM_Track, 82 evenly distributed links and X/Z mesh axes. A different mesh may need another count or orientation."
+      "title": "Track mesh and orientation",
+      "text": "T‑80 left side: SM_Track, 82 links, even distribution and X/Z mesh axes."
     }
   },
   "t80-track-connectors": {
@@ -322,12 +322,12 @@
       "scale": 1.5
     },
     "ru": {
-      "title": "Отдельный слой коннекторов",
-      "text": "Пример Т‑80: отдельный SM_TrackConnector, Build Connector Layer включён, продольная фаза 8 см. Остальные offsets нулевые, scale 1. Значение подбирается по pivot меша; это не обязательная половина шага."
+      "title": "Настройки коннектора Т‑80",
+      "text": "SM_TrackConnector смещён на 8 см вдоль сплайна относительно трака. Local Offset и Rotation Offset — нулевые; Scale — 1."
     },
     "en": {
-      "title": "Separate connector layer",
-      "text": "T‑80 example: separate SM_TrackConnector, Build Connector Layer enabled, 8 cm travel offset, other offsets zero and scale 1. Choose phase for the mesh pivot; it is not necessarily half a pitch."
+      "title": "T‑80 connector settings",
+      "text": "SM_TrackConnector is offset 8 cm along the spline from each link. Local Offset and Rotation Offset are zero; Scale is 1."
     }
   },
   "t80-track-drive": {
@@ -362,7 +362,7 @@
     },
     "ru": {
       "title": "Движение от кости колеса",
-      "text": "У Т‑80 Builder читает Skeletal Bone LM_Wheel_01. Solver обновляет форму, а вращение колеса задаёт продвижение звеньев."
+      "text": "У Т‑80 Builder читает Skeletal Bone LM_Wheel_01. Solver обновляет форму, а вращение колеса задаёт продвижение траков."
     },
     "en": {
       "title": "Motion from a wheel bone",
@@ -393,7 +393,7 @@
     },
     "ru": {
       "title": "Где настроить силу поворота",
-      "text": "Turn Gear Ratio находится в Tank Variant → Movement → Tracked Steering. Он умножает поворотный момент, а не скорость визуальных звеньев."
+      "text": "Turn Gear Ratio находится в Tank Variant → Movement → Tracked Steering. Он умножает поворотный момент, а не скорость визуальных траков."
     },
     "en": {
       "title": "Where to adjust steering strength",
@@ -1424,7 +1424,7 @@
       "height": 640
     },
     "ru": {
-      "title": "Основное звено: пример Т‑80",
+      "title": "Основное трак: пример Т‑80",
       "text": "Реальная геометрия SM_Track в отдельной preview-сцене Unreal. Это один повторяемый элемент, не вся гусеница. Масштаб кадра подобран для просмотра детали."
     },
     "en": {
@@ -1452,7 +1452,7 @@
     },
     "ru": {
       "title": "Коннектор: пример Т‑80",
-      "text": "SM_TrackConnector — отдельный парный элемент между звеньями. Назначается в Connector Mesh, а не в Track Link Mesh. Исходный меш показан отдельно; его масштаб кадра не задаёт масштаб сборки."
+      "text": "SM_TrackConnector — отдельный парный элемент между тракими. Назначается в Connector Mesh, а не в Track Link Mesh. Исходный меш показан отдельно; его масштаб кадра не задаёт масштаб сборки."
     },
     "en": {
       "title": "Connector: T‑80 example",
@@ -1669,11 +1669,107 @@
     },
     "ru": {
       "title": "Двигатель и коробка Chaos: пример Т‑80",
-      "text": "Здесь задаются момент, диапазон RPM и пороги автомата. Это настройки движения корпуса, не параметры визуальных звеньев. Кривая и передачи раскрываются в своих структурах."
+      "text": "Здесь задаются момент, диапазон RPM и пороги автомата. Это настройки движения корпуса, не параметры визуальных траков. Кривая и передачи раскрываются в своих структурах."
     },
     "en": {
       "title": "Chaos engine and transmission: T‑80 example",
       "text": "Torque, RPM range and automatic shift thresholds belong to chassis movement, not visual links. Expand the curve and transmission structures to edit their contents."
+    }
+  },
+  "t80-two-tracks-without-connector": {
+    "image": "/assets/images/unreal/t80-two-tracks-without-connector.png",
+    "width": 1100,
+    "height": 640,
+    "asset": "/Game/T_80U/Mesh/Mesh/SM_Track",
+    "location": "Static Mesh asset → preview scene",
+    "kind": "mesh",
+    "date": "2026-09-11",
+    "engine": "5.4",
+    "sha256": "a252587fa85a6fe6e0a4106852402eaa4e591f34c7b5c598ed99d8bd1a2df756",
+    "sourceObject": "/Game/T_80U/Mesh/Mesh/SM_Track.SM_Track",
+    "request": {
+      "id": "t80-two-tracks-without-connector",
+      "asset": "/Game/T_80U/Mesh/Mesh/SM_Track",
+      "kind": "mesh",
+      "repeat": 2,
+      "spacing": 16,
+      "width": 1100,
+      "height": 640,
+      "date": "2026-09-11"
+    },
+    "ru": {
+      "title": "Без коннектора",
+      "text": "Два соседних трака SM_Track. Между ними остаётся место для соединительной детали."
+    },
+    "en": {
+      "title": "Without a connector",
+      "text": "Two adjacent SM_Track links, with the space for their connecting part left empty."
+    }
+  },
+  "t80-two-tracks-with-connector": {
+    "image": "/assets/images/unreal/t80-two-tracks-with-connector.png",
+    "width": 1100,
+    "height": 640,
+    "asset": "/Game/T_80U/Mesh/Mesh/SM_Track",
+    "location": "Static Mesh asset → preview scene",
+    "kind": "mesh",
+    "date": "2026-09-11",
+    "engine": "5.4",
+    "sha256": "0008e8998db3a8f27b0bcdf5f938d8a90e39058b25dec4357f12e30e2ae0404c",
+    "sourceObject": "/Game/T_80U/Mesh/Mesh/SM_Track.SM_Track",
+    "request": {
+      "id": "t80-two-tracks-with-connector",
+      "asset": "/Game/T_80U/Mesh/Mesh/SM_Track",
+      "kind": "mesh",
+      "repeat": 2,
+      "spacing": 16,
+      "connectorAsset": "/Game/T_80U/Mesh/Mesh/SM_TrackConnector",
+      "connectorOffset": 8,
+      "width": 1100,
+      "height": 640,
+      "date": "2026-09-11"
+    },
+    "ru": {
+      "title": "С коннектором",
+      "text": "Та же пара с SM_TrackConnector между траками. Исходные меши показаны в preview-сцене Unreal."
+    },
+    "en": {
+      "title": "With a connector",
+      "text": "The same pair with SM_TrackConnector between the links. Original meshes rendered in an Unreal preview scene."
+    }
+  },
+  "t80-chaos-rpm-component": {
+    "image": "/assets/images/unreal/t80-chaos-rpm-component.png",
+    "width": 1100,
+    "height": 365,
+    "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
+    "location": "Component: TrackedVehicleEngineRPM → Details",
+    "kind": "details",
+    "date": "2026-09-11",
+    "engine": "5.4",
+    "sha256": "d9e62894d80326f4067b38b24b2556867eee7cee7af720cd15197e2cbca72828",
+    "sourceObject": "/Game/VehicleCore/Blueprint/Pawn/BP_Tank_Master.BP_Tank_Master_C:TrackedVehicleEngineRPM_GEN_VARIABLE",
+    "request": {
+      "id": "t80-chaos-rpm-component",
+      "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
+      "component": "TrackedVehicleEngineRPM",
+      "kind": "details",
+      "fields": [
+        "FirstSideWheelCount",
+        "bEnableAutomaticDownshiftGuard"
+      ],
+      "width": 1100,
+      "height": 365,
+      "scale": 1.5,
+      "date": "2026-09-11"
+    },
+    "ru": {
+      "title": "Tracked Vehicle Engine RPM на Т‑80",
+      "text": "First Side Wheel Count = 0: массив колёс делится пополам. Защита понижения передачи в повороте включена."
+    },
+    "en": {
+      "title": "Tracked Vehicle Engine RPM on the T‑80",
+      "text": "First Side Wheel Count = 0 splits the wheel array in half. Turn downshift protection is enabled."
     }
   }
 }

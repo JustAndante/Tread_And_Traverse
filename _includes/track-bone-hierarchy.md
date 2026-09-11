@@ -1,17 +1,21 @@
 {% if page.lang == 'ru' %}
 ## Иерархия: что читает Solver {#bone-hierarchy}
 
-Chaos/AnimBP двигает колёса, а Solver читает **центры выбранных колёс**.
-Ему не нужна определённая цепочка родителей или отдельный Control Rig asset.
-Имена должны находиться в `Source Mesh Component`. У простого рига колёса
-могут быть детьми корпуса, у сложного — детьми рычагов подвески.
+`Source Mesh Component` задаёт компонент, из которого Solver читает положения
+костей катков. Имена в настройках должны совпадать с именами в этом компоненте.
+Кости располагаются в центрах колёс; при анимации подвески они наследуют
+перемещение её рычагов. Конкретную цепочку родителей Solver не проверяет.
+AnimBP обновляет позу подвески, но для построения контура по неподвижным костям
+не требуется.
 {% else %}
 ## Hierarchy: what Solver reads {#bone-hierarchy}
 
-Chaos/AnimBP moves wheels; Solver reads the **selected wheel centers**.
-It needs neither a fixed parent chain nor a separate Control Rig asset.
-Names must resolve on `Source Mesh Component`. Simple rigs can parent wheels
-to the chassis; complex rigs can parent them to suspension arms.
+`Source Mesh Component` identifies the component whose wheel-bone positions
+Solver reads. Names in the settings must match bones on that component.
+Place bones at wheel centers and parent them so they follow suspension motion
+when animated. Solver does not enforce a particular parent chain.
+An AnimBP updates the suspension pose but is not required to generate a loop
+from stationary bones.
 {% endif %}
 
 {% if page.lang == 'ru' %}

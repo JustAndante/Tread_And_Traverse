@@ -479,7 +479,7 @@ page_kind: reference
 | Имя | Назначение |
 | --- | --- |
 | <a id="bp-valuechangetracker"></a>`Value Change Tracker` | Проверяет изменение значения. |
-| <a id="bp-calculatetrucktransform"></a>`CalculateTruckTransform` | Вспомогательный расчёт положения звеньев в Blueprint-пути. |
+| <a id="bp-calculatetrucktransform"></a>`CalculateTruckTransform` | Вспомогательный расчёт положения траков в Blueprint. |
 | <a id="bp-safeclampinterp"></a>`SafeClampInterp` | Ограничивает и сглаживает значение. |
 | <a id="bp-camerarotmacro"></a>`CameraRotMacro` | Обрабатывает поворот камеры и ручной ввод наведения. |
 | <a id="bp-servermacro"></a>`ServerMacro` | Разделяет серверное, локальное и удалённое обновление. |

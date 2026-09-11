@@ -68,10 +68,11 @@ If your external steering/RPM Blueprint divides the array into left and right
 groups, its order must match that split. This is an integration contract,
 not a universal Chaos restriction.
 
-Create a `VehicleAnimationInstance` AnimBP for the running-gear skeleton.
+For suspension animation, create a `VehicleAnimationInstance` AnimBP for the running-gear skeleton.
 On the mesh component, open `Animation`, select
 `Animation Mode = Use Animation Blueprint` and assign that AnimBP in `Anim Class`.
-Creating the graph alone does not make it update the mesh.
+Solver can also generate a spline from stationary bones. The AnimBP supplies
+their animated positions and the bone-driven rotation used by `Skeletal Bone` mode.
 
 {% include unreal-shot.html id='t80-chaos-animation-class' %}
 
@@ -107,6 +108,30 @@ maximum and applies `Max Torque` (N·m). Curve height is not another independent
 power multiplier.
 
 {% include unreal-shot.html id='t80-chaos-engine' %}
+
+## RPM component for a tracked vehicle {#rpm-component}
+
+For independent side control, one `Tracked Vehicle Engine RPM` component per
+Actor is recommended. In Chaos UE 5.4, loaded engine RPM is derived from the last
+driven wheel in the array. When that wheel belongs to the braked side, RPM and
+gear selection can disagree with the speed of the other side.
+
+The component calculates presentation RPM from both sides. Read it through
+`Get Tracked Vehicle Engine RPM` for audio and UI. The downshift guard works
+with the example's side-control logic, which passes the steering state to the
+component. Adding the component alone does not connect the guard to an arbitrary
+vehicle controller.
+
+Arrange `Wheel Setups` as two contiguous groups, one side followed by the other.
+`First Side Wheel Count = 0` splits an even array in half; for unequal groups,
+enter the first side's wheel count. `Protect Automatic Downshifts While Turning`
+is enabled by default. Disable that protection if another system owns gear
+selection; presentation RPM remains active.
+
+{% include unreal-shot.html id='t80-chaos-rpm-component' %}
+
+This component is optional for Builder and Solver.
+[Side control]({{ '/docs/track-links-motion.en.html#vehicle-steering' | relative_url }}).
 
 ## 5. Connect input and test separately {#verify}
 

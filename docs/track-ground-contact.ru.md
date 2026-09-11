@@ -63,6 +63,5 @@ doc_section: ground-contact
 
 <div class="page-nav" markdown="1">
 [← Форма по колёсам]({{ '/docs/track-wheel-shape.ru.html' | relative_url }})
-[Далее: звенья и движение →]({{ '/docs/track-links-motion.ru.html' | relative_url }})
+[Далее: траки и движение →]({{ '/docs/track-links-motion.ru.html' | relative_url }})
 </div>
-

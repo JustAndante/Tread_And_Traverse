@@ -28,7 +28,7 @@ centimeters unless stated otherwise.
 
 | Setting | Default | Purpose |
 | --- | ---: | --- |
-| `Target Spline` | None | Name of the spline component that receives the solved track loop. Select the same spline used by the matching `Track Spline Builder`. |
+| <a id="target-spline"></a> `Target Spline` | None | Name of the spline component that receives the solved track loop. Select the same spline used by the matching `Track Spline Builder`. |
 
 <a id="geometry-source"></a>
 
@@ -37,7 +37,7 @@ centimeters unless stated otherwise.
 | Setting | Default | Purpose |
 | --- | ---: | --- |
 | `Closed Track Loop` (Advanced) | On | Connects the first and last solved points. Keep a continuous track loop closed. |
-| `Source Mesh Component` | None | Skeletal or scene component that owns the configured wheel bones. It is also the authoritative source used for runtime suspension-motion sampling. |
+| <a id="source-mesh-component"></a> `Source Mesh Component` | None | Skeletal or scene component that owns the configured wheel bones. It is also the authoritative source used for runtime suspension-motion sampling. |
 | `Auto Detect Wheel Counts` | On | Searches sequential bone names and stops when the numbered road-wheel or top-roller sequence ends. |
 | `Wheel Auto-Detection Limit` (Advanced) | 32 | Maximum numbered bones checked for each road-wheel and top-roller prefix. Visible only while automatic count detection is enabled. |
 
@@ -54,7 +54,7 @@ normal controls.
 
 | Setting | Default | Purpose |
 | --- | ---: | --- |
-| `Road Wheel Prefix` | `LM_Wheel_` | Text before the numbered road-wheel index. Set it explicitly for each track side. |
+| <a id="road-wheel-prefix"></a> `Road Wheel Prefix` | `LM_Wheel_` | Text before the numbered road-wheel index. Set it explicitly for each track side. |
 | `Road Wheel Suffix` | Empty | Text after the numbered index. Leave empty for names such as `LM_Wheel_01`; use a suffix only when the skeletal rig includes one. |
 | `First Road Wheel Index` | 1 | First numbered road-wheel bone in the sequence. |
 | `Road Wheel Count` | 7 | Manual number of road wheels. Visible only when `Auto Detect Wheel Counts` is disabled. |
@@ -286,10 +286,10 @@ component. These are not Solver settings; the component is excluded from cooked 
 | Setting | Default | Purpose |
 | --- | ---: | --- |
 | `Spline Point Type` (Advanced) | Curve | Unreal spline interpolation type written to solved spline points. `Curve` is the intended normal track output. |
-| `Update Track Builder After Solve` | On | Updates the matching `Track Spline Builder` after the solver changes the spline, keeping rendered link instances synchronized. |
+| <a id="update-track-builder-after-solve"></a> `Update Track Builder After Solve` | On | Updates the matching `Track Spline Builder` after the solver changes the spline, keeping rendered link instances synchronized. |
 | `Skip Stable Builder Updates` (Advanced) | On | Avoids rebuilding link transforms when the solved spline has not moved enough to produce a visible change. |
 | `Builder Update Movement Threshold` (Advanced) | 0.15 cm | Maximum point movement below which a stable Builder update may be skipped. |
-| `Track Builder` | None | Name of the `Track Spline Builder` component driven by this solver. If unassigned, setup helpers can resolve a matching builder on the same actor. |
+| <a id="track-builder"></a> `Track Builder` | None | Name of the `Track Spline Builder` component driven by this solver. If unassigned, setup helpers can resolve a matching builder on the same actor. |
 
 {% include unreal-shot.html id='t80-track-startup' %}
 
@@ -297,7 +297,7 @@ component. These are not Solver settings; the component is excluded from cooked 
 
 | Setting | Default | Purpose |
 | --- | ---: | --- |
-| `Solve Track On BeginPlay` | On | Generates controls when requested, solves the spline after the configured delay, and refreshes the paired Builder. |
+| <a id="solve-track-on-beginplay"></a> `Solve Track On BeginPlay` | On | Generates controls when requested, solves the spline after the configured delay, and refreshes the paired Builder. |
 | `Manual / Fallback Quality` | Full Physical | Used directly by `Manual`, and as the safe fallback before `External` receives a value. `Full Physical` runs the normal traced solver, `Cheap Remote` keeps the inexpensive procedural shape, and `Advanced Material Track` enables the persistent material-chain renderer. |
 | `Quality Selection` | Manual | `Manual` never overrides the selected quality. `Local Ownership` gives a locally controlled player Pawn its local quality and all other Pawns the remote quality. `Local Ownership + Distance` also divides remote Pawns into near and far groups using the nearest local camera. `External` accepts an explicit local Blueprint/C++ decision. |
 | `Locally Controlled Quality` | Full Physical | Quality used for a Pawn controlled by a local human Player Controller. AI controllers are not treated as a local player. |
@@ -309,8 +309,8 @@ component. These are not Solver settings; the component is excluded from cooked 
 | `Lower Shoe Tangent Scale` | 0.55 | Cheap Remote spline tangent length along the lower shoe run. |
 | `Lower Transition Tangent Scale` | 0.35 | Cheap Remote tangent length where the lower run enters an end-wheel arc. |
 | `BeginPlay Rebuild Delay` (Advanced) | 0.2 s | Delay before the scheduled BeginPlay rebuild. It allows skeletal and vehicle components to initialize first. |
-| `Generate Controls On BeginPlay` | On | Generates controls from suspension and wheel bones before the scheduled BeginPlay rebuild. Keep it enabled for normal setup. |
-| `Solve Every Tick` | On | Enables continuous runtime solving while respecting `Solve Interval`. |
+| <a id="generate-controls-on-beginplay"></a> `Generate Controls On BeginPlay` | On | Generates controls from suspension and wheel bones before the scheduled BeginPlay rebuild. Keep it enabled for normal setup. |
+| <a id="solve-every-tick"></a> `Solve Every Tick` | On | Enables continuous runtime solving while respecting `Solve Interval`. |
 | `Solve Interval` (Advanced) | 0.033 s | Minimum time between solves. A value of 0 solves every component tick; larger values reduce work but also reduce response cadence. |
 | `Max Solve Delta Time` (Advanced) | 0.05 s | Maximum time step accepted by one solve. Longer accumulated frames are clamped to protect the physical integration from large jumps. |
 
@@ -319,5 +319,4 @@ player choose an appropriate rendering cost without changing authoritative
 vehicle state. For complete project-side control, set the policy to `External`
 and call `Set External Runtime Quality`; call `Clear External Runtime Quality`
 to return to `Manual / Fallback Quality`.
-
 

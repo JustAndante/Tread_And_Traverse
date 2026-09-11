@@ -19,7 +19,7 @@ doc_section: quality-network
 ## Что потребуется {#prerequisites}
 
 Рабочая гусеница в single-player; несколько машин для проверки владельца и расстояния.
-[Звенья и движение]({{ '/docs/track-links-motion.ru.html' | relative_url }}).
+[Траки и движение]({{ '/docs/track-links-motion.ru.html' | relative_url }}).
 
 
 Качество гусеницы — локальное визуальное решение. Оно не должно создавать
@@ -54,7 +54,7 @@ doc_section: quality-network
 1. Локальная машина использует ожидаемое полное качество.
 2. Удалённая машина переключается независимо от владельца.
 3. Cosmetic quality не реплицируется.
-4. Dedicated server не создаёт визуальные звенья и не запускает дорогой solve.
+4. Dedicated server не создаёт визуальные траки и не запускает дорогой solve.
 
 Полный список полей: [Simulation и Runtime]({{ '/docs/track-settings-reference.ru.html#simulation-runtime' | relative_url }}).
 
@@ -64,7 +64,6 @@ doc_section: quality-network
 [Диагностика по симптомам]({{ '/docs/track-troubleshooting.ru.html' | relative_url }}).
 
 <div class="page-nav" markdown="1">
-[← Звенья и движение]({{ '/docs/track-links-motion.ru.html' | relative_url }})
+[← Траки и движение]({{ '/docs/track-links-motion.ru.html' | relative_url }})
 [Далее: диагностика →]({{ '/docs/track-troubleshooting.ru.html' | relative_url }})
 </div>
-
