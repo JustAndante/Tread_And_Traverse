@@ -89,7 +89,7 @@ Set mesh axes first, then mode and normal direction, then offsets.
 
 ## Configure link motion {#drive-source}
 
-### What Chaos Wheel Index selects {#wheel-index}
+### Chaos drive details: wheel index and radii {#wheel-index}
 
 `Chaos Wheel Index` is a zero-based entry in `Wheel Setups`. Builder uses that
 wheel's runtime rolling radius. In `Chaos Wheel` mode it also supplies the
@@ -111,7 +111,18 @@ multiplied by the selected wheel's radius. Reading a differently sized rear
 wheel's angle while retaining a road-wheel radius produces incorrect track speed.
 Use a matching angle/radius pair on a custom model.
 
+<a id="rotation-sources"></a>
+
 ### Rotation-source settings
+
+| Source | What drives Builder | Settings |
+| --- | --- | --- |
+| Wheel bone | The animated bone angle on the selected Skeletal Mesh | `Drive Offset From Wheel Rotation = On`, `Rotation Source = Skeletal Bone` |
+| Physical Chaos wheel | A wheel angle from `Wheel Setups` | `Drive Offset From Wheel Rotation = On`, `Rotation Source = Chaos Wheel` |
+| Linear side speed | Speed from your movement system, in cm/s | `Drive Offset From Wheel Rotation = Off`, `Animate From Track Speed = On`; update `Track Speed` |
+
+The last option does not require Chaos. Both wheel-rotation options also use
+`Chaos Wheel Index` to obtain the rolling radius.
 
 - For wheel-driven travel enable `Drive Offset From Wheel Rotation` and disable
   `Animate From Track Speed`.

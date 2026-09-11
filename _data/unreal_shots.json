@@ -21,11 +21,46 @@
     },
     "ru": {
       "title": "Компоненты гусениц Т‑80",
-      "text": "Сплайны AutoSplineTrack_L/R прикреплены к Mesh. На каждом борту — отдельные Builder и Solver; TrackedVehicleEngineRPM используется один на машину. На панели включён фильтр Track."
+      "text": "Сплайны AutoSplineTrack_L/R прикреплены к Mesh. На каждом борту — отдельные Builder и Solver; TrackedVehicleEngineRPM используется один на машину."
     },
     "en": {
       "title": "T‑80 track components",
-      "text": "AutoSplineTrack_L/R are parented to Mesh. Each side has its own Builder and Solver; one TrackedVehicleEngineRPM serves the vehicle. The panel uses the Track filter."
+      "text": "AutoSplineTrack_L/R are parented to Mesh. Each side has its own Builder and Solver; one TrackedVehicleEngineRPM serves the vehicle."
+    }
+  },
+  "t80-track-solver-bindings": {
+    "image": "/assets/images/unreal/t80-track-solver-bindings.png",
+    "width": 1100,
+    "height": 440,
+    "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
+    "location": "Component: TrackPhysicsSolver_L → Details",
+    "kind": "details",
+    "date": "2026-09-11",
+    "engine": "5.4",
+    "sha256": "a0a9c3d080fffc2491cd236d2bc952770218e9e2ff5caef34f67837920987d96",
+    "sourceObject": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant.BP_T80U_Variant_C:TrackPhysicsSolver_L_GEN_VARIABLE",
+    "request": {
+      "id": "t80-track-solver-bindings",
+      "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
+      "component": "TrackPhysicsSolver_L",
+      "kind": "details",
+      "fields": [
+        "TargetSplineComponentName",
+        "TrackBuilderComponentName",
+        "AutoSourceComponentName"
+      ],
+      "width": 1100,
+      "height": 440,
+      "scale": 1.5,
+      "date": "2026-09-11"
+    },
+    "ru": {
+      "title": "Привязки Solver Т‑80",
+      "text": "Левый Solver: AutoSplineTrack_L, TrackSplineBuilder_L и Mesh. В правом Solver выберите AutoSplineTrack_R и TrackSplineBuilder_R; Source Mesh Component остаётся Mesh."
+    },
+    "en": {
+      "title": "T‑80 Solver bindings",
+      "text": "Left Solver: AutoSplineTrack_L, TrackSplineBuilder_L and Mesh. On the right Solver select AutoSplineTrack_R and TrackSplineBuilder_R; Source Mesh Component remains Mesh."
     }
   },
   "t80-track-startup": {
@@ -131,11 +166,11 @@
     },
     "ru": {
       "title": "Концевые колёса Т‑80",
-      "text": "Передняя и задняя кости задаются отдельно. Их радиусы и количество точек обхвата не берутся из количества траков."
+      "text": "Левый борт: LF_Wheel_00 и LB_Wheel_07. Для правого назначьте RF_Wheel_00 и RB_Wheel_07 в тех же полях. Wrap Radius задаёт радиус обвода каждого колеса."
     },
     "en": {
       "title": "T‑80 end wheels",
-      "text": "Front and rear bones are assigned separately. Their radii and wrap-point counts are independent of the link count."
+      "text": "Left side: LF_Wheel_00 and LB_Wheel_07. Assign RF_Wheel_00 and RB_Wheel_07 in the same fields on the right. Wrap Radius sets each wheel's track-wrap radius."
     }
   },
   "t80-track-top-rollers": {
@@ -1685,7 +1720,7 @@
     "kind": "mesh",
     "date": "2026-09-11",
     "engine": "5.4",
-    "sha256": "a252587fa85a6fe6e0a4106852402eaa4e591f34c7b5c598ed99d8bd1a2df756",
+    "sha256": "367e8f74cfaf24a2470eab052dbfa53d4fbb6ce2e0e8bb0daca3432b06e91458",
     "sourceObject": "/Game/T_80U/Mesh/Mesh/SM_Track.SM_Track",
     "request": {
       "id": "t80-two-tracks-without-connector",
@@ -1693,6 +1728,7 @@
       "kind": "mesh",
       "repeat": 2,
       "spacing": 16,
+      "backgroundGray": 0.35,
       "width": 1100,
       "height": 640,
       "date": "2026-09-11"
@@ -1715,7 +1751,7 @@
     "kind": "mesh",
     "date": "2026-09-11",
     "engine": "5.4",
-    "sha256": "0008e8998db3a8f27b0bcdf5f938d8a90e39058b25dec4357f12e30e2ae0404c",
+    "sha256": "f7249c6b935282c73f5511b3cb2a313cd9f5edb0330db2cc8bf8627a7cbe636e",
     "sourceObject": "/Game/T_80U/Mesh/Mesh/SM_Track.SM_Track",
     "request": {
       "id": "t80-two-tracks-with-connector",
@@ -1725,6 +1761,7 @@
       "spacing": 16,
       "connectorAsset": "/Game/T_80U/Mesh/Mesh/SM_TrackConnector",
       "connectorOffset": 8,
+      "backgroundGray": 0.35,
       "width": 1100,
       "height": 640,
       "date": "2026-09-11"

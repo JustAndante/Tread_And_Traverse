@@ -123,9 +123,6 @@
 .unreal-shot__image:focus-visible { outline: 3px solid var(--tt-blue); outline-offset: 4px; }
 .doc-figure.unreal-shot figcaption { font-size: .87rem; line-height: 1.55; text-align: left; }
 .unreal-shot__hint { display: block; margin-top: .25rem; font-size: .78rem; }
-.unreal-shot__source { margin-top: .5rem; font-size: .76rem; }
-.unreal-shot__source summary { cursor: pointer; }
-.unreal-shot__source code { overflow-wrap: anywhere; white-space: normal; }
 .master-reference-search { display: block; max-width: 40rem; margin: 1rem 0; font-weight: 600; }
 .master-reference-search input { display: block; width: 100%; box-sizing: border-box; margin-top: .35rem; padding: .7rem; border: 1px solid var(--tt-line); border-radius: .4rem; background: var(--tt-surface); color: var(--tt-text); font: inherit; font-weight: 400; }
 [data-master-filter-status] { font-size: .9rem; }

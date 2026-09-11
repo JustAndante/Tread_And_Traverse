@@ -92,7 +92,7 @@ offsets — после этого. [Каждое поле Builder]({{ '/docs/tra
 
 ## Настройте прокрутку траков {#drive-source}
 
-### Что означает Chaos Wheel Index {#wheel-index}
+### Особенности привода от Chaos: индекс колеса и радиусы {#wheel-index}
 
 `Chaos Wheel Index` — индекс записи в `Wheel Setups`, начиная с нуля.
 Builder использует это колесо как источник runtime-радиуса качения.
@@ -114,7 +114,18 @@ Builder использует это колесо как источник runtime
 но оставить радиус нижнего катка, скорость траков получится неверной.
 Для собственной модели используйте соответствующую пару угла и радиуса.
 
+<a id="rotation-sources"></a>
+
 ### Поля источника вращения
+
+| Источник | Что передаёт движение в Builder | Настройка |
+| --- | --- | --- |
+| Кость колеса | Угол анимированной кости в выбранном Skeletal Mesh | `Drive Offset From Wheel Rotation = On`, `Rotation Source = Skeletal Bone` |
+| Физическое колесо Chaos | Угол колеса из `Wheel Setups` | `Drive Offset From Wheel Rotation = On`, `Rotation Source = Chaos Wheel` |
+| Линейная скорость борта | Скорость из вашей системы движения, в см/с | `Drive Offset From Wheel Rotation = Off`, `Animate From Track Speed = On`; обновляйте `Track Speed` |
+
+Последний вариант не требует Chaos. Для двух вариантов вращения колеса
+`Chaos Wheel Index` также задаёт источник радиуса качения.
 
 - Для привода от колеса включите `Drive Offset From Wheel Rotation`,
   а `Animate From Track Speed` выключите.

@@ -15,9 +15,11 @@ doc_section: guide
 с поверхностью; `Track Spline Builder` размещает траки и обновляет их положение
 при прокрутке гусеницы.
 
+Система движения машины может быть любой; в этой инструкции используется Chaos Vehicles.
+
 {% include track-dependencies.html %}
 
-Далее рассмотрим настройку на примере левого борта Т‑80.
+Далее рассмотрим настройку обоих бортов Т‑80.
 
 <a id="быстрый-старт"></a>
 
@@ -31,9 +33,8 @@ doc_section: guide
 описана отдельно.
 
 Для Chaos с раздельным управлением бортами рекомендуется один компонент
-`Tracked Vehicle Engine RPM` на машину. Он рассчитывает RPM по обоим бортам
-и поддерживает защиту от ошибочного понижения передачи при торможении внутреннего
-борта в повороте. [Настройка RPM-компонента]({{ '/docs/track-chaos-vehicle.ru.html#rpm-component' | relative_url }}).
+`Tracked Vehicle Engine RPM` на машину.
+[Настройка RPM-компонента]({{ '/docs/track-chaos-vehicle.ru.html#rpm-component' | relative_url }}).
 
 <a id="1-подготовьте-actor-машины"></a>
 
@@ -56,40 +57,40 @@ Actor Components; прикреплять их к мешу не требуетс�
 
 ### 3. Настройте привязки Solver к костям {#shape-route}
 
-В `TrackPhysicsSolver_L` назначьте:
+В каждом Solver назначьте
+[`Target Spline`]({{ '/docs/track-settings-reference.ru.html#target-spline' | relative_url }})
+и [`Track Builder`]({{ '/docs/track-settings-reference.ru.html#track-builder' | relative_url }})
+своего борта: компоненты с суффиксом `_L` слева и `_R` справа.
+В [`Source Mesh Component`]({{ '/docs/track-settings-reference.ru.html#source-mesh-component' | relative_url }})
+обоих Solver укажите `Mesh` — компонент, из которого читаются кости катков.
 
-| Поле | Значение в примере |
-| --- | --- |
-| [`Target Spline`]({{ '/docs/track-settings-reference.ru.html#target-spline' | relative_url }}) | `AutoSplineTrack_L` — сплайн, в который Solver записывает рассчитанную форму. |
-| [`Track Builder`]({{ '/docs/track-settings-reference.ru.html#track-builder' | relative_url }}) | `TrackSplineBuilder_L` — Builder этого борта. |
-| [`Source Mesh Component`]({{ '/docs/track-settings-reference.ru.html#source-mesh-component' | relative_url }}) | `Mesh` — компонент, из которого Solver читает кости катков. |
+{% include unreal-shot.html id='t80-track-solver-bindings' %}
 
-Кости должны находиться в центрах соответствующих катков. Если используется
-анимация подвески, эти кости должны наследовать её перемещение. AnimBP анимирует
-подвеску; для построения исходного сплайна он не обязателен.
-
-В новом Solver уже задан шаблон имён `LM_Wheel_01`, `LM_Wheel_02` и далее:
-[`Road Wheel Prefix`]({{ '/docs/track-settings-reference.ru.html#road-wheel-prefix' | relative_url }}) = `LM_Wheel_`,
-первый индекс `1`, две цифры в индексе, пустой суффикс. При автоматическом поиске
-номера катков должны идти подряд в порядке их расположения вдоль борта.
-Для правой стороны замените префикс на `RM_Wheel_`; для собственного скелета
-укажите его имена в соответствующих полях.
-
-Крайние колёса задаются отдельно: у Т‑80 это `LF_Wheel_00` и `LB_Wheel_07` слева.
-Заднюю кость нужно изменить: значение нового компонента — `LB_Wheel_08`.
-Настройте контактные радиусы по размерам колёс своей модели.
-[Иерархия Т‑80, назначение костей и правила имён]({{ '/docs/track-wheel-shape.ru.html#bone-hierarchy' | relative_url }}).
+В [`Road Wheel Prefix`]({{ '/docs/track-settings-reference.ru.html#road-wheel-prefix' | relative_url }})
+оставьте `LM_Wheel_` слева и задайте `RM_Wheel_` справа.
+Первый индекс `1`, две цифры в индексе и пустой суффикс уже заданы по умолчанию.
+Для другого скелета используйте его
+[имена и расположение костей]({{ '/docs/track-wheel-shape.ru.html#bone-hierarchy' | relative_url }}).
 
 {% include unreal-shot.html id='t80-track-road-wheels' %}
+
+Крайние колёса задайте в `Front End Wheel Bone` и `Rear Drive Wheel Bone`:
+`LF_Wheel_00` / `LB_Wheel_07` слева, `RF_Wheel_00` / `RB_Wheel_07` справа.
+Значение задней кости по умолчанию — `LB_Wheel_08`, его нужно заменить.
+Контактные радиусы настройте по размерам колёс своей модели.
+
+{% include unreal-shot.html id='t80-track-end-wheels' %}
 
 <a id="2-настройте-визуальные-звенья"></a>
 
 ### 4. Назначьте меши трака и коннектора {#visual-links}
 
-В `TrackSplineBuilder_L` выберите
-[`Source Spline`]({{ '/docs/track-builder-settings.ru.html#source-spline' | relative_url }}) = `AutoSplineTrack_L`
-и [`Track Link Mesh`]({{ '/docs/track-builder-settings.ru.html#track-link-mesh' | relative_url }}) = `SM_Track`.
-В `Settings` включите
+В `TrackSplineBuilder_L` и `TrackSplineBuilder_R` назначьте
+[`Source Spline`]({{ '/docs/track-builder-settings.ru.html#source-spline' | relative_url }})
+равным `AutoSplineTrack_L` и `AutoSplineTrack_R` соответственно.
+Для обоих Builder выберите
+[`Track Link Mesh`]({{ '/docs/track-builder-settings.ru.html#track-link-mesh' | relative_url }}) = `SM_Track`.
+В `Settings` обоих компонентов включите
 [`Use Fixed Link Count`]({{ '/docs/track-builder-settings.ru.html#use-fixed-link-count' | relative_url }})
 и задайте [`Link Count`]({{ '/docs/track-builder-settings.ru.html#link-count' | relative_url }}) — в примере `82`.
 [`Distribute Evenly Around Spline`]({{ '/docs/track-builder-settings.ru.html#distribute-evenly-around-spline' | relative_url }})
@@ -116,10 +117,10 @@ Actor Components; прикреплять их к мешу не требуетс�
 
 ### 5. Настройте запуск и прокрутку {#startup-and-drive}
 
-В Builder выключите
+В обоих Builder выключите
 [`Build Links On BeginPlay`]({{ '/docs/track-builder-settings.ru.html#build-links-on-beginplay' | relative_url }}):
 траки будут созданы после расчёта сплайна Solver.
-В Solver автоматический запуск и обновление уже включены по умолчанию:
+В обоих Solver автоматический запуск и обновление уже включены по умолчанию:
 [`Solve Track On BeginPlay`]({{ '/docs/track-settings-reference.ru.html#solve-track-on-beginplay' | relative_url }}),
 [`Generate Controls On BeginPlay`]({{ '/docs/track-settings-reference.ru.html#generate-controls-on-beginplay' | relative_url }}),
 [`Solve Every Tick`]({{ '/docs/track-settings-reference.ru.html#solve-every-tick' | relative_url }})
@@ -127,29 +128,20 @@ Actor Components; прикреплять их к мешу не требуетс�
 
 {% include unreal-shot.html id='t80-track-startup' %}
 
-В Builder включите
+В обоих Builder включите
 [`Drive Offset From Wheel Rotation`]({{ '/docs/track-builder-settings.ru.html#drive-offset-from-wheel-rotation' | relative_url }}).
-Для левого борта Т‑80 используются `Rotation Source = Skeletal Bone`,
-`Drive Source Component = Mesh`, `Drive Wheel Name = LM_Wheel_01`,
-`Drive Rotation Axis = Y`, `Chaos Wheel Index = 6` и `Reverse Track Direction = On`.
+Для обоих бортов задайте `Rotation Source = Skeletal Bone`,
+`Drive Source Component = Mesh`, `Drive Rotation Axis = Y`
+и `Reverse Track Direction = On`.
+Слева укажите `Drive Wheel Name = LM_Wheel_01` и
+[`Chaos Wheel Index`]({{ '/docs/track-builder-settings.ru.html#chaos-wheel-index' | relative_url }}) = `6`;
+справа — `Drive Wheel Name = RM_Wheel_01` и `Chaos Wheel Index = 0`.
 `Animate From Track Speed` по умолчанию выключен.
 
 {% include unreal-shot.html id='t80-track-drive' %}
 
-[`Chaos Wheel Index`]({{ '/docs/track-builder-settings.ru.html#chaos-wheel-index' | relative_url }})
-выбирает одно физическое колесо этого борта как источник радиуса качения;
-в режиме `Chaos Wheel` из него также читается угол. Это индекс в `Wheel Setups`,
-начиная с нуля, а не номер кости. В примере запись `6` соответствует
-`LM_Wheel_01_Virtual`; угол Builder получает от анимированной кости `LM_Wheel_01`.
-
-Chaos моделирует тягу через физические колёса — в этой реализации это нижние
-опорные катки, а не заднее ведущее колесо реальной машины. Вращение визуальных
-катков и ведущего колеса согласуется в AnimBP с общей скоростью борта.
-Builder использует один такой источник для прокрутки всей гусеницы.
-[Почему выбран один каток и как согласовать радиусы]({{ '/docs/track-links-motion.ru.html#wheel-index' | relative_url }}).
-
-Для правого борта повторите настройку с его сплайном, Builder, костями
-и индексом колеса Chaos.
+[Варианты источника вращения и скорости]({{ '/docs/track-links-motion.ru.html#rotation-sources' | relative_url }}).
+[Особенности привода от Chaos: индекс колеса и радиусы]({{ '/docs/track-links-motion.ru.html#wheel-index' | relative_url }}).
 
 <a id="5-проверьте-в-pie"></a>
 <a id="verify"></a>

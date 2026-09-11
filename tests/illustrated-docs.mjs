@@ -59,14 +59,13 @@ try {
       assert.equal(f.href,f.src,`${file}: full-size target`);
       assert.equal(f.target,'_blank');
       assert.equal(f.width,shots[f.id].width);assert.equal(f.height,shots[f.id].height);
-      assert(f.text.includes(shots[f.id].date),`${file}: incorrect displayed capture date`);
       assert(Math.abs(f.renderRatio-f.width/f.height)<0.01,`${file}: image distorted`);
       assert(f.imageWidth<=f.figureWidth+1,`${file}: image overflows its figure`);
       assert(f.imageWidth<=f.width+1,`${file}: screenshot is upscaled beyond the original`);
     }
     report.placements+=ids.length;
     await page.setViewportSize({width:390,height:844});
-    await page.locator('.unreal-shot__source summary').first().click();
+    assert.equal(await page.locator('.unreal-shot__source').count(),0,`${file}: obsolete source disclosure`);
     const mobile=await page.evaluate(()=>({width:document.documentElement.scrollWidth,
       bad:[...document.querySelectorAll('[data-unreal-shot]')].filter(f=>f.getBoundingClientRect().right>innerWidth+1).map(f=>f.dataset.unrealShot)}));
     assert(mobile.width<=390 && !mobile.bad.length,`${file}: mobile overflow ${JSON.stringify(mobile)}`);

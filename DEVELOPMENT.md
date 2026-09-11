@@ -46,6 +46,10 @@ results are written to `test-results/`. Review them after changing layout.
   prose use «траки» for individual track links. Keep alternatives and tuning
   details in the reference, linked from the relevant field; avoid abstract
   «routes», repeated obvious warnings and mandatory-sounding optional animation.
+- Keep quick start focused on the setup actions for both sides. Link RPM, bone
+  hierarchy and Chaos implementation details to their topic pages. Show native
+  Details where they replace a settings table. Keep screenshot provenance in
+  `_data/unreal_shots.json`, without repeating source disclosures under each image.
 - Teach a generic vehicle integration. T‑80 is the labelled primary settings
   example; use T‑90 only for distinctive behavior such as fixed sockets or
   delayed case ejection. Do not present unfinished Leopard values as presets.

@@ -2,11 +2,21 @@
   "t80-track-components": {
     "ru": {
       "title": "Компоненты гусениц Т‑80",
-      "text": "Сплайны AutoSplineTrack_L/R прикреплены к Mesh. На каждом борту — отдельные Builder и Solver; TrackedVehicleEngineRPM используется один на машину. На панели включён фильтр Track."
+      "text": "Сплайны AutoSplineTrack_L/R прикреплены к Mesh. На каждом борту — отдельные Builder и Solver; TrackedVehicleEngineRPM используется один на машину."
     },
     "en": {
       "title": "T‑80 track components",
-      "text": "AutoSplineTrack_L/R are parented to Mesh. Each side has its own Builder and Solver; one TrackedVehicleEngineRPM serves the vehicle. The panel uses the Track filter."
+      "text": "AutoSplineTrack_L/R are parented to Mesh. Each side has its own Builder and Solver; one TrackedVehicleEngineRPM serves the vehicle."
+    }
+  },
+  "t80-track-solver-bindings": {
+    "ru": {
+      "title": "Привязки Solver Т‑80",
+      "text": "Левый Solver: AutoSplineTrack_L, TrackSplineBuilder_L и Mesh. В правом Solver выберите AutoSplineTrack_R и TrackSplineBuilder_R; Source Mesh Component остаётся Mesh."
+    },
+    "en": {
+      "title": "T‑80 Solver bindings",
+      "text": "Left Solver: AutoSplineTrack_L, TrackSplineBuilder_L and Mesh. On the right Solver select AutoSplineTrack_R and TrackSplineBuilder_R; Source Mesh Component remains Mesh."
     }
   },
   "t80-track-startup": {
@@ -32,11 +42,11 @@
   "t80-track-end-wheels": {
     "ru": {
       "title": "Концевые колёса Т‑80",
-      "text": "Передняя и задняя кости задаются отдельно. Их радиусы и количество точек обхвата не берутся из количества траков."
+      "text": "Левый борт: LF_Wheel_00 и LB_Wheel_07. Для правого назначьте RF_Wheel_00 и RB_Wheel_07 в тех же полях. Wrap Radius задаёт радиус обвода каждого колеса."
     },
     "en": {
       "title": "T‑80 end wheels",
-      "text": "Front and rear bones are assigned separately. Their radii and wrap-point counts are independent of the link count."
+      "text": "Left side: LF_Wheel_00 and LB_Wheel_07. Assign RF_Wheel_00 and RB_Wheel_07 in the same fields on the right. Wrap Radius sets each wheel's track-wrap radius."
     }
   },
   "t80-track-top-rollers": {
