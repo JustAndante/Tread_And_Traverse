@@ -1,0 +1,20 @@
+---
+layout: null
+permalink: /search-index.json
+---
+[
+{% assign first_entry = true %}
+{% for item in site.pages %}
+  {% if item.lang == 'ru' or item.lang == 'en' %}
+    {% unless first_entry %},{% endunless %}
+    {
+      "lang": {{ item.lang | jsonify }},
+      "title": {{ item.title | jsonify }},
+      "description": {{ item.description | default: '' | jsonify }},
+      "url": {{ item.url | relative_url | jsonify }},
+      "content": {{ item.content | markdownify | strip_html | jsonify }}
+    }
+    {% assign first_entry = false %}
+  {% endif %}
+{% endfor %}
+]

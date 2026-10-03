@@ -2,195 +2,194 @@
 layout: default
 lang: ru
 page_kind: reference
-title: "Track — Траки и движение"
-description: "Настройка количества, ориентации, направления и скорости траков"
+title: "Track — Звенья и движение"
+description: "Настройка количества, ориентации, направления и скорости звеньев"
 product: track
 doc_section: links-motion
 ---
 
-<p class="doc-breadcrumb">Сборка гусеницы · Шаг 3 из 3</p>
+<p class="doc-breadcrumb">Дополнительная настройка / Звенья и скорость</p>
 
-# Траки и прокрутка {#звенья-и-движение}
+# Звенья гусеницы и их движение {#звенья-и-движение}
 
-<div class="task-outcome" markdown="1">
-**Результат:** Траки сохраняют количество и движутся в правильном направлении с ожидаемой скоростью.
-</div>
+[Builder]({{ '/docs/track-builder-settings.ru.html' | relative_url }}) размещает звенья на сплайне и рассчитывает их перемещение вдоль контура.
+Количество звеньев, ориентация меша и источник скорости настраиваются независимо.
 
-## Что потребуется {#prerequisites}
+## Исходные данные {#prerequisites}
 
-Ручной или рассчитанный Solver контур и меш трака с известными локальными осями.
-Выберите привод от колеса либо явную линейную скорость борта. Для автоматической
-реакции на землю сначала настройте [контакт с поверхностью]({{ '/docs/track-ground-contact.ru.html' | relative_url }}).
-
+Подготовьте замкнутый сплайн и Static Mesh одного звена. Сплайн может быть
+[рассчитан Solver]({{ '/docs/track-wheel-shape.ru.html' | relative_url }}) или [задан в редакторе]({{ '/docs/track-builder-settings.ru.html#without-solver' | relative_url }}).
+Выберите `TrackBuilder_L` в **Components**. Ниже настраивается левый борт;
+его сплайн — `TrackSpline_L`. [Контакт с поверхностью]({{ '/docs/track-ground-contact.ru.html' | relative_url }}) настраивается в Solver.
 
 <figure class="doc-figure">
-  <img src="{{ '/assets/images/track/links-motion.svg' | relative_url }}" alt="Фиксированное число траков и коннекторов движется по замкнутому сплайну">
-  <figcaption>Число траков постоянно. При изменении длины контура расстояние между ними меняется равномерно.</figcaption>
+  <img src="{{ '/assets/images/track/links-motion.svg' | relative_url }}" alt="Фиксированное число звеньев и соединителей движется по замкнутому сплайну">
+  <figcaption>Фиксированное количество звеньев на замкнутом сплайне.</figcaption>
 </figure>
 
-Builder расставляет траки по выбранному сплайну — ручному или рассчитанному Solver.
-Для замкнутой цепи включите
-фиксированное количество: при деформации траки не должны появляться и исчезать.
+Для сохранения количества звеньев замкнутой цепи включите [Use Fixed Link Count]({{ '/docs/track-builder-settings.ru.html#use-fixed-link-count' | relative_url }}): при деформации
+контура количество звеньев сохраняется, а расстояние между ними меняется.
 
-## Трак и коннектор {#mesh-roles}
+## Звено и соединитель {#mesh-roles}
 
-**Трак** — основной повторяющийся башмак гусеницы. **Коннектор** — отдельная
-соединительная деталь между соседними траками, если так устроена ваша модель.
-Оба слоя визуальные: это не физические constraints между отдельными rigid body.
-У меша со встроенными соединителями `Build Connector Layer` оставьте выключенным.
+**Звено** — отдельный повторяющийся элемент гусеницы. **Соединитель** — отдельная
+деталь между соседними звеньями, если так устроена ваша модель.
+Builder отображает оба слоя как экземпляры мешей с отключённой коллизией.
+У меша со встроенными соединителями [Build Connector Layer]({{ '/docs/track-builder-settings.ru.html#build-connector-layer' | relative_url }}) оставьте выключенным.
 
 <div class="mesh-role-pair">
-{% include unreal-shot.html id='t80-link-mesh-preview' %}
-{% include unreal-shot.html id='t80-connector-mesh-preview' %}
+{% include unreal-shot.html id='five-link-mesh-preview' %}
+{% include unreal-shot.html id='five-connector-mesh-preview' %}
 </div>
 
-На примере Т‑80: `Track Link Mesh = SM_Track`, `Connector Mesh = SM_TrackConnector`.
-Для коннектора включён отдельный слой; `Connector Distance Offset = 8 см`
-сдвигает его относительно трака вдоль сплайна. Это значение для pivot этих мешей,
-не универсальное «половина шага» и не расстояние поперёк гусеницы.
+В поставляемом примере: [Track Link Mesh]({{ '/docs/track-builder-settings.ru.html#track-link-mesh' | relative_url }}) = `SM_Track`, [Connector Mesh]({{ '/docs/track-builder-settings.ru.html#connector-mesh' | relative_url }}) = `SM_Connector`.
+Для соединителя включён отдельный слой; `Connector Distance Offset ≈ 7,81 см`
+сдвигает его относительно звена вдоль сплайна. Величина смещения зависит от
+расположения опорных точек (pivot) исходных мешей.
 
-## Разместите траки {#разместите-звенья}
+## Размещение звеньев {#разместите-звенья}
 
-1. Выберите `Track Link Mesh` и сплайн нужной стороны в `Source Spline`.
-2. В `Settings` включите `Use Fixed Link Count`, задайте `Link Count`
-   и оставьте `Distribute Evenly Around Spline` включённым.
-3. Если траки повёрнуты боком, проверьте `Mesh Forward Axis`,
-   `Mesh Normal Axis` и ориентацию исходного меша.
-4. Если у трака отдельный соединитель, включите `Build Connector Layer`
-   и назначьте `Connector Mesh`. `Connector Distance Offset` смещает его
-   вдоль гусеницы относительно основного трака.
+<a id="link-count-spacing"></a>
 
-{% include unreal-shot.html id='t80-track-mesh' %}
+### Количество или целевой шаг
 
-{% include unreal-shot.html id='t80-track-connectors' %}
+При [Use Fixed Link Count]({{ '/docs/track-builder-settings.ru.html#use-fixed-link-count' | relative_url }}) количество задаёт
+[Link Count]({{ '/docs/track-builder-settings.ru.html#link-count' | relative_url }}).
+С включённым [Distribute Evenly Around Spline]({{ '/docs/track-builder-settings.ru.html#distribute-evenly-around-spline' | relative_url }})
+звенья распределяются по всей длине контура: при его деформации количество сохраняется, а шаг меняется.
+В Panzer IV используется эта схема, **101 звено** на борт.
 
-## Почему Planar Track, и когда выбрать другой режим {#orientation}
+Для размещения по целевому шагу выключите **Use Fixed Link Count** и задайте
+[Target Link Spacing]({{ '/docs/track-builder-settings.ru.html#target-link-spacing' | relative_url }}).
+Builder подбирает количество по длине контура и заданному шагу; при изменении длины количество может измениться.
+
+### Назначение мешей
+
+1. В Details компонента `TrackBuilder_L` выберите [Track Link Mesh]({{ '/docs/track-builder-settings.ru.html#track-link-mesh' | relative_url }}) и `TrackSpline_L` в [Source Spline]({{ '/docs/track-builder-settings.ru.html#source-spline' | relative_url }}).
+2. В **Details → Settings** включите [Use Fixed Link Count]({{ '/docs/track-builder-settings.ru.html#use-fixed-link-count' | relative_url }}), задайте [Link Count]({{ '/docs/track-builder-settings.ru.html#link-count' | relative_url }})
+   и оставьте [Distribute Evenly Around Spline]({{ '/docs/track-builder-settings.ru.html#distribute-evenly-around-spline' | relative_url }}) включённым.
+3. Если звенья повёрнуты боком, проверьте [Mesh Forward Axis]({{ '/docs/track-builder-settings.ru.html#mesh-forward-axis' | relative_url }}),
+   [Mesh Normal Axis]({{ '/docs/track-builder-settings.ru.html#mesh-normal-axis' | relative_url }}) и ориентацию исходного меша.
+4. Если у звена отдельный соединитель, включите [Build Connector Layer]({{ '/docs/track-builder-settings.ru.html#build-connector-layer' | relative_url }})
+   и назначьте [Connector Mesh]({{ '/docs/track-builder-settings.ru.html#connector-mesh' | relative_url }}). [Connector Distance Offset]({{ '/docs/track-builder-settings.ru.html#connector-distance-offset' | relative_url }}) смещает его
+   вдоль гусеницы относительно основного звена.
+
+{% include unreal-shot.html id='five-track-mesh' %}
+
+{% include unreal-shot.html id='five-track-connectors' %}
+
+## Ориентация звеньев {#orientation}
 
 | Режим | Когда выбирать | Что происходит |
 | --- | --- | --- |
-| `Planar Track` | Замкнутый контур одного борта без намеренного винтового скручивания. | Рамка трака строится по направлению пути и плоскости контура; произвольный roll сплайна не переворачивает траки. |
-| `Spline Rotation` | Открытая лента или пространственный путь, где roll/up каждого участка задан вами намеренно. | Используется полное вращение сплайна. Ошибка его roll переносится на меш. |
+| `Planar Track` | Обычная гусеница с контуром в плоскости борта. | Ориентация определяется направлением пути и плоскостью контура. Продольное скручивание сплайна не передаётся звеньям. |
+| `Spline Rotation` | Пространственная лента с заданным скручиванием. | Ориентация, включая поворот вокруг продольной оси, берётся из сплайна. |
 
-Planar влияет на **ориентацию**, а не на форму сплайна: Solver по-прежнему
-может изгибать гусеницу, создавать провисание и реагировать на землю.
-Это рекомендуемый выбор для такого контура, но не обязательный режим Builder.
+[Orientation Mode]({{ '/docs/track-builder-settings.ru.html#orientation-mode' | relative_url }}) определяет ориентацию мешей. Форма сплайна, включая
+провисание и контакт с поверхностью, по-прежнему рассчитывается Solver.
 
-- `Mesh Forward Axis` — локальная ось меша вдоль продвижения траков.
-- `Mesh Normal Axis` — локальная нормаль к поверхности башмака; она должна
+- [Mesh Forward Axis]({{ '/docs/track-builder-settings.ru.html#mesh-forward-axis' | relative_url }}) — локальная ось меша вдоль продвижения звеньев.
+- [Mesh Normal Axis]({{ '/docs/track-builder-settings.ru.html#mesh-normal-axis' | relative_url }}) — локальная нормаль к поверхности звена; она должна
   отличаться от Forward Axis.
-- `Face Spline Center` задаёт ориентацию нормали к центру контура;
-  `Flip Normal` меняет её сторону. Это не разворот скорости.
-- `Planar Tangent Sample Distance` задаёт расстояние выборок касательной в см.
-  В расчёте используется не менее половины фактического шага: слишком короткая
-  выборка не должна усиливать изломы на стыках.
-- `Planar Normal Smoothing`: ближе к 0 — ближе к рассчитанной нормали,
-  ближе к 1 — сильнее сохраняется согласованность с предыдущей рамкой вдоль цепи.
-  Это не жёсткость подвески и не сглаживание скорости.
+- [Face Spline Center]({{ '/docs/track-builder-settings.ru.html#face-spline-center' | relative_url }}) задаёт ориентацию нормали к центру контура;
+  [Flip Normal]({{ '/docs/track-builder-settings.ru.html#flip-normal' | relative_url }}) меняет её сторону.
+- [Planar Tangent Sample Distance]({{ '/docs/track-builder-settings.ru.html#planar-tangent-sample-distance' | relative_url }}) задаёт расстояние выборок касательной в см.
+  В расчёте используется не менее половины фактического шага.
+- [Planar Normal Smoothing]({{ '/docs/track-builder-settings.ru.html#planar-normal-smoothing' | relative_url }}): ближе к 0 — ближе к рассчитанной нормали,
+  ближе к 1 — сильнее сохраняется согласованность с предыдущей ориентацией вдоль цепи.
 
-Настраивайте сначала оси исходного меша, затем режим и сторону нормали;
-offsets — после этого. [Каждое поле Builder]({{ '/docs/track-builder-settings.ru.html#orientation' | relative_url }}).
+После выбора осей и режима положение меша уточняется через [Local Offset]({{ '/docs/track-builder-settings.ru.html#local-offset' | relative_url }})
+и [Rotation Offset]({{ '/docs/track-builder-settings.ru.html#rotation-offset' | relative_url }}). [Параметры ориентации]({{ '/docs/track-builder-settings.ru.html#orientation' | relative_url }}).
 
-## Настройте прокрутку траков {#drive-source}
+## Прокрутка по контуру {#drive-source}
 
-### Особенности привода от Chaos: индекс колеса и радиусы {#wheel-index}
+Каждый Builder получает движение своего борта и переводит его в линейное
+смещение звеньев по сплайну.
 
-`Chaos Wheel Index` — индекс записи в `Wheel Setups`, начиная с нуля.
-Builder использует это колесо как источник runtime-радиуса качения.
-В режиме `Chaos Wheel` оно даёт и угол вращения; в `Skeletal Bone` угол читается
-из `Drive Wheel Name` на компоненте `Drive Source Component`.
+### Индекс катка и радиус качения {#wheel-index}
 
-Один Builder сдвигает все траки своего борта на одинаковое расстояние, поэтому
-ему достаточно одного согласованного источника вращения. Индекс не выбирает
-единственное приводное колесо машины и не синхронизирует физические колёса Chaos.
+[Chaos Wheel Index]({{ '/docs/track-builder-settings.ru.html#chaos-wheel-index' | relative_url }}) — индекс записи в `Wheel Setups`, начиная с нуля.
+Builder использует текущее значение радиуса качения этого катка.
+В режиме `Chaos Wheel` он даёт и угол вращения; в `Skeletal Bone` угол читается
+из [Drive Wheel Name]({{ '/docs/track-builder-settings.ru.html#drive-wheel-name' | relative_url }}) на компоненте [Drive Source Component]({{ '/docs/track-builder-settings.ru.html#drive-source-component' | relative_url }}).
 
-В Т‑80 тяга и контакт с землёй рассчитываются на нижних физических катках Chaos.
-Заднее ведущее колесо и остальные видимые колёса анимируются по данным борта;
-это адаптация колёсной модели Chaos для гусеничной ходовой. Их углы не должны
-быть одинаковыми: при общей линейной скорости угловая скорость зависит от радиуса.
+Один Builder сдвигает все звенья своего борта на одинаковое расстояние, поэтому
+ему достаточно одного источника вращения, соответствующего движению этого борта.
 
-Левый Builder читает угол `LM_Wheel_01`; радиус берётся из Chaos wheel `6`,
-привязанного к `LM_Wheel_01_Virtual`. Расчёт перемещения: изменение угла в радианах
-× радиус выбранного колеса. Если выбрать угол заднего колеса с другим радиусом,
-но оставить радиус нижнего катка, скорость траков получится неверной.
-Для собственной модели используйте соответствующую пару угла и радиуса.
+В текущем демо Panzer IV `TrackBuilder_L` использует [Rotation Source]({{ '/docs/track-builder-settings.ru.html#rotation-source' | relative_url }}) = `Skeletal Bone`:
+источник — `VehicleMesh`, кость — `LM_Wheel_01`, ось вращения — `Y`.
+Это согласует прокрутку с видимым вращением, которое Blueprint мастера усредняет и может останавливать отдельно от физического катка.
+[Chaos Wheel Index]({{ '/docs/track-builder-settings.ru.html#chaos-wheel-index' | relative_url }}) = `12` по-прежнему выбирает запись `Wheel Setups` для радиуса качения.
+Для прямой анимации от физического катка можно выбрать `Chaos Wheel` с тем же индексом — такой вариант показан на скриншоте ниже.
+Для собственной модели выбирайте каток того же борта и источник, совпадающий с видимым вращением.
+[Как найти индекс в Wheel Setups]({{ '/docs/track-chaos-vehicle.ru.html#wheel-setups' | relative_url }}).
 
 <a id="rotation-sources"></a>
 
-### Поля источника вращения
+### Источники прокрутки
 
 | Источник | Что передаёт движение в Builder | Настройка |
 | --- | --- | --- |
-| Кость колеса | Угол анимированной кости в выбранном Skeletal Mesh | `Drive Offset From Wheel Rotation = On`, `Rotation Source = Skeletal Bone` |
-| Физическое колесо Chaos | Угол колеса из `Wheel Setups` | `Drive Offset From Wheel Rotation = On`, `Rotation Source = Chaos Wheel` |
-| Линейная скорость борта | Скорость из вашей системы движения, в см/с | `Drive Offset From Wheel Rotation = Off`, `Animate From Track Speed = On`; обновляйте `Track Speed` |
+| Кость катка | Угол анимированной кости в выбранном Skeletal Mesh | [Drive Offset From Wheel Rotation]({{ '/docs/track-builder-settings.ru.html#drive-offset-from-wheel-rotation' | relative_url }}) = `On`, [Rotation Source]({{ '/docs/track-builder-settings.ru.html#rotation-source' | relative_url }}) = `Skeletal Bone` |
+| Физический каток Chaos | Угол катка из `Wheel Setups` | [Drive Offset From Wheel Rotation]({{ '/docs/track-builder-settings.ru.html#drive-offset-from-wheel-rotation' | relative_url }}) = `On`, [Rotation Source]({{ '/docs/track-builder-settings.ru.html#rotation-source' | relative_url }}) = `Chaos Wheel` |
+| Линейная скорость борта | Значение Track Speed, переданное из Blueprint в см/с | [Drive Offset From Wheel Rotation]({{ '/docs/track-builder-settings.ru.html#drive-offset-from-wheel-rotation' | relative_url }}) = `Off`, [Animate From Track Speed]({{ '/docs/track-builder-settings.ru.html#animate-from-track-speed' | relative_url }}) = `On`; обновляйте [Track Speed]({{ '/docs/track-builder-settings.ru.html#track-speed' | relative_url }}) |
 
-Последний вариант не требует Chaos. Для двух вариантов вращения колеса
-`Chaos Wheel Index` также задаёт источник радиуса качения.
+Для обоих вариантов привода от вращения катка
+[Chaos Wheel Index]({{ '/docs/track-builder-settings.ru.html#chaos-wheel-index' | relative_url }}) также задаёт источник радиуса качения.
 
-- Для привода от колеса включите `Drive Offset From Wheel Rotation`,
-  а `Animate From Track Speed` выключите.
-- Выберите `Rotation Source`: `Chaos Wheel` читает угол физического колеса,
-  `Skeletal Bone` — угол выбранной кости в `Drive Source Component`.
-  В **обоих** случаях корректный `Chaos Wheel Index` нужен для runtime-радиуса.
-- Для кости укажите `Drive Wheel Name` и `Drive Rotation Axis`.
-- `Reverse Track Direction` — единственный обычный ручной разворот.
-- Не исправляйте неверный знак отрицательным масштабом скорости.
+Привод от катка имеет приоритет над [Animate From Track Speed]({{ '/docs/track-builder-settings.ru.html#animate-from-track-speed' | relative_url }}): скорости не складываются.
+В Panzer IV оба флажка включены, но прокрутку задаёт каток. Чтобы перейти на ручную скорость, выключите **Drive Offset From Wheel Rotation**.
+Для режима `Skeletal Bone` дополнительно задаются [Drive Source Component]({{ '/docs/track-builder-settings.ru.html#drive-source-component' | relative_url }}),
+[Drive Wheel Name]({{ '/docs/track-builder-settings.ru.html#drive-wheel-name' | relative_url }}) и [Drive Rotation Axis]({{ '/docs/track-builder-settings.ru.html#drive-rotation-axis' | relative_url }}). Направление прокрутки меняется
+через [Reverse Track Direction]({{ '/docs/track-builder-settings.ru.html#reverse-track-direction' | relative_url }}).
 
-Визуальная прокрутка Builder и физический поворот машины — разные системы.
-Builder только переводит вращение колеса в пройденное расстояние траков.
+{% include unreal-shot.html id='five-track-drive' %}
 
-{% include unreal-shot.html id='t80-track-drive' %}
+Положение всех звеньев вдоль сплайна задаётся общим смещением — **фазой**.
+Для прямого задания этого смещения предусмотрена нода [Set Distance Offset]({{ '/docs/track-blueprint-nodes.ru.html#set-distance-offset' | relative_url }}).
+Не обновляйте смещение вручную одновременно с автоматической прокруткой от катка или Track Speed.
 
-Без привода от колеса выключите `Drive Offset From Wheel Rotation`,
-включите `Animate From Track Speed` и передавайте свою скорость борта
-в `Track Speed` (см/с). Для заранее заданной фазы есть `Set Distance Offset`.
-Не позволяйте двум путям одновременно управлять одной фазой.
+### Передача скорости из Blueprint {#track-speed-input}
 
-## Пример физического поворота машины {#vehicle-steering}
+Режим **Track Speed** нужен, когда скорость борта уже рассчитана вашей логикой и Builder не должен получать её из вращения катка.
+Для него [Drive Offset From Wheel Rotation]({{ '/docs/track-builder-settings.ru.html#drive-offset-from-wheel-rotation' | relative_url }}) выключен,
+а [Animate From Track Speed]({{ '/docs/track-builder-settings.ru.html#animate-from-track-speed' | relative_url }}) включён.
+Нода [Set Track Speed]({{ '/docs/track-blueprint-nodes.ru.html#set-track-speed' | relative_url }}) принимает **линейную скорость в см/с**.
+Отображение Details может быть в м/с: **1 m/s** на снимке соответствует **100 см/с** на входе ноды.
 
-Демонстрационная интеграция (пример Т‑80) использует **clutch-braking**: внешний борт получает
-дополнительную тягу, внутренний — тормозной момент. Продольная тяга,
-автоматические передачи, передаточные числа, RPM и ограничение скорости
-по-прежнему принадлежат Chaos.
+{% include unreal-shot.html id='chaos-track-speed' %}
 
-Поворотный момент вычисляется так:
+В примере события `UpdateTrackSpeeds` левое значение записывается в `TrackBuilder_L`, правое — в `TrackBuilder_R`.
+Именно ссылка в **Target** определяет, скорость какого борта меняется.
+Builder использует последнее заданное значение между вызовами; ноду нужно вызывать при изменении скорости, а не для пересборки звеньев.
 
-`Maximum Drive Torque × Turn Gear Ratio × |Turn Input|`
+{% include unreal-shot.html id='chaos-speed-nodes' %}
 
-- `Maximum Drive Torque` — базовый момент раздельного управления бортами.
-- `Turn Gear Ratio` — положительный множитель резкости поворота. Это **не**
-  передаточное число коробки Chaos.
-- `Turn Input` задаёт направление и интенсивность поворота.
-- Увеличивайте `Turn Gear Ratio` небольшими шагами: он одновременно усиливает
-  тягу внешнего борта и торможение внутреннего.
+Отрицательное значение меняет направление прокрутки. Газ `0–1` сюда не подходит:
+это управляющий ввод двигателя, а не линейная скорость ленты.
 
-Не компенсируйте слабый поворот изменением Chaos gear ratios: это меняет всю
-трансмиссию, а не только управление бортами.
+Управление бортами и RPM-компонент демо разобраны в [справочнике вспомогательных нод]({{ '/docs/track-blueprint-nodes.ru.html#vehicle-helpers' | relative_url }}).
 
-{% include unreal-shot.html id='t80-steering-ratio' %}
+Для другого борта повторите настройки с его Builder, сплайном и источником прокрутки.
 
-## Пример Т‑80: RPM и автоматическое понижение {#rpm-и-автоматическое-понижение}
+## Проверка движения
 
-`Tracked Vehicle Engine RPM` рекомендуется для раздельного управления бортами
-на Chaos. Назначение, группировка колёс и подключение к потребителям RPM
-описаны в [настройке RPM-компонента]({{ '/docs/track-chaos-vehicle.ru.html#rpm-component' | relative_url }}).
-
-## Результат
-
-- число траков не меняется при раскачке;
-- расстояние между ними визуально равномерно;
-- отдельные траки не переворачиваются;
-- скорость и направление соответствуют движению машины;
-- прокрутка обоих бортов соответствует их скорости в повороте.
-
-Если также подключаете управление бортами из примера, отдельно проверьте
-поворот и переключение передач. Это проверка движения корпуса, не Builder.
+- Число звеньев не меняется при раскачке;
+- Расстояние между ними визуально равномерно;
+- Отдельные звенья не переворачиваются;
+- Скорость и направление соответствуют движению машины;
+- Прокрутка обоих бортов соответствует их скорости в повороте.
 
 Runtime-действия: [Blueprint-ноды]({{ '/docs/track-blueprint-nodes.ru.html' | relative_url }}).
 
-## Если не работает {#troubleshooting}
+## Диагностика {#troubleshooting}
 
-Не смешивайте настройку визуальной скорости траков с настройкой поворота самой машины.
+| Симптом | Что проверить |
+| --- | --- |
+| Звенья стоят на месте | [Drive Offset From Wheel Rotation]({{ '/docs/track-builder-settings.ru.html#drive-offset-from-wheel-rotation' | relative_url }}), [Rotation Source]({{ '/docs/track-builder-settings.ru.html#rotation-source' | relative_url }}) и [Chaos Wheel Index]({{ '/docs/track-builder-settings.ru.html#chaos-wheel-index' | relative_url }}); при ручной скорости — [Animate From Track Speed]({{ '/docs/track-builder-settings.ru.html#animate-from-track-speed' | relative_url }}) и Track Speed. |
+| Прокрутка идёт назад | [Reverse Track Direction]({{ '/docs/track-builder-settings.ru.html#reverse-track-direction' | relative_url }}); при чтении кости — её [Drive Rotation Axis]({{ '/docs/track-builder-settings.ru.html#drive-rotation-axis' | relative_url }}). |
+| Звенья развёрнуты поперёк гусеницы | [Mesh Forward Axis]({{ '/docs/track-builder-settings.ru.html#mesh-forward-axis' | relative_url }}), [Mesh Normal Axis]({{ '/docs/track-builder-settings.ru.html#mesh-normal-axis' | relative_url }}) и [Orientation Mode]({{ '/docs/track-builder-settings.ru.html#orientation-mode' | relative_url }}). |
+
 [Диагностика по симптомам]({{ '/docs/track-troubleshooting.ru.html' | relative_url }}).
 
 <div class="page-nav" markdown="1">

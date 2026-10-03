@@ -1,0 +1,4 @@
+{% assign solver_ids = 'shape,solver-output,bindings,solver-source,ground-contact,solver-startup,solver-tick,runtime-quality' | split: ',' %}
+{% assign builder_ids = 'links,builder-source,builder-geometry,builder-connectors,builder-output,other-side,startup,verify' | split: ',' %}
+{% for id in solver_ids %}<a hidden id="{{ id }}" data-pawn-chapter-target href="{{ '/docs/track-own-pawn-solver.' | append: page.lang | append: '.html#' | append: id | relative_url }}"></a>{% endfor %}
+{% for id in builder_ids %}<a hidden id="{{ id }}" data-pawn-chapter-target href="{{ '/docs/track-own-pawn-builder.' | append: page.lang | append: '.html#' | append: id | relative_url }}"></a>{% endfor %}

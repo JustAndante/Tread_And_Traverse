@@ -8,7 +8,7 @@ product: track
 doc_section: wheel-shape
 ---
 
-<p class="doc-breadcrumb">Build the track · Step 1 of 3</p>
+<p class="doc-breadcrumb">Track setup / Bones and loop</p>
 
 # Shape around wheels
 
@@ -20,7 +20,7 @@ doc_section: wheel-shape
 
 This page configures Solver to read wheel-bone positions and build a spline
 around the wheels. An authored spline without Solver does not need these bindings.
-[Quick start]({{ '/docs/track-physics-solver.en.html' | relative_url }}).
+[Overview]({{ '/docs/track-physics-solver.en.html' | relative_url }}).
 
 
 <figure class="doc-figure">
@@ -33,16 +33,17 @@ ground contact.
 
 {% include track-bone-hierarchy.md %}
 
-## Prepare the bones
+## Match bones and regenerate the loop
 
 1. Use consistently numbered road-wheel bones.
 2. Use separate prefixes for the left and right sides.
 3. Bind end wheels and support rollers separately.
-4. `Generate Controls On BeginPlay` is enabled by default: initial control points
-   are generated at startup. See the [node reference]({{ '/docs/track-blueprint-nodes.en.html' | relative_url }})
-   for explicit regeneration after structural changes.
+4. Set each group's radii and select this side's **Target Spline**. With default
+   **Automatic Initialization**, Solver creates the loop when Play starts.
+   Replacing a rig also requires matching **Source Mesh Component** and its bone names;
+   a saved example layout is not a preset for unrelated bones.
 
-{% include unreal-shot.html id='t80-track-road-wheels' %}
+{% include unreal-shot.html id='five-track-road-wheels' %}
 
 ## Verify the radii
 
@@ -52,9 +53,20 @@ ground contact.
   no Chaos radius.
 - Add a support roller only where the upper run should actually be supported.
 
-{% include unreal-shot.html id='t80-track-end-wheels' %}
+{% include unreal-shot.html id='five-track-end-wheels' %}
 
-{% include unreal-shot.html id='t80-track-top-rollers' %}
+{% include unreal-shot.html id='five-track-top-rollers' %}
+
+### Replacing the rig during play {#runtime-wheel-change}
+
+After replacing a Skeletal Mesh, bone names or radii in Blueprint, update the
+corresponding Solver fields. With **Solve Every Tick** enabled, Solver detects
+changed generation inputs and refreshes its control-point bindings automatically.
+Normal suspension motion updates the centers without regenerating those bindings.
+
+For an immediate solve, call **Rebuild Track Physics Spline** with **Snap**.
+Use **Generate Controls From Wheel Rig** only when an explicit regeneration is needed;
+do not generate every frame. [Automatic refresh rules]({{ '/docs/track-settings-reference.en.html#automatic-controls' | relative_url }}).
 
 ## Expected result
 
@@ -67,8 +79,14 @@ All fields: [Geometry Source and Wheels]({{ '/docs/track-settings-reference.en.h
 
 ## If it does not work {#troubleshooting}
 
-Check bone names and order before changing radii or ground contact.
-[Symptom-based troubleshooting]({{ '/docs/track-troubleshooting.en.html' | relative_url }}).
+| Symptom | Check first |
+| --- | --- |
+| The loop follows the old vehicle | Check Source Mesh Component and bone names. An invalid new binding does not replace saved controls. Correct the source, then solve; use Generate Controls From Wheel Rig for an explicit regeneration. [Refresh rules]({{ '/docs/track-settings-reference.en.html#automatic-controls' | relative_url }}). |
+| The road-wheel row stops early | With `Auto Detect Wheel Counts`, check consecutive indices, `First Road Wheel Index`, and `Road Wheel Index Digits`; in manual mode check `Road Wheel Count`. |
+| The loop wraps the wrong wheels | Match names against the Skeleton Tree and check `Source Mesh Component` before changing radii. |
+| Left and right differ | Compare prefixes, suffixes, and end-wheel names in the two Solvers. |
+
+[Other symptoms]({{ '/docs/track-troubleshooting.en.html' | relative_url }}).
 
 <div class="page-nav" markdown="1">
 [← Guide]({{ '/docs/track-physics-solver.en.html' | relative_url }})

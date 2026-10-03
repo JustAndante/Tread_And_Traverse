@@ -2,67 +2,50 @@
 layout: default
 lang: ru
 page_kind: reference
-title: "Track Spline Builder — Диагностика"
-description: "Editor-only компонент Track Physics Diagnostics"
+title: "Track Spline Builder — Отладочная отрисовка"
+description: "Включение Debug Drawing Solver в Editor/PIE: окружности катков и рассчитанный сплайн"
 product: track
 doc_section: diagnostics
 ---
 
-# Track Physics Diagnostics
+<p class="doc-breadcrumb">Документация / Track Spline Builder / Справочник</p>
 
-Это отдельный editor-only компонент для направленного поиска проблем Solver.
-Не добавляйте его в production-класс машины: в cooked build компонент не входит.
+# Отладочная отрисовка Solver
 
-## Быстрое использование
+Отладочная отрисовка показывает [радиусы Solver]({{ '/docs/track-wheel-shape.ru.html#радиусы-обвода' | relative_url }}) и рассчитанный сплайн.
+Выберите компонент **Solver** нужного борта в **Components** и откройте **Details → Debug Drawing**.
+Эти поля и отладочная отрисовка компилируются только для **Editor**, включая **PIE**.
+В игровом target **Game**, в том числе **Development** и **Shipping**, они отсутствуют.
 
-1. Временно добавьте `Track Physics Diagnostics` на Actor машины.
-2. Выберите нужный `Solver Component`.
-3. Включите `Draw Debug`.
-4. Для редкой волны или скачка включите `Record Detailed Diagnostics`.
-5. Воспроизведите проблему и скопируйте `Copy-Ready Diagnostic Log`.
-6. После проверки удалите компонент.
+## Проверка сплайна
 
-{% include unreal-shot.html id='track-diagnostics-defaults' %}
+1. В **Debug Drawing** включите [Draw Wheel Guide Circles](#draw-wheel-guide-circles), чтобы видеть окружности катков.
+2. Включите [Draw Solved Track Loop](#draw-solved-track-loop), чтобы видеть рассчитанный сплайн.
+3. Запустите PIE и проверьте соответствующий борт в движении. Окружности
+   показывают направляющие ограничения Solver, а не список физических катков Chaos.
+4. После проверки выключите отрисовку, особенно перед измерением производительности.
 
-`Apply Track Diagnostic Settings` нужен, когда настройки менялись во время PIE
-и их требуется немедленно передать выбранному Solver.
+{% include unreal-shot.html id='chaos-debug-drawing' %}
 
-## Setup и запись
-
-| Параметр | По умолчанию | Назначение |
+| Поле | По умолчанию | Что показывает |
 | --- | ---: | --- |
-| `Solver Component` | None | Solver на том же Actor. Можно оставить пустым, только если Solver ровно один. |
-| `Record Detailed Diagnostics` | Off | Записывает дорогую историю точек и причинные данные для краткой диагностической сессии. |
-| `Draw Point Causal Map` | On | Рисует сохранённую цепочку причин после срабатывания триггера. Требует записи и `Draw Debug`. |
-| `Point Map Trigger Distance` | 8 cm | Смещение точки, после которого фиксируется диагностическое событие. |
-| `Frames Before Trigger` | 6 | Число сохранённых кадров до события. |
-| `Frames After Trigger` | 4 | Число сохранённых кадров после события. |
+| <a id="draw-wheel-guide-circles"></a> `Draw Wheel Guide Circles` | Off | Контактные окружности и ограничения катков, которые использует Solver. |
+| <a id="draw-solved-track-loop"></a> `Draw Solved Track Loop` | Off | Рассчитанный сплайн. |
+| <a id="draw-interval"></a> `Draw Interval` (Advanced) | 0 s | Интервал обновления отладочной отрисовки; 0 — при каждом обновлении Solver. На частоту расчёта сплайна не влияет. |
 
-## Отрисовка
+Фиолетовые окружности показывают радиусы Solver, жёлтая линия — рассчитанный сплайн.
 
-| Параметр | По умолчанию | Назначение |
-| --- | ---: | --- |
-| `Draw Debug` | Off | Главный переключатель editor/PIE-отрисовки. |
-| `Draw Debug Traces` | On | Traces и принятые/отклонённые попадания поверхности. |
-| `Draw Debug Points` | On | Исходные, целевые, контактные и рассчитанные точки. |
-| `Draw Debug Solved Spline` | On | Финальный рассчитанный контур. |
-| `Draw Debug Wheel Guides` | On | Окружности колёс и ограничения guide-точек. |
-| `Draw Interval` (Advanced) | 0.1 s | Частота обновления рисунка; не меняет частоту Solver. |
-| `Point Size` (Advanced) | 8 cm | Размер маркеров точек. |
-| `Line Thickness` (Advanced) | 1.5 | Толщина линий. |
+{% include unreal-shot.html id='reader-debug-panzer' %}
 
-Цвета `Anchor`, `Solved`, `Trace Hit`, `Trace Miss`, `Wheel Guide` и
-`Wheel Limit` меняют только читаемость рисунка и не влияют на расчёт.
+Если окружность находится не на своём катке, проверьте [имя кости и Source Mesh Component]({{ '/docs/track-wheel-shape.ru.html#troubleshooting' | relative_url }}).
+Если центры совпадают, но расстояние от сплайна до катков неверно, проверьте радиус этой группы.
+Проблемы нижней ветви на неровностях проверяются в [контакте с поверхностью]({{ '/docs/track-ground-contact.ru.html#troubleshooting' | relative_url }}).
+Для другого борта выберите его Solver.
 
-## Какой лог прикладывать
-
-Для обычной ошибки достаточно одной строки `Copy-Ready Diagnostic Log` сразу
-после воспроизведения. Для кратковременной волны включите запись заранее и
-копируйте лог после фиксации trigger: буфер уже содержит кадры до и после
-события, поэтому ловить точный кадр вручную не нужно.
-
-Не измеряйте производительность с включёнными `Draw Debug` или
-`Record Detailed Diagnostics`.
+Для [сообщения об ошибке]({{ '/docs/track-troubleshooting.ru.html#prerequisites' | relative_url }}) приложите снимок нужного борта,
+шаги воспроизведения, настройки Solver и укажите, где видна проблема:
+в исходных костях, окружностях или сплайне. Для сетевой сцены
+добавьте роль клиента и выбранное качество `Full Physical` / `Cheap Remote`.
 
 <div class="page-nav" markdown="1">
 [← Исправление проблем]({{ '/docs/track-troubleshooting.ru.html' | relative_url }})

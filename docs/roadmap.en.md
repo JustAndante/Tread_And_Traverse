@@ -28,7 +28,7 @@ Updated: **6 September 2026**.
 ## Available now
 
 - bilingual public documentation for both runtime modules;
-- Track Builder, physical Solver, quality modes, and editor-only diagnostics;
+- Track Builder, physical Solver, quality modes, and editor-only debug drawing;
 - profile-driven multi-turret Vehicle Weapon System with stabilization,
   traces, ballistics, configurable weapons, HUD data, and opt-in replication;
 - curated buyer-facing Blueprint API and validation tools;

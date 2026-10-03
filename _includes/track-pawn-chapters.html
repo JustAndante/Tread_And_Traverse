@@ -1,0 +1,5 @@
+<nav class="pawn-chapters" aria-label="{% if page.lang == 'ru' %}Главы настройки своего Pawn{% else %}Own-Pawn setup chapters{% endif %}">
+  <a href="{{ '/docs/track-manual-integration.' | append: page.lang | append: '.html' | relative_url }}" {% if include.stage == 1 %}aria-current="step"{% endif %}>{% if page.lang == 'ru' %}1. Подготовка{% else %}1. Preparation{% endif %}</a>
+  <a href="{{ '/docs/track-own-pawn-solver.' | append: page.lang | append: '.html' | relative_url }}" {% if include.stage == 2 %}aria-current="step"{% endif %}>2. Solver</a>
+  <a href="{{ '/docs/track-own-pawn-builder.' | append: page.lang | append: '.html' | relative_url }}" {% if include.stage == 3 %}aria-current="step"{% endif %}>{% if page.lang == 'ru' %}3. Builder и проверка{% else %}3. Builder and checks{% endif %}</a>
+</nav>

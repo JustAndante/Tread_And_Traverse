@@ -8,7 +8,7 @@ product: track
 doc_section: links-motion
 ---
 
-<p class="doc-breadcrumb">Build the track · Step 3 of 3</p>
+<p class="doc-breadcrumb">Additional setup / Links and speed</p>
 
 # Links and motion
 
@@ -20,6 +20,11 @@ doc_section: links-motion
 
 A working authored or Solver-generated loop and a link mesh with known local axes.
 Choose either wheel-driven travel or an explicit track-speed input. For automatic terrain following, finish [ground contact]({{ '/docs/track-ground-contact.en.html' | relative_url }}) first.
+
+An included variant already has link meshes and a drive source. Use this page
+when changing the link, its orientation, or its travel source; follow the
+[overview]({{ '/docs/track-physics-solver.en.html' | relative_url }})
+for a first result.
 
 
 <figure class="doc-figure">
@@ -38,16 +43,21 @@ physical constraints between rigid bodies. Disable `Build Connector Layer`
 when connectors are already part of the link mesh.
 
 <div class="mesh-role-pair">
-{% include unreal-shot.html id='t80-link-mesh-preview' %}
-{% include unreal-shot.html id='t80-connector-mesh-preview' %}
+{% include unreal-shot.html id='five-link-mesh-preview' %}
+{% include unreal-shot.html id='five-connector-mesh-preview' %}
 </div>
 
-T‑80 example: `Track Link Mesh = SM_Track`, `Connector Mesh = SM_TrackConnector`.
-Its connector layer uses `Connector Distance Offset = 8 cm` along the spline.
+Included example: `Track Link Mesh = SM_Track`, `Connector Mesh = SM_Connector`.
+Its connector layer uses `Connector Distance Offset ≈ 7.81 cm` along the spline.
 This matches these mesh pivots; it is not a universal half-pitch value or a
 sideways offset.
 
 ## Place the links
+
+<a id="link-count-spacing"></a>
+
+Fixed count keeps the selected number of links; with even distribution, their pitch follows the current loop length.
+For target spacing instead, disable **Use Fixed Link Count** and set **Target Link Spacing**.
 
 1. Select `Track Link Mesh` and the matching side's `Source Spline`.
 2. In `Settings`, enable `Use Fixed Link Count`, set `Link Count`, and
@@ -58,9 +68,9 @@ sideways offset.
    `Connector Mesh`. `Connector Distance Offset` moves it along the track
    relative to the main link.
 
-{% include unreal-shot.html id='t80-track-mesh' %}
+{% include unreal-shot.html id='five-track-mesh' %}
 
-{% include unreal-shot.html id='t80-track-connectors' %}
+{% include unreal-shot.html id='five-track-connectors' %}
 
 ## Why Planar Track, and when to use another mode {#orientation}
 
@@ -89,6 +99,9 @@ Set mesh axes first, then mode and normal direction, then offsets.
 
 ## Configure link motion {#drive-source}
 
+Here motion means **visual links advancing along the spline**. It does not
+rotate the physical wheels or steer the chassis.
+
 ### Chaos drive details: wheel index and radii {#wheel-index}
 
 `Chaos Wheel Index` is a zero-based entry in `Wheel Setups`. Builder uses that
@@ -100,16 +113,13 @@ One Builder advances every link on its side by the same distance, so one
 consistent rotation source is sufficient. This index neither selects the
 vehicle's only driven wheel nor synchronizes its physical Chaos wheels.
 
-In the T‑80, traction and ground contact are calculated at the lower physical
-Chaos road wheels. The visible rear sprocket and other wheels are animated from
-side data: this adapts Chaos' wheeled model to a tracked undercarriage. Their
-angles need not be equal; at the same linear speed, angular speed depends on radius.
-
-The left Builder reads the angle of `LM_Wheel_01` and the radius of Chaos wheel
-`6`, bound to `LM_Wheel_01_Virtual`. Travel is the angle change in radians
-multiplied by the selected wheel's radius. Reading a differently sized rear
-wheel's angle while retaining a road-wheel radius produces incorrect track speed.
-Use a matching angle/radius pair on a custom model.
+The current Panzer IV demo's left Builder uses `Rotation Source = Skeletal Bone`,
+`Drive Source Component = VehicleMesh`, `Drive Wheel Name = LM_Wheel_01` and `Drive Rotation Axis = Y`.
+This follows the visible phase that the shared Blueprint averages or freezes independently of the physical wheel.
+`Chaos Wheel Index = 12` still supplies that wheel's rolling radius from `Wheel Setups`.
+For direct physical-wheel animation, `Chaos Wheel` with the same index is another option, illustrated by the capture below.
+Travel uses the wheel's rotation change and runtime radius; on a custom model,
+choose a consistent rotation source and radius.
 
 <a id="rotation-sources"></a>
 
@@ -124,8 +134,9 @@ Use a matching angle/radius pair on a custom model.
 The last option does not require Chaos. Both wheel-rotation options also use
 `Chaos Wheel Index` to obtain the rolling radius.
 
-- For wheel-driven travel enable `Drive Offset From Wheel Rotation` and disable
-  `Animate From Track Speed`.
+- For wheel-driven travel enable `Drive Offset From Wheel Rotation`. It takes
+  priority over `Animate From Track Speed`; the speeds are not added. Panzer IV
+  retains both enabled, but wheel rotation owns travel. Disable wheel drive to use explicit speed.
 - Choose `Rotation Source`: `Chaos Wheel` reads the physical wheel angle;
   `Skeletal Bone` reads the selected bone in `Drive Source Component`.
   **Both** modes need a valid `Chaos Wheel Index` for runtime radius.
@@ -136,41 +147,16 @@ The last option does not require Chaos. Both wheel-rotation options also use
 Builder motion and physical vehicle steering are separate systems. Builder only
 converts wheel rotation into link travel distance.
 
-{% include unreal-shot.html id='t80-track-drive' %}
+{% include unreal-shot.html id='five-track-drive' %}
 
 Without wheel drive, disable `Drive Offset From Wheel Rotation`, enable
 `Animate From Track Speed` and supply side speed to `Track Speed` (cm/s).
 `Set Distance Offset` supports explicit phase control. Do not let two paths
 own the same phase at once.
 
-## Physical steering example {#vehicle-steering}
-
-The demonstration integration (T‑80 example) uses **clutch-braking**: the outer track receives
-additional drive torque while the inner track receives braking torque.
-Longitudinal drive, automatic shifting, transmission ratios, RPM, and speed
-limits remain owned by Chaos.
-
-Steering torque is calculated as:
-
-`Maximum Drive Torque × Turn Gear Ratio × |Turn Input|`
-
-- `Maximum Drive Torque` is the base torque for independent side control.
-- `Turn Gear Ratio` is a positive steering-response multiplier. It is **not** a
-  Chaos transmission gear ratio.
-- `Turn Input` controls steering direction and intensity.
-- Increase `Turn Gear Ratio` in small steps: it strengthens both outer-track
-  drive and inner-track braking.
-
-Do not compensate for weak steering by changing Chaos gear ratios. That changes
-the whole transmission rather than side steering only.
-
-{% include unreal-shot.html id='t80-steering-ratio' %}
-
-## T‑80 example: RPM and automatic downshifting {#rpm-and-automatic-downshifting}
-
-`Tracked Vehicle Engine RPM` is recommended for independent side control with
-Chaos. See [RPM component setup]({{ '/docs/track-chaos-vehicle.en.html#rpm-component' | relative_url }})
-for its purpose, wheel grouping and connection to RPM consumers.
+Chassis steering and automatic gear changes belong to the vehicle, not
+Builder. The included example and its optional RPM component are described
+in [Chaos Vehicles integration]({{ '/docs/track-chaos-vehicle.en.html#example-steering' | relative_url }}).
 
 ## Expected result
 

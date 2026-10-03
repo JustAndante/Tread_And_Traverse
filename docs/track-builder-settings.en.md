@@ -8,6 +8,8 @@ product: track
 doc_section: settings
 ---
 
+<p class="doc-breadcrumb">Documentation / Track Spline Builder / Reference</p>
+
 # Track Spline Builder settings
 
 Builder does not solve the physical shape. It reads an authored or Solver-generated
@@ -23,22 +25,22 @@ spline, places links and optional connectors, and advances them around the loop.
 For a fixed authored shape, add a `Spline Component` parented to the chassis
 mesh. Enable `Closed Loop` in its Details and position the spline points around
 the wheels in the Blueprint editor. Select this spline in Builder's
-`Source Spline`. A new Builder already has `Build Links On BeginPlay` enabled,
+`Source Spline`. A new Builder already has **Initialize Without Solver** enabled,
 so it builds the links from the saved loop at startup.
 
 In this configuration, the shape changes only when the spline points are edited.
 Add Solver when it must be recalculated from wheel positions and ground contact.
-Track motion is configured separately, from a Chaos wheel or `Track Speed`.
+Track motion is configured separately, from wheel rotation or `Track Speed`.
 
 ## Required setup
 
 | Setting | Purpose |
 | --- | --- |
 | <a id="source-spline"></a> `Source Spline` | This side's authored or Solver-generated spline. |
-| `Track Output` | ISM/HISM component receiving the main links. |
+| <a id="track-output"></a> `Track Output` | Optional existing ISM/HISM receiving the main links. With no output assigned, Auto Create Instanced Mesh creates one. |
 | <a id="track-link-mesh"></a> `Track Link Mesh` | Mesh for one shoe or link. |
-| <a id="build-links-on-beginplay"></a> `Build Links On BeginPlay` | Enable when Builder runs alone. Disable when paired with Solver: Solver owns startup through `Solve Track On BeginPlay` and `Update Track Builder After Solve`. |
-| `Auto Create Instanced Mesh` | Creates the output ISM when `Track Output` is not assigned. |
+| <a id="build-links-on-beginplay"></a><a id="initialize-without-solver"></a> `Initialize Without Solver` (Advanced) | On by default. Builds from the saved spline when no automatically starting Solver owns startup. With a linked automatic Solver, Builder waits for its first successful solve regardless of this setting. Disable for your own Blueprint-managed startup without Solver. |
+| <a id="auto-create-instanced-mesh"></a> `Auto Create Instanced Mesh` | On by default. Creates missing link and connector output ISMs. |
 
 `Source Spline`, `Track Output`, and the rotation source use one normal selector
 each. Runtime overrides are Blueprint operations, not competing editable fields.
@@ -46,7 +48,7 @@ each. Runtime overrides are Blueprint operations, not competing editable fields.
 ## Link count and pitch
 
 These fields are inside `Settings`. The table lists native class defaults,
-not the T‑80 example values shown in the screenshot below.
+not the Panzer IV variant values shown in the screenshot below.
 
 | Setting | Default | Purpose |
 | --- | ---: | --- |
@@ -65,7 +67,7 @@ With fixed count and even distribution, deformation changes actual pitch,
 not the requested link count. `Max Instances` and seam-skipping settings can
 reduce the visible count.
 
-{% include unreal-shot.html id='t80-track-mesh' %}
+{% include unreal-shot.html id='five-track-mesh' %}
 
 ## Orientation and transform {#orientation}
 
@@ -109,7 +111,7 @@ same solved pitch instead of a separate dynamic distribution.
 Seam-skipping settings can make the actual visible counts differ.
 [Real meshes and offset example]({{ '/docs/track-links-motion.en.html#mesh-roles' | relative_url }}).
 
-{% include unreal-shot.html id='t80-track-connectors' %}
+{% include unreal-shot.html id='five-track-connectors' %}
 
 ## Motion
 
@@ -117,7 +119,7 @@ Seam-skipping settings can make the actual visible counts differ.
 | --- | --- |
 | `Animate From Track Speed` | Advances phase from explicit linear `Track Speed`. |
 | `Track Speed` | Linear speed in cm/s for manual or Blueprint control. |
-| <a id="drive-offset-from-wheel-rotation"></a> `Drive Offset From Wheel Rotation` | Derives traveled distance from wheel rotation. Do not combine it with manual speed animation. |
+| <a id="drive-offset-from-wheel-rotation"></a> `Drive Offset From Wheel Rotation` | Derives traveled distance from wheel rotation. Takes priority over Animate From Track Speed; the speeds are not added. Disable wheel drive to use explicit Track Speed. |
 | `Rotation Source` | `Skeletal Bone` reads a bone angle; `Chaos Wheel` reads a Chaos wheel angle. |
 | `Drive Source Component` | The single rotation-source component. |
 | `Drive Wheel Name` | Bone supplying angular travel in `Skeletal Bone` mode. |
@@ -131,20 +133,29 @@ For wheel drive, compare link travel with the angle change in radians multiplied
 by the runtime Chaos radius. For manual speed, compare it with `Track Speed × time`.
 Compare either result to chassis travel on a straight, slip-free run.
 
-{% include unreal-shot.html id='t80-track-drive' %}
+{% include unreal-shot.html id='five-track-drive' %}
+
+<a id="output-components"></a>
 
 ## Auto-created components
+
+`Auto Create Instanced Mesh` is enabled by default. Builder creates missing output
+ISMs and attaches them to **Source Spline**. Give the two sides different `Auto-Created Track ISM Name` values,
+such as `TrackLinks_ISM_L` and `TrackLinks_ISM_R`. For a separate connector layer,
+also use distinct `Auto-Created Connector ISM Name` values.
 
 | Advanced setting | Purpose |
 | --- | --- |
 | `Auto-Created Track ISM Name` | Name assigned to an automatically created main-link output. |
 | `Auto-Created Connector ISM Name` | Name assigned to an automatically created connector output. |
-| `Auto Create ISM In Blueprint Template` | Allows automatic output creation while editing the Blueprint template. |
+| `Auto Create ISM In Blueprint Template` | Off by default. Allows output creation in the Blueprint component tree; runtime automatic creation works independently. |
 
-These fields apply to automatic output creation. Leave them unchanged when outputs are assigned explicitly.
+Explicit **Track Output / Connector Output** assignments reuse existing components
+and preserve their parent attachments. Automatic creation produces ISMs; add and
+assign a HISM yourself if needed. Auto-created names apply only to automatic output creation.
 See the [Blueprint action reference]({{ '/docs/track-blueprint-nodes.en.html' | relative_url }}) for rebuild, clear, speed and phase operations.
 
 <div class="page-nav" markdown="1">
-[← Quick start]({{ '/docs/track-physics-solver.en.html' | relative_url }})
+[← Overview]({{ '/docs/track-physics-solver.en.html' | relative_url }})
 [Solver settings →]({{ '/docs/track-settings-reference.en.html' | relative_url }})
 </div>

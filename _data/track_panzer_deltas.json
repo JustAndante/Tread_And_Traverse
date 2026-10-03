@@ -1,0 +1,932 @@
+{
+  "date": "2026-10-01",
+  "source": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV.BP_PanzerIV",
+  "nativeSource": "/Script/TrackSplineBuilder.Default__TrackPhysicsSolverComponent",
+  "excluded": [
+    "ControlPoints (generated, not hand-tuned)",
+    "Unchanged parameters",
+    "Engine inherited housekeeping"
+  ],
+  "rows": [
+    {
+      "name": "TargetSplineComponentName",
+      "label": "Target Spline",
+      "category": "Output",
+      "type": "FName",
+      "value": "TrackSpline_L",
+      "kind": "solver",
+      "before": "None",
+      "purpose": "Записать рассчитанную форму в сплайн левого борта."
+    },
+    {
+      "name": "AutoSourceComponentName",
+      "label": "Source Mesh Component",
+      "category": "Setup|Source",
+      "type": "FName",
+      "value": "VehicleMesh",
+      "kind": "solver",
+      "before": "None",
+      "purpose": "Считать кости именно из меша ходовой."
+    },
+    {
+      "name": "bAutoDetectWheelCounts",
+      "label": "Auto Detect Wheel Counts",
+      "category": "Setup|Source",
+      "type": "bool",
+      "value": "False",
+      "kind": "solver",
+      "before": "True",
+      "purpose": "Задать состав ходовой вручную."
+    },
+    {
+      "name": "AutoPointCount",
+      "label": "Road Wheel Count",
+      "category": "Setup|Road Wheels",
+      "type": "int32",
+      "value": "8",
+      "kind": "solver",
+      "before": "7",
+      "purpose": "Учесть восемь нижних катков."
+    },
+    {
+      "name": "bTraceFreeRoadWheelAnchors",
+      "label": "Trace Free Wheel Anchors",
+      "category": "Setup|Road Wheels|Advanced",
+      "type": "bool",
+      "value": "False",
+      "kind": "solver",
+      "before": "True",
+      "purpose": "Не искать отдельный контакт для этих опор."
+    },
+    {
+      "name": "RoadWheelFallbackRadius",
+      "label": "Road Wheel Contact Radius",
+      "category": "Setup|Road Wheels",
+      "type": "float",
+      "value": "33.000000",
+      "kind": "solver",
+      "before": "39.000000",
+      "purpose": "Обвод нижнего ряда по радиусу меша."
+    },
+    {
+      "name": "TopRollerSagToNext",
+      "label": "Sag To Next",
+      "category": "Setup|Top Rollers|Advanced",
+      "type": "float",
+      "value": "2.000000",
+      "kind": "solver",
+      "before": "8.000000",
+      "purpose": "Небольшой исходный провис после ролика."
+    },
+    {
+      "name": "TopRollerContactRadius",
+      "label": "Top Roller Contact Radius",
+      "category": "Setup|Top Rollers",
+      "type": "float",
+      "value": "18.000000",
+      "kind": "solver",
+      "before": "22.000000",
+      "purpose": "Обвод верхних роликов."
+    },
+    {
+      "name": "bAllowTopRollerDetach",
+      "label": "Allow Top Roller Detach",
+      "category": "Setup|Top Rollers",
+      "type": "bool",
+      "value": "True",
+      "kind": "solver",
+      "before": "False",
+      "purpose": "Разрешить верхней ветви отрываться от ролика."
+    },
+    {
+      "name": "TopRollerPhysicsWeight",
+      "label": "Upper Run Physics Weight",
+      "category": "Setup|Top Rollers|Advanced",
+      "type": "float",
+      "value": "1.000000",
+      "kind": "solver",
+      "before": "0.450000",
+      "purpose": "Полное участие верхней ветви в симуляции."
+    },
+    {
+      "name": "bEnableTopSagSpeedTension",
+      "label": "Speed Tension",
+      "category": "Setup|Top Rollers",
+      "type": "bool",
+      "value": "True",
+      "kind": "solver",
+      "before": "False",
+      "purpose": "Уменьшать провис при движении."
+    },
+    {
+      "name": "TopSagSpeedTensionStartSpeed",
+      "label": "Speed Tension Start",
+      "category": "Setup|Top Rollers|Advanced",
+      "type": "float",
+      "value": "50.000000",
+      "kind": "solver",
+      "before": "250.000000",
+      "purpose": "Начать скоростное натяжение раньше."
+    },
+    {
+      "name": "TopSagSpeedTensionFullSpeed",
+      "label": "Speed Tension Full",
+      "category": "Setup|Top Rollers|Advanced",
+      "type": "float",
+      "value": "200.000000",
+      "kind": "solver",
+      "before": "950.000000",
+      "purpose": "Достичь полного натяжения при 200 см/с."
+    },
+    {
+      "name": "TopSagSpeedTensionStrength",
+      "label": "Speed Tension Strength",
+      "category": "Setup|Top Rollers|Advanced",
+      "type": "float",
+      "value": "1.000000",
+      "kind": "solver",
+      "before": "0.850000",
+      "purpose": "Использовать полную силу скоростного натяжения."
+    },
+    {
+      "name": "RearEndRollerBoneName",
+      "label": "Rear Drive Wheel Bone",
+      "category": "Setup|End Wheels",
+      "type": "FName",
+      "value": "LB_Wheel_99",
+      "kind": "solver",
+      "before": "LB_Wheel_08",
+      "purpose": "Привязать задний обвод к правильной кости."
+    },
+    {
+      "name": "EndRollerWrapRadius",
+      "label": "Front End Wheel Wrap Radius",
+      "category": "Setup|End Wheels",
+      "type": "float",
+      "value": "51.000000",
+      "kind": "solver",
+      "before": "55.000000",
+      "purpose": "Обвод переднего крайнего катка."
+    },
+    {
+      "name": "RearEndRollerWrapRadius",
+      "label": "Rear Drive Wheel Wrap Radius",
+      "category": "Setup|End Wheels",
+      "type": "float",
+      "value": "45.000000",
+      "kind": "solver",
+      "before": "0.000000",
+      "purpose": "Отдельный радиус заднего крайнего катка."
+    },
+    {
+      "name": "EndRollerWrapPointCount",
+      "label": "Wrap Points Per End Wheel",
+      "category": "Setup|End Wheels",
+      "type": "int32",
+      "value": "9",
+      "kind": "solver",
+      "before": "3",
+      "purpose": "Более подробная дуга каждого крайнего катка."
+    },
+    {
+      "name": "EndRoadWheelGuardPointCount",
+      "label": "Edge Road Wheel Guard Points",
+      "category": "Setup|End Wheels",
+      "type": "int32",
+      "value": "1",
+      "kind": "solver",
+      "before": "3",
+      "purpose": "Одна дополнительная опора у крайнего нижнего катка."
+    },
+    {
+      "name": "EndRollerWrapArcDegrees",
+      "label": "End Wheel Wrap Arc",
+      "category": "Setup|End Wheels|Advanced",
+      "type": "float",
+      "value": "170.000000",
+      "kind": "solver",
+      "before": "130.000000",
+      "purpose": "Расширить исходную дугу обвода."
+    },
+    {
+      "name": "EndRollerWrapAngleOffsetDegrees",
+      "label": "End Wheel Wrap Angle Offset",
+      "category": "Setup|End Wheels|Advanced",
+      "type": "float",
+      "value": "10.000000",
+      "kind": "solver",
+      "before": "0.000000",
+      "purpose": "Сдвинуть исходную дугу на 10°."
+    },
+    {
+      "name": "EndRollerPhysicsWeight",
+      "label": "End Wheel Physics Weight",
+      "category": "Setup|End Wheels|Advanced",
+      "type": "float",
+      "value": "0.120000",
+      "kind": "solver",
+      "before": "0.000000",
+      "purpose": "Небольшое участие крайних опор в симуляции."
+    },
+    {
+      "name": "bTraceEndRollerTransitions",
+      "label": "Trace Lower Transitions",
+      "category": "Setup|End Wheels|Advanced",
+      "type": "bool",
+      "value": "False",
+      "kind": "solver",
+      "before": "True",
+      "purpose": "Не трассировать переходы отдельно."
+    },
+    {
+      "name": "EndRollerTransitionSubdivisionsToNext",
+      "label": "Transition Detail Points",
+      "category": "Setup|End Wheels|Advanced",
+      "type": "int32",
+      "value": "0",
+      "kind": "solver",
+      "before": "2",
+      "purpose": "Не добавлять точки этих переходов."
+    },
+    {
+      "name": "SuspendedSagRatio",
+      "label": "Unsupported Span Sag Ratio",
+      "category": "Setup|Shape",
+      "type": "float",
+      "value": "0.030000",
+      "kind": "solver",
+      "before": "0.080000",
+      "purpose": "Небольшой исходный провис неподдерживаемых участков."
+    },
+    {
+      "name": "bHardGroundAlign",
+      "label": "Snap Trace Points To Ground",
+      "category": "Setup|Trace",
+      "type": "bool",
+      "value": "False",
+      "kind": "solver",
+      "before": "True",
+      "purpose": "Не приклеивать точки к поверхности жёстко."
+    },
+    {
+      "name": "AutoTraceLength",
+      "label": "Ground Trace Length",
+      "category": "Setup|Trace",
+      "type": "float",
+      "value": "380.000000",
+      "kind": "solver",
+      "before": "350.000000",
+      "purpose": "Искать поверхность на достаточной глубине."
+    },
+    {
+      "name": "AutoTraceStartHeight",
+      "label": "Ground Trace Start Height",
+      "category": "Setup|Trace",
+      "type": "float",
+      "value": "130.000000",
+      "kind": "solver",
+      "before": "120.000000",
+      "purpose": "Начать поиск выше текущей точки."
+    },
+    {
+      "name": "TrackContactWidth",
+      "label": "Track Contact Width",
+      "category": "Setup|Trace",
+      "type": "float",
+      "value": "44.000000",
+      "kind": "solver",
+      "before": "0.000000",
+      "purpose": "Учитывать полосу контакта шириной звена."
+    },
+    {
+      "name": "GroundContactOffset",
+      "label": "Ground Contact Offset",
+      "category": "Setup|Trace",
+      "type": "float",
+      "value": "4.950000",
+      "kind": "solver",
+      "before": "0.000000",
+      "purpose": "Оставить место для меша ниже сплайна."
+    },
+    {
+      "name": "GroundTraceRadius",
+      "label": "Ground Trace Radius",
+      "category": "Setup|Trace|Advanced",
+      "type": "float",
+      "value": "4.000000",
+      "kind": "solver",
+      "before": "3.000000",
+      "purpose": "Объёмная проба поверхности радиусом 4 см."
+    },
+    {
+      "name": "TraceSurfaceMinUpDot",
+      "label": "Min Surface Up Dot",
+      "category": "Setup|Trace|Advanced",
+      "type": "float",
+      "value": "0.280000",
+      "kind": "solver",
+      "before": "0.350000",
+      "purpose": "Допустить более наклонную опорную поверхность."
+    },
+    {
+      "name": "AutoMaxGroundSnapDistance",
+      "label": "Maximum Ground Snap Distance",
+      "category": "Setup|Trace|Advanced",
+      "type": "float",
+      "value": "10.000000",
+      "kind": "solver",
+      "before": "26.000000",
+      "purpose": "Ограничить подтягивание к найденному контакту."
+    },
+    {
+      "name": "bDrawDebugWheelGuides",
+      "label": "Draw Wheel Guide Circles",
+      "category": "Debug Drawing",
+      "type": "bool",
+      "value": "True",
+      "kind": "solver",
+      "before": "False",
+      "purpose": "Сохранённая отладочная отрисовка; после проверки выключите."
+    },
+    {
+      "name": "bDrawDebugSolvedSpline",
+      "label": "Draw Solved Track Loop",
+      "category": "Debug Drawing",
+      "type": "bool",
+      "value": "True",
+      "kind": "solver",
+      "before": "False",
+      "purpose": "Сохранённая отладочная отрисовка; после проверки выключите."
+    },
+    {
+      "name": "SurfaceObjectTypes",
+      "label": "Surface Object Types",
+      "category": "Collision",
+      "type": "TArray",
+      "value": "(ObjectTypeQuery1)",
+      "kind": "solver",
+      "before": "",
+      "purpose": "Сохранённый WorldStatic; не используется при World Static Only."
+    },
+    {
+      "name": "bTraceComplex",
+      "label": "Trace Complex",
+      "category": "Collision|Advanced",
+      "type": "bool",
+      "value": "True",
+      "kind": "solver",
+      "before": "False",
+      "purpose": "Проверять сложную коллизию поверхности."
+    },
+    {
+      "name": "FastFollowSpeed",
+      "label": "Fast Follow Speed",
+      "category": "Simulation|Advanced",
+      "type": "float",
+      "value": "135.000000",
+      "kind": "solver",
+      "before": "80.000000",
+      "purpose": "Сохранено для Fast Follow; не используется в Physical Chain."
+    },
+    {
+      "name": "DownwardFollowMultiplier",
+      "label": "Downward Speed Multiplier",
+      "category": "Simulation|Advanced",
+      "type": "float",
+      "value": "5.000000",
+      "kind": "solver",
+      "before": "3.000000",
+      "purpose": "Сохранено для ведомых режимов; не основной регулятор Physical Chain."
+    },
+    {
+      "name": "PhysicalGravityScale",
+      "label": "Chain Gravity Scale",
+      "category": "Simulation|Physical Chain",
+      "type": "float",
+      "value": "1.400000",
+      "kind": "solver",
+      "before": "1.000000",
+      "purpose": "Увеличить действие гравитации на цепь."
+    },
+    {
+      "name": "PhysicalConstraintIterations",
+      "label": "Constraint Iterations",
+      "category": "Simulation|Physical Chain|Advanced",
+      "type": "int32",
+      "value": "18",
+      "kind": "solver",
+      "before": "12",
+      "purpose": "Больше проходов для соблюдения длины."
+    },
+    {
+      "name": "PhysicalMaxSubstepTime",
+      "label": "Max Substep Time",
+      "category": "Simulation|Physical Chain|Advanced",
+      "type": "float",
+      "value": "0.012000",
+      "kind": "solver",
+      "before": "0.016000",
+      "purpose": "Меньший временной шаг симуляции."
+    },
+    {
+      "name": "PhysicalLengthStiffness",
+      "label": "Length Stiffness",
+      "category": "Simulation|Physical Chain|Advanced",
+      "type": "float",
+      "value": "0.940000",
+      "kind": "solver",
+      "before": "0.850000",
+      "purpose": "Сильнее удерживать длины сегментов."
+    },
+    {
+      "name": "PhysicalBendStiffness",
+      "label": "Bend Stiffness",
+      "category": "Simulation|Physical Chain|Advanced",
+      "type": "float",
+      "value": "0.060000",
+      "kind": "solver",
+      "before": "0.180000",
+      "purpose": "Позволить цепи свободнее изгибаться."
+    },
+    {
+      "name": "PhysicalTargetPull",
+      "label": "Generated Shape Pull",
+      "category": "Simulation|Physical Chain",
+      "type": "float",
+      "value": "0.010000",
+      "kind": "solver",
+      "before": "0.350000",
+      "purpose": "Слабее тянуть цепь к исходному контуру."
+    },
+    {
+      "name": "PhysicalGuideAnchorPull",
+      "label": "Wheel Guide Pull",
+      "category": "Simulation|Physical Chain|Advanced",
+      "type": "float",
+      "value": "0.240000",
+      "kind": "solver",
+      "before": "0.100000",
+      "purpose": "Сильнее подтягивать направляющие опоры."
+    },
+    {
+      "name": "PhysicalSlackRatio",
+      "label": "Per-Segment Slack Ratio",
+      "category": "Simulation|Physical Chain",
+      "type": "float",
+      "value": "0.020000",
+      "kind": "solver",
+      "before": "0.000000",
+      "purpose": "Добавить небольшой запас длины."
+    },
+    {
+      "name": "PhysicalMaxSlackPerSegment",
+      "label": "Max Slack Per Segment",
+      "category": "Simulation|Physical Chain|Advanced",
+      "type": "float",
+      "value": "10.000000",
+      "kind": "solver",
+      "before": "8.000000",
+      "purpose": "Ограничить запас длины сегмента."
+    },
+    {
+      "name": "PhysicalGroundContactSlackScale",
+      "label": "Ground Contact Slack Scale",
+      "category": "Simulation|Physical Chain|Advanced",
+      "type": "float",
+      "value": "0.120000",
+      "kind": "solver",
+      "before": "0.250000",
+      "purpose": "Сократить запас длины у контакта с поверхностью."
+    },
+    {
+      "name": "PhysicalRestLengthAdaptSpeed",
+      "label": "Rest Length Adapt Speed",
+      "category": "Simulation|Physical Chain|Advanced",
+      "type": "float",
+      "value": "14.000000",
+      "kind": "solver",
+      "before": "12.000000",
+      "purpose": "Быстрее адаптировать опорную длину."
+    },
+    {
+      "name": "PhysicalMaxPointSpeed",
+      "label": "Max Point Speed (cm/s)",
+      "category": "Simulation|Physical Chain|Advanced",
+      "type": "float",
+      "value": "2600.000000",
+      "kind": "solver",
+      "before": "2200.000000",
+      "purpose": "Ограничить скорость отдельной точки."
+    },
+    {
+      "name": "PhysicalMaxConstraintCorrection",
+      "label": "Max Constraint Correction",
+      "category": "Simulation|Physical Chain|Advanced",
+      "type": "float",
+      "value": "42.000000",
+      "kind": "solver",
+      "before": "35.000000",
+      "purpose": "Ограничить поправку длины за проход."
+    },
+    {
+      "name": "PhysicalGroundContactStrength",
+      "label": "Physical Contact Hold Strength",
+      "category": "Simulation|Physical Chain|Advanced",
+      "type": "float",
+      "value": "0.350000",
+      "kind": "solver",
+      "before": "1.000000",
+      "purpose": "Ослабить удержание на контакте."
+    },
+    {
+      "name": "PhysicalGroundContactFriction",
+      "label": "Ground Contact Friction",
+      "category": "Simulation|Physical Chain|Advanced",
+      "type": "float",
+      "value": "0.600000",
+      "kind": "solver",
+      "before": "0.500000",
+      "purpose": "Увеличить затухание движения вдоль поверхности."
+    },
+    {
+      "name": "PhysicalGroundNormalDamping",
+      "label": "Ground Normal Damping",
+      "category": "Simulation|Physical Chain|Advanced",
+      "type": "float",
+      "value": "0.920000",
+      "kind": "solver",
+      "before": "0.850000",
+      "purpose": "Сильнее гасить движение поперёк поверхности."
+    },
+    {
+      "name": "PhysicalExtraSagLimit",
+      "label": "Maximum Extra Sag",
+      "category": "Simulation|Physical Chain",
+      "type": "float",
+      "value": "45.000000",
+      "kind": "solver",
+      "before": "35.000000",
+      "purpose": "Допустить больший дополнительный провис."
+    },
+    {
+      "name": "PhysicalExtraSagLimitStrength",
+      "label": "Extra Sag Limit Strength",
+      "category": "Simulation|Physical Chain|Advanced",
+      "type": "float",
+      "value": "0.450000",
+      "kind": "solver",
+      "before": "0.650000",
+      "purpose": "Мягче ограничивать этот провис."
+    },
+    {
+      "name": "WheelAnchorCollisionClearance",
+      "label": "Wheel Clearance",
+      "category": "Simulation|Physical Chain|Advanced",
+      "type": "float",
+      "value": "0.250000",
+      "kind": "solver",
+      "before": "0.000000",
+      "purpose": "Оставить небольшой зазор до катка."
+    },
+    {
+      "name": "WheelSurfaceGuideStrength",
+      "label": "Wheel Surface Following",
+      "category": "Simulation|Physical Chain|Advanced",
+      "type": "float",
+      "value": "0.220000",
+      "kind": "solver",
+      "before": "0.000000",
+      "purpose": "Мягко направлять цепь вдоль катка."
+    },
+    {
+      "name": "WheelSurfaceGuideBand",
+      "label": "Wheel Surface Guide Band",
+      "category": "Simulation|Physical Chain|Advanced",
+      "type": "float",
+      "value": "22.000000",
+      "kind": "solver",
+      "before": "18.000000",
+      "purpose": "Зона действия направляющей вокруг катка."
+    },
+    {
+      "name": "PhysicalTrackPlaneStrength",
+      "label": "Track Plane Strength",
+      "category": "Simulation|Physical Chain|Advanced",
+      "type": "float",
+      "value": "0.900000",
+      "kind": "solver",
+      "before": "0.850000",
+      "purpose": "Сильнее удерживать цепь в плоскости борта."
+    },
+    {
+      "name": "GroundTracePhysicsWeight",
+      "label": "Traced Point Physics Weight",
+      "category": "Simulation|Advanced",
+      "type": "float",
+      "value": "0.860000",
+      "kind": "solver",
+      "before": "0.200000",
+      "purpose": "Повысить участие трассируемых точек в физике."
+    },
+    {
+      "name": "OwnerLinearInertiaScale",
+      "label": "Linear Inertia Scale",
+      "category": "Simulation|Advanced",
+      "type": "float",
+      "value": "0.420000",
+      "kind": "solver",
+      "before": "0.120000",
+      "purpose": "Сильнее реагировать на поступательное движение корпуса."
+    },
+    {
+      "name": "OwnerAngularInertiaScale",
+      "label": "Angular Inertia Scale",
+      "category": "Simulation|Advanced",
+      "type": "float",
+      "value": "0.320000",
+      "kind": "solver",
+      "before": "0.080000",
+      "purpose": "Сильнее реагировать на поворот корпуса."
+    },
+    {
+      "name": "MaxOwnerInertiaVelocity",
+      "label": "Max Inertia Kick Speed",
+      "category": "Simulation|Advanced",
+      "type": "float",
+      "value": "950.000000",
+      "kind": "solver",
+      "before": "220.000000",
+      "purpose": "Допустить более сильный инерционный импульс."
+    },
+    {
+      "name": "bPinNonTracePoints",
+      "label": "Pin Non-Trace Points (Guided)",
+      "category": "Simulation|Advanced",
+      "type": "bool",
+      "value": "False",
+      "kind": "solver",
+      "before": "True",
+      "purpose": "Снять принудительную фиксацию нетрассируемых точек."
+    },
+    {
+      "name": "FreePointPhysicsWeight",
+      "label": "Free Point Physics Weight",
+      "category": "Simulation|Advanced",
+      "type": "float",
+      "value": "1.000000",
+      "kind": "solver",
+      "before": "0.350000",
+      "purpose": "Полное участие свободных точек в физике."
+    },
+    {
+      "name": "BuilderUpdateMovementThreshold",
+      "label": "Builder Update Movement Threshold",
+      "category": "Output|Advanced",
+      "type": "float",
+      "value": "0.100000",
+      "kind": "solver",
+      "before": "0.150000",
+      "purpose": "Обновлять звенья при меньшем изменении формы."
+    },
+    {
+      "name": "TrackBuilderComponentName",
+      "label": "Track Builder",
+      "category": "Output",
+      "type": "FName",
+      "value": "TrackBuilder_L",
+      "kind": "solver",
+      "before": "None",
+      "purpose": "Связать Solver с Builder этого же борта."
+    },
+    {
+      "name": "RuntimeQualitySelectionPolicy",
+      "label": "Quality Selection",
+      "category": "Runtime|Quality Selection",
+      "type": "ETrackRuntimeQualitySelectionPolicy",
+      "value": "LocalOwnership",
+      "kind": "solver",
+      "before": "Manual",
+      "purpose": "Выбирать Full/Cheap по локальному управлению Pawn."
+    },
+    {
+      "name": "CheapLowerEdgeTangentScale",
+      "label": "Lower Transition Tangent Scale",
+      "category": "Runtime|Cheap Remote",
+      "type": "float",
+      "value": "0.600000",
+      "kind": "solver",
+      "before": "0.350000",
+      "purpose": "Форма переходов нижней ветви в Cheap."
+    },
+    {
+      "name": "BeginPlayRebuildDelay",
+      "label": "Initialization Delay",
+      "category": "Runtime|Advanced",
+      "type": "float",
+      "value": "0.150000",
+      "kind": "solver",
+      "before": "0.200000",
+      "purpose": "Задержка начального расчёта."
+    },
+    {
+      "name": "UpdateInterval",
+      "label": "Solve Interval",
+      "category": "Runtime|Advanced",
+      "type": "float",
+      "value": "0.016000",
+      "kind": "solver",
+      "before": "0.033000",
+      "purpose": "Интервал расчёта формы, а не физики Chaos."
+    },
+    {
+      "name": "SourceSplineComponentName",
+      "label": "Source Spline",
+      "category": "Track",
+      "type": "FName",
+      "value": "TrackSpline_L",
+      "kind": "builder",
+      "before": "None",
+      "purpose": "Использовать сплайн этого же Solver."
+    },
+    {
+      "name": "InstancedMeshComponentName",
+      "label": "Track Output",
+      "category": "Track",
+      "type": "FName",
+      "value": "TrackLinks_ISM_L",
+      "kind": "builder",
+      "before": "None",
+      "purpose": "Выводить звенья в отдельный ISM борта."
+    },
+    {
+      "name": "TrackLinkMesh",
+      "label": "Track Link Mesh",
+      "category": "Track",
+      "type": "TObjectPtr<UStaticMesh>",
+      "value": "/Script/Engine.StaticMesh'/TrackSplineBuilder/TreadAndTraverseDemo/DemoShared/Mesh/SM_Track.SM_Track'",
+      "kind": "builder",
+      "before": "None",
+      "purpose": "Назначить меш одного звена."
+    },
+    {
+      "name": "bBuildConnectorLayer",
+      "label": "Build Connector Layer",
+      "category": "Connector",
+      "type": "bool",
+      "value": "True",
+      "kind": "builder",
+      "before": "False",
+      "purpose": "Построить отдельный слой соединителей."
+    },
+    {
+      "name": "ConnectorInstancedMeshComponentName",
+      "label": "Connector Output",
+      "category": "Connector",
+      "type": "FName",
+      "value": "TrackConnectors_ISM_L",
+      "kind": "builder",
+      "before": "None",
+      "purpose": "Отдельный ISM для соединителей."
+    },
+    {
+      "name": "ConnectorMesh",
+      "label": "Connector Mesh",
+      "category": "Connector",
+      "type": "TObjectPtr<UStaticMesh>",
+      "value": "/Script/Engine.StaticMesh'/TrackSplineBuilder/TreadAndTraverseDemo/DemoShared/Mesh/SM_Connector.SM_Connector'",
+      "kind": "builder",
+      "before": "None",
+      "purpose": "Назначить меш соединителя."
+    },
+    {
+      "name": "AutoCreatedConnectorMeshName",
+      "label": "Auto-Created Connector ISM Name",
+      "category": "Connector|Advanced",
+      "type": "FName",
+      "value": "TrackConnectors_ISM_L",
+      "kind": "builder",
+      "before": "TrackConnectors_ISM",
+      "purpose": "Уникальное имя автоматического выхода борта."
+    },
+    {
+      "name": "ConnectorDistanceOffset",
+      "label": "Connector Distance Offset",
+      "category": "Connector",
+      "type": "float",
+      "value": "7.812905",
+      "kind": "builder",
+      "before": "14.000000",
+      "purpose": "Сдвинуть соединители между соседними звеньями."
+    },
+    {
+      "name": "Settings.FixedLinkCount",
+      "label": "Link Count",
+      "category": "Track",
+      "type": "FTrackSplineBuildSettings",
+      "value": "101",
+      "kind": "builder",
+      "before": "96",
+      "purpose": "101 звено на замкнутый контур борта."
+    },
+    {
+      "name": "Settings.PlanarTangentSampleDistance",
+      "label": "Planar Tangent Sample Distance",
+      "category": "Track",
+      "type": "FTrackSplineBuildSettings",
+      "value": "10.000000",
+      "kind": "builder",
+      "before": "8.000000",
+      "purpose": "База выборки касательной для Planar Track."
+    },
+    {
+      "name": "Settings.bUseFixedLinkCount",
+      "label": "Use Fixed Link Count",
+      "category": "Track",
+      "type": "FTrackSplineBuildSettings",
+      "value": "True",
+      "kind": "builder",
+      "before": "False",
+      "purpose": "Размещать заданное количество звеньев."
+    },
+    {
+      "name": "Settings.OrientationMode",
+      "label": "Orientation Mode",
+      "category": "Track",
+      "type": "FTrackSplineBuildSettings",
+      "value": "PlanarTrack",
+      "kind": "builder",
+      "before": "SplineRotation",
+      "purpose": "Ориентировать звенья в плоскости гусеницы."
+    },
+    {
+      "name": "bAutoCreateInstancedMesh",
+      "label": "Auto Create Instanced Mesh",
+      "category": "Track",
+      "type": "bool",
+      "value": "False",
+      "kind": "builder",
+      "before": "True",
+      "purpose": "В примере готовые ISM уже назначены вручную."
+    },
+    {
+      "name": "AutoCreatedInstancedMeshName",
+      "label": "Auto-Created Track ISM Name",
+      "category": "Track|Advanced",
+      "type": "FName",
+      "value": "TrackLinks_ISM_L",
+      "kind": "builder",
+      "before": "TrackLinks_ISM",
+      "purpose": "Уникальное имя автоматического выхода борта."
+    },
+    {
+      "name": "bUpdateEveryTick",
+      "label": "Animate From Track Speed",
+      "category": "Update",
+      "type": "bool",
+      "value": "True",
+      "kind": "builder",
+      "before": "False",
+      "purpose": "Сохранён запасной привод от Track Speed; вращение катка имеет приоритет."
+    },
+    {
+      "name": "bDriveDistanceOffsetFromWheel",
+      "label": "Drive Offset From Wheel Rotation",
+      "category": "Update|Wheel Drive",
+      "type": "bool",
+      "value": "True",
+      "kind": "builder",
+      "before": "False",
+      "purpose": "Включить привод прокрутки от катка."
+    },
+    {
+      "name": "DriveSourceComponentName",
+      "label": "Drive Source Component",
+      "category": "Update|Wheel Drive",
+      "type": "FName",
+      "value": "VehicleMesh",
+      "kind": "builder",
+      "before": "None",
+      "purpose": "Читать видимую кость из VehicleMesh."
+    },
+    {
+      "name": "DriveSocketOrBoneName",
+      "label": "Drive Wheel Name",
+      "category": "Update|Wheel Drive",
+      "type": "FName",
+      "value": "LM_Wheel_01",
+      "kind": "builder",
+      "before": "LB_Wheel_08",
+      "purpose": "Источник вращения левого борта."
+    },
+    {
+      "name": "DriveChaosWheelIndex",
+      "label": "Chaos Wheel Index",
+      "category": "Update|Wheel Drive",
+      "type": "int32",
+      "value": "12",
+      "kind": "builder",
+      "before": "0",
+      "purpose": "Получать радиус качения из элемента 12 массива Chaos."
+    }
+  ]
+}

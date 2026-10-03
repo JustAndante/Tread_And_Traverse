@@ -2,164 +2,114 @@
 layout: default
 lang: ru
 page_kind: reference
-title: "Track Spline Builder — Руководство"
-description: "Подключение компонентов гусеницы, настройка костей, мешей и вращения от Chaos"
+title: "Track Spline Builder — обзор"
+description: "Содержимое плагина: папки пяти примеров, Skeletal Mesh, Skeleton, Animation Blueprint, Physics Asset, общие меши и карта VehicleDemo"
 product: track
 doc_section: guide
+guide_quickstart: true
 ---
 
-# Track Spline Builder
-
-Гусеница состоит из инстансов меша трака, расположенных на замкнутом сплайне.
-`Track Physics Solver` рассчитывает этот сплайн по положению катков и контакту
-с поверхностью; `Track Spline Builder` размещает траки и обновляет их положение
-при прокрутке гусеницы.
-
-Система движения машины может быть любой; в этой инструкции используется Chaos Vehicles.
-
-{% include track-dependencies.html %}
-
-Далее рассмотрим настройку обоих бортов Т‑80.
+<p class="doc-breadcrumb">Документация / Track Spline Builder</p>
 
 <a id="быстрый-старт"></a>
 
-## Быстрый старт {#quick-start}
+# Обзор {#overview}
 
-### 1. Подготовьте Chaos Vehicle {#vehicle-motion}
+<p class="track-guide-lead">Гусеница следует за ходом подвески, огибает катки и ложится на поверхность под машиной. Track Spline Builder собирает её из отдельных звеньев и приводит их в движение, а расчёт физики машины остаётся за Chaos Vehicles.</p>
 
-В Blueprint от `WheeledVehiclePawn` настройте Skeletal Mesh, Physics Asset,
-`Wheel Setups`, двигатель, трансмиссию и ввод.
-[Настройка Chaos Vehicles]({{ '/docs/track-chaos-vehicle.ru.html' | relative_url }})
-описана отдельно.
+За этой работой стоят два компонента:
 
-Для Chaos с раздельным управлением бортами рекомендуется один компонент
-`Tracked Vehicle Engine RPM` на машину.
-[Настройка RPM-компонента]({{ '/docs/track-chaos-vehicle.ru.html#rpm-component' | relative_url }}).
+- [Solver]({{ '/docs/track-terms.ru.html#solver' | relative_url }}) автоматически рассчитывает [сплайн]({{ '/docs/track-terms.ru.html#track' | relative_url }}) по костям катков и поверхности под машиной и записывает его в **Spline Component**.
+- [Builder]({{ '/docs/track-terms.ru.html#builder' | relative_url }}) размещает вдоль него звенья и прокручивает их вслед за движением выбранного борта.
 
-<a id="1-подготовьте-actor-машины"></a>
+Для интеграции нужны [Skeletal Mesh с костями ходовой]({{ '/docs/track-wheel-shape.ru.html#bone-hierarchy' | relative_url }})
+и [Static Mesh звена]({{ '/docs/track-links-motion.ru.html#mesh-roles' | relative_url }}).
+Подготовка Pawn и подключение гусеницы к своей машине разобраны по этапам в разделе
+[«Свой Pawn»]({{ '/docs/track-manual-integration.ru.html' | relative_url }}).
 
-### 2. Добавьте компоненты гусеницы {#prepare-components}
+В комплект входят [пять демонстрационных машин]({{ '/docs/track-five-examples.ru.html' | relative_url }}) — T-34, Panzer IV, Panther,
+Churchill и Sherman, их Blueprint и ассеты, а также общая карта `VehicleDemo`.
+Движение и подвеска в них уже настроены: можно сразу протестировать работу гусеницы на разных ходовых.
+Начните с [установки плагина и запуска демо]({{ '/docs/track-demo-play.ru.html' | relative_url }}).
 
-В панели **Components** добавьте `Spline Component`, `Track Spline Builder`
-и `Track Physics Solver` для каждого борта. Сделайте оба сплайна дочерними
-компоненту меша корпуса — `Mesh` в примере. Builder и Solver являются
-Actor Components; прикреплять их к мешу не требуется.
+## Папки плагина {#system}
 
-| Компонент | Левый борт | Правый борт |
-| --- | --- | --- |
-| Spline | `AutoSplineTrack_L` | `AutoSplineTrack_R` |
-| Builder | `TrackSplineBuilder_L` | `TrackSplineBuilder_R` |
-| Solver | `TrackPhysicsSolver_L` | `TrackPhysicsSolver_R` |
+Контент находится в **Track Spline Builder Content → TreadAndTraverseDemo**.
+Для его отображения в Content Browser включите **Settings → Show Plugin Content**.
 
-{% include unreal-shot.html id='t80-track-components' %}
+{% include track-plugin-content-ru.html %}
 
-<a id="3-постройте-контур-по-колёсам"></a>
+Папки `01_T34_Demo` — `05_Sherman_Demo` содержат ассеты отдельных машин.
+В `VehicleCore` собраны общие Blueprint и ассеты ввода,
+в `DemoShared` — карта, меши, материалы и звук.
 
-### 3. Настройте привязки Solver к костям {#shape-route}
+## Ассеты машин {#examples}
 
-В каждом Solver назначьте
-[`Target Spline`]({{ '/docs/track-settings-reference.ru.html#target-spline' | relative_url }})
-и [`Track Builder`]({{ '/docs/track-settings-reference.ru.html#track-builder' | relative_url }})
-своего борта: компоненты с суффиксом `_L` слева и `_R` справа.
-В [`Source Mesh Component`]({{ '/docs/track-settings-reference.ru.html#source-mesh-component' | relative_url }})
-обоих Solver укажите `Mesh` — компонент, из которого читаются кости катков.
+Рассмотрим состав на примере [Panzer IV]({{ '/docs/track-five-examples.ru.html#panzer-iv' | relative_url }}), папка `02_PanzerIV_Demo`.
+У остальных четырёх машин аналогичный комплект ассетов:
+[Skeletal Mesh](https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-assets-in-unreal-engine),
+[Skeleton](https://dev.epicgames.com/documentation/unreal-engine/skeletons-in-unreal-engine),
+[Animation Blueprint]({{ '/docs/track-chaos-vehicle.ru.html#animation-blueprint-results' | relative_url }}),
+[Physics Asset](https://dev.epicgames.com/documentation/unreal-engine/physics-asset-editor-in-unreal-engine),
+[Blueprint машин]({{ '/docs/track-five-examples.ru.html#shared' | relative_url }})
+и [классы физических катков]({{ '/docs/track-manual-integration.ru.html#physics-wheels' | relative_url }}).
 
-{% include unreal-shot.html id='t80-track-solver-bindings' %}
+{% include unreal-shot.html id='five-panzer-assets' %}
 
-В [`Road Wheel Prefix`]({{ '/docs/track-settings-reference.ru.html#road-wheel-prefix' | relative_url }})
-оставьте `LM_Wheel_` слева и задайте `RM_Wheel_` справа.
-Первый индекс `1`, две цифры в индексе и пустой суффикс уже заданы по умолчанию.
-Для другого скелета используйте его
-[имена и расположение костей]({{ '/docs/track-wheel-shape.ru.html#bone-hierarchy' | relative_url }}).
+| Папка | Ассеты |
+| --- | --- |
+| `Mesh/RunningGear` | Skeletal Mesh `SK_PanzerIV`, Skeleton `S_PanzerIV`, Animation Blueprint `ABP_PanzerIV`. |
+| `Physics` | Physics Asset `P_PanzerIV`. |
+| `Blueprint/Pawn` | Blueprint машины `BP_PanzerIV`. |
+| `Blueprint/Wheels` | `BP_Wheel_PanzerIV` — нижние катки; `BP_PanzerIV_Bogies_EndWheel_Front` и `BP_PanzerIV_Bogies_EndWheel_Rear` — передние и задние крайние опоры. |
 
-{% include unreal-shot.html id='t80-track-road-wheels' %}
-
-Крайние колёса задайте в `Front End Wheel Bone` и `Rear Drive Wheel Bone`:
-`LF_Wheel_00` / `LB_Wheel_07` слева, `RF_Wheel_00` / `RB_Wheel_07` справа.
-Значение задней кости по умолчанию — `LB_Wheel_08`, его нужно заменить.
-Контактные радиусы настройте по размерам колёс своей модели.
-
-{% include unreal-shot.html id='t80-track-end-wheels' %}
-
-<a id="2-настройте-визуальные-звенья"></a>
-
-### 4. Назначьте меши трака и коннектора {#visual-links}
-
-В `TrackSplineBuilder_L` и `TrackSplineBuilder_R` назначьте
-[`Source Spline`]({{ '/docs/track-builder-settings.ru.html#source-spline' | relative_url }})
-равным `AutoSplineTrack_L` и `AutoSplineTrack_R` соответственно.
-Для обоих Builder выберите
-[`Track Link Mesh`]({{ '/docs/track-builder-settings.ru.html#track-link-mesh' | relative_url }}) = `SM_Track`.
-В `Settings` обоих компонентов включите
-[`Use Fixed Link Count`]({{ '/docs/track-builder-settings.ru.html#use-fixed-link-count' | relative_url }})
-и задайте [`Link Count`]({{ '/docs/track-builder-settings.ru.html#link-count' | relative_url }}) — в примере `82`.
-[`Distribute Evenly Around Spline`]({{ '/docs/track-builder-settings.ru.html#distribute-evenly-around-spline' | relative_url }})
-уже включён по умолчанию.
-
-Выберите [`Orientation Mode`]({{ '/docs/track-builder-settings.ru.html#orientation-mode' | relative_url }}) = `Planar Track`:
-траки ориентируются по касательной к сплайну и плоскости гусеницы, без вращения
-вокруг продольной оси сплайна. Для меша Т‑80 используются оси `X` вперёд и `Z`
-по нормали. [Подробнее об ориентации]({{ '/docs/track-links-motion.ru.html#orientation' | relative_url }}).
-
-{% include unreal-shot.html id='t80-track-mesh' %}
-
-У Т‑80 коннектор выполнен отдельным мешем. Включите
-[`Build Connector Layer`]({{ '/docs/track-builder-settings.ru.html#build-connector-layer' | relative_url }}),
-назначьте `Connector Mesh = SM_TrackConnector` и
-[`Connector Distance Offset`]({{ '/docs/track-builder-settings.ru.html#connector-distance-offset' | relative_url }}) = `8 см`.
-Это продольное смещение коннектора относительно трака; значение зависит от pivot мешей.
-
-{% include track-connector-comparison.html %}
-
-{% include unreal-shot.html id='t80-track-connectors' %}
-
-<a id="4-свяжите-solver-и-builder"></a>
-
-### 5. Настройте запуск и прокрутку {#startup-and-drive}
-
-В обоих Builder выключите
-[`Build Links On BeginPlay`]({{ '/docs/track-builder-settings.ru.html#build-links-on-beginplay' | relative_url }}):
-траки будут созданы после расчёта сплайна Solver.
-В обоих Solver автоматический запуск и обновление уже включены по умолчанию:
-[`Solve Track On BeginPlay`]({{ '/docs/track-settings-reference.ru.html#solve-track-on-beginplay' | relative_url }}),
-[`Generate Controls On BeginPlay`]({{ '/docs/track-settings-reference.ru.html#generate-controls-on-beginplay' | relative_url }}),
-[`Solve Every Tick`]({{ '/docs/track-settings-reference.ru.html#solve-every-tick' | relative_url }})
-и [`Update Track Builder After Solve`]({{ '/docs/track-settings-reference.ru.html#update-track-builder-after-solve' | relative_url }}).
-
-{% include unreal-shot.html id='t80-track-startup' %}
-
-В обоих Builder включите
-[`Drive Offset From Wheel Rotation`]({{ '/docs/track-builder-settings.ru.html#drive-offset-from-wheel-rotation' | relative_url }}).
-Для обоих бортов задайте `Rotation Source = Skeletal Bone`,
-`Drive Source Component = Mesh`, `Drive Rotation Axis = Y`
-и `Reverse Track Direction = On`.
-Слева укажите `Drive Wheel Name = LM_Wheel_01` и
-[`Chaos Wheel Index`]({{ '/docs/track-builder-settings.ru.html#chaos-wheel-index' | relative_url }}) = `6`;
-справа — `Drive Wheel Name = RM_Wheel_01` и `Chaos Wheel Index = 0`.
-`Animate From Track Speed` по умолчанию выключен.
-
-{% include unreal-shot.html id='t80-track-drive' %}
-
-[Варианты источника вращения и скорости]({{ '/docs/track-links-motion.ru.html#rotation-sources' | relative_url }}).
-[Особенности привода от Chaos: индекс колеса и радиусы]({{ '/docs/track-links-motion.ru.html#wheel-index' | relative_url }}).
-
-<a id="5-проверьте-в-pie"></a>
-<a id="verify"></a>
-
-<a id="выберите-следующую-задачу"></a>
-<a id="как-устроен-раздел"></a>
-
-## Подробная настройка
-
-<div class="task-grid">
-  <a class="task-card" href="{{ '/docs/track-chaos-vehicle.ru.html' | relative_url }}"><strong>Chaos Vehicles</strong><span>Физика, подвеска, трансмиссия и RPM-компонент.</span></a>
-  <a class="task-card" href="{{ '/docs/track-wheel-shape.ru.html' | relative_url }}"><strong>Кости и форма гусеницы</strong><span>Иерархия, префиксы, крайние колёса и ролики.</span></a>
-  <a class="task-card" href="{{ '/docs/track-ground-contact.ru.html' | relative_url }}"><strong>Контакт с поверхностью</strong><span>Трассировка и параметры контакта.</span></a>
-  <a class="task-card" href="{{ '/docs/track-links-motion.ru.html' | relative_url }}"><strong>Траки и прокрутка</strong><span>Меши, коннекторы, ориентация и источники скорости.</span></a>
-  <a class="task-card" href="{{ '/docs/track-quality-network.ru.html' | relative_url }}"><strong>Качество и сеть</strong><span>Настройки локальных и удалённых экземпляров.</span></a>
+<div class="track-vehicle-gallery">
+{% include unreal-shot.html id='five-panzer-mesh-isometric' %}
+{% include unreal-shot.html id='five-panzer-isometric' %}
 </div>
 
-Полный справочник: [Builder]({{ '/docs/track-builder-settings.ru.html' | relative_url }})
-и [Solver]({{ '/docs/track-settings-reference.ru.html' | relative_url }}).
-[Builder на вручную заданном сплайне, без Solver]({{ '/docs/track-builder-settings.ru.html#without-solver' | relative_url }}).
-[Диагностика]({{ '/docs/track-troubleshooting.ru.html' | relative_url }}).
+## Общие ассеты {#demo-setup}
+
+В `DemoShared/Mesh` находятся Static Mesh звена `SM_Track`, соединителя
+`SM_Connector` и корпуса `SM_DemoHull`.
+
+{% include unreal-shot.html id='reader-shared-meshes' %}
+
+<div class="track-mesh-gallery">
+{% include unreal-shot.html id='five-mesh-track-isometric' %}
+{% include unreal-shot.html id='five-mesh-connector-isometric' %}
+{% include unreal-shot.html id='five-mesh-t80hull-isometric' %}
+</div>
+
+## Ассеты ввода {#input-assets}
+
+В `VehicleCore/Blueprint/Input` находятся контекст Enhanced Input `IMC_TrackDemo` (Input Mapping Context)
+и одиннадцать Input Actions:
+
+- `IA_MoveForward`, `IA_Turn`, `IA_Handbrake` — движение, поворот и тормоз.
+- `IA_LookYaw`, `IA_LookPitch`, `IA_Zoom` — вращение и приближение камеры.
+- `IA_SelectLayout1` — `IA_SelectLayout5` — выбор одной из пяти машин.
+
+{% include unreal-shot.html id='five-input-assets' %}
+
+## Другие ассеты {#other-assets}
+
+Остальные общие ассеты находятся в следующих папках `TreadAndTraverseDemo`:
+
+| Папка | Содержимое |
+| --- | --- |
+| `DemoShared/Maps` | Карта `VehicleDemo` и папка окружения `Environment`. |
+| `DemoShared/Materials` | Материалы `M_Grey` и `M_White`. |
+| `DemoShared/Audio` | Звук `SW_Ambient`. |
+| `VehicleCore/Blueprint/Pawn` | Общий Blueprint `BP_TrackVehicle_Master`. |
+| `VehicleCore/Blueprint/Game` | `BP_LayoutGameMode` и `BP_LayoutPlayerController`. |
+| `VehicleCore/Blueprint/UI` | Виджет `WBP_TrackVehicleUI`. |
+| `VehicleCore/Physics` | Кривая `EngineTorque`. |
+
+{% include unreal-shot.html id='five-level-isometric' %}
+
+## Разделы руководства {#own-vehicle}
+
+1. [Установка плагина и запуск демо]({{ '/docs/track-demo-play.ru.html' | relative_url }}) — открыть карту и попробовать управление.
+2. [Пять примеров]({{ '/docs/track-five-examples.ru.html' | relative_url }}) — сравнить ходовые, радиусы катков и количество звеньев.
+3. [Свой Pawn]({{ '/docs/track-manual-integration.ru.html' | relative_url }}) — подключить гусеницу к собственной машине на примере Panzer IV.

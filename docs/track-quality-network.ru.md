@@ -12,58 +12,76 @@ doc_section: quality-network
 
 # Качество и сеть
 
-<div class="task-outcome" markdown="1">
-**Результат:** Локальная и удалённая машины используют подходящее визуальное качество независимо друг от друга.
-</div>
+Качество определяет способ расчёта визуального контура. Оно выбирается локально
+на каждом клиенте и не меняет физику движения машины.
 
-## Что потребуется {#prerequisites}
+## Условия проверки {#prerequisites}
 
-Рабочая гусеница в single-player; несколько машин для проверки владельца и расстояния.
-[Траки и движение]({{ '/docs/track-links-motion.ru.html' | relative_url }}).
+Гусеница должна быть настроена в одиночной игре. Для проверки политик понадобятся
+несколько машин и два клиентских окна **Play In Editor (PIE)**.
+Проверка [размещения и прокрутки звеньев]({{ '/docs/track-links-motion.ru.html' | relative_url }}) выполняется до выбора качества.
 
 
-Качество гусеницы — локальное визуальное решение. Оно не должно создавать
-лишнюю репликацию или заставлять dedicated server считать косметическую физику.
+<a id="режимы-и-политика-выбора"></a>
 
-## Выберите политику
+## Режимы и политика выбора {#quality-selection}
 
-Не путайте **качество** и **правило его выбора**.
+`Full Physical` рассчитывает физическое поведение визуальной гусеницы, включая контакт с поверхностью.
+`Cheap Remote` использует упрощённый контур с меньшей нагрузкой. Это режимы Solver,
+а не настройки физики корпуса Chaos.
 
-`Full Physical` считает полную физическую форму. `Cheap Remote` использует
-упрощённый контур с меньшей нагрузкой.
+Выберите `TrackSolver_L` в **Components** и откройте **Details → Runtime → Quality Selection**.
 
-В поле `Quality Selection` выберите правило:
+В поле [Quality Selection]({{ '/docs/track-settings-reference.ru.html#quality-selection' | relative_url }}) выберите правило:
 
 | Правило | Когда использовать |
 | --- | --- |
-| `Local Ownership` | Своей машине — `Locally Controlled Quality`, остальным — `Remote / Near Quality`. |
-| `Local Ownership + Distance` | Дополнительно менять качество чужих машин по расстоянию. |
-| `Manual` | Использовать одно значение `Manual / Fallback Quality`. |
-| `External` | Ваш Blueprint задаёт качество через `Set External Runtime Quality`. |
+| `Local Ownership` | Машине локального игрока назначается [Locally Controlled Quality]({{ '/docs/track-settings-reference.ru.html#locally-controlled-quality' | relative_url }}), остальным — [Remote / Near Quality]({{ '/docs/track-settings-reference.ru.html#remote-near-quality' | relative_url }}). |
+| `Local Ownership + Distance` | Качество удалённых машин дополнительно зависит от расстояния до локальной камеры. |
+| `Manual` | Использовать одно значение [Manual / Fallback Quality]({{ '/docs/track-settings-reference.ru.html#manual-fallback-quality' | relative_url }}). |
+| `External` | Ваш Blueprint задаёт качество через [Set External Runtime Quality]({{ '/docs/track-blueprint-nodes.ru.html#set-external-runtime-quality' | relative_url }}). |
 
-Выбор делается отдельно на каждом клиенте. Он не меняет физику движения корпуса.
+Для полной формы у своего игрока и упрощённой у остальных машин задайте:
 
-Пример политики для управляемой и удалённых машин: `Local Ownership`,
-`Locally Controlled Quality = Full Physical`, `Remote / Near Quality = Cheap Remote`.
-Переключение по расстоянию для этого варианта настройки не требуется.
+1. [Quality Selection]({{ '/docs/track-settings-reference.ru.html#quality-selection' | relative_url }}) = `Local Ownership`.
+2. [Locally Controlled Quality]({{ '/docs/track-settings-reference.ru.html#locally-controlled-quality' | relative_url }}) = `Full Physical`.
+3. [Remote / Near Quality]({{ '/docs/track-settings-reference.ru.html#remote-near-quality' | relative_url }}) = `Cheap Remote`.
 
-{% include unreal-shot.html id='t80-track-quality' %}
+Повторите эти значения в Solver другого борта.
 
-## Проверьте роли
+{% include unreal-shot.html id='five-track-quality' %}
 
-1. Локальная машина использует ожидаемое полное качество.
-2. Удалённая машина переключается независимо от владельца.
-3. Cosmetic quality не реплицируется.
-4. Dedicated server не создаёт визуальные траки и не запускает дорогой solve.
+## Проверка сетевых ролей
+
+В меню рядом с **Play** выберите два игрока и запустите PIE в отдельных окнах.
+На время проверки вызовите для каждого Solver Blueprint-ноду [Get Effective Runtime Quality]({{ '/docs/track-blueprint-nodes.ru.html#get-effective-runtime-quality' | relative_url }}) и передайте её результат в **Print String**.
+При приведённой выше политике ожидаются следующие значения:
+
+| Где смотрите | Машина игрока 1 | Машина игрока 2 |
+| --- | --- | --- |
+| Окно игрока 1 | `Full Physical` | `Cheap Remote` |
+| Окно игрока 2 | `Cheap Remote` | `Full Physical` |
+
+Одна машина использует `Full Physical` у своего владельца и `Cheap Remote`
+у другого игрока. Проверка относится к клиентским окнам. На выделенном сервере нет локальной камеры;
+поведение выбора качества без неё описано в [Remote Far Quality]({{ '/docs/track-settings-reference.ru.html#remote-far-quality' | relative_url }}). После проверки временный вывод диагностики можно удалить.
+
+Для переключения удалённых машин по расстоянию выберите `Local Ownership + Distance`
+и задайте [Remote Near Distance]({{ '/docs/track-settings-reference.ru.html#remote-near-distance' | relative_url }}), [Remote Far Quality]({{ '/docs/track-settings-reference.ru.html#remote-far-quality' | relative_url }})
+и [Distance Hysteresis]({{ '/docs/track-settings-reference.ru.html#distance-hysteresis' | relative_url }}). Последнее поле создаёт запас у границы расстояния,
+чтобы качество не переключалось туда-обратно при небольшом движении камеры.
 
 Полный список полей: [Simulation и Runtime]({{ '/docs/track-settings-reference.ru.html#simulation-runtime' | relative_url }}).
 
-## Если не работает {#troubleshooting}
+## Диагностика {#troubleshooting}
 
-Проверьте выбранную quality policy и роль машины; не начинайте с параметров физики сплайна.
+Если оба окна показывают `Full Physical`, сначала проверьте
+[Quality Selection]({{ '/docs/track-settings-reference.ru.html#quality-selection' | relative_url }}), затем [Remote / Near Quality]({{ '/docs/track-settings-reference.ru.html#remote-near-quality' | relative_url }}). Если собственная машина
+получает `Cheap Remote`, проверьте локальное владение Pawn и вызовите
+[Refresh Runtime Quality Selection]({{ '/docs/track-blueprint-nodes.ru.html#refresh-runtime-quality-selection' | relative_url }}) после передачи управления Pawn.
 [Диагностика по симптомам]({{ '/docs/track-troubleshooting.ru.html' | relative_url }}).
 
 <div class="page-nav" markdown="1">
-[← Траки и движение]({{ '/docs/track-links-motion.ru.html' | relative_url }})
+[← Звенья и движение]({{ '/docs/track-links-motion.ru.html' | relative_url }})
 [Далее: диагностика →]({{ '/docs/track-troubleshooting.ru.html' | relative_url }})
 </div>

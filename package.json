@@ -5,7 +5,10 @@
   "scripts": {
     "check": "node scripts/check-content.mjs",
     "preview": "node scripts/preview.mjs",
-    "test": "node tests/reader-ux.mjs && node tests/illustrated-docs.mjs && node tests/generic-docs.mjs && node tests/track-quickstart.mjs"
+    "review:begin": "node scripts/review-changes.mjs begin",
+    "review:finish": "node scripts/review-changes.mjs finish",
+    "test:pawn-chapters": "node tests/track-pawn-chapters.mjs",
+    "test": "node tests/reader-ux.mjs && node tests/illustrated-docs.mjs && node tests/generic-docs.mjs && node tests/track-quickstart.mjs && node tests/compact-rail.mjs && node tests/track-terminology-install.mjs && node tests/local-review.mjs"
   },
   "devDependencies": { "playwright": "1.62.1" }
 }

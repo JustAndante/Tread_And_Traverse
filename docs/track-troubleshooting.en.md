@@ -29,7 +29,7 @@ Start from the visible symptom. Do not change several setting groups at once.
 
 | Symptom | Check first |
 | --- | --- |
-| Chassis does not move | Start with physics, wheels, powertrain and input: [Chaos setup]({{ '/docs/track-chaos-vehicle.en.html#troubleshooting' | relative_url }}). |
+| Chassis does not move | Start with physics, wheels, powertrain and input: [Epic's Chaos vehicle setup guide](https://dev.epicgames.com/documentation/en-us/unreal-engine/how-to-set-up-vehicles-in-unreal-engine?application_version=5.4). |
 | No loop appears | Automatic route: `Target Spline`, `Source Mesh Component`, bone names and `Validate Setup`. Authored route: closed Source Spline and Builder startup. |
 | Sides move in different directions | `Reverse Track Direction`, rotation axis, and `Use Skeletal Direction For Chaos`. |
 | Link speed does not match the vehicle | Wheel drive: source, Chaos index and runtime radius. Manual speed: cm/s value and no second travel source. |
@@ -38,7 +38,7 @@ Start from the visible symptom. Do not change several setting groups at once.
 | Gaps between adjacent links are uneven | `Distribute Evenly Around Spline`, a closed loop and mesh pivots. With fixed count, uniform pitch changes as the loop length deforms are expected. |
 | Idle jitter | Ground-hit stability and competing surfaces. |
 
-### Separately: T‑80 side-control example {#example-steering}
+### Separately: demo side control {#example-steering}
 
 These checks apply to the demonstration clutch-braking integration, not every
 Builder user. `Tracked Vehicle Engine RPM` is an optional helper for that setup;
@@ -46,8 +46,8 @@ another movement system does not require it.
 
 | Example symptom | Check |
 | --- | --- |
-| Steering is too weak or too sharp | `Maximum Drive Torque` and positive `Turn Gear Ratio` in side control, separately from gearbox ratios. |
-| A turn immediately drops the gearbox to first | If using the RPM helper, do not duplicate it; verify two contiguous driven-wheel side groups and automatic shifting. |
+| Steering is too weak or too sharp | Turn input, side drive/brake distribution, and vehicle movement settings; do not compensate with Builder's visual speed. |
+| A turn immediately drops the gearbox to first | If using the RPM helper, check its downshift protection and whether the steering bridge supplies turn state; also verify contiguous Wheel Setups side groups and Chaos automatic-shifting settings. |
 | Real slowdown does not downshift | `Change Down RPM`, automatic transmission and the same side grouping. |
 
 ## When the first check is not enough
@@ -61,8 +61,6 @@ another movement system does not require it.
 
 If the checks above do not explain a reproducible problem,
 [open a structured bug report](https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=bug_report.yml).
-
-{% include unreal-shot.html id='t80-track-drive' %}
 
 ## Verify the change {#verify-fix}
 

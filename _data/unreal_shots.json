@@ -1,438 +1,903 @@
 {
-  "t80-track-components": {
-    "image": "/assets/images/unreal/t80-track-components.png",
-    "width": 1000,
-    "height": 560,
-    "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
-    "location": "Components",
-    "kind": "components",
-    "date": "2026-09-06",
+  "reader-panzer-wheel-road-current": {
+    "image": "/assets/images/unreal/reader-panzer-wheel-road-current.png",
+    "width": 1800,
+    "height": 950,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Wheels/BP_Wheel_PanzerIV",
+    "location": "Asset / Class Defaults → Details",
+    "kind": "blueprint-context",
+    "date": "2026-10-02",
     "engine": "5.4",
-    "sha256": "92d3cb86af39d19a45e09624cd3cb516e824cd54851d10c35746253d5e665e74",
-    "sourceObject": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant.Default__BP_T80U_Variant_C",
+    "sha256": "4b375e5247e53bf85b0d8f84c9536b225a4b8cb34d9d7b166017bb8e2cfb0d16",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Wheels/BP_Wheel_PanzerIV.Default__BP_Wheel_PanzerIV_C",
     "request": {
-      "id": "t80-track-components",
-      "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
-      "kind": "components",
-      "filter": "Track",
-      "width": 1000,
-      "height": 560,
-      "scale": 1.5
-    },
-    "ru": {
-      "title": "Компоненты гусениц Т‑80",
-      "text": "Сплайны AutoSplineTrack_L/R прикреплены к Mesh. На каждом борту — отдельные Builder и Solver; TrackedVehicleEngineRPM используется один на машину."
-    },
-    "en": {
-      "title": "T‑80 track components",
-      "text": "AutoSplineTrack_L/R are parented to Mesh. Each side has its own Builder and Solver; one TrackedVehicleEngineRPM serves the vehicle."
-    }
-  },
-  "t80-track-solver-bindings": {
-    "image": "/assets/images/unreal/t80-track-solver-bindings.png",
-    "width": 1100,
-    "height": 440,
-    "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
-    "location": "Component: TrackPhysicsSolver_L → Details",
-    "kind": "details",
-    "date": "2026-09-11",
-    "engine": "5.4",
-    "sha256": "a0a9c3d080fffc2491cd236d2bc952770218e9e2ff5caef34f67837920987d96",
-    "sourceObject": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant.BP_T80U_Variant_C:TrackPhysicsSolver_L_GEN_VARIABLE",
-    "request": {
-      "id": "t80-track-solver-bindings",
-      "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
-      "component": "TrackPhysicsSolver_L",
-      "kind": "details",
+      "id": "reader-panzer-wheel-road-current",
+      "kind": "blueprint-context",
+      "date": "2026-10-02",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Wheels/BP_Wheel_PanzerIV",
+      "width": 1800,
+      "height": 950,
+      "scale": 1,
       "fields": [
-        "TargetSplineComponentName",
-        "TrackBuilderComponentName",
-        "AutoSourceComponentName"
-      ],
-      "width": 1100,
-      "height": 440,
-      "scale": 1.5,
-      "date": "2026-09-11"
-    },
-    "ru": {
-      "title": "Привязки Solver Т‑80",
-      "text": "Левый Solver: AutoSplineTrack_L, TrackSplineBuilder_L и Mesh. В правом Solver выберите AutoSplineTrack_R и TrackSplineBuilder_R; Source Mesh Component остаётся Mesh."
-    },
-    "en": {
-      "title": "T‑80 Solver bindings",
-      "text": "Left Solver: AutoSplineTrack_L, TrackSplineBuilder_L and Mesh. On the right Solver select AutoSplineTrack_R and TrackSplineBuilder_R; Source Mesh Component remains Mesh."
-    }
-  },
-  "t80-track-startup": {
-    "image": "/assets/images/unreal/t80-track-startup.png",
-    "width": 1280,
-    "height": 480,
-    "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
-    "location": "Component: TrackPhysicsSolver_L → Details",
-    "kind": "details",
-    "date": "2026-09-06",
-    "engine": "5.4",
-    "sha256": "00861c36fd4ba2405623d3bd06a467dfb04c1a1fae722525647e3727ad107912",
-    "sourceObject": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant.BP_T80U_Variant_C:TrackPhysicsSolver_L_GEN_VARIABLE",
-    "request": {
-      "id": "t80-track-startup",
-      "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
-      "component": "TrackPhysicsSolver_L",
-      "fields": [
-        "TargetSplineComponentName",
-        "TrackBuilderComponentName",
-        "bUpdateTrackBuilderAfterSolve",
-        "bRebuildOnBeginPlay",
-        "bGenerateControlsOnBeginPlay",
-        "bUpdateEveryTick"
-      ],
-      "width": 1280,
-      "height": 480,
-      "scale": 1.5
-    },
-    "ru": {
-      "title": "Автоматический запуск Solver",
-      "text": "Target Spline и Track Builder назначены компонентам левого борта. Генерация контура при запуске, расчёт каждый кадр и обновление Builder включены."
-    },
-    "en": {
-      "title": "Automatic Solver startup",
-      "text": "Target Spline and Track Builder reference the left-side components. Startup generation, per-frame solving and Builder updates are enabled."
-    }
-  },
-  "t80-track-road-wheels": {
-    "image": "/assets/images/unreal/t80-track-road-wheels.png",
-    "width": 1280,
-    "height": 580,
-    "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
-    "location": "Component: TrackPhysicsSolver_L → Details",
-    "kind": "details",
-    "date": "2026-09-06",
-    "engine": "5.4",
-    "sha256": "97e2f988f376f91968f482c867fed97aa21f14a6207059b05081563129dcf449",
-    "sourceObject": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant.BP_T80U_Variant_C:TrackPhysicsSolver_L_GEN_VARIABLE",
-    "request": {
-      "id": "t80-track-road-wheels",
-      "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
-      "component": "TrackPhysicsSolver_L",
-      "fields": [
-        "AutoSourceComponentName",
-        "bAutoDetectWheelCounts",
-        "AutoBonePrefix",
-        "AutoBoneSuffix",
-        "AutoStartIndex",
-        "AutoIndexDigits",
-        "RoadWheelFallbackRadius"
-      ],
-      "width": 1280,
-      "height": 580,
-      "scale": 1.5
-    },
-    "ru": {
-      "title": "Привязки катков левого борта",
-      "text": "Source Mesh Component = Mesh: из этого компонента считываются кости LM_Wheel_01, LM_Wheel_02 и далее. Contact Radius задаёт радиус обвода катка сплайном, в сантиметрах."
-    },
-    "en": {
-      "title": "Left-side road-wheel bindings",
-      "text": "Source Mesh Component = Mesh: Solver reads LM_Wheel_01, LM_Wheel_02 and subsequent bones from this component. Contact Radius specifies the spline's wheel-wrap radius in centimetres."
-    }
-  },
-  "t80-track-end-wheels": {
-    "image": "/assets/images/unreal/t80-track-end-wheels.png",
-    "width": 1280,
-    "height": 570,
-    "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
-    "location": "Component: TrackPhysicsSolver_L → Details",
-    "kind": "details",
-    "date": "2026-09-06",
-    "engine": "5.4",
-    "sha256": "a0f38617723710843b6fd0725431f787019160c377ccbfa33c4965827f7d731a",
-    "sourceObject": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant.BP_T80U_Variant_C:TrackPhysicsSolver_L_GEN_VARIABLE",
-    "request": {
-      "id": "t80-track-end-wheels",
-      "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
-      "component": "TrackPhysicsSolver_L",
-      "fields": [
-        "bGenerateEndRollers",
-        "FrontEndRollerBoneName",
-        "RearEndRollerBoneName",
-        "EndRollerWrapRadius",
-        "RearEndRollerWrapRadius",
-        "EndRollerWrapPointCount",
-        "EndRoadWheelGuardPointCount"
-      ],
-      "width": 1280,
-      "height": 570,
-      "scale": 1.5
-    },
-    "ru": {
-      "title": "Концевые колёса Т‑80",
-      "text": "Левый борт: LF_Wheel_00 и LB_Wheel_07. Для правого назначьте RF_Wheel_00 и RB_Wheel_07 в тех же полях. Wrap Radius задаёт радиус обвода каждого колеса."
-    },
-    "en": {
-      "title": "T‑80 end wheels",
-      "text": "Left side: LF_Wheel_00 and LB_Wheel_07. Assign RF_Wheel_00 and RB_Wheel_07 in the same fields on the right. Wrap Radius sets each wheel's track-wrap radius."
-    }
-  },
-  "t80-track-top-rollers": {
-    "image": "/assets/images/unreal/t80-track-top-rollers.png",
-    "width": 1280,
-    "height": 600,
-    "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
-    "location": "Component: TrackPhysicsSolver_L → Details",
-    "kind": "details",
-    "date": "2026-09-06",
-    "engine": "5.4",
-    "sha256": "1c38c3ebf2dc11524bdbca18dea5f4b3009525793313823a2f1a8e695a48ce0b",
-    "sourceObject": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant.BP_T80U_Variant_C:TrackPhysicsSolver_L_GEN_VARIABLE",
-    "request": {
-      "id": "t80-track-top-rollers",
-      "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
-      "component": "TrackPhysicsSolver_L",
-      "fields": [
-        "bGenerateTopRollers",
-        "TopRollerBonePrefix",
-        "TopRollerBoneSuffix",
-        "TopRollerStartIndex",
-        "TopRollerIndexDigits",
-        "TopRollerContactRadius",
-        "bAllowTopRollerDetach",
-        "bEnableTopRunPhysics"
-      ],
-      "width": 1280,
-      "height": 600,
-      "scale": 1.5
-    },
-    "ru": {
-      "title": "Поддерживающие ролики Т‑80",
-      "text": "Префикс и суффикс выбирают верхние кости левого борта. Allow Top Roller Detach и Top Run Physics отвечают за верхнюю ветвь."
-    },
-    "en": {
-      "title": "T‑80 top rollers",
-      "text": "The prefix and suffix select the left-side upper bones. Allow Top Roller Detach and Top Run Physics control the upper run."
-    }
-  },
-  "t80-track-ground": {
-    "image": "/assets/images/unreal/t80-track-ground.png",
-    "width": 1280,
-    "height": 660,
-    "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
-    "location": "Component: TrackPhysicsSolver_L → Details",
-    "kind": "details",
-    "date": "2026-09-06",
-    "engine": "5.4",
-    "sha256": "9eb6bd051b9f25d9775a69ff50ccb23ac885fc70a4235d9a42333be237d8c405",
-    "sourceObject": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant.BP_T80U_Variant_C:TrackPhysicsSolver_L_GEN_VARIABLE",
-    "request": {
-      "id": "t80-track-ground",
-      "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
-      "component": "TrackPhysicsSolver_L",
-      "fields": [
-        "SurfaceQueryMode",
-        "bAutoTraceGround",
-        "bHardGroundAlign",
-        "AutoTraceLength",
-        "AutoTraceStartHeight",
-        "TrackContactWidth",
-        "GroundContactOffset",
-        "GroundTraceShape",
-        "GroundTraceRadius"
-      ],
-      "width": 1280,
-      "height": 660,
-      "scale": 1.5
-    },
-    "ru": {
-      "title": "Контакт с поверхностью",
-      "text": "Пример Т‑80: World Static Only, ширина 44 см, смещение 3 см и Sphere-трассировка радиусом 4 см. Это настройки модели, не универсальный пресет."
-    },
-    "en": {
-      "title": "Ground contact",
-      "text": "T‑80 example: World Static Only, 44 cm width, 3 cm offset and a 4 cm sphere trace. These are model settings, not a universal preset."
-    }
-  },
-  "t80-track-quality": {
-    "image": "/assets/images/unreal/t80-track-quality.png",
-    "width": 1280,
-    "height": 400,
-    "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
-    "location": "Component: TrackPhysicsSolver_L → Details",
-    "kind": "details",
-    "date": "2026-09-06",
-    "engine": "5.4",
-    "sha256": "6a0d490086c44274de8e7cc540fba49db5705bdb87409386e350b4e26b560be7",
-    "sourceObject": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant.BP_T80U_Variant_C:TrackPhysicsSolver_L_GEN_VARIABLE",
-    "request": {
-      "id": "t80-track-quality",
-      "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
-      "component": "TrackPhysicsSolver_L",
-      "fields": [
-        "RuntimeQualitySelectionPolicy",
-        "LocallyControlledRuntimeQualityMode",
-        "RemoteRuntimeQualityMode",
-        "RuntimeQualitySelectionInterval"
-      ],
-      "width": 1280,
-      "height": 400,
-      "scale": 1.5
-    },
-    "ru": {
-      "title": "Качество по владельцу машины",
-      "text": "Local Ownership выбирает Full Physical для управляемой машины и Cheap Remote для удалённой. Такая политика задана у всех трёх примеров."
-    },
-    "en": {
-      "title": "Quality by vehicle ownership",
-      "text": "Local Ownership selects Full Physical for the locally controlled vehicle and Cheap Remote for remote vehicles. All three examples use this policy."
-    }
-  },
-  "t80-track-mesh": {
-    "image": "/assets/images/unreal/t80-track-mesh.png",
-    "width": 1280,
-    "height": 610,
-    "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
-    "location": "Component: TrackSplineBuilder_L → Details",
-    "kind": "details",
-    "date": "2026-09-06",
-    "engine": "5.4",
-    "sha256": "6930879cbccc5b024c8b76854e3c340bd3932916b29a433828fe48ea56f8f412",
-    "sourceObject": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant.BP_T80U_Variant_C:TrackSplineBuilder_L_GEN_VARIABLE",
-    "request": {
-      "id": "t80-track-mesh",
-      "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
-      "component": "TrackSplineBuilder_L",
-      "fields": [
-        "SourceSplineComponentName",
-        "TrackLinkMesh",
-        "bAutoCreateInstancedMesh",
-        "Settings"
-      ],
-      "width": 1280,
-      "height": 610,
-      "scale": 1.5,
-      "only": [
-        "bUseFixedLinkCount",
-        "FixedLinkCount",
-        "bDistributeEvenly",
-        "OrientationMode",
-        "MeshForwardAxis",
-        "MeshNormalAxis"
-      ],
-      "expand": [
-        "Settings"
+        "WheelRadius",
+        "WheelWidth",
+        "SweepShape",
+        "SweepType",
+        "bAffectedByEngine",
+        "bAffectedByBrake",
+        "bAffectedByHandbrake",
+        "SuspensionMaxRaise",
+        "SuspensionMaxDrop",
+        "SpringRate",
+        "SuspensionDampingRatio"
       ]
     },
+    "nativeCapture": "Native Unreal Engine 5.4 full Blueprint editor toolkit: real tabs, toolbar, selected Components node, viewport and native Details slots; property visibility filtered for task; loaded asset, no compile/save",
     "ru": {
-      "title": "Меш трака и ориентация",
-      "text": "Левый борт Т‑80: SM_Track, 82 трака, равномерное размещение, оси X/Z."
+      "title": "Panzer IV: нижние катки",
+      "text": "BP_Wheel_PanzerIV → Class Defaults. Сохранённые параметры нижних катков."
     },
     "en": {
-      "title": "Track mesh and orientation",
-      "text": "T‑80 left side: SM_Track, 82 links, even distribution and X/Z mesh axes."
+      "title": "Panzer IV: road wheels",
+      "text": "BP_Wheel_PanzerIV → Class Defaults. Saved road-wheel values."
     }
   },
-  "t80-track-connectors": {
-    "image": "/assets/images/unreal/t80-track-connectors.png",
-    "width": 1280,
-    "height": 480,
-    "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
-    "location": "Component: TrackSplineBuilder_L → Details",
-    "kind": "details",
-    "date": "2026-09-06",
+  "reader-panzer-wheel-front-current": {
+    "image": "/assets/images/unreal/reader-panzer-wheel-front-current.png",
+    "width": 1800,
+    "height": 950,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Wheels/BP_PanzerIV_Bogies_EndWheel_Front",
+    "location": "Asset / Class Defaults → Details",
+    "kind": "blueprint-context",
+    "date": "2026-10-02",
     "engine": "5.4",
-    "sha256": "b74fa7e960d2f7fd272f5427a93ee17c19d5843b7a3ee14dcb8a8f2806a82c91",
-    "sourceObject": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant.BP_T80U_Variant_C:TrackSplineBuilder_L_GEN_VARIABLE",
+    "sha256": "1aa3418a762bd662ac0215f6777896578d7394e4d060271bb83debfbf560bdc1",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Wheels/BP_PanzerIV_Bogies_EndWheel_Front.Default__BP_PanzerIV_Bogies_EndWheel_Front_C",
     "request": {
-      "id": "t80-track-connectors",
-      "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
-      "component": "TrackSplineBuilder_L",
+      "id": "reader-panzer-wheel-front-current",
+      "kind": "blueprint-context",
+      "date": "2026-10-02",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Wheels/BP_PanzerIV_Bogies_EndWheel_Front",
+      "width": 1800,
+      "height": 950,
+      "scale": 1,
       "fields": [
-        "bBuildConnectorLayer",
-        "ConnectorMesh",
-        "ConnectorDistanceOffset",
-        "ConnectorLocalOffset",
-        "ConnectorRotationOffset",
-        "ConnectorScale"
+        "WheelRadius",
+        "WheelWidth",
+        "SweepShape",
+        "SweepType",
+        "bAffectedByEngine",
+        "bAffectedByBrake",
+        "bAffectedByHandbrake",
+        "SuspensionMaxRaise",
+        "SuspensionMaxDrop",
+        "SpringRate",
+        "SuspensionDampingRatio"
+      ]
+    },
+    "nativeCapture": "Native Unreal Engine 5.4 full Blueprint editor toolkit: real tabs, toolbar, selected Components node, viewport and native Details slots; property visibility filtered for task; loaded asset, no compile/save",
+    "ru": {
+      "title": "Panzer IV: передний крайний каток",
+      "text": "BP_PanzerIV_Bogies_EndWheel_Front → Class Defaults."
+    },
+    "en": {
+      "title": "Panzer IV: front end wheel",
+      "text": "BP_PanzerIV_Bogies_EndWheel_Front → Class Defaults."
+    }
+  },
+  "reader-panzer-wheel-rear-current": {
+    "image": "/assets/images/unreal/reader-panzer-wheel-rear-current.png",
+    "width": 1800,
+    "height": 950,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Wheels/BP_PanzerIV_Bogies_EndWheel_Rear",
+    "location": "Asset / Class Defaults → Details",
+    "kind": "blueprint-context",
+    "date": "2026-10-02",
+    "engine": "5.4",
+    "sha256": "62f2e57e381550aa46622adffbda505d6d50eed77dc4f556e17ddc0d76ec2f37",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Wheels/BP_PanzerIV_Bogies_EndWheel_Rear.Default__BP_PanzerIV_Bogies_EndWheel_Rear_C",
+    "request": {
+      "id": "reader-panzer-wheel-rear-current",
+      "kind": "blueprint-context",
+      "date": "2026-10-02",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Wheels/BP_PanzerIV_Bogies_EndWheel_Rear",
+      "width": 1800,
+      "height": 950,
+      "scale": 1,
+      "fields": [
+        "WheelRadius",
+        "WheelWidth",
+        "SweepShape",
+        "SweepType",
+        "bAffectedByEngine",
+        "bAffectedByBrake",
+        "bAffectedByHandbrake",
+        "SuspensionMaxRaise",
+        "SuspensionMaxDrop",
+        "SpringRate",
+        "SuspensionDampingRatio"
+      ]
+    },
+    "nativeCapture": "Native Unreal Engine 5.4 full Blueprint editor toolkit: real tabs, toolbar, selected Components node, viewport and native Details slots; property visibility filtered for task; loaded asset, no compile/save",
+    "ru": {
+      "title": "Panzer IV: задний крайний каток",
+      "text": "BP_PanzerIV_Bogies_EndWheel_Rear → Class Defaults."
+    },
+    "en": {
+      "title": "Panzer IV: rear end wheel",
+      "text": "BP_PanzerIV_Bogies_EndWheel_Rear → Class Defaults."
+    }
+  },
+  "reader-panzer-wheel-array-current": {
+    "image": "/assets/images/unreal/reader-panzer-wheel-array-current.png",
+    "width": 2000,
+    "height": 1850,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+    "location": "Component: VehicleMovementComp → Details",
+    "kind": "blueprint-context",
+    "date": "2026-10-02",
+    "engine": "5.4",
+    "sha256": "d8933dabf76f138e7e19ebea9a6205bdf285f647ab23f29a185573e405f57a3b",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV.Default__BP_PanzerIV_C:VehicleMovementComp",
+    "request": {
+      "id": "reader-panzer-wheel-array-current",
+      "kind": "blueprint-context",
+      "date": "2026-10-02",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+      "component": "VehicleMovementComp",
+      "width": 2000,
+      "height": 1850,
+      "scale": 1,
+      "fields": [
+        "WheelSetups"
       ],
-      "width": 1280,
-      "height": 480,
-      "scale": 1.5
+      "only": [
+        "WheelClass",
+        "BoneName"
+      ],
+      "expand": [
+        "WheelSetups",
+        "WheelSetups[0]",
+        "WheelSetups.WheelSetups[0]",
+        "WheelSetups[1]",
+        "WheelSetups.WheelSetups[1]",
+        "WheelSetups[2]",
+        "WheelSetups.WheelSetups[2]",
+        "WheelSetups[9]",
+        "WheelSetups.WheelSetups[9]",
+        "WheelSetups[10]",
+        "WheelSetups.WheelSetups[10]",
+        "WheelSetups[11]",
+        "WheelSetups.WheelSetups[11]",
+        "WheelSetups[12]",
+        "WheelSetups.WheelSetups[12]",
+        "WheelSetups[19]",
+        "WheelSetups.WheelSetups[19]"
+      ]
     },
+    "nativeCapture": "Native Unreal Engine 5.4 full Blueprint editor toolkit: real tabs, toolbar, selected Components node, viewport and native Details slots; property visibility filtered for task; loaded asset, no compile/save",
     "ru": {
-      "title": "Настройки коннектора Т‑80",
-      "text": "SM_TrackConnector смещён на 8 см вдоль сплайна относительно трака. Local Offset и Rotation Offset — нулевые; Scale — 1."
+      "title": "Panzer IV: весь массив Wheel Setups",
+      "text": "VehicleMovementComp → Wheel Setup. Раскрыты крайние катки, первые и последние нижние обоих бортов; все 20 элементов видны целиком."
     },
     "en": {
-      "title": "T‑80 connector settings",
-      "text": "SM_TrackConnector is offset 8 cm along the spline from each link. Local Offset and Rotation Offset are zero; Scale is 1."
+      "title": "Panzer IV: complete Wheel Setups array",
+      "text": "VehicleMovementComp → Wheel Setup. End wheels plus the first and last road wheels on both sides are expanded; all 20 entries are visible."
     }
   },
-  "t80-track-drive": {
-    "image": "/assets/images/unreal/t80-track-drive.png",
-    "width": 1280,
-    "height": 680,
-    "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
-    "location": "Component: TrackSplineBuilder_L → Details",
-    "kind": "details",
-    "date": "2026-09-06",
+  "reader-panzer-builder-current": {
+    "image": "/assets/images/unreal/reader-panzer-builder-current.png",
+    "width": 2000,
+    "height": 1300,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+    "location": "Component: TrackBuilder_L → Details",
+    "kind": "blueprint-context",
+    "date": "2026-10-01",
     "engine": "5.4",
-    "sha256": "572f9c1215e98030aae67838a684c7aa1672e16f49eb5f2af202d0c743ac9b39",
-    "sourceObject": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant.BP_T80U_Variant_C:TrackSplineBuilder_L_GEN_VARIABLE",
+    "sha256": "52db35acea34471504c54e08ba2f085d1de9e482707fcebc08425ae7528f99fa",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV.BP_PanzerIV_C:TrackBuilder_L_GEN_VARIABLE",
     "request": {
-      "id": "t80-track-drive",
-      "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
-      "component": "TrackSplineBuilder_L",
+      "id": "reader-panzer-builder-current",
+      "kind": "blueprint-context",
+      "date": "2026-10-01",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+      "component": "TrackBuilder_L",
+      "width": 2000,
+      "height": 1300,
+      "scale": 1,
       "fields": [
-        "bRebuildOnBeginPlay",
-        "bUpdateEveryTick",
+        "Settings",
         "bDriveDistanceOffsetFromWheel",
         "DriveRotationSource",
         "DriveSourceComponentName",
         "DriveSocketOrBoneName",
         "DriveRotationAxis",
-        "DriveChaosWheelIndex",
-        "bReverseDirection"
+        "DriveChaosWheelIndex"
       ],
-      "width": 1280,
-      "height": 680,
-      "scale": 1.5
+      "only": [
+        "bUseFixedLinkCount",
+        "FixedLinkCount",
+        "InstanceScale",
+        "OrientationMode"
+      ],
+      "expand": [
+        "Settings"
+      ]
     },
+    "nativeCapture": "Native Unreal Engine 5.4 full Blueprint editor toolkit: real tabs, toolbar, selected Components node, viewport and native Details slots; property visibility filtered for task; loaded asset, no compile/save",
     "ru": {
-      "title": "Движение от кости колеса",
-      "text": "У Т‑80 Builder читает Skeletal Bone LM_Wheel_01. Solver обновляет форму, а вращение колеса задаёт продвижение траков."
+      "title": "Panzer IV: звенья и видимый каток",
+      "text": "TrackBuilder_L → Track → Settings; Update → Wheel Drive. Текущая схема Skeletal Bone."
     },
     "en": {
-      "title": "Motion from a wheel bone",
-      "text": "The T‑80 Builder reads Skeletal Bone LM_Wheel_01. The Solver updates the shape; wheel rotation advances the links."
+      "title": "Panzer IV: links and visible wheel",
+      "text": "TrackBuilder_L → Track → Settings; Update → Wheel Drive. Current Skeletal Bone setup."
     }
   },
-  "t80-steering-ratio": {
-    "image": "/assets/images/unreal/t80-steering-ratio.png",
-    "width": 1280,
-    "height": 320,
-    "asset": "/Game/T_80U/Blueprint/Profiles/DA_TankVariant_T80U",
-    "location": "Asset / Class Defaults → Details",
-    "kind": "details",
-    "date": "2026-09-06",
+  "reader-panzer-solver-upper-tuning": {
+    "image": "/assets/images/unreal/reader-panzer-solver-upper-tuning.png",
+    "width": 2000,
+    "height": 1150,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+    "location": "Component: TrackSolver_L → Details",
+    "kind": "blueprint-context",
+    "date": "2026-10-01",
     "engine": "5.4",
-    "sha256": "cd019f208ec02507dd1735958ba8af9f94446b798bea1a3afdfe5835f6f3f605",
-    "sourceObject": "/Game/T_80U/Blueprint/Profiles/DA_TankVariant_T80U.DA_TankVariant_T80U",
+    "sha256": "1dacd4f534f2b5ad2845544f4d8730fa9403254395aba5b1594151fa26c4b598",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV.BP_PanzerIV_C:TrackSolver_L_GEN_VARIABLE",
     "request": {
-      "id": "t80-steering-ratio",
-      "asset": "/Game/T_80U/Blueprint/Profiles/DA_TankVariant_T80U",
-      "component": "",
+      "id": "reader-panzer-solver-upper-tuning",
+      "kind": "blueprint-context",
+      "date": "2026-10-01",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+      "component": "TrackSolver_L",
+      "width": 2000,
+      "height": 1150,
+      "scale": 1,
       "fields": [
-        "TurnGearRatio"
-      ],
-      "width": 1280,
-      "height": 320,
-      "scale": 1.5
+        "TopRollerSagToNext",
+        "bAllowTopRollerDetach",
+        "TopRollerPhysicsWeight",
+        "bEnableTopSagSpeedTension",
+        "TopSagSpeedTensionStartSpeed",
+        "TopSagSpeedTensionFullSpeed",
+        "TopSagSpeedTensionStrength"
+      ]
     },
+    "nativeCapture": "Native Unreal Engine 5.4 full Blueprint editor toolkit: real tabs, toolbar, selected Components node, viewport and native Details slots; property visibility filtered for task; loaded asset, no compile/save",
     "ru": {
-      "title": "Где настроить силу поворота",
-      "text": "Turn Gear Ratio находится в Tank Variant → Movement → Tracked Steering. Он умножает поворотный момент, а не скорость визуальных траков."
+      "title": "Panzer IV: верхняя ветвь",
+      "text": "TrackSolver_L → Setup → Top Rollers → Advanced. Провис и натяжение при движении."
     },
     "en": {
-      "title": "Where to adjust steering strength",
-      "text": "Turn Gear Ratio is in Tank Variant → Movement → Tracked Steering. It multiplies steering torque, not visual link speed."
+      "title": "Panzer IV: upper run",
+      "text": "TrackSolver_L → Setup → Top Rollers → Advanced. Sag and speed tension."
+    }
+  },
+  "reader-panzer-solver-chain-tuning": {
+    "image": "/assets/images/unreal/reader-panzer-solver-chain-tuning.png",
+    "width": 2000,
+    "height": 1150,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+    "location": "Component: TrackSolver_L → Details",
+    "kind": "blueprint-context",
+    "date": "2026-10-01",
+    "engine": "5.4",
+    "sha256": "660008d4f763494ce61fa0ca9ced122171ef62de5aecd2f68497367db08324df",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV.BP_PanzerIV_C:TrackSolver_L_GEN_VARIABLE",
+    "request": {
+      "id": "reader-panzer-solver-chain-tuning",
+      "kind": "blueprint-context",
+      "date": "2026-10-01",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+      "component": "TrackSolver_L",
+      "width": 2000,
+      "height": 1150,
+      "scale": 1,
+      "fields": [
+        "PhysicalGravityScale",
+        "PhysicalConstraintIterations",
+        "PhysicalLengthStiffness",
+        "PhysicalBendStiffness",
+        "PhysicalTargetPull",
+        "PhysicalSlackRatio",
+        "OwnerLinearInertiaScale",
+        "OwnerAngularInertiaScale",
+        "GroundTracePhysicsWeight",
+        "PhysicalGroundContactStrength"
+      ]
+    },
+    "nativeCapture": "Native Unreal Engine 5.4 full Blueprint editor toolkit: real tabs, toolbar, selected Components node, viewport and native Details slots; property visibility filtered for task; loaded asset, no compile/save",
+    "ru": {
+      "title": "Panzer IV: физическая цепь",
+      "text": "TrackSolver_L → Simulation. Изменённые параметры цепи примера."
+    },
+    "en": {
+      "title": "Panzer IV: physical chain",
+      "text": "TrackSolver_L → Simulation. Selected changed example chain parameters."
+    }
+  },
+  "chaos-debug-drawing": {
+    "image": "/assets/images/unreal/chaos-debug-drawing.png",
+    "width": 1200,
+    "height": 430,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV.BP_PanzerIV_C:TrackSolver_L_GEN_VARIABLE",
+    "kind": "details",
+    "date": "2026-09-29",
+    "engine": "5.4",
+    "location": "Solver → Details → Debug Drawing",
+    "request": {
+      "id": "chaos-debug-drawing",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+      "component": "TrackSolver_L",
+      "kind": "details",
+      "fields": [
+        "bDrawDebugWheelGuides",
+        "bDrawDebugSolvedSpline",
+        "DebugDrawInterval"
+      ],
+      "width": 1200,
+      "height": 430,
+      "scale": 1.5
+    },
+    "nativeCapture": "Native Unreal Engine 5.4 Slate widget; loaded project asset; no compile/save",
+    "evidence": "G:/Codex/TrackChaosComments20260929/Debug/capture-evidence.json",
+    "sha256": "a8f8cabe0d8b69efa3869307777c2e028f0ff212b7062e59def773740aac359c",
+    "ru": {
+      "title": "Solver: Debug Drawing",
+      "text": "Panzer IV: включены окружности катков и сплайн; Draw Interval = 0 s."
+    },
+    "en": {
+      "title": "Solver debug drawing settings",
+      "text": "Native Panzer IV Solver Details with wheel-guide circles and solved spline enabled; draw interval is zero."
+    }
+  },
+  "chaos-wheel-setups-expanded": {
+    "image": "/assets/images/unreal/chaos-wheel-setups-expanded.png",
+    "width": 1200,
+    "height": 1800,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+    "location": "Details → VehicleMovementComp",
+    "kind": "details",
+    "date": "2026-09-29",
+    "engine": "5.4",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV.Default__BP_PanzerIV_C:VehicleMovementComp",
+    "request": {
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+      "kind": "details",
+      "width": 1200,
+      "height": 1800,
+      "scale": 1.5,
+      "date": "2026-09-29",
+      "id": "chaos-wheel-setups-expanded",
+      "component": "VehicleMovementComp",
+      "fields": [
+        "WheelSetups"
+      ],
+      "only": [
+        "WheelClass",
+        "BoneName"
+      ],
+      "expand": [
+        "WheelSetups",
+        "WheelSetups[0]",
+        "WheelSetups.WheelSetups[0]",
+        "WheelSetups[1]",
+        "WheelSetups.WheelSetups[1]",
+        "WheelSetups[2]",
+        "WheelSetups.WheelSetups[2]",
+        "WheelSetups[9]",
+        "WheelSetups.WheelSetups[9]",
+        "WheelSetups[10]",
+        "WheelSetups.WheelSetups[10]",
+        "WheelSetups[11]",
+        "WheelSetups.WheelSetups[11]",
+        "WheelSetups[12]",
+        "WheelSetups.WheelSetups[12]",
+        "WheelSetups[19]",
+        "WheelSetups.WheelSetups[19]"
+      ]
+    },
+    "nativeCapture": "Native Unreal Engine 5.4 Slate widget; loaded project asset; no compile/save",
+    "evidence": "G:/Codex/TrackChaosComments20260929/CapturesFinal/capture-evidence.json",
+    "ru": {
+      "title": "Panzer IV: Wheel Setups",
+      "text": "Крайние катки и первый/последний нижние катки обоих бортов."
+    },
+    "en": {
+      "title": "Expanded Panzer IV Wheel Setups",
+      "text": "Native Details showing end wheels and first/last road wheels on both sides."
+    },
+    "sha256": "61fff6ca12c65a1e87f69aa9f560bf7997049bd1d7f37e78c88d62dc1c2de73a"
+  },
+  "chaos-affected-engine": {
+    "image": "/assets/images/unreal/chaos-affected-engine.png",
+    "width": 1200,
+    "height": 420,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Wheels/BP_PanzerIV_Bogies_EndWheel_Rear",
+    "location": "Details → Class Defaults",
+    "kind": "details",
+    "date": "2026-09-29",
+    "engine": "5.4",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Wheels/BP_PanzerIV_Bogies_EndWheel_Rear.Default__BP_PanzerIV_Bogies_EndWheel_Rear_C",
+    "request": {
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Wheels/BP_PanzerIV_Bogies_EndWheel_Rear",
+      "kind": "details",
+      "width": 1200,
+      "height": 420,
+      "scale": 1.5,
+      "date": "2026-09-29",
+      "id": "chaos-affected-engine",
+      "fields": [
+        "bAffectedByEngine",
+        "WheelRadius",
+        "AxleType"
+      ]
+    },
+    "nativeCapture": "Native Unreal Engine 5.4 Slate widget; loaded project asset; no compile/save",
+    "evidence": "G:/Codex/TrackChaosComments20260929/CapturesFinal/capture-evidence.json",
+    "ru": {
+      "title": "Panzer IV: привод катка Chaos",
+      "text": "Wheel Class заднего крайнего катка → Affected by Engine."
+    },
+    "en": {
+      "title": "Chaos wheel engine drive",
+      "text": "Native rear end-wheel Class Defaults with Affected by Engine enabled."
+    },
+    "sha256": "00476730090e43674f0a49d999284a09fb88b519968e3df6df3b3006b8cd4c07"
+  },
+  "chaos-drive-bone": {
+    "image": "/assets/images/unreal/chaos-drive-bone.png",
+    "width": 1200,
+    "height": 300,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+    "location": "Details → TrackSolver_L",
+    "kind": "details",
+    "date": "2026-09-29",
+    "engine": "5.4",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV.BP_PanzerIV_C:TrackSolver_L_GEN_VARIABLE",
+    "request": {
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+      "kind": "details",
+      "width": 1200,
+      "height": 300,
+      "scale": 1.5,
+      "date": "2026-09-29",
+      "id": "chaos-drive-bone",
+      "component": "TrackSolver_L",
+      "fields": [
+        "RearEndRollerBoneName"
+      ]
+    },
+    "nativeCapture": "Native Unreal Engine 5.4 Slate widget; loaded project asset; no compile/save",
+    "evidence": "G:/Codex/TrackChaosComments20260929/CapturesFinal/capture-evidence.json",
+    "ru": {
+      "title": "Solver: задний крайний каток",
+      "text": "TrackSolver_L → Rear Drive Wheel Bone."
+    },
+    "en": {
+      "title": "Solver rear end-wheel bone",
+      "text": "Native TrackSolver_L Rear Drive Wheel Bone; this selects a spline guide, not a driven physics wheel."
+    },
+    "sha256": "0019e77c43e88fb9104f8b3830b0329ce7aa8934840e347b5313b0e8020db548"
+  },
+  "chaos-wheel-source": {
+    "image": "/assets/images/unreal/chaos-wheel-source.png",
+    "width": 1200,
+    "height": 420,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+    "location": "Details → TrackBuilder_L",
+    "kind": "details",
+    "date": "2026-09-29",
+    "engine": "5.4",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV.BP_PanzerIV_C:TrackBuilder_L_GEN_VARIABLE",
+    "request": {
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+      "kind": "details",
+      "width": 1200,
+      "height": 420,
+      "scale": 1.5,
+      "date": "2026-09-29",
+      "id": "chaos-wheel-source",
+      "component": "TrackBuilder_L",
+      "fields": [
+        "DriveRotationSource",
+        "DriveChaosWheelIndex"
+      ],
+      "expand": [
+        "Settings"
+      ]
+    },
+    "nativeCapture": "Native Unreal Engine 5.4 Slate widget; loaded project asset; no compile/save",
+    "evidence": "G:/Codex/TrackChaosComments20260929/CapturesFinal/capture-evidence.json",
+    "ru": {
+      "title": "Builder: источник прокрутки",
+      "text": "TrackBuilder_L → Rotation Source и Chaos Wheel Index."
+    },
+    "en": {
+      "title": "Builder rotation source",
+      "text": "Native TrackBuilder_L reads Chaos Wheel index 12, independently of the Solver rear guide."
+    },
+    "sha256": "24b94da242ef72947438226ae3b4f2dd86789618b2c74406a728f9a824043dc3"
+  },
+  "chaos-panzer-solver-tick": {
+    "image": "/assets/images/unreal/chaos-panzer-solver-tick.png",
+    "width": 1200,
+    "height": 360,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+    "location": "Details → TrackSolver_L",
+    "kind": "details",
+    "date": "2026-09-29",
+    "engine": "5.4",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV.BP_PanzerIV_C:TrackSolver_L_GEN_VARIABLE",
+    "request": {
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+      "kind": "details",
+      "width": 1200,
+      "height": 360,
+      "scale": 1.5,
+      "date": "2026-09-29",
+      "id": "chaos-panzer-solver-tick",
+      "component": "TrackSolver_L",
+      "fields": [
+        "PrimaryComponentTick"
+      ],
+      "only": [
+        "TickGroup"
+      ],
+      "expand": [
+        "PrimaryComponentTick"
+      ],
+      "search": "Tick Group"
+    },
+    "nativeCapture": "Native Unreal Engine 5.4 Slate widget; loaded project asset; no compile/save",
+    "evidence": "G:/Codex/TrackChaosComments20260929/CapturesFinal/capture-evidence.json",
+    "ru": {
+      "title": "Panzer IV: порядок обновления Solver",
+      "text": "TrackSolver_L → Tick Group = Post Physics."
+    },
+    "en": {
+      "title": "Panzer IV Solver tick group",
+      "text": "Native TrackSolver_L Details with Tick Group set to Post Physics."
+    },
+    "sha256": "33378287cbc499d0d03768183acde7e93b08d35b10909b68c5e3d1e5d1020b21"
+  },
+  "chaos-abp-owner": {
+    "image": "/assets/images/unreal/chaos-abp-owner.png",
+    "width": 1700,
+    "height": 530,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Mesh/RunningGear/ABP_PanzerIV",
+    "location": "Animation Blueprint → EventGraph",
+    "kind": "graph",
+    "date": "2026-09-29",
+    "engine": "5.4",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Mesh/RunningGear/ABP_PanzerIV.Default__ABP_PanzerIV_C",
+    "request": {
+      "id": "chaos-abp-owner",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Mesh/RunningGear/ABP_PanzerIV",
+      "kind": "graph",
+      "graph": "EventGraph",
+      "x": -40,
+      "y": -40,
+      "zoom": 1,
+      "width": 1700,
+      "height": 530,
+      "scale": 1.2
+    },
+    "nativeCapture": "Native Unreal Engine 5.4 Slate widget; loaded project asset; no compile/save",
+    "evidence": "G:/Codex/TrackChaosComments20260929/CapturesFinal/capture-evidence.json",
+    "ru": {
+      "title": "ABP_PanzerIV: ссылка на Pawn",
+      "text": "Event Graph → инициализация TrackDemoVehicle."
+    },
+    "en": {
+      "title": "Animation Blueprint owner reference",
+      "text": "Native Event Graph caches the Panzer IV Pawn owner."
+    },
+    "sha256": "2de28df7b6547ca3e0f1ae0a228b6f7de7a7b2d36f90563e2f8486eb0dc8365b"
+  },
+  "chaos-wheel-controller": {
+    "image": "/assets/images/unreal/chaos-wheel-controller.png",
+    "width": 1700,
+    "height": 660,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Mesh/RunningGear/ABP_PanzerIV",
+    "location": "Animation Blueprint → AnimGraph",
+    "kind": "graph",
+    "date": "2026-09-29",
+    "engine": "5.4",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Mesh/RunningGear/ABP_PanzerIV.Default__ABP_PanzerIV_C",
+    "request": {
+      "id": "chaos-wheel-controller",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Mesh/RunningGear/ABP_PanzerIV",
+      "kind": "graph",
+      "graph": "AnimGraph",
+      "x": -10245,
+      "y": -15,
+      "zoom": 1,
+      "width": 1700,
+      "height": 660,
+      "scale": 1.2
+    },
+    "nativeCapture": "Native Unreal Engine 5.4 Slate widget; loaded project asset; no compile/save",
+    "evidence": "G:/Codex/TrackChaosComments20260929/CapturesFinal/capture-evidence.json",
+    "ru": {
+      "title": "ABP_PanzerIV: Wheel Controller",
+      "text": "AnimGraph: подвеска Chaos, затем вращение катков."
+    },
+    "en": {
+      "title": "Wheel Controller and visual rotation",
+      "text": "Native AnimGraph applies Wheel Controller suspension before Modify Bone rotation nodes."
+    },
+    "sha256": "43c64a08ad6143be6d4f7da86a88c0d36a04a979a895ea28838b797dab6caa94"
+  },
+  "chaos-abp-results": {
+    "image": "/assets/images/unreal/chaos-abp-results.png",
+    "width": 1900,
+    "height": 950,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Mesh/RunningGear/ABP_PanzerIV",
+    "location": "Animation Blueprint → AnimGraph",
+    "kind": "graph",
+    "date": "2026-09-29",
+    "engine": "5.4",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Mesh/RunningGear/ABP_PanzerIV.Default__ABP_PanzerIV_C",
+    "request": {
+      "id": "chaos-abp-results",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Mesh/RunningGear/ABP_PanzerIV",
+      "kind": "graph",
+      "graph": "AnimGraph",
+      "x": -6710,
+      "y": 350,
+      "zoom": 0.82,
+      "width": 1900,
+      "height": 950,
+      "scale": 1.2
+    },
+    "nativeCapture": "Native Unreal Engine 5.4 Slate widget; loaded project asset; no compile/save",
+    "evidence": "G:/Codex/TrackChaosComments20260929/CapturesFinal/capture-evidence.json",
+    "ru": {
+      "title": "ABP_PanzerIV: готовые углы левого борта",
+      "text": "Результаты Pawn → Make Rotator."
+    },
+    "en": {
+      "title": "Ready Pawn rotation phases",
+      "text": "Native AnimGraph receives four per-side rotation phases, without showing master calculation graphs."
+    },
+    "sha256": "c968a25119770274cb1ab0d60f062545a8c62d0486d4ff864f158390e1b31f4b"
+  },
+  "chaos-abp-bone": {
+    "image": "/assets/images/unreal/chaos-abp-bone.png",
+    "width": 1200,
+    "height": 540,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Mesh/RunningGear/ABP_PanzerIV",
+    "location": "Details → node:AnimGraph.AnimGraphNode_ModifyBone_14",
+    "kind": "details",
+    "date": "2026-09-29",
+    "engine": "5.4",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Mesh/RunningGear/ABP_PanzerIV.ABP_PanzerIV:AnimGraph.AnimGraphNode_ModifyBone_14",
+    "request": {
+      "id": "chaos-abp-bone",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Mesh/RunningGear/ABP_PanzerIV",
+      "kind": "details",
+      "component": "node:AnimGraph.AnimGraphNode_ModifyBone_14",
+      "fields": [
+        "Node"
+      ],
+      "only": [
+        "BoneToModify",
+        "TranslationMode",
+        "RotationMode",
+        "RotationSpace",
+        "ScaleMode"
+      ],
+      "expand": [
+        "Node"
+      ],
+      "width": 1200,
+      "height": 540,
+      "scale": 1.5
+    },
+    "nativeCapture": "Native Unreal Engine 5.4 Slate widget; loaded project asset; no compile/save",
+    "evidence": "G:/Codex/TrackChaosComments20260929/CapturesFinal/capture-evidence.json",
+    "ru": {
+      "title": "ABP_PanzerIV: параметры нижнего катка",
+      "text": "Transform (Modify) Bone → LM_Wheel_01."
+    },
+    "en": {
+      "title": "Road-wheel Modify Bone settings",
+      "text": "Native LM_Wheel_01 Modify Bone Details: preserve translation, replace rotation in Component Space, preserve scale."
+    },
+    "sha256": "8d7a519421e7e3130c3f2ef44b2832856650a7682de49ecad9e2992f83e53e0d"
+  },
+  "chaos-abp-rotation": {
+    "image": "/assets/images/unreal/chaos-abp-rotation.png",
+    "width": 1750,
+    "height": 740,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Mesh/RunningGear/ABP_PanzerIV",
+    "location": "Animation Blueprint → AnimGraph",
+    "kind": "graph",
+    "date": "2026-09-29",
+    "engine": "5.4",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Mesh/RunningGear/ABP_PanzerIV.Default__ABP_PanzerIV_C",
+    "request": {
+      "id": "chaos-abp-rotation",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Mesh/RunningGear/ABP_PanzerIV",
+      "kind": "graph",
+      "graph": "AnimGraph",
+      "x": -5740,
+      "y": -20,
+      "zoom": 0.85,
+      "width": 1750,
+      "height": 740,
+      "scale": 1.2
+    },
+    "nativeCapture": "Native Unreal Engine 5.4 Slate widget; loaded project asset; no compile/save",
+    "evidence": "G:/Codex/TrackChaosComments20260929/Rotation/capture-evidence.json",
+    "ru": {
+      "title": "ABP_PanzerIV: применение вращения",
+      "text": "RoadWheelAngularVelocity_L → Make Rotator → Rotation нижних катков."
+    },
+    "en": {
+      "title": "Apply the left road-wheel phase",
+      "text": "Native left-side road-wheel getter connects Make Rotator Pitch to the Modify Bone Rotation input."
+    },
+    "sha256": "85c5c7a2c346764df4ae2a913bffde941553d96f95cef69dbd57c057673963ed"
+  },
+  "chaos-ground-contact": {
+    "image": "/assets/images/unreal/chaos-ground-contact.png",
+    "width": 1600,
+    "height": 900,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV.BP_PanzerIV_C",
+    "location": "Game viewport → left road wheels at ground contact",
+    "kind": "game-viewport",
+    "date": "2026-09-29",
+    "engine": "5.4",
+    "evidence": "G:/Codex/TrackChaosComments20260929/contact-annotated.log",
+    "nativeCapture": "Native Unreal Engine 5.4 game viewport in isolated Stage. Native Solver wheel guides and spline use foreground debug display. Cyan circle is capture-helper DrawDebugCircle using live Chaos Wheel.GetWheelRadius() at the animated wheel bone; no physics/settings/assets edits.",
+    "measurements": [
+      {
+        "color": "#c28bff",
+        "x1": 800,
+        "y1": 342,
+        "x2": 680,
+        "y2": 462,
+        "head": "680,462 691,459 683,451",
+        "leader": "680,462 620,614",
+        "label": {
+          "x": 435,
+          "y": 614,
+          "width": 370,
+          "center": 620,
+          "text": "Solver 33 см"
+        }
+      },
+      {
+        "color": "#08f2f5",
+        "x1": 800,
+        "y1": 342,
+        "x2": 954,
+        "y2": 496,
+        "head": "954,496 943,493 951,485",
+        "leader": "954,496 1100,614",
+        "label": {
+          "x": 895,
+          "y": 614,
+          "width": 410,
+          "center": 1100,
+          "text": "Chaos 41,7 см"
+        }
+      }
+    ],
+    "ru": {
+      "title": "Panzer IV: радиусы у контакта с грунтом",
+      "text": "Фиолетовый — Solver 33 см; голубой — Chaos 41,7 см; жёлтый — сплайн."
+    },
+    "en": {
+      "title": "Road-wheel radii at ground contact",
+      "text": "Native game viewport: purple Solver wheel guides, cyan runtime Chaos wheel radius, yellow solved spline."
+    },
+    "sha256": "671e0077c66d6341ba2f29c26b1320112b522fe4b648b1136c690a8af282fea7"
+  },
+  "reader-plugin-chaos-vehicles": {
+    "image": "/assets/images/unreal/reader-plugin-chaos-vehicles.png",
+    "width": 1500,
+    "height": 560,
+    "asset": "G:/Programs/Epic Games/Engines/UE_5.4/Engine/Plugins/Experimental/ChaosVehiclesPlugin/ChaosVehiclesPlugin.uplugin",
+    "location": "Edit → Plugins → Search: Chaos Vehicles",
+    "kind": "pluginbrowser",
+    "date": "2026-09-29",
+    "engine": "5.4",
+    "sha256": "6741a67e982352765cef6abe9efe9f340d8b98ccdec3d6f963613815a1526d5f",
+    "sourceObject": "G:/Programs/Epic Games/Engines/UE_5.4/Engine/Plugins/Experimental/ChaosVehiclesPlugin/ChaosVehiclesPlugin.uplugin",
+    "plugin": "ChaosVehiclesPlugin",
+    "enabled": true,
+    "nativeCapture": "Native Unreal Engine 5.4 Plugins browser Slate tab, filtered by its own search box; hidden docking area; no settings changes",
+    "ru": {
+      "title": "Chaos Vehicles в Plugins",
+      "text": "UE 5.4: ChaosVehiclesPlugin включён."
+    },
+    "en": {
+      "title": "Chaos Vehicles in Plugins",
+      "text": "Native UE 5.4 Plugins browser with ChaosVehiclesPlugin enabled and the Chaos Vehicles search filter."
+    }
+  },
+  "reader-plugin-enhanced-input": {
+    "image": "/assets/images/unreal/reader-plugin-enhanced-input.png",
+    "width": 1500,
+    "height": 560,
+    "asset": "G:/Programs/Epic Games/Engines/UE_5.4/Engine/Plugins/EnhancedInput/EnhancedInput.uplugin",
+    "location": "Edit → Plugins → Search: Enhanced Input",
+    "kind": "pluginbrowser",
+    "date": "2026-09-29",
+    "engine": "5.4",
+    "sha256": "40176dc19e1b3700b28057dfb84c4448a4b1fd8317a873eae6fa95de9bbe168b",
+    "sourceObject": "G:/Programs/Epic Games/Engines/UE_5.4/Engine/Plugins/EnhancedInput/EnhancedInput.uplugin",
+    "plugin": "EnhancedInput",
+    "enabled": true,
+    "nativeCapture": "Native Unreal Engine 5.4 Plugins browser Slate tab, filtered by its own search box; hidden docking area; no settings changes",
+    "ru": {
+      "title": "Enhanced Input в Plugins",
+      "text": "UE 5.4: плагин ввода демо включён."
+    },
+    "en": {
+      "title": "Enhanced Input in Plugins",
+      "text": "Native UE 5.4 Plugins browser with EnhancedInput enabled and the Enhanced Input search filter."
+    }
+  },
+  "reader-panzer-animation-context": {
+    "image": "/assets/images/unreal/reader-panzer-animation-context.png",
+    "width": 2559,
+    "height": 808,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+    "kind": "editor-context",
+    "source": "user-attachment",
+    "sourceObject": "BP_PanzerIV → Mesh (VehicleMesh)",
+    "sha256": "b00c28258332c69fffade9da5a24fd5d072eb68bbd7c6f12bdc019e9ec1f221a",
+    "date": "2026-09-29",
+    "dateMeaning": "received from user; original capture date not supplied",
+    "engine": "5.4",
+    "location": "Blueprint Editor: Components → Mesh (VehicleMesh) → Details → Animation",
+    "evidence": "User-supplied codex-clipboard-d1e8b87e-d2c0-4699-b1a7-41fe1223ac41.png, copied unchanged; existing red annotations supplied by user",
+    "ru": {
+      "title": "Panzer IV: Animation Blueprint",
+      "text": "BP_PanzerIV → Mesh (VehicleMesh) → Details → Animation."
+    },
+    "en": {
+      "title": "Panzer IV Animation Blueprint assignment",
+      "text": "User-supplied Blueprint Editor screenshot showing Mesh (VehicleMesh) selected and its Animation settings in Details."
+    }
+  },
+  "five-panzer-assets": {
+    "image": "/assets/images/unreal/five-panzer-assets.png",
+    "width": 1300,
+    "height": 650,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Mesh/RunningGear/SK_PanzerIV",
+    "kind": "assetpicker",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Mesh/RunningGear/SK_PanzerIV.SK_PanzerIV",
+    "request": {
+      "id": "five-panzer-assets",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Mesh/RunningGear/SK_PanzerIV",
+      "kind": "assetpicker",
+      "folder": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo",
+      "recursive": true,
+      "width": 1300,
+      "height": 650,
+      "scale": 1.5,
+      "date": "2026-09-27"
+    },
+    "sha256": "cd2f289cb94edb96fee320f324acc0f705b838f312b3feeb2c8eca0f7227368a",
+    "date": "2026-09-27",
+    "engine": "5.4",
+    "location": "Content Browser native folder and asset widgets: /TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo",
+    "evidence": "G:/Codex/TrackOverview20260927/ContentCaptures/capture-evidence.json",
+    "ru": {
+      "title": "Ассеты Panzer IV",
+      "text": "02_PanzerIV_Demo."
+    },
+    "en": {
+      "title": "Panzer IV assets",
+      "text": "Combined assets from the 02_PanzerIV_Demo subfolders: Blueprint, Animation Blueprint, Physics Asset, Skeleton and Skeletal Mesh."
     }
   },
   "t80-weapon-profile": {
@@ -1440,373 +1905,2488 @@
       "text": "Get Weapon HUD Screen Data for MainGun returns distinct aim-ray, muzzle-trace and ballistic positions. Use the matching output for each marker."
     }
   },
-  "t80-link-mesh-preview": {
-    "image": "/assets/images/unreal/t80-link-mesh-preview.png",
-    "width": 960,
-    "height": 640,
-    "asset": "/Game/T_80U/Mesh/Mesh/SM_Track",
-    "location": "Static Mesh asset → preview scene",
-    "kind": "mesh",
-    "date": "2026-09-06",
+  "five-master-components": {
+    "image": "/assets/images/unreal/five-master-components.png",
+    "width": 1000,
+    "height": 720,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/VehicleCore/Blueprint/Pawn/BP_TrackVehicle_Master",
+    "location": "Components",
+    "kind": "components",
+    "date": "2026-09-24",
     "engine": "5.4",
-    "sha256": "fea926fe3d66c7743ca9c85c88b46c2fc35e68cdbeeb5085aac1bef620ab1ad0",
-    "sourceObject": "/Game/T_80U/Mesh/Mesh/SM_Track.SM_Track",
+    "sha256": "428f4f52564b9000d7340a77740e337926cb22a1edda2d6ba577b17a14456411",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/VehicleCore/Blueprint/Pawn/BP_TrackVehicle_Master.Default__BP_TrackVehicle_Master_C",
     "request": {
-      "id": "t80-link-mesh-preview",
-      "asset": "/Game/T_80U/Mesh/Mesh/SM_Track",
-      "kind": "mesh",
-      "width": 960,
-      "height": 640
+      "id": "five-master-components",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/VehicleCore/Blueprint/Pawn/BP_TrackVehicle_Master",
+      "kind": "components",
+      "filter": "Track",
+      "width": 1000,
+      "height": 720,
+      "scale": 1.5,
+      "date": "2026-09-24"
     },
     "ru": {
-      "title": "Основное трак: пример Т‑80",
-      "text": "Реальная геометрия SM_Track в отдельной preview-сцене Unreal. Это один повторяемый элемент, не вся гусеница. Масштаб кадра подобран для просмотра детали."
+      "title": "BP_TrackVehicle_Master: компоненты",
+      "text": ""
     },
     "en": {
-      "title": "Main link: T‑80 example",
-      "text": "Actual SM_Track geometry rendered in a separate Unreal preview scene. This is one repeated element, not the whole track. Framing fits this part independently."
+      "title": "Shared master components",
+      "text": "Two TrackSpline, TrackSolver, and TrackBuilder sets, plus link and connector output components."
     }
   },
-  "t80-connector-mesh-preview": {
-    "image": "/assets/images/unreal/t80-connector-mesh-preview.png",
-    "width": 960,
-    "height": 640,
-    "asset": "/Game/T_80U/Mesh/Mesh/SM_TrackConnector",
-    "location": "Static Mesh asset → preview scene",
-    "kind": "mesh",
-    "date": "2026-09-06",
-    "engine": "5.4",
-    "sha256": "08c5de8bee0cfade43139ef8511ec42ecd0a6f6b6fca2a61170705ca7bd7e1cb",
-    "sourceObject": "/Game/T_80U/Mesh/Mesh/SM_TrackConnector.SM_TrackConnector",
-    "request": {
-      "id": "t80-connector-mesh-preview",
-      "asset": "/Game/T_80U/Mesh/Mesh/SM_TrackConnector",
-      "kind": "mesh",
-      "width": 960,
-      "height": 640
-    },
-    "ru": {
-      "title": "Коннектор: пример Т‑80",
-      "text": "SM_TrackConnector — отдельный парный элемент между тракими. Назначается в Connector Mesh, а не в Track Link Mesh. Исходный меш показан отдельно; его масштаб кадра не задаёт масштаб сборки."
-    },
-    "en": {
-      "title": "Connector: T‑80 example",
-      "text": "SM_TrackConnector is a separate paired element between links. Assign it to Connector Mesh, not Track Link Mesh. This isolated view does not specify assembly scale."
-    }
-  },
-  "t80-chaos-wheel": {
-    "image": "/assets/images/unreal/t80-chaos-wheel.png",
-    "width": 1280,
-    "height": 710,
-    "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80UWheel",
-    "location": "Asset / Class Defaults → Details",
+  "five-variant-solver": {
+    "archived": true,
+    "image": "/assets/images/unreal/five-variant-solver.png",
+    "width": 1100,
+    "height": 1130,
+    "callouts": [
+      {
+        "number": 1,
+        "x": 84,
+        "y": 17.4
+      },
+      {
+        "number": 2,
+        "x": 84,
+        "y": 31.7
+      },
+      {
+        "number": 3,
+        "x": 84,
+        "y": 44.3
+      },
+      {
+        "number": 4,
+        "x": 84,
+        "y": 58.6
+      },
+      {
+        "number": 4,
+        "x": 84,
+        "y": 71.1
+      },
+      {
+        "number": 5,
+        "x": 84,
+        "y": 80.1
+      },
+      {
+        "number": 6,
+        "x": 91,
+        "y": 83.6
+      },
+      {
+        "number": 5,
+        "x": 84,
+        "y": 87.3
+      },
+      {
+        "number": 6,
+        "x": 91,
+        "y": 90.9
+      }
+    ],
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+    "location": "Component: TrackSolver_L → Details",
     "kind": "details",
-    "date": "2026-09-06",
+    "date": "2026-09-27",
     "engine": "5.4",
-    "sha256": "65c41e4e341845d8963505a028d51e97f6d15d45db1354c3c9440ad501bdebf3",
-    "sourceObject": "/Game/T_80U/Blueprint/Pawn/BP_T80UWheel.Default__BP_T80UWheel_C",
+    "sha256": "df92531c29296afec48ec8433804137903195f9ab81a2bd4e6c8221882493946",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV.BP_PanzerIV_C:TrackSolver_L_GEN_VARIABLE",
     "request": {
-      "id": "t80-chaos-wheel",
-      "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80UWheel",
+      "id": "five-variant-solver",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+      "kind": "details",
+      "component": "TrackSolver_L",
       "fields": [
-        "WheelRadius",
-        "WheelWidth",
-        "bAffectedByEngine",
-        "bAffectedBySteering",
-        "SuspensionMaxRaise",
-        "SuspensionMaxDrop",
-        "SpringRate",
-        "SpringPreload",
-        "SuspensionDampingRatio"
+        "TargetSplineComponentName",
+        "TrackBuilderComponentName",
+        "AutoSourceComponentName",
+        "bAutoDetectWheelCounts",
+        "AutoBonePrefix",
+        "AutoPointCount",
+        "RoadWheelFallbackRadius",
+        "bGenerateTopRollers",
+        "TopRollerBonePrefix",
+        "TopRollerBoneSuffix",
+        "TopRollerCount",
+        "TopRollerContactRadius",
+        "FrontEndRollerBoneName",
+        "RearEndRollerBoneName",
+        "EndRollerWrapRadius",
+        "RearEndRollerWrapRadius"
       ],
-      "width": 1280,
-      "height": 710,
-      "scale": 1.5
+      "width": 1100,
+      "height": 1130,
+      "scale": 1.5,
+      "date": "2026-09-27"
     },
     "ru": {
-      "title": "Физическое колесо Chaos: пример Т‑80",
-      "text": "Радиус, привод и подвеска класса BP_T80UWheel. Эти значения относятся к конкретной машине; переносить их на другой вес и геометрию без настройки нельзя."
+      "title": "Panzer IV: TrackSolver_L",
+      "text": ""
     },
     "en": {
-      "title": "Physical Chaos wheel: T‑80 example",
-      "text": "Radius, drive and suspension in BP_T80UWheel. These values belong to this vehicle; another mass and geometry need their own tuning."
+      "title": "Solver settings for one side",
+      "text": "Panzer IV left side. Numbers correspond to the list above."
     }
   },
-  "t80-chaos-wheel-binding": {
-    "image": "/assets/images/unreal/t80-chaos-wheel-binding.png",
-    "width": 1280,
-    "height": 650,
-    "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
-    "location": "Component: VehicleMovementComp → Details",
+  "five-example-builder": {
+    "archived": true,
+    "image": "/assets/images/unreal/five-example-builder.png",
+    "width": 1100,
+    "height": 740,
+    "callouts": [
+      {
+        "x": 84,
+        "y": 23.9
+      },
+      {
+        "x": 84,
+        "y": 32.2
+      },
+      {
+        "x": 84,
+        "y": 51.5
+      },
+      {
+        "x": 84,
+        "y": 63.1
+      },
+      {
+        "x": 84,
+        "y": 84.5
+      }
+    ],
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+    "location": "Component: TrackBuilder_L → Details",
     "kind": "details",
-    "date": "2026-09-06",
+    "date": "2026-09-25",
     "engine": "5.4",
-    "sha256": "c39607e14327e8e0b298eb20e99ad467576306eda3082f4e18e093cd3aca0bd7",
-    "sourceObject": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant.Default__BP_T80U_Variant_C:VehicleMovementComp",
+    "sha256": "7449ebc62a5f45687e0729c73f5ef1451b134ba9eb9b47a643ec759fdf648b02",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV.BP_PanzerIV_C:TrackBuilder_L_GEN_VARIABLE",
     "request": {
-      "id": "t80-chaos-wheel-binding",
-      "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
-      "component": "VehicleMovementComp",
+      "id": "five-example-builder",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+      "kind": "details",
+      "component": "TrackBuilder_L",
       "fields": [
-        "WheelSetups"
+        "SourceSplineComponentName",
+        "TrackLinkMesh",
+        "Settings",
+        "bDriveDistanceOffsetFromWheel",
+        "DriveRotationSource",
+        "DriveChaosWheelIndex"
+      ],
+      "only": [
+        "bUseFixedLinkCount",
+        "FixedLinkCount",
+        "bDistributeEvenly",
+        "OrientationMode"
       ],
       "expand": [
-        "WheelSetups",
-        "WheelSetups[6]"
+        "Settings"
       ],
-      "width": 1280,
-      "height": 650,
-      "scale": 1.5
+      "width": 1100,
+      "height": 740,
+      "scale": 1.5,
+      "date": "2026-09-25"
     },
     "ru": {
-      "title": "Связь Chaos с костью: пример Т‑80",
-      "text": "Wheel Setups[6] использует BP_T80UWheel и LM_Wheel_01_Virtual. Индекс массива начинается с 0; Solver читает другой центр — LM_Wheel_01."
+      "title": "Panzer IV: TrackBuilder_L",
+      "text": ""
     },
     "en": {
-      "title": "Chaos bone binding: T‑80 example",
-      "text": "Wheel Setups[6] uses BP_T80UWheel and LM_Wheel_01_Virtual. Array indices start at 0; Solver reads a different center, LM_Wheel_01."
+      "title": "Builder settings for one side",
+      "text": "Panzer IV left side. Numbers correspond to the list above."
     }
   },
-  "t80-chaos-animation-class": {
-    "image": "/assets/images/unreal/t80-chaos-animation-class.png",
-    "width": 1180,
-    "height": 350,
-    "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
+  "five-track-connectors": {
+    "image": "/assets/images/unreal/five-track-connectors.png",
+    "width": 1100,
+    "height": 570,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV_Bogies",
+    "location": "Component: TrackBuilder_L → Details",
+    "kind": "details",
+    "date": "2026-09-24",
+    "engine": "5.4",
+    "sha256": "74a37d853b11bdbaa5f94f5f4baf4fe5eb89a29a66c2b9f00465bd21fb617a5c",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV_Bogies.BP_PanzerIV_Bogies_C:TrackBuilder_L_GEN_VARIABLE",
+    "request": {
+      "id": "five-track-connectors",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV_Bogies",
+      "component": "TrackBuilder_L",
+      "fields": [
+        "bBuildConnectorLayer",
+        "ConnectorMesh",
+        "ConnectorDistanceOffset",
+        "ConnectorLocalOffset",
+        "ConnectorRotationOffset",
+        "ConnectorScale"
+      ],
+      "width": 1100,
+      "height": 570,
+      "scale": 1.5,
+      "date": "2026-09-24"
+    },
+    "ru": {
+      "title": "Panzer IV: соединители",
+      "text": "TrackBuilder_L → Connector."
+    },
+    "en": {
+      "title": "Connector settings in the Panzer IV variant",
+      "text": "Builder uses the shared SM_Connector mesh; spline offset and transform are separate from the main link."
+    }
+  },
+  "five-track-drive": {
+    "image": "/assets/images/unreal/five-track-drive.png",
+    "width": 1100,
+    "height": 680,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV_Bogies",
+    "location": "Component: TrackBuilder_L → Details",
+    "kind": "details",
+    "date": "2026-09-24",
+    "engine": "5.4",
+    "sha256": "b5d9a4decd8a1cb998f8667a575bfb492f534b5684e807064c09e87fc8e761ad",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV_Bogies.BP_PanzerIV_Bogies_C:TrackBuilder_L_GEN_VARIABLE",
+    "request": {
+      "id": "five-track-drive",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV_Bogies",
+      "component": "TrackBuilder_L",
+      "fields": [
+        "bRebuildOnBeginPlay",
+        "bUpdateEveryTick",
+        "bDriveDistanceOffsetFromWheel",
+        "DriveRotationSource",
+        "DriveSourceComponentName",
+        "DriveSocketOrBoneName",
+        "DriveRotationAxis",
+        "DriveChaosWheelIndex",
+        "bReverseDirection"
+      ],
+      "width": 1100,
+      "height": 680,
+      "scale": 1.5,
+      "date": "2026-09-24"
+    },
+    "ru": {
+      "title": "Panzer IV: привод гусеницы",
+      "text": "TrackBuilder_L → Wheel Drive."
+    },
+    "en": {
+      "title": "Left-side travel source",
+      "text": "This Builder reads Chaos wheel index 12 from Wheel Setups; it is not a number in the bone name."
+    }
+  },
+  "five-track-end-wheels": {
+    "image": "/assets/images/unreal/five-track-end-wheels.png",
+    "width": 1100,
+    "height": 570,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV_Bogies",
+    "location": "Component: TrackSolver_L → Details",
+    "kind": "details",
+    "date": "2026-09-24",
+    "engine": "5.4",
+    "sha256": "adb37fec2fbe5cb5f1f198466347e438a8396f6957c540225ac912e7465bd1f2",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV_Bogies.BP_PanzerIV_Bogies_C:TrackSolver_L_GEN_VARIABLE",
+    "request": {
+      "id": "five-track-end-wheels",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV_Bogies",
+      "component": "TrackSolver_L",
+      "fields": [
+        "bGenerateEndRollers",
+        "FrontEndRollerBoneName",
+        "RearEndRollerBoneName",
+        "EndRollerWrapRadius",
+        "RearEndRollerWrapRadius",
+        "EndRollerWrapPointCount",
+        "EndRoadWheelGuardPointCount"
+      ],
+      "width": 1100,
+      "height": 570,
+      "scale": 1.5,
+      "date": "2026-09-24"
+    },
+    "ru": {
+      "title": "Panzer IV: крайние катки",
+      "text": "TrackSolver_L → End Wheels."
+    },
+    "en": {
+      "title": "Panzer IV end wheels",
+      "text": "The left Solver uses LF_Wheel_00 and LB_Wheel_99, with separate front and rear wrap radii."
+    }
+  },
+  "five-track-ground": {
+    "image": "/assets/images/unreal/five-track-ground.png",
+    "width": 1100,
+    "height": 650,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV_Bogies",
+    "location": "Component: TrackSolver_L → Details",
+    "kind": "details",
+    "date": "2026-09-24",
+    "engine": "5.4",
+    "sha256": "4a372c21cc0c040d65d47b9057d157f5cf597d0389586758844eff5e10100a10",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV_Bogies.BP_PanzerIV_Bogies_C:TrackSolver_L_GEN_VARIABLE",
+    "request": {
+      "id": "five-track-ground",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV_Bogies",
+      "component": "TrackSolver_L",
+      "fields": [
+        "SurfaceQueryMode",
+        "bAutoTraceGround",
+        "bHardGroundAlign",
+        "AutoTraceLength",
+        "AutoTraceStartHeight",
+        "TrackContactWidth",
+        "GroundContactOffset",
+        "GroundTraceShape",
+        "GroundTraceRadius"
+      ],
+      "width": 1100,
+      "height": 650,
+      "scale": 1.5,
+      "date": "2026-09-24"
+    },
+    "ru": {
+      "title": "Panzer IV: контакт с поверхностью",
+      "text": "TrackSolver_L."
+    },
+    "en": {
+      "title": "Panzer IV ground contact",
+      "text": "A World Static Only example: 44 cm contact width, 4.95 cm offset, and a 4 cm sphere trace. These are model settings, not universal defaults."
+    }
+  },
+  "five-track-mesh": {
+    "image": "/assets/images/unreal/five-track-mesh.png",
+    "width": 1100,
+    "height": 660,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV_Bogies",
+    "location": "Component: TrackBuilder_L → Details",
+    "kind": "details",
+    "date": "2026-09-24",
+    "engine": "5.4",
+    "sha256": "7a7a80beb65ce6d503e6e9e243e4519afc5d667f6f19a9b0ac5b9de1110adf2f",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV_Bogies.BP_PanzerIV_Bogies_C:TrackBuilder_L_GEN_VARIABLE",
+    "request": {
+      "id": "five-track-mesh",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV_Bogies",
+      "component": "TrackBuilder_L",
+      "fields": [
+        "SourceSplineComponentName",
+        "TrackLinkMesh",
+        "Settings"
+      ],
+      "only": [
+        "bUseFixedLinkCount",
+        "FixedLinkCount",
+        "bDistributeEvenly",
+        "OrientationMode",
+        "MeshForwardAxis",
+        "MeshNormalAxis"
+      ],
+      "expand": [
+        "Settings"
+      ],
+      "width": 1100,
+      "height": 660,
+      "scale": 1.5,
+      "date": "2026-09-24"
+    },
+    "ru": {
+      "title": "Panzer IV: меш и ориентация",
+      "text": "TrackBuilder_L."
+    },
+    "en": {
+      "title": "Link mesh and orientation",
+      "text": "The Panzer IV left Builder uses SM_Track and TrackSpline_L. Settings shows 101 fixed links, even distribution, and Planar Track orientation with X/Z axes."
+    }
+  },
+  "five-track-quality": {
+    "image": "/assets/images/unreal/five-track-quality.png",
+    "width": 1100,
+    "height": 480,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV_Bogies",
+    "location": "Component: TrackSolver_L → Details",
+    "kind": "details",
+    "date": "2026-09-24",
+    "engine": "5.4",
+    "sha256": "e0e3533453ee8e4b2d328902c093a6263ab618a736a644bf456c237cfae5d83f",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV_Bogies.BP_PanzerIV_Bogies_C:TrackSolver_L_GEN_VARIABLE",
+    "request": {
+      "id": "five-track-quality",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV_Bogies",
+      "component": "TrackSolver_L",
+      "fields": [
+        "RuntimeQualitySelectionPolicy",
+        "LocallyControlledRuntimeQualityMode",
+        "RemoteRuntimeQualityMode",
+        "RuntimeQualitySelectionInterval"
+      ],
+      "width": 1100,
+      "height": 480,
+      "scale": 1.5,
+      "date": "2026-09-24"
+    },
+    "ru": {
+      "title": "Политика качества Solver",
+      "text": "Local Ownership."
+    },
+    "en": {
+      "title": "Quality by local ownership",
+      "text": "Local Ownership selects Full Physical for the controlled tank and Cheap Remote for another player; selection updates every 0.25 s."
+    }
+  },
+  "five-track-road-wheels": {
+    "image": "/assets/images/unreal/five-track-road-wheels.png",
+    "width": 1100,
+    "height": 630,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV_Bogies",
+    "location": "Component: TrackSolver_L → Details",
+    "kind": "details",
+    "date": "2026-09-24",
+    "engine": "5.4",
+    "sha256": "ab7d009f16a6231493dcf89aff6a66cf7f3b50469e4375138b0e36b0f5e80460",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV_Bogies.BP_PanzerIV_Bogies_C:TrackSolver_L_GEN_VARIABLE",
+    "request": {
+      "id": "five-track-road-wheels",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV_Bogies",
+      "component": "TrackSolver_L",
+      "fields": [
+        "AutoSourceComponentName",
+        "bAutoDetectWheelCounts",
+        "AutoBonePrefix",
+        "AutoBoneSuffix",
+        "AutoStartIndex",
+        "AutoIndexDigits",
+        "RoadWheelFallbackRadius"
+      ],
+      "width": 1100,
+      "height": 630,
+      "scale": 1.5,
+      "date": "2026-09-24"
+    },
+    "ru": {
+      "title": "Panzer IV: нижние катки",
+      "text": "TrackSolver_L → Road Wheels."
+    },
+    "en": {
+      "title": "Panzer IV road wheels",
+      "text": "The left Solver reads VehicleMesh bones with prefix LM_Wheel_; eight road wheels start at index 1, with a 33 cm contact radius."
+    }
+  },
+  "five-track-startup": {
+    "archived": true,
+    "image": "/assets/images/unreal/five-track-startup.png",
+    "width": 1100,
+    "height": 500,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV_Bogies",
+    "location": "Component: TrackSolver_L → Details",
+    "kind": "details",
+    "date": "2026-09-24",
+    "engine": "5.4",
+    "sha256": "582a893d5308ba9e7fe7290bbb5e6d019e174dbd999a81ce972bb69093941d5d",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV_Bogies.BP_PanzerIV_Bogies_C:TrackSolver_L_GEN_VARIABLE",
+    "request": {
+      "id": "five-track-startup",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV_Bogies",
+      "component": "TrackSolver_L",
+      "fields": [
+        "TargetSplineComponentName",
+        "TrackBuilderComponentName",
+        "bUpdateTrackBuilderAfterSolve",
+        "bRebuildOnBeginPlay",
+        "bGenerateControlsOnBeginPlay",
+        "bUpdateEveryTick"
+      ],
+      "width": 1100,
+      "height": 500,
+      "scale": 1.5,
+      "date": "2026-09-24"
+    },
+    "ru": {
+      "title": "Panzer IV: запуск Solver",
+      "text": "Снимок прежней конфигурации."
+    },
+    "en": {
+      "title": "Panzer IV Solver startup",
+      "text": "The left Solver targets TrackSpline_L and TrackBuilder_L. This variant enables BeginPlay solving and per-tick updates, but disables normal BeginPlay control generation."
+    }
+  },
+  "five-track-top-rollers": {
+    "image": "/assets/images/unreal/five-track-top-rollers.png",
+    "width": 1100,
+    "height": 630,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV_Bogies",
+    "location": "Component: TrackSolver_L → Details",
+    "kind": "details",
+    "date": "2026-09-24",
+    "engine": "5.4",
+    "sha256": "7be0429618e166b9235d7f53ca7a74cb88d11a29b7c243e7bc80700520717fb6",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV_Bogies.BP_PanzerIV_Bogies_C:TrackSolver_L_GEN_VARIABLE",
+    "request": {
+      "id": "five-track-top-rollers",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV_Bogies",
+      "component": "TrackSolver_L",
+      "fields": [
+        "bGenerateTopRollers",
+        "TopRollerBonePrefix",
+        "TopRollerBoneSuffix",
+        "TopRollerStartIndex",
+        "TopRollerIndexDigits",
+        "TopRollerContactRadius",
+        "bAllowTopRollerDetach",
+        "bEnableTopRunPhysics"
+      ],
+      "width": 1100,
+      "height": 630,
+      "scale": 1.5,
+      "date": "2026-09-24"
+    },
+    "ru": {
+      "title": "Panzer IV: верхние ролики",
+      "text": "TrackSolver_L → Top Rollers."
+    },
+    "en": {
+      "title": "Panzer IV top rollers",
+      "text": "Rollers follow the TopWheel##_L naming pattern; detachment and upper-run physics are enabled for this variant."
+    }
+  },
+  "five-link-mesh-preview": {
+    "image": "/assets/images/unreal/five-link-mesh-preview.png",
+    "width": 900,
+    "height": 560,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/DemoShared/Mesh/SM_Track",
+    "location": "Static Mesh preview",
+    "kind": "mesh",
+    "date": "2026-09-24",
+    "engine": "5.4",
+    "sha256": "45c4704e12e7f0811d8539b835257e8a441c0963170adaad01f00c48ab2bfb3e",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/DemoShared/Mesh/SM_Track.SM_Track",
+    "request": {
+      "id": "five-link-mesh-preview",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/DemoShared/Mesh/SM_Track",
+      "kind": "mesh",
+      "width": 900,
+      "height": 560,
+      "backgroundGray": 0.25,
+      "date": "2026-09-24"
+    },
+    "ru": {
+      "title": "SM_Track: меш звена",
+      "text": ""
+    },
+    "en": {
+      "title": "Shared track link",
+      "text": "Native preview of SM_Track from the plugin's included Content. One mesh repeats along the spline."
+    }
+  },
+  "five-browser-master": {
+    "image": "/assets/images/unreal/five-browser-master.png",
+    "width": 1400,
+    "height": 430,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/VehicleCore/Blueprint/Pawn/BP_TrackVehicle_Master",
+    "location": "Content Browser / VehicleCore / Blueprint / Pawn",
+    "kind": "editor",
+    "date": "2026-09-24",
+    "engine": "5.4",
+    "sha256": "6d5ac3a5be8821f2836ba097a1ed62095dcd58191e6021c5c2d8b5cae813b249",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/VehicleCore/Blueprint/Pawn/BP_TrackVehicle_Master.BP_TrackVehicle_Master",
+    "ru": {
+      "title": "BP_TrackVehicle_Master",
+      "text": "VehicleCore/Blueprint/Pawn."
+    },
+    "en": {
+      "title": "Master and five demonstration variants",
+      "text": "The variant folders are under TreadAndTraverseDemo. The shared BP_TrackVehicle_Master is under VehicleCore/Blueprint/Pawn."
+    }
+  },
+  "five-browser-map": {
+    "image": "/assets/images/unreal/five-browser-map.png",
+    "width": 1400,
+    "height": 430,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/DemoShared/Maps/VehicleDemo",
+    "location": "Content Browser / DemoShared / Maps",
+    "kind": "editor",
+    "date": "2026-09-24",
+    "engine": "5.4",
+    "sha256": "aabb825fecdc4593c41c71bfb994f9630c22d05390b73b4f71712b76cc32b384",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/DemoShared/Maps/VehicleDemo.VehicleDemo",
+    "ru": {
+      "title": "VehicleDemo",
+      "text": "DemoShared/Maps."
+    },
+    "en": {
+      "title": "VehicleDemo map in Content Browser",
+      "text": "TreadAndTraverseDemo/DemoShared/Maps inside the plugin's content."
+    }
+  },
+  "five-demo-pie": {
+    "archived": true,
+    "image": "/assets/images/unreal/five-demo-pie.png",
+    "width": 1280,
+    "height": 720,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/DemoShared/Maps/VehicleDemo",
+    "location": "VehicleDemo / Play preview",
+    "kind": "runtime",
+    "date": "2026-09-24",
+    "engine": "5.4",
+    "sha256": "a72555d11b97d931d9741b1c2bc6f59d3b5023d22431e7176e8257640fec88b3",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/DemoShared/Maps/VehicleDemo.VehicleDemo",
+    "ru": {
+      "title": "VehicleDemo: режим Play",
+      "text": ""
+    },
+    "en": {
+      "title": "VehicleDemo in Play",
+      "text": "Controls, vehicle selection, speed, and gear."
+    }
+  },
+  "five-connector-mesh-preview": {
+    "image": "/assets/images/unreal/five-connector-mesh-preview.png",
+    "width": 900,
+    "height": 560,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/DemoShared/Mesh/SM_Connector",
+    "location": "Static Mesh preview",
+    "kind": "mesh",
+    "date": "2026-09-24",
+    "engine": "5.4",
+    "sha256": "0f2dec27133c4ddac720eecf987b7c50c84e4b1d0fba927634fe1af604331af6",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/DemoShared/Mesh/SM_Connector.SM_Connector",
+    "request": {
+      "id": "five-connector-mesh-preview",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/DemoShared/Mesh/SM_Connector",
+      "kind": "mesh",
+      "width": 900,
+      "height": 560,
+      "backgroundGray": 0.25,
+      "date": "2026-09-24"
+    },
+    "ru": {
+      "title": "SM_Connector: меш соединителя",
+      "text": ""
+    },
+    "en": {
+      "title": "Shared connector",
+      "text": "Native preview of SM_Connector from the plugin's included Content. It forms a separate layer between primary links."
+    }
+  },
+  "five-layout-t34": {
+    "image": "/assets/images/unreal/five-layout-t34.png",
+    "width": 1200,
+    "height": 675,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/01_T34_Demo/Blueprint/Pawn/BP_T34",
+    "location": "VehicleDemo / side view",
+    "kind": "runtime",
+    "date": "2026-09-25",
+    "engine": "5.4",
+    "sha256": "e5ab8b278f05a57ce08dd2b67fb0df61d082b2b7a4e6f32591ccf07f9eb4386c",
+    "ru": {
+      "title": "T-34: боковой вид",
+      "text": ""
+    },
+    "en": {
+      "title": "T-34 — side view",
+      "text": "Five large road wheels per side. There are no return rollers; the upper run spans between the end wheels."
+    }
+  },
+  "five-layout-panzer-iv": {
+    "image": "/assets/images/unreal/five-layout-panzer-iv.png",
+    "width": 1200,
+    "height": 675,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+    "location": "VehicleDemo / side view",
+    "kind": "runtime",
+    "date": "2026-09-25",
+    "engine": "5.4",
+    "sha256": "4f5588b563d9c376f9056d2a3e853f23cea4ac9f9ee65027234f6129294d7d58",
+    "ru": {
+      "title": "Panzer IV: боковой вид",
+      "text": ""
+    },
+    "en": {
+      "title": "Panzer IV — side view",
+      "text": "Eight road wheels and four return rollers per side. The rollers support the upper track run."
+    }
+  },
+  "five-layout-panther": {
+    "image": "/assets/images/unreal/five-layout-panther.png",
+    "width": 1200,
+    "height": 675,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/03_Panther_Demo/Blueprint/Pawn/BP_Panther",
+    "location": "VehicleDemo / side view",
+    "kind": "runtime",
+    "date": "2026-09-25",
+    "engine": "5.4",
+    "sha256": "d9778f43bfcc12f1a9639b91a877e39a2a8e971267589d022ec213765ba1928f",
+    "ru": {
+      "title": "Panther: боковой вид",
+      "text": ""
+    },
+    "en": {
+      "title": "Panther — side view",
+      "text": "Overlapping road wheels form a dense visible row. This layout has no return rollers."
+    }
+  },
+  "five-layout-churchill": {
+    "image": "/assets/images/unreal/five-layout-churchill.png",
+    "width": 1200,
+    "height": 675,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/04_Churchill_Demo/Blueprint/Pawn/BP_Churchill",
+    "location": "VehicleDemo / side view",
+    "kind": "runtime",
+    "date": "2026-09-25",
+    "engine": "5.4",
+    "sha256": "c3d43807f42c45883a6d3a61c7de2f80909ccae4d678069054e4b55c7b31012a",
+    "ru": {
+      "title": "Churchill: боковой вид",
+      "text": ""
+    },
+    "en": {
+      "title": "Churchill — side view",
+      "text": "Eleven road wheels and six return rollers per side. This is the longest lower run of the five layouts."
+    }
+  },
+  "five-layout-sherman": {
+    "image": "/assets/images/unreal/five-layout-sherman.png",
+    "width": 1200,
+    "height": 675,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/05_Sherman_Demo/Blueprint/Pawn/BP_Sherman",
+    "location": "VehicleDemo / side view",
+    "kind": "runtime",
+    "date": "2026-09-25",
+    "engine": "5.4",
+    "sha256": "d13c1fc9f9c83258b0e43d57e020c7fd90ddb8447e54b13881b0b7914d2f60f6",
+    "ru": {
+      "title": "Sherman: боковой вид",
+      "text": ""
+    },
+    "en": {
+      "title": "Sherman — side view",
+      "text": "Six road wheels are grouped into three pairs per side, with three return rollers above them."
+    }
+  },
+  "five-solver-source-mesh": {
+    "archived": true,
+    "image": "/assets/images/unreal/five-solver-source-mesh.png",
+    "width": 1000,
+    "height": 250,
+    "date": "2026-09-27",
+    "engine": "5.4",
+    "sha256": "e525efb4009a48583694b39ee42f1c68514bb9bc37083a93bd2fdc68d080e66a",
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+    "location": "Component: TrackSolver_L → Details",
+    "kind": "details",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV.BP_PanzerIV_C:TrackSolver_L_GEN_VARIABLE",
+    "request": {
+      "id": "five-solver-source-mesh",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+      "kind": "details",
+      "component": "TrackSolver_L",
+      "fields": [
+        "AutoSourceComponentName"
+      ],
+      "width": 1000,
+      "height": 250,
+      "scale": 1.5,
+      "date": "2026-09-27"
+    },
+    "ru": {
+      "title": "Panzer IV: источник костей",
+      "text": "TrackSolver_L → Source Mesh Component."
+    },
+    "en": {
+      "title": "Solver bone source",
+      "text": "Panzer IV TrackSolver_L selects VehicleMesh with SK_PanzerIV_Bogies."
+    }
+  },
+  "five-panzer-wheel-debug": {
+    "image": "/assets/images/unreal/five-panzer-wheel-debug.png",
+    "width": 888,
+    "height": 500,
+    "date": "2026-09-27",
+    "engine": "5.4",
+    "sha256": "ab311066a5fc2bf3add7bf6666c8cba666494a0f89aefabed0ebdc94a558f7b5",
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+    "location": "VehicleDemo → native game viewport, isolated capture",
+    "kind": "viewport",
+    "sourceObject": "BP_PanzerIV_C / TrackSolver_L",
+    "request": {
+      "kind": "viewport",
+      "date": "2026-09-27",
+      "debug": [
+        "Draw Wheel Guide Circles",
+        "Draw Solved Track Loop"
+      ]
+    },
+    "evidence": "G:/Codex/TrackDocsRU20260927/panzer-debug3.log",
+    "ru": {
+      "title": "Panzer IV: отладка Solver",
+      "text": "Жёлтая линия — сплайн; фиолетовые окружности — радиусы Solver."
+    },
+    "en": {
+      "title": "Panzer IV Solver debug view",
+      "text": "Solved loop in yellow and left-side wheel guides in purple. Vehicle meshes and demo-map geometry are hidden."
+    }
+  },
+  "five-panzer-mesh-isometric": {
+    "image": "/assets/images/unreal/five-panzer-mesh-isometric.png",
+    "width": 1280,
+    "height": 720,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Mesh/RunningGear/SK_PanzerIV",
+    "location": "Mesh asset → preview scene",
+    "kind": "mesh",
+    "date": "2026-09-28",
+    "engine": "5.4",
+    "sha256": "d0e217b57262b818117d411db71971d3e3d9ebdcfb39d0471aeb844e07015773",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Mesh/RunningGear/SK_PanzerIV.SK_PanzerIV",
+    "request": {
+      "id": "five-panzer-mesh-isometric",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Mesh/RunningGear/SK_PanzerIV",
+      "kind": "mesh",
+      "width": 1280,
+      "height": 720,
+      "backgroundGray": 0.25,
+      "threeQuarter": true,
+      "cameraDistance": 4,
+      "date": "2026-09-28"
+    },
+    "ru": {
+      "title": "SK_PanzerIV: ходовая",
+      "text": ""
+    },
+    "en": {
+      "title": "Panzer IV running gear",
+      "text": "SK_PanzerIV Skeletal Mesh in its reference pose, without the separate hull and track links."
+    }
+  },
+  "five-mesh-track-isometric": {
+    "image": "/assets/images/unreal/five-mesh-track-isometric.png",
+    "sha256": "fd2e11d87ec6f25f6ce641e4ca639918554cfcf3cdca1ed38078987fec8ea7bb",
+    "width": 650,
+    "height": 600,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/DemoShared/Mesh/SM_Track",
+    "location": "Native Unreal Engine 5.4 preview scene capture; original mesh/materials; no asset save",
+    "kind": "mesh",
+    "date": "2026-09-27",
+    "engine": "5.4",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/DemoShared/Mesh/SM_Track.SM_Track",
+    "request": {
+      "id": "five-mesh-track-isometric",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/DemoShared/Mesh/SM_Track",
+      "kind": "mesh",
+      "width": 650,
+      "height": 600,
+      "backgroundGray": 0.25,
+      "threeQuarter": true,
+      "cameraDistance": 4.5,
+      "date": "2026-09-27"
+    },
+    "evidence": "G:/Codex/TrackWorkflow20260927/FinalCaptures/capture-evidence.json",
+    "ru": {
+      "title": "SM_Track: звено",
+      "text": ""
+    },
+    "en": {
+      "title": "Track link — SM_Track",
+      "text": "The single track-link Static Mesh, shown in a three-quarter view."
+    }
+  },
+  "five-mesh-connector-isometric": {
+    "image": "/assets/images/unreal/five-mesh-connector-isometric.png",
+    "height": 600,
+    "width": 650,
+    "sha256": "7c5b1249ad5e1a3b7fe409f251a3d21a7b8b3a8a68bd2ab4f2ecee08e4b9e808",
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/DemoShared/Mesh/SM_Connector",
+    "location": "Native Unreal Engine 5.4 preview scene capture; original mesh/materials; no asset save",
+    "kind": "mesh",
+    "date": "2026-09-27",
+    "engine": "5.4",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/DemoShared/Mesh/SM_Connector.SM_Connector",
+    "request": {
+      "id": "five-mesh-connector-isometric",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/DemoShared/Mesh/SM_Connector",
+      "kind": "mesh",
+      "width": 650,
+      "height": 600,
+      "backgroundGray": 0.25,
+      "threeQuarter": true,
+      "cameraDistance": 4.5,
+      "date": "2026-09-27"
+    },
+    "evidence": "G:/Codex/TrackWorkflow20260927/FinalCaptures/capture-evidence.json",
+    "ru": {
+      "title": "SM_Connector: соединитель",
+      "text": ""
+    },
+    "en": {
+      "title": "Connector — SM_Connector",
+      "text": "The connector Static Mesh placed between adjacent track links."
+    }
+  },
+  "five-mesh-t80hull-isometric": {
+    "image": "/assets/images/unreal/five-mesh-t80hull-isometric.png",
+    "width": 650,
+    "height": 600,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/DemoShared/Mesh/SM_DemoHull",
+    "location": "Mesh asset → preview scene",
+    "kind": "mesh",
+    "date": "2026-09-28",
+    "engine": "5.4",
+    "sha256": "c4183b122e80a91a4a6543af16fb11df1ec8bd9a4668c87df3b9beab3c8902f3",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/DemoShared/Mesh/SM_DemoHull.SM_DemoHull",
+    "request": {
+      "id": "five-mesh-t80hull-isometric",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/DemoShared/Mesh/SM_DemoHull",
+      "kind": "mesh",
+      "width": 650,
+      "height": 600,
+      "backgroundGray": 0.25,
+      "threeQuarter": true,
+      "cameraDistance": 4.5,
+      "date": "2026-09-28"
+    },
+    "ru": {
+      "title": "SM_DemoHull: корпус",
+      "text": ""
+    },
+    "en": {
+      "title": "Hull — SM_DemoHull",
+      "text": "The shared hull Static Mesh used by the demonstration vehicles."
+    }
+  },
+  "five-input-assets": {
+    "image": "/assets/images/unreal/five-input-assets.png",
+    "width": 1150,
+    "sha256": "fbe4025694278468b29bd8acdf5d8ca9961c9a9b480084a9a35be7886ad591ce",
+    "height": 730,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/VehicleCore/Blueprint/Input/IMC_TrackDemo",
+    "location": "Native Unreal Engine 5.4 Slate widget; loaded project asset; no compile/save",
+    "kind": "assetpicker",
+    "date": "2026-09-27",
+    "engine": "5.4",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/VehicleCore/Blueprint/Input/IMC_TrackDemo.IMC_TrackDemo",
+    "request": {
+      "id": "five-input-assets",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/VehicleCore/Blueprint/Input/IMC_TrackDemo",
+      "kind": "assetpicker",
+      "folder": "/TrackSplineBuilder/TreadAndTraverseDemo/VehicleCore/Blueprint/Input",
+      "width": 1150,
+      "height": 730,
+      "scale": 1.25,
+      "date": "2026-09-27"
+    },
+    "evidence": "G:/Codex/TrackWorkflow20260927/FinalCaptures/capture-evidence.json",
+    "ru": {
+      "title": "Ассеты ввода",
+      "text": "VehicleCore/Blueprint/Input."
+    },
+    "en": {
+      "title": "Demo input assets",
+      "text": "IMC_TrackDemo and eleven Input Actions in VehicleCore/Blueprint/Input."
+    }
+  },
+  "five-show-plugin-content": {
+    "image": "/assets/images/unreal/five-show-plugin-content.png",
+    "height": 1250,
+    "width": 650,
+    "sha256": "37df444722d222a606839033b3860da56268e1e3fe06b828f90f1ce7037541e1",
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/DemoShared/Mesh/SM_Track",
+    "location": "Native Unreal Engine 5.4 Slate widget; loaded project asset; no compile/save",
+    "kind": "contentbrowser",
+    "date": "2026-09-27",
+    "engine": "5.4",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/DemoShared/Mesh/SM_Track.SM_Track",
+    "request": {
+      "id": "five-show-plugin-content",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/DemoShared/Mesh/SM_Track",
+      "kind": "contentbrowser",
+      "folder": "/TrackSplineBuilder/TreadAndTraverseDemo",
+      "settingsMenu": true,
+      "width": 650,
+      "height": 1250,
+      "scale": 1.5,
+      "date": "2026-09-27"
+    },
+    "evidence": "G:/Codex/TrackWorkflow20260927/FinalCaptures/capture-evidence.json",
+    "ru": {
+      "title": "Settings → Show Plugin Content",
+      "text": ""
+    },
+    "en": {
+      "title": "Show Plugin Content",
+      "text": "The plugin-content visibility option in the Content Browser Settings menu."
+    },
+    "highlights": [
+      {
+        "x": 3.4,
+        "y": 70.9,
+        "width": 47,
+        "height": 3.4
+      }
+    ]
+  },
+  "five-level-isometric": {
+    "image": "/assets/images/unreal/five-level-isometric.png",
+    "height": 720,
+    "width": 1280,
+    "sha256": "2d592d5b46b9a3b423fe85f32fe6f35d788a681c1102904d53ffe1244a179e69",
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/DemoShared/Maps/VehicleDemo",
+    "location": "VehicleDemo / native game viewport",
+    "kind": "runtime",
+    "date": "2026-09-27",
+    "engine": "5.4",
+    "sourceObject": "BP_PanzerIV_C",
+    "request": {
+      "kind": "viewport",
+      "date": "2026-09-27",
+      "includeUI": false,
+      "cameraDistanceFactor": 1.65,
+      "framingTargetOffset": [
+        1414.21356,
+        -1414.21356,
+        0
+      ],
+      "nativeCapture": "LevelFinal/five-level-isometric.png"
+    },
+    "evidence": "G:/Codex/TrackWorkflow20260927/level-final.log",
+    "ru": {
+      "title": "VehicleDemo: испытательная площадка",
+      "text": ""
+    },
+    "en": {
+      "title": "VehicleDemo map",
+      "text": "A three-quarter view of the demonstration course with slopes, steps and uneven surfaces."
+    }
+  },
+  "five-demo-current-ui": {
+    "image": "/assets/images/unreal/five-demo-current-ui.png",
+    "height": 500,
+    "sha256": "b39922eb368549734a571d13f2ee9667217dcc486f88e0139c3c73369636ae3c",
+    "width": 888,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/DemoShared/Maps/VehicleDemo",
+    "location": "VehicleDemo / native game viewport",
+    "kind": "runtime",
+    "date": "2026-09-27",
+    "engine": "5.4",
+    "sourceObject": "BP_PanzerIV_C",
+    "request": {
+      "kind": "viewport",
+      "date": "2026-09-27",
+      "includeUI": true
+    },
+    "evidence": "G:/Codex/TrackWorkflow20260927/game-capture.log",
+    "ru": {
+      "title": "Panzer IV на VehicleDemo",
+      "text": ""
+    },
+    "en": {
+      "title": "Demo in Play mode",
+      "text": "Panzer IV on VehicleDemo with the current controls and vehicle-selection overlay."
+    }
+  },
+  "five-panzer-isometric": {
+    "image": "/assets/images/unreal/five-panzer-isometric.png",
+    "height": 500,
+    "sha256": "bef58206eb1c133cdb49065438e5dad05765e5053966aa347e44b23e3b6a5a77",
+    "width": 888,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+    "sourceObject": "BP_PanzerIV_C",
+    "location": "VehicleDemo / native game viewport",
+    "kind": "runtime",
+    "date": "2026-09-27",
+    "engine": "5.4",
+    "request": {
+      "kind": "viewport",
+      "date": "2026-09-27",
+      "includeUI": false
+    },
+    "evidence": "G:/Codex/TrackWorkflow20260927/game-capture.log",
+    "ru": {
+      "title": "BP_PanzerIV: машина в сборе",
+      "text": ""
+    },
+    "en": {
+      "title": "Assembled Panzer IV",
+      "text": "BP_PanzerIV on VehicleDemo with the shared hull, track links and connectors."
+    }
+  },
+  "reader-solver-bindings": {
+    "image": "/assets/images/unreal/reader-solver-bindings.png",
+    "width": 1100,
+    "height": 430,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+    "location": "Component: TrackSolver_L → Details",
+    "kind": "details",
+    "date": "2026-09-28",
+    "engine": "5.4",
+    "sha256": "c012bd921a127517b8f2431a8773da2d20f7ed633ce4b08c7587a75e4064dbe7",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV.BP_PanzerIV_C:TrackSolver_L_GEN_VARIABLE",
+    "request": {
+      "id": "reader-solver-bindings",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+      "kind": "details",
+      "component": "TrackSolver_L",
+      "fields": [
+        "TargetSplineComponentName",
+        "TrackBuilderComponentName",
+        "AutoSourceComponentName"
+      ],
+      "width": 1100,
+      "height": 430,
+      "scale": 1.5,
+      "date": "2026-09-28"
+    },
+    "ru": {
+      "title": "Panzer IV: связи TrackSolver_L",
+      "text": "Details → Output."
+    },
+    "en": {
+      "title": "Solver bindings: left side",
+      "text": "Select TrackSolver_L in Components. Output binds TrackSpline_L and TrackBuilder_L; Setup → Source selects VehicleMesh."
+    }
+  },
+  "reader-builder-bindings": {
+    "image": "/assets/images/unreal/reader-builder-bindings.png",
+    "width": 1100,
+    "height": 250,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+    "location": "Component: TrackBuilder_L → Details",
+    "kind": "details",
+    "date": "2026-09-28",
+    "engine": "5.4",
+    "sha256": "9995fc25d5c286c327ea688799186dd2aa2524c1161683806fb508e5da8e3f5a",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV.BP_PanzerIV_C:TrackBuilder_L_GEN_VARIABLE",
+    "request": {
+      "id": "reader-builder-bindings",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+      "kind": "details",
+      "component": "TrackBuilder_L",
+      "fields": [
+        "SourceSplineComponentName"
+      ],
+      "width": 1100,
+      "height": 250,
+      "scale": 1.5,
+      "date": "2026-09-28"
+    },
+    "ru": {
+      "title": "Panzer IV: сплайн TrackBuilder_L",
+      "text": "Details → Track."
+    },
+    "en": {
+      "title": "Builder spline binding",
+      "text": "Select TrackBuilder_L in Components. Details → Track → Source Spline references TrackSpline_L."
+    }
+  },
+  "reader-auto-output": {
+    "image": "/assets/images/unreal/reader-auto-output.png",
+    "width": 1100,
+    "height": 510,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+    "location": "Component: TrackBuilder_L → Details",
+    "kind": "details",
+    "date": "2026-09-28",
+    "engine": "5.4",
+    "sha256": "12775bd8c9bf205013b30faf706329df95a4cb6532ff2dd7f43d68cdc82dee3a",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV.BP_PanzerIV_C:TrackBuilder_L_GEN_VARIABLE",
+    "request": {
+      "id": "reader-auto-output",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+      "kind": "details",
+      "component": "TrackBuilder_L",
+      "fields": [
+        "bAutoCreateInstancedMesh",
+        "AutoCreatedInstancedMeshName",
+        "bBuildConnectorLayer",
+        "AutoCreatedConnectorMeshName"
+      ],
+      "width": 1100,
+      "height": 510,
+      "scale": 1.5,
+      "date": "2026-09-28",
+      "overrides": {
+        "bAutoCreateInstancedMesh": "True",
+        "bBuildConnectorLayer": "True",
+        "AutoCreatedInstancedMeshName": "TrackLinks_ISM_L",
+        "AutoCreatedConnectorMeshName": "TrackConnectors_ISM_L"
+      }
+    },
+    "ru": {
+      "title": "Автоматический вывод нового Builder",
+      "text": "Имена ISM левого борта."
+    },
+    "en": {
+      "title": "Names for automatically created components",
+      "text": "Illustrative new-Builder configuration for the left side, with automatic ISM creation and separate link/connector names. These are temporary example values, not the saved Panzer IV explicit-ISM configuration."
+    }
+  },
+  "reader-solver-fields": {
+    "image": "/assets/images/unreal/reader-solver-fields.png",
+    "width": 1100,
+    "height": 1130,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+    "location": "Component: TrackSolver_L → Details",
+    "kind": "details",
+    "date": "2026-09-28",
+    "engine": "5.4",
+    "sha256": "df92531c29296afec48ec8433804137903195f9ab81a2bd4e6c8221882493946",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV.BP_PanzerIV_C:TrackSolver_L_GEN_VARIABLE",
+    "request": {
+      "id": "reader-solver-fields",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+      "kind": "details",
+      "component": "TrackSolver_L",
+      "fields": [
+        "TargetSplineComponentName",
+        "TrackBuilderComponentName",
+        "AutoSourceComponentName",
+        "bAutoDetectWheelCounts",
+        "AutoBonePrefix",
+        "AutoPointCount",
+        "RoadWheelFallbackRadius",
+        "bGenerateTopRollers",
+        "TopRollerBonePrefix",
+        "TopRollerBoneSuffix",
+        "TopRollerCount",
+        "TopRollerContactRadius",
+        "FrontEndRollerBoneName",
+        "RearEndRollerBoneName",
+        "EndRollerWrapRadius",
+        "RearEndRollerWrapRadius"
+      ],
+      "width": 1100,
+      "height": 1130,
+      "scale": 1.5,
+      "date": "2026-09-28"
+    },
+    "ru": {
+      "title": "Panzer IV: кости и размеры катков",
+      "text": "TrackSolver_L."
+    },
+    "en": {
+      "title": "Panzer IV Solver bones and wheel dimensions",
+      "text": "Current TrackSolver_L Details. Numbers in the five-layout guide match the setting groups, with 3–6 repeated on the running-gear debug view."
+    },
+    "callouts": [
+      {
+        "number": 1,
+        "x": 84,
+        "y": 17.4
+      },
+      {
+        "number": 2,
+        "x": 84,
+        "y": 31.7
+      },
+      {
+        "number": 3,
+        "x": 84,
+        "y": 44.3
+      },
+      {
+        "number": 4,
+        "x": 84,
+        "y": 58.6
+      },
+      {
+        "number": 4,
+        "x": 84,
+        "y": 71.1
+      },
+      {
+        "number": 5,
+        "x": 84,
+        "y": 80.1
+      },
+      {
+        "number": 6,
+        "x": 91,
+        "y": 83.6
+      },
+      {
+        "number": 5,
+        "x": 84,
+        "y": 87.3
+      },
+      {
+        "number": 6,
+        "x": 91,
+        "y": 90.9
+      }
+    ]
+  },
+  "reader-builder-fields": {
+    "archived": true,
+    "image": "/assets/images/unreal/reader-builder-fields.png",
+    "width": 1100,
+    "height": 740,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+    "location": "Component: TrackBuilder_L → Details",
+    "kind": "details",
+    "date": "2026-09-28",
+    "engine": "5.4",
+    "sha256": "7449ebc62a5f45687e0729c73f5ef1451b134ba9eb9b47a643ec759fdf648b02",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV.BP_PanzerIV_C:TrackBuilder_L_GEN_VARIABLE",
+    "request": {
+      "id": "reader-builder-fields",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+      "kind": "details",
+      "component": "TrackBuilder_L",
+      "fields": [
+        "SourceSplineComponentName",
+        "TrackLinkMesh",
+        "Settings",
+        "bDriveDistanceOffsetFromWheel",
+        "DriveRotationSource",
+        "DriveChaosWheelIndex"
+      ],
+      "only": [
+        "bUseFixedLinkCount",
+        "FixedLinkCount",
+        "bDistributeEvenly",
+        "OrientationMode"
+      ],
+      "expand": [
+        "Settings"
+      ],
+      "width": 1100,
+      "height": 740,
+      "scale": 1.5,
+      "date": "2026-09-28"
+    },
+    "ru": {
+      "title": "Panzer IV: звенья и прокрутка",
+      "text": "TrackBuilder_L."
+    },
+    "en": {
+      "title": "Builder links and animation for the left side",
+      "text": "TrackBuilder_L Details on Panzer IV. 1: link mesh; 2: count; 3: orientation; 4: rotation source. Use dimensions and a wheel index appropriate to your model."
+    },
+    "callouts": [
+      {
+        "number": 1,
+        "x": 84,
+        "y": 32.2
+      },
+      {
+        "number": 2,
+        "x": 84,
+        "y": 52
+      },
+      {
+        "number": 3,
+        "x": 84,
+        "y": 63.1
+      },
+      {
+        "number": 4,
+        "x": 84,
+        "y": 84.5
+      }
+    ]
+  },
+  "reader-builder-connectors": {
+    "image": "/assets/images/unreal/reader-builder-connectors.png",
+    "width": 1100,
+    "height": 570,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+    "location": "Component: TrackBuilder_L → Details",
+    "kind": "details",
+    "date": "2026-09-28",
+    "engine": "5.4",
+    "sha256": "e284c3e90f434526f14d04229491218c096605ddc8f78aa86ebef7e4b552f5d1",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV.BP_PanzerIV_C:TrackBuilder_L_GEN_VARIABLE",
+    "request": {
+      "id": "reader-builder-connectors",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+      "component": "TrackBuilder_L",
+      "fields": [
+        "bBuildConnectorLayer",
+        "ConnectorMesh",
+        "ConnectorDistanceOffset",
+        "ConnectorLocalOffset",
+        "ConnectorRotationOffset",
+        "ConnectorScale"
+      ],
+      "width": 1100,
+      "height": 570,
+      "scale": 1.5,
+      "date": "2026-09-28",
+      "kind": "details"
+    },
+    "ru": {
+      "title": "Panzer IV: соединители",
+      "text": "TrackBuilder_L → Connector."
+    },
+    "en": {
+      "title": "Builder connector layer",
+      "text": "Details → Connector contains Build Connector Layer and Connector Mesh, followed by offset, rotation and scale. The image shows the Panzer IV left side."
+    }
+  },
+  "reader-startup": {
+    "image": "/assets/images/unreal/reader-startup.png",
+    "width": 1100,
+    "height": 300,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+    "location": "Component: TrackSolver_L → Details",
+    "kind": "details",
+    "date": "2026-09-28",
+    "engine": "5.4",
+    "sha256": "5f92919c0949fd4e282b12b746461e0c9fbe181f4da701d100b82c5b5e47e4b0",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV.BP_PanzerIV_C:TrackSolver_L_GEN_VARIABLE",
+    "request": {
+      "id": "reader-startup",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+      "kind": "details",
+      "component": "TrackSolver_L",
+      "fields": [
+        "bRebuildOnBeginPlay",
+        "bUpdateEveryTick"
+      ],
+      "width": 1100,
+      "height": 300,
+      "scale": 1.5,
+      "date": "2026-09-28"
+    },
+    "ru": {
+      "title": "Panzer IV: запуск и обновление",
+      "text": "TrackSolver_L."
+    },
+    "en": {
+      "title": "Solver automatic initialization and updates",
+      "text": "TrackSolver_L has Automatic Initialization and Solve Every Tick enabled. Independent control-generation and Builder-publication switches are no longer exposed."
+    }
+  },
+  "reader-content-browser": {
+    "image": "/assets/images/unreal/reader-content-browser.png",
+    "width": 1400,
+    "height": 850,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/DemoShared/Mesh/SM_DemoHull",
+    "location": "Content Browser",
+    "kind": "contentbrowser",
+    "date": "2026-09-28",
+    "engine": "5.4",
+    "sha256": "3b33f1171f5fbf2a81c2e2f18839fb6e851a5dbf52ff9bac596e91ee5e327a0c",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/DemoShared/Mesh/SM_DemoHull.SM_DemoHull",
+    "request": {
+      "id": "reader-content-browser",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/DemoShared/Mesh/SM_DemoHull",
+      "kind": "contentbrowser",
+      "folder": "/TrackSplineBuilder/TreadAndTraverseDemo",
+      "width": 1400,
+      "height": 850,
+      "scale": 1.25,
+      "date": "2026-09-28"
+    },
+    "ru": {
+      "title": "Content Browser: TreadAndTraverseDemo",
+      "text": ""
+    },
+    "en": {
+      "title": "Locating Settings",
+      "text": "Full Content Browser view. Settings is at the upper right, highlighted in yellow; the adjacent image shows its menu. Open a Content Browser through Window → Content Browser."
+    },
+    "highlights": [
+      {
+        "x": 91.2,
+        "y": 6.2,
+        "width": 7.7,
+        "height": 5
+      }
+    ]
+  },
+  "reader-shared-meshes": {
+    "image": "/assets/images/unreal/reader-shared-meshes.png",
+    "width": 1300,
+    "height": 450,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/DemoShared/Mesh/SM_DemoHull",
+    "location": "Plugin Content Browser",
+    "kind": "assetpicker",
+    "date": "2026-09-28",
+    "engine": "5.4",
+    "sha256": "3dfbedab26a1a45fa9adf3ee63dc120afcbff7f579ceaf3cfdb96c78ed5b183a",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/DemoShared/Mesh/SM_DemoHull.SM_DemoHull",
+    "request": {
+      "id": "reader-shared-meshes",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/DemoShared/Mesh/SM_DemoHull",
+      "kind": "assetpicker",
+      "folder": "/TrackSplineBuilder/TreadAndTraverseDemo/DemoShared/Mesh",
+      "width": 1300,
+      "height": 450,
+      "scale": 1.5,
+      "date": "2026-09-28"
+    },
+    "ru": {
+      "title": "Общие меши",
+      "text": "DemoShared/Mesh."
+    },
+    "en": {
+      "title": "Shared demo meshes",
+      "text": "DemoShared/Mesh contains SM_Connector, SM_DemoHull and SM_Track. The shared hull name is vehicle-neutral."
+    }
+  },
+  "reader-debug-t34": {
+    "image": "/assets/images/unreal/reader-debug-t34.png",
+    "width": 1280,
+    "height": 720,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/01_T34_Demo/Blueprint/Pawn/BP_T34",
+    "location": "Game viewport → left running gear",
+    "kind": "game-viewport",
+    "date": "2026-09-28",
+    "engine": "5.4",
+    "sha256": "dce9979468b8f9ab59d6f349e543112e86dbe888fab7ffc6da787f3b81649871",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/01_T34_Demo/Blueprint/Pawn/BP_T34.BP_T34_C",
+    "request": {
+      "id": "reader-debug-t34",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/01_T34_Demo/Blueprint/Pawn/BP_T34",
+      "kind": "game-viewport",
+      "date": "2026-09-28",
+      "sourceLog": "G:/Codex/TrackReader20260928/debug-accepted.log",
+      "notes": "Left-side Solver wheel guides and solved spline; only left skeletal running gear visible; hull, links and right wheel bones hidden temporarily. Isolated floor; demo-map meshes hidden, no asset saved."
+    },
+    "ru": {
+      "title": "T-34: отладка Solver",
+      "text": "Линия — контур; окружности — радиусы катков."
+    },
+    "en": {
+      "title": "T-34 — running gear with debug draw",
+      "text": "Hull and link meshes are hidden. Blue circles show Solver wheel radii and the yellow line shows the solved contour. Demo-map geometry is excluded from the frame."
+    }
+  },
+  "reader-debug-panzer": {
+    "image": "/assets/images/unreal/reader-debug-panzer.png",
+    "width": 1280,
+    "height": 720,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+    "location": "Game viewport → left running gear",
+    "kind": "game-viewport",
+    "date": "2026-09-28",
+    "engine": "5.4",
+    "sha256": "66643c1a959480250ee17e886e82ad783b08d6d9a9c50fc5b9ae70172871f61c",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV.BP_PanzerIV_C",
+    "request": {
+      "id": "reader-debug-panzer",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+      "kind": "game-viewport",
+      "date": "2026-09-28",
+      "sourceLog": "G:/Codex/TrackReader20260928/debug-accepted.log",
+      "notes": "Left-side Solver wheel guides and solved spline; only left skeletal running gear visible; hull, links and right wheel bones hidden temporarily. Isolated floor; demo-map meshes hidden, no asset saved."
+    },
+    "ru": {
+      "title": "Panzer IV: отладка Solver",
+      "text": "Жёлтая линия — сплайн; фиолетовые окружности — радиусы Solver."
+    },
+    "en": {
+      "title": "Panzer IV — running gear with debug draw",
+      "text": "Hull and link meshes are hidden. Blue circles show Solver wheel radii and the yellow line shows the solved contour. Demo-map geometry is excluded from the frame."
+    },
+    "callouts": [
+      {
+        "number": 5,
+        "x": 10.985156250000001,
+        "y": 48.23333333333333
+      },
+      {
+        "number": 6,
+        "x": 88.99609375,
+        "y": 50.334722222222226
+      },
+      {
+        "number": 3,
+        "x": 45.665625,
+        "y": 58.230555555555554
+      },
+      {
+        "number": 4,
+        "x": 41.313281249999996,
+        "y": 36.959722222222226
+      }
+    ]
+  },
+  "reader-debug-panther": {
+    "image": "/assets/images/unreal/reader-debug-panther.png",
+    "width": 1280,
+    "height": 720,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/03_Panther_Demo/Blueprint/Pawn/BP_Panther",
+    "location": "Game viewport → left running gear",
+    "kind": "game-viewport",
+    "date": "2026-09-28",
+    "engine": "5.4",
+    "sha256": "02cd564e5c59ceb162795e8dc27a8781bc9b44c8cab99c72fdf6356795d92fec",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/03_Panther_Demo/Blueprint/Pawn/BP_Panther.BP_Panther_C",
+    "request": {
+      "id": "reader-debug-panther",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/03_Panther_Demo/Blueprint/Pawn/BP_Panther",
+      "kind": "game-viewport",
+      "date": "2026-09-28",
+      "sourceLog": "G:/Codex/TrackReader20260928/debug-accepted.log",
+      "notes": "Left-side Solver wheel guides and solved spline; only left skeletal running gear visible; hull, links and right wheel bones hidden temporarily. Isolated floor; demo-map meshes hidden, no asset saved."
+    },
+    "ru": {
+      "title": "Panther: отладка Solver",
+      "text": "Линия — контур; окружности — радиусы катков."
+    },
+    "en": {
+      "title": "Panther — running gear with debug draw",
+      "text": "Hull and link meshes are hidden. Blue circles show Solver wheel radii and the yellow line shows the solved contour. Demo-map geometry is excluded from the frame."
+    }
+  },
+  "reader-debug-churchill": {
+    "image": "/assets/images/unreal/reader-debug-churchill.png",
+    "width": 1280,
+    "height": 720,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/04_Churchill_Demo/Blueprint/Pawn/BP_Churchill",
+    "location": "Game viewport → left running gear",
+    "kind": "game-viewport",
+    "date": "2026-09-28",
+    "engine": "5.4",
+    "sha256": "2afbb69bc63882e66c651234491890d352997c120e61efaecb38ff23d145cbd6",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/04_Churchill_Demo/Blueprint/Pawn/BP_Churchill.BP_Churchill_C",
+    "request": {
+      "id": "reader-debug-churchill",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/04_Churchill_Demo/Blueprint/Pawn/BP_Churchill",
+      "kind": "game-viewport",
+      "date": "2026-09-28",
+      "sourceLog": "G:/Codex/TrackReader20260928/debug-accepted.log",
+      "notes": "Left-side Solver wheel guides and solved spline; only left skeletal running gear visible; hull, links and right wheel bones hidden temporarily. Isolated floor; demo-map meshes hidden, no asset saved."
+    },
+    "ru": {
+      "title": "Churchill: отладка Solver",
+      "text": "Линия — контур; окружности — радиусы катков."
+    },
+    "en": {
+      "title": "Churchill — running gear with debug draw",
+      "text": "Hull and link meshes are hidden. Blue circles show Solver wheel radii and the yellow line shows the solved contour. Demo-map geometry is excluded from the frame."
+    }
+  },
+  "reader-debug-sherman": {
+    "image": "/assets/images/unreal/reader-debug-sherman.png",
+    "width": 1280,
+    "height": 720,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/05_Sherman_Demo/Blueprint/Pawn/BP_Sherman",
+    "location": "Game viewport → left running gear",
+    "kind": "game-viewport",
+    "date": "2026-09-28",
+    "engine": "5.4",
+    "sha256": "12e14368c4560591c468de45ecb9060d089ca6ee51e197a02a42d8e56dfe31ea",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/05_Sherman_Demo/Blueprint/Pawn/BP_Sherman.BP_Sherman_C",
+    "request": {
+      "id": "reader-debug-sherman",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/05_Sherman_Demo/Blueprint/Pawn/BP_Sherman",
+      "kind": "game-viewport",
+      "date": "2026-09-28",
+      "sourceLog": "G:/Codex/TrackReader20260928/debug-accepted.log",
+      "notes": "Left-side Solver wheel guides and solved spline; only left skeletal running gear visible; hull, links and right wheel bones hidden temporarily. Isolated floor; demo-map meshes hidden, no asset saved."
+    },
+    "ru": {
+      "title": "Sherman: отладка Solver",
+      "text": "Линия — контур; окружности — радиусы катков."
+    },
+    "en": {
+      "title": "Sherman — running gear with debug draw",
+      "text": "Hull and link meshes are hidden. Blue circles show Solver wheel radii and the yellow line shows the solved contour. Demo-map geometry is excluded from the frame."
+    }
+  },
+  "chaos-mesh-animation": {
+    "archived": true,
+    "image": "/assets/images/unreal/chaos-mesh-animation.png",
+    "width": 1200,
+    "height": 440,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
     "location": "Component: VehicleMesh → Details",
     "kind": "details",
-    "date": "2026-09-08",
+    "date": "2026-09-28",
     "engine": "5.4",
-    "sha256": "7a4b0b6495ca25e6fde268dc8e21c713ac6ab98ab2b6be0b4c9ec5445b08ac75",
-    "sourceObject": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant.Default__BP_T80U_Variant_C:VehicleMesh",
+    "sha256": "20bde4c5674af2f42d28294e2c624740f41068d1716abb218144a7260609a395",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV.Default__BP_PanzerIV_C:VehicleMesh",
     "request": {
-      "id": "t80-chaos-animation-class",
-      "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
+      "id": "chaos-mesh-animation",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
       "component": "VehicleMesh",
       "kind": "details",
       "fields": [
         "AnimationMode",
         "AnimClass"
       ],
-      "width": 1180,
-      "height": 350,
-      "scale": 1.5
-    },
-    "ru": {
-      "title": "Назначение AnimBP: пример Т‑80",
-      "text": "На Mesh (внутреннее имя VehicleMesh) выбран Use Animation Blueprint и назначен ABP_T80U_Body. Для своей машины выберите AnimBP совместимого скелета."
-    },
-    "en": {
-      "title": "Assigning the AnimBP: T‑80 example",
-      "text": "Mesh (internal name VehicleMesh) uses Use Animation Blueprint with ABP_T80U_Body assigned. Select an AnimBP compatible with your own skeleton."
-    }
-  },
-  "t80-chaos-wheel-controller": {
-    "image": "/assets/images/unreal/t80-chaos-wheel-controller.png",
-    "width": 760,
-    "height": 300,
-    "asset": "/Game/T_80U/Mesh/Corpus/Rollers/ABP_T80U_Body",
-    "location": "Graph: AnimGraph",
-    "kind": "graph",
-    "date": "2026-09-08",
-    "engine": "5.4",
-    "sha256": "ee9bfe45408693a178ae695df75d821de13c88685c0b12d455f2b7e6e3090920",
-    "sourceObject": "/Game/T_80U/Mesh/Corpus/Rollers/ABP_T80U_Body.Default__ABP_T80U_Body_C",
-    "request": {
-      "id": "t80-chaos-wheel-controller",
-      "asset": "/Game/T_80U/Mesh/Corpus/Rollers/ABP_T80U_Body",
-      "kind": "graph",
-      "graph": "AnimGraph",
-      "x": -3860,
-      "y": -10,
-      "width": 760,
-      "height": 300,
-      "scale": 1.35,
-      "zoom": 1,
-      "date": "2026-09-08"
-    },
-    "ru": {
-      "title": "Передача колёс в позу: пример Т‑80",
-      "text": "Настоящий фрагмент AnimGraph: Mesh Space Ref Pose передаёт компонентную позу в Wheel Controller. Дальше граф продолжает обработку ходовой; на снимке показан только вход этого процесса."
-    },
-    "en": {
-      "title": "Wheel state to pose: T‑80 example",
-      "text": "Actual AnimGraph fragment: Mesh Space Ref Pose supplies a component-space pose to Wheel Controller. Running-gear processing continues beyond this entry fragment."
-    }
-  },
-  "track-diagnostics-defaults": {
-    "image": "/assets/images/unreal/track-diagnostics-defaults.png",
-    "width": 1080,
-    "height": 445,
-    "asset": "/Script/TrackSplineBuilder.Default__TrackPhysicsDiagnosticsComponent",
-    "location": "Native Class Defaults → Details",
-    "kind": "class-defaults",
-    "date": "2026-09-08",
-    "engine": "5.4",
-    "sha256": "66d3105e49f6244a855fbb9a59a8d2e8a20ef49fce93e4664f7d4b03f16c987e",
-    "sourceObject": "/Script/TrackSplineBuilder.Default__TrackPhysicsDiagnosticsComponent",
-    "request": {
-      "id": "track-diagnostics-defaults",
-      "asset": "/Script/TrackSplineBuilder.Default__TrackPhysicsDiagnosticsComponent",
-      "kind": "details",
-      "fields": [
-        "SolverComponentName",
-        "bDrawDebug",
-        "bEnableDetailedRuntimeDiagnostics"
-      ],
-      "width": 1080,
-      "height": 445,
-      "scale": 1.5
-    },
-    "ru": {
-      "title": "Где включить диагностику",
-      "text": "Исходная панель Track Physics Diagnostics, не настроенная машина и не результат теста. После временного добавления компонента на Actor выберите Solver Component и включите Draw Debug; подробную запись включайте только для короткого воспроизведения."
-    },
-    "en": {
-      "title": "Where to enable diagnostics",
-      "text": "Native Track Physics Diagnostics defaults, not a configured vehicle or test result. Temporarily add it to the Actor, select Solver Component and enable Draw Debug; use detailed recording only for a short reproduction."
-    }
-  },
-  "t80-chaos-engine": {
-    "image": "/assets/images/unreal/t80-chaos-engine.png",
-    "width": 1280,
-    "height": 560,
-    "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
-    "location": "Component: VehicleMovementComp → Details",
-    "kind": "details",
-    "date": "2026-09-06",
-    "engine": "5.4",
-    "sha256": "0c54ddb9862ead32ae867a84a45d8cd53488b4853c93ceb797e1a78ea8e8a2bb",
-    "sourceObject": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant.Default__BP_T80U_Variant_C:VehicleMovementComp",
-    "request": {
-      "id": "t80-chaos-engine",
-      "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
-      "component": "VehicleMovementComp",
-      "fields": [
-        "EngineSetup",
-        "TransmissionSetup"
-      ],
+      "width": 1200,
+      "height": 440,
+      "scale": 1.5,
+      "date": "2026-09-28",
       "only": [
-        "TorqueCurve",
-        "MaxTorque",
-        "MaxRPM",
-        "bUseAutomaticGears",
-        "ChangeUpRPM",
-        "ChangeDownRPM",
-        "FinalRatio"
+        "TickGroup"
       ],
       "expand": [
-        "EngineSetup",
-        "TransmissionSetup"
+        "PrimaryComponentTick"
       ],
-      "width": 1280,
-      "height": 560,
-      "scale": 1.5
+      "search": "Animation"
     },
+    "nativeCapture": "Native Unreal Engine 5.4 Slate widget; loaded project asset; no compile/save",
     "ru": {
-      "title": "Двигатель и коробка Chaos: пример Т‑80",
-      "text": "Здесь задаются момент, диапазон RPM и пороги автомата. Это настройки движения корпуса, не параметры визуальных траков. Кривая и передачи раскрываются в своих структурах."
+      "title": "Panzer IV: Animation Blueprint",
+      "text": "VehicleMesh → Animation."
     },
     "en": {
-      "title": "Chaos engine and transmission: T‑80 example",
-      "text": "Torque, RPM range and automatic shift thresholds belong to chassis movement, not visual links. Expand the curve and transmission structures to edit their contents."
+      "title": "VehicleMesh Animation Blueprint",
+      "text": "BP_PanzerIV VehicleMesh uses Animation Mode: Use Animation Blueprint and Anim Class: ABP_PanzerIV_C."
     }
   },
-  "t80-two-tracks-without-connector": {
-    "image": "/assets/images/unreal/t80-two-tracks-without-connector.png",
-    "width": 1100,
-    "height": 640,
-    "asset": "/Game/T_80U/Mesh/Mesh/SM_Track",
-    "location": "Static Mesh asset → preview scene",
-    "kind": "mesh",
-    "date": "2026-09-11",
-    "engine": "5.4",
-    "sha256": "367e8f74cfaf24a2470eab052dbfa53d4fbb6ce2e0e8bb0daca3432b06e91458",
-    "sourceObject": "/Game/T_80U/Mesh/Mesh/SM_Track.SM_Track",
-    "request": {
-      "id": "t80-two-tracks-without-connector",
-      "asset": "/Game/T_80U/Mesh/Mesh/SM_Track",
-      "kind": "mesh",
-      "repeat": 2,
-      "spacing": 16,
-      "backgroundGray": 0.35,
-      "width": 1100,
-      "height": 640,
-      "date": "2026-09-11"
-    },
-    "ru": {
-      "title": "Без коннектора",
-      "text": "Два соседних трака SM_Track. Между ними остаётся место для соединительной детали."
-    },
-    "en": {
-      "title": "Without a connector",
-      "text": "Two adjacent SM_Track links, with the space for their connecting part left empty."
-    }
-  },
-  "t80-two-tracks-with-connector": {
-    "image": "/assets/images/unreal/t80-two-tracks-with-connector.png",
-    "width": 1100,
-    "height": 640,
-    "asset": "/Game/T_80U/Mesh/Mesh/SM_Track",
-    "location": "Static Mesh asset → preview scene",
-    "kind": "mesh",
-    "date": "2026-09-11",
-    "engine": "5.4",
-    "sha256": "f7249c6b935282c73f5511b3cb2a313cd9f5edb0330db2cc8bf8627a7cbe636e",
-    "sourceObject": "/Game/T_80U/Mesh/Mesh/SM_Track.SM_Track",
-    "request": {
-      "id": "t80-two-tracks-with-connector",
-      "asset": "/Game/T_80U/Mesh/Mesh/SM_Track",
-      "kind": "mesh",
-      "repeat": 2,
-      "spacing": 16,
-      "connectorAsset": "/Game/T_80U/Mesh/Mesh/SM_TrackConnector",
-      "connectorOffset": 8,
-      "backgroundGray": 0.35,
-      "width": 1100,
-      "height": 640,
-      "date": "2026-09-11"
-    },
-    "ru": {
-      "title": "С коннектором",
-      "text": "Та же пара с SM_TrackConnector между траками. Исходные меши показаны в preview-сцене Unreal."
-    },
-    "en": {
-      "title": "With a connector",
-      "text": "The same pair with SM_TrackConnector between the links. Original meshes rendered in an Unreal preview scene."
-    }
-  },
-  "t80-chaos-rpm-component": {
-    "image": "/assets/images/unreal/t80-chaos-rpm-component.png",
-    "width": 1100,
-    "height": 365,
-    "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
-    "location": "Component: TrackedVehicleEngineRPM → Details",
+  "chaos-mesh-pose-tick": {
+    "image": "/assets/images/unreal/chaos-mesh-pose-tick.png",
+    "width": 1200,
+    "height": 340,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+    "location": "Component: VehicleMesh → Details",
     "kind": "details",
-    "date": "2026-09-11",
+    "date": "2026-09-28",
     "engine": "5.4",
-    "sha256": "d9e62894d80326f4067b38b24b2556867eee7cee7af720cd15197e2cbca72828",
-    "sourceObject": "/Game/VehicleCore/Blueprint/Pawn/BP_Tank_Master.BP_Tank_Master_C:TrackedVehicleEngineRPM_GEN_VARIABLE",
+    "sha256": "da40bdbea029ee639e8816676119abd6f42de68086c45455b0dfbd0f72fe06ef",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV.Default__BP_PanzerIV_C:VehicleMesh",
     "request": {
-      "id": "t80-chaos-rpm-component",
-      "asset": "/Game/T_80U/Blueprint/Pawn/BP_T80U_Variant",
-      "component": "TrackedVehicleEngineRPM",
+      "id": "chaos-mesh-pose-tick",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+      "component": "VehicleMesh",
+      "kind": "details",
+      "fields": [
+        "VisibilityBasedAnimTickOption"
+      ],
+      "width": 1200,
+      "height": 340,
+      "scale": 1.5,
+      "date": "2026-09-28",
+      "only": [
+        "TickGroup"
+      ],
+      "expand": [
+        "PrimaryComponentTick"
+      ],
+      "search": "Visibility Based"
+    },
+    "nativeCapture": "Native Unreal Engine 5.4 Slate widget; loaded project asset; no compile/save",
+    "ru": {
+      "title": "Panzer IV: обновление позы",
+      "text": "VehicleMesh → Optimization → Advanced."
+    },
+    "en": {
+      "title": "VehicleMesh pose and bone updates",
+      "text": "Optimization → Advanced uses Always Tick Pose and Refresh Bones. The native Details search is set to Visibility Based."
+    }
+  },
+  "chaos-solver-tick": {
+    "archived": true,
+    "image": "/assets/images/unreal/chaos-solver-tick.png",
+    "width": 1200,
+    "height": 360,
+    "asset": "/Script/TrackSplineBuilder.Default__TrackPhysicsSolverComponent",
+    "location": "Native Class Defaults → Details",
+    "kind": "class-defaults",
+    "date": "2026-09-28",
+    "engine": "5.4",
+    "sha256": "ad5b99d1b544e340fbd2e3d483229b42d92d02115b7886445ff3038c55d06c39",
+    "sourceObject": "/Script/TrackSplineBuilder.Default__TrackPhysicsSolverComponent",
+    "request": {
+      "id": "chaos-solver-tick",
+      "asset": "/Script/TrackSplineBuilder.Default__TrackPhysicsSolverComponent",
+      "component": "",
+      "kind": "details",
+      "fields": [
+        "PrimaryComponentTick"
+      ],
+      "width": 1200,
+      "height": 360,
+      "scale": 1.5,
+      "date": "2026-09-28",
+      "only": [
+        "TickGroup"
+      ],
+      "expand": [
+        "PrimaryComponentTick"
+      ],
+      "search": "Tick Group"
+    },
+    "nativeCapture": "Native Unreal Engine 5.4 Slate widget; loaded project asset; no compile/save",
+    "ru": {
+      "title": "Solver: Tick Group",
+      "text": "Component Tick → Advanced."
+    },
+    "en": {
+      "title": "Solver class Tick Group",
+      "text": "Native Track Physics Solver defaults: Component Tick → Advanced → Tick Group = Post Physics. Runtime component prerequisites also order it after the source mesh and Chaos."
+    }
+  },
+  "chaos-wheel-setups": {
+    "archived": true,
+    "image": "/assets/images/unreal/chaos-wheel-setups.png",
+    "width": 1200,
+    "height": 1340,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+    "location": "Component: VehicleMovementComp → Details",
+    "kind": "details",
+    "date": "2026-09-28",
+    "engine": "5.4",
+    "sha256": "210ad091cafd36bf5d0770e6d26bfd091836b5dccf88d4607d3f69909d20fadb",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV.Default__BP_PanzerIV_C:VehicleMovementComp",
+    "request": {
+      "id": "chaos-wheel-setups",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+      "component": "VehicleMovementComp",
+      "kind": "details",
+      "fields": [
+        "WheelSetups"
+      ],
+      "width": 1200,
+      "height": 1340,
+      "scale": 1.5,
+      "date": "2026-09-28",
+      "expand": [
+        "WheelSetups",
+        "WheelSetups[2]",
+        "WheelSetups[12]",
+        "WheelSetups.WheelSetups[2]",
+        "WheelSetups.WheelSetups[12]"
+      ]
+    },
+    "nativeCapture": "Native Unreal Engine 5.4 Slate widget; loaded project asset; no compile/save",
+    "ru": {
+      "title": "Panzer IV: Wheel Setups",
+      "text": "VehicleMovementComp; раскрыты элементы [2] и [12]."
+    },
+    "en": {
+      "title": "Panzer IV physical wheel array",
+      "text": "VehicleMovementComp Wheel Setups has 20 entries. Index [2] is RM_Wheel_01 and [12] is LM_Wheel_01; entries 0–9 belong to the right side and 10–19 to the left."
+    }
+  },
+  "chaos-wheel-radius": {
+    "image": "/assets/images/unreal/chaos-wheel-radius.png",
+    "width": 1200,
+    "height": 380,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Wheels/BP_Wheel_PanzerIV",
+    "location": "Components / Class Defaults",
+    "kind": "details",
+    "date": "2026-09-28",
+    "engine": "5.4",
+    "sha256": "a649446f40189d07a2b2ef34214cd417b810e29e03703bec9f06d705cdd8d893",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Wheels/BP_Wheel_PanzerIV.Default__BP_Wheel_PanzerIV_C",
+    "request": {
+      "id": "chaos-wheel-radius",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Wheels/BP_Wheel_PanzerIV",
+      "component": "",
+      "kind": "details",
+      "fields": [
+        "WheelRadius",
+        "WheelWidth",
+        "WheelMass"
+      ],
+      "width": 1200,
+      "height": 380,
+      "scale": 1.5,
+      "date": "2026-09-28"
+    },
+    "nativeCapture": "Native Unreal Engine 5.4 Slate widget; loaded project asset; no compile/save",
+    "ru": {
+      "title": "BP_Wheel_PanzerIV: радиус катка",
+      "text": "Class Defaults → Wheel Radius."
+    },
+    "en": {
+      "title": "Chaos physical wheel radius",
+      "text": "BP_Wheel_PanzerIV Class Defaults: Wheel Radius is 41.7 cm. This is the physics wheel radius, not the Solver contact circle."
+    }
+  },
+  "chaos-solver-radius": {
+    "image": "/assets/images/unreal/chaos-solver-radius.png",
+    "width": 1200,
+    "height": 470,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+    "location": "Component: TrackSolver_L → Details",
+    "kind": "details",
+    "date": "2026-09-28",
+    "engine": "5.4",
+    "sha256": "612f5a3b281270b3e36190a5b5ae03dfa164f6bef8dfb0d33cfb84f49915816d",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV.BP_PanzerIV_C:TrackSolver_L_GEN_VARIABLE",
+    "request": {
+      "id": "chaos-solver-radius",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+      "component": "TrackSolver_L",
+      "kind": "details",
+      "fields": [
+        "RoadWheelFallbackRadius",
+        "TopRollerContactRadius",
+        "EndRollerWrapRadius",
+        "RearEndRollerWrapRadius"
+      ],
+      "width": 1200,
+      "height": 470,
+      "scale": 1.5,
+      "date": "2026-09-28"
+    },
+    "nativeCapture": "Native Unreal Engine 5.4 Slate widget; loaded project asset; no compile/save",
+    "ru": {
+      "title": "Panzer IV: радиусы Solver",
+      "text": "TrackSolver_L."
+    },
+    "en": {
+      "title": "Solver contour radii",
+      "text": "TrackSolver_L uses 33 cm road wheels, 18 cm top rollers, 51 cm front and 45 cm rear end wheels to shape the visual contour."
+    }
+  },
+  "chaos-builder-r": {
+    "archived": true,
+    "image": "/assets/images/unreal/chaos-builder-r.png",
+    "width": 1200,
+    "height": 530,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+    "location": "Component: TrackBuilder_R → Details",
+    "kind": "details",
+    "date": "2026-09-28",
+    "engine": "5.4",
+    "sha256": "889d695fc5b042e9bdafc8bd1546dac015abbe98c4dfbf2c7a4057915b23f196",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV.BP_PanzerIV_C:TrackBuilder_R_GEN_VARIABLE",
+    "request": {
+      "id": "chaos-builder-r",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+      "component": "TrackBuilder_R",
+      "kind": "details",
+      "fields": [
+        "SourceSplineComponentName",
+        "bDriveDistanceOffsetFromWheel",
+        "DriveRotationSource",
+        "DriveChaosWheelIndex"
+      ],
+      "width": 1200,
+      "height": 530,
+      "scale": 1.5,
+      "date": "2026-09-28"
+    },
+    "nativeCapture": "Native Unreal Engine 5.4 Slate widget; loaded project asset; no compile/save",
+    "ru": {
+      "title": "Panzer IV: привод правого борта",
+      "text": "TrackBuilder_R → Wheel Drive."
+    },
+    "en": {
+      "title": "Right Builder: wheel index 2",
+      "text": "TrackBuilder_R uses TrackSpline_R and Chaos Wheel rotation. Chaos Wheel Index 2 selects RM_Wheel_01 from Wheel Setups."
+    }
+  },
+  "chaos-builder-l": {
+    "archived": true,
+    "image": "/assets/images/unreal/chaos-builder-l.png",
+    "width": 1200,
+    "height": 530,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+    "location": "Component: TrackBuilder_L → Details",
+    "kind": "details",
+    "date": "2026-09-28",
+    "engine": "5.4",
+    "sha256": "46b68a24472dd41b16747d817ecf7ee2b77a20b3dbd1179e8c7dc9823b8b5c53",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV.BP_PanzerIV_C:TrackBuilder_L_GEN_VARIABLE",
+    "request": {
+      "id": "chaos-builder-l",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+      "component": "TrackBuilder_L",
+      "kind": "details",
+      "fields": [
+        "SourceSplineComponentName",
+        "bDriveDistanceOffsetFromWheel",
+        "DriveRotationSource",
+        "DriveChaosWheelIndex"
+      ],
+      "width": 1200,
+      "height": 530,
+      "scale": 1.5,
+      "date": "2026-09-28"
+    },
+    "nativeCapture": "Native Unreal Engine 5.4 Slate widget; loaded project asset; no compile/save",
+    "ru": {
+      "title": "Panzer IV: привод левого борта",
+      "text": "TrackBuilder_L → Wheel Drive."
+    },
+    "en": {
+      "title": "Left Builder: wheel index 12",
+      "text": "TrackBuilder_L uses TrackSpline_L and Chaos Wheel rotation. Chaos Wheel Index 12 selects LM_Wheel_01 from Wheel Setups."
+    }
+  },
+  "chaos-track-speed": {
+    "image": "/assets/images/unreal/chaos-track-speed.png",
+    "width": 1200,
+    "height": 430,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+    "location": "Component: TrackBuilder_L → Details",
+    "kind": "details",
+    "date": "2026-09-28",
+    "engine": "5.4",
+    "sha256": "ac487c8573cb793d660616cbd7158cf2c27b43821c422c4de21ab19172962dfe",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV.BP_PanzerIV_C:TrackBuilder_L_GEN_VARIABLE",
+    "request": {
+      "id": "chaos-track-speed",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+      "component": "TrackBuilder_L",
+      "kind": "details",
+      "fields": [
+        "bUpdateEveryTick",
+        "TrackSpeed",
+        "bDriveDistanceOffsetFromWheel"
+      ],
+      "width": 1200,
+      "height": 430,
+      "scale": 1.5,
+      "date": "2026-09-28",
+      "overrides": {
+        "bDriveDistanceOffsetFromWheel": "False",
+        "bUpdateEveryTick": "True",
+        "TrackSpeed": "100.0"
+      }
+    },
+    "nativeCapture": "Native Unreal Engine 5.4 Slate widget; loaded project asset; no compile/save",
+    "ru": {
+      "title": "Пример настройки Track Speed",
+      "text": "Отдельная конфигурация Builder."
+    },
+    "en": {
+      "title": "Builder explicit track speed mode",
+      "text": "Illustrative settings: Animate From Track Speed enabled, wheel rotation drive disabled, and Track Speed at 100 cm/s. These temporary values are not saved to the demo."
+    }
+  },
+  "chaos-speed-nodes": {
+    "image": "/assets/images/unreal/chaos-speed-nodes.png",
+    "width": 1400,
+    "height": 440,
+    "asset": "/Game/DocumentationPreview/BP_TrackSpeedExample",
+    "location": "Graph: SetTrackSpeedsExample",
+    "kind": "graph",
+    "date": "2026-09-28",
+    "engine": "5.4",
+    "sha256": "5cfd963747264c38a84f6dc7b1a1bc98a61204c8fae78286279b526856f32bc5",
+    "sourceObject": "/Game/DocumentationPreview/BP_TrackSpeedExample.Default__BP_TrackSpeedExample_C",
+    "request": {
+      "id": "chaos-speed-nodes",
+      "asset": "/Game/DocumentationPreview/BP_TrackSpeedExample",
+      "kind": "graph",
+      "graph": "SetTrackSpeedsExample",
+      "x": -40,
+      "y": -30,
+      "zoom": 1,
+      "width": 1400,
+      "height": 440,
+      "scale": 1.2,
+      "date": "2026-09-28"
+    },
+    "nativeCapture": "Native Unreal Engine 5.4 Slate widget; temporary unsaved compiled Blueprint example; no project asset changes",
+    "ru": {
+      "title": "Пример Blueprint: скорость каждого борта",
+      "text": "Схема не входит в демонстрационные Blueprint."
+    },
+    "en": {
+      "title": "Two speeds and two Builders",
+      "text": "Illustrative compiled Blueprint: UpdateTrackSpeeds writes Left Speed and Right Speed to separate Builder targets. The graph was tested in memory and is not added to the demo."
+    }
+  },
+  "chaos-input-nodes": {
+    "archived": true,
+    "image": "/assets/images/unreal/chaos-input-nodes.png",
+    "width": 1300,
+    "height": 690,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/VehicleCore/Blueprint/Pawn/BP_TrackVehicle_Master",
+    "location": "Graph: UpdateDriving",
+    "kind": "graph",
+    "date": "2026-09-28",
+    "engine": "5.4",
+    "sha256": "691f01ff9d763299b8aa78074febc8bc4054d52beae476c5adf2d4e4bbc8de1f",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/VehicleCore/Blueprint/Pawn/BP_TrackVehicle_Master.Default__BP_TrackVehicle_Master_C",
+    "request": {
+      "id": "chaos-input-nodes",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/VehicleCore/Blueprint/Pawn/BP_TrackVehicle_Master",
+      "kind": "graph",
+      "graph": "UpdateDriving",
+      "x": 735,
+      "y": -50,
+      "zoom": 1,
+      "width": 1300,
+      "height": 690,
+      "scale": 1.25,
+      "date": "2026-09-28"
+    },
+    "nativeCapture": "Native Unreal Engine 5.4 Slate widget; loaded project asset; no compile/save",
+    "ru": {
+      "title": "Газ и тормоз",
+      "text": "BP_TrackVehicle_Master → UpdateDriving."
+    },
+    "en": {
+      "title": "UpdateDriving throttle and brake inputs",
+      "text": "Native BP_TrackVehicle_Master → UpdateDriving graph fragment: ForwardInput supplies throttle and the brake branch supplies Set Brake Input on Chaos."
+    }
+  },
+  "chaos-steering-nodes": {
+    "image": "/assets/images/unreal/chaos-steering-nodes.png",
+    "width": 1600,
+    "height": 670,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/VehicleCore/Blueprint/Pawn/BP_TrackVehicle_Master",
+    "location": "Graph: UpdateDriving",
+    "kind": "graph",
+    "date": "2026-09-28",
+    "engine": "5.4",
+    "sha256": "4389678ae4b60939d1603397c9989d0e89fa854db3a221f84c63af2a7850e7ed",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/VehicleCore/Blueprint/Pawn/BP_TrackVehicle_Master.Default__BP_TrackVehicle_Master_C",
+    "request": {
+      "id": "chaos-steering-nodes",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/VehicleCore/Blueprint/Pawn/BP_TrackVehicle_Master",
+      "kind": "graph",
+      "graph": "UpdateDriving",
+      "x": 1740,
+      "y": -35,
+      "zoom": 1,
+      "width": 1600,
+      "height": 670,
+      "scale": 1.25,
+      "date": "2026-09-28"
+    },
+    "nativeCapture": "Native Unreal Engine 5.4 Slate widget; loaded project asset; no compile/save",
+    "ru": {
+      "title": "Управление бортами",
+      "text": "BP_TrackVehicle_Master → UpdateDriving."
+    },
+    "en": {
+      "title": "UpdateDriving track-side control",
+      "text": "Existing demo graph: the internal helper receives TurnInput, Chaos Movement and the first side wheel count, then stores track-block states for animation."
+    }
+  },
+  "chaos-rpm-component": {
+    "image": "/assets/images/unreal/chaos-rpm-component.png",
+    "width": 1050,
+    "height": 320,
+    "asset": "/Game/DocumentationPreview/BP_TrackSpeedExample",
+    "location": "Components / Class Defaults",
+    "kind": "components",
+    "date": "2026-09-28",
+    "engine": "5.4",
+    "sha256": "203b33676cabaea5ce06ffb098a82a147f6011de8dee2f72c9663c3e286bc59a",
+    "sourceObject": "/Game/DocumentationPreview/BP_TrackSpeedExample.Default__BP_TrackSpeedExample_C",
+    "request": {
+      "id": "chaos-rpm-component",
+      "asset": "/Game/DocumentationPreview/BP_TrackSpeedExample",
+      "kind": "components",
+      "filter": "RPM",
+      "width": 1050,
+      "height": 320,
+      "scale": 1.5,
+      "date": "2026-09-28"
+    },
+    "nativeCapture": "Native Unreal Engine 5.4 Slate widget; temporary unsaved compiled Blueprint example; no project asset changes",
+    "ru": {
+      "title": "Пример добавления Tracked Vehicle Engine RPM",
+      "text": "Отдельный Blueprint; в демонстрационных машинах компонент отсутствует."
+    },
+    "en": {
+      "title": "Optional RPM component in Components",
+      "text": "An illustrative unsaved Blueprint with one Tracked Vehicle Engine RPM component. The Components tree is filtered by RPM; this is not the saved demo tree."
+    }
+  },
+  "chaos-rpm-nodes": {
+    "image": "/assets/images/unreal/chaos-rpm-nodes.png",
+    "width": 1550,
+    "height": 380,
+    "asset": "/Game/DocumentationPreview/BP_TrackSpeedExample",
+    "location": "Graph: ReadRPMExample",
+    "kind": "graph",
+    "date": "2026-09-28",
+    "engine": "5.4",
+    "sha256": "06ea706b6e532924e137a90aa791241618b8541634969e7b2dd355ab5283d413",
+    "sourceObject": "/Game/DocumentationPreview/BP_TrackSpeedExample.Default__BP_TrackSpeedExample_C",
+    "request": {
+      "id": "chaos-rpm-nodes",
+      "asset": "/Game/DocumentationPreview/BP_TrackSpeedExample",
+      "kind": "graph",
+      "graph": "ReadRPMExample",
+      "x": -30,
+      "y": 0,
+      "zoom": 0.95,
+      "width": 1550,
+      "height": 380,
+      "scale": 1.2,
+      "date": "2026-09-28"
+    },
+    "nativeCapture": "Native Unreal Engine 5.4 Slate widget; temporary unsaved compiled Blueprint example; no project asset changes",
+    "ru": {
+      "title": "Пример Blueprint: чтение RPM",
+      "text": ""
+    },
+    "en": {
+      "title": "Reading presentation RPM",
+      "text": "Illustrative chain: Vehicle Movement Component → Cast To ChaosWheeledVehicleMovementComponent → Get Tracked Vehicle Engine RPM. Return Value supplies RPM; the downstream consumer is not shown."
+    }
+  },
+  "chaos-rpm-defaults": {
+    "image": "/assets/images/unreal/chaos-rpm-defaults.png",
+    "width": 1200,
+    "height": 350,
+    "asset": "/Script/TrackSplineBuilder.Default__TrackedVehicleRPMComponent",
+    "location": "Native Class Defaults → Details",
+    "kind": "class-defaults",
+    "date": "2026-09-28",
+    "engine": "5.4",
+    "sha256": "08dff2ed688764085ffba5fb5541c21dee478f4df3e9647a5f960a649e249831",
+    "sourceObject": "/Script/TrackSplineBuilder.Default__TrackedVehicleRPMComponent",
+    "request": {
+      "id": "chaos-rpm-defaults",
+      "asset": "/Script/TrackSplineBuilder.Default__TrackedVehicleRPMComponent",
+      "component": "",
       "kind": "details",
       "fields": [
         "FirstSideWheelCount",
         "bEnableAutomaticDownshiftGuard"
       ],
-      "width": 1100,
-      "height": 365,
+      "width": 1200,
+      "height": 350,
       "scale": 1.5,
-      "date": "2026-09-11"
+      "date": "2026-09-28"
     },
+    "nativeCapture": "Native Unreal Engine 5.4 Slate widget; loaded project asset; no compile/save",
     "ru": {
-      "title": "Tracked Vehicle Engine RPM на Т‑80",
-      "text": "First Side Wheel Count = 0: массив колёс делится пополам. Защита понижения передачи в повороте включена."
+      "title": "Tracked Vehicle Engine RPM: параметры",
+      "text": "Значения класса по умолчанию."
     },
     "en": {
-      "title": "Tracked Vehicle Engine RPM on the T‑80",
-      "text": "First Side Wheel Count = 0 splits the wheel array in half. Turn downshift protection is enabled."
+      "title": "RPM wheel grouping and gearbox guard",
+      "text": "Tracked Vehicle Engine RPM class defaults. First Side Wheel Count 0 splits an even array in half. Automatic-downshift protection is a separate Advanced Compatibility option."
+    }
+  },
+  "reader-panzer-mesh-physics-context": {
+    "image": "/assets/images/unreal/reader-panzer-mesh-physics-context.png",
+    "width": 2000,
+    "height": 1050,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+    "location": "Blueprint Editor → Components → VehicleMesh → Details",
+    "kind": "blueprint-context",
+    "date": "2026-09-30",
+    "engine": "5.4",
+    "sha256": "55883bbaa4600486ee5a88b86f9810393cdbb959f2b60d532225583c57f6c0f0",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV.Default__BP_PanzerIV_C:VehicleMesh",
+    "request": {
+      "id": "reader-panzer-mesh-physics-context",
+      "kind": "blueprint-context",
+      "date": "2026-09-30",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+      "component": "VehicleMesh",
+      "width": 2000,
+      "height": 1050,
+      "scale": 1,
+      "fields": [
+        "SkeletalMeshAsset",
+        "SkeletalMesh",
+        "PhysicsAssetOverride",
+        "BodyInstance"
+      ],
+      "only": [
+        "bSimulatePhysics",
+        "CollisionProfileName"
+      ],
+      "expand": [
+        "BodyInstance"
+      ]
+    },
+    "nativeCapture": "Native Unreal Engine 5.4 full Blueprint editor toolkit: real tabs, toolbar, selected Components node, viewport and native Details slots; property visibility filtered for task; loaded asset, no compile/save",
+    "evidence": "G:/Codex/TrackOwnPawnEvidence20260930/CapturesPublished/capture-evidence.json",
+    "viewport": "Unlit; camera framed on actual running-gear Skeletal Mesh bounds",
+    "ru": {
+      "title": "Panzer IV: меш и физика",
+      "text": "BP_PanzerIV → Mesh (VehicleMesh) → Details: Mesh, Physics."
+    },
+    "en": {
+      "title": "Panzer IV mesh and physics",
+      "text": "BP_PanzerIV → Mesh (VehicleMesh) → Details: Mesh and Physics."
+    }
+  },
+  "reader-panzer-wheel-class-context": {
+    "archived": true,
+    "image": "/assets/images/unreal/reader-panzer-wheel-class-context.png",
+    "width": 1500,
+    "height": 780,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Wheels/BP_Wheel_PanzerIV",
+    "location": "Blueprint Editor → Class Defaults",
+    "kind": "blueprint-context",
+    "date": "2026-09-30",
+    "engine": "5.4",
+    "sha256": "7c955ec5f04cc1ac14819f78dae3c62a10eb7ec3d33f2bcf523716e075fb9fcb",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Wheels/BP_Wheel_PanzerIV.Default__BP_Wheel_PanzerIV_C",
+    "request": {
+      "id": "reader-panzer-wheel-class-context",
+      "kind": "blueprint-context",
+      "date": "2026-09-30",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Wheels/BP_Wheel_PanzerIV",
+      "width": 1500,
+      "height": 780,
+      "scale": 1,
+      "fields": [
+        "WheelRadius",
+        "WheelWidth",
+        "bAffectedByEngine",
+        "bAffectedByBrake",
+        "bAffectedByHandbrake",
+        "FrictionForceMultiplier",
+        "CorneringStiffness",
+        "SuspensionMaxRaise",
+        "SuspensionMaxDrop",
+        "SpringRate",
+        "SuspensionDampingRatio",
+        "SuspensionAxis"
+      ]
+    },
+    "nativeCapture": "Native Unreal Engine 5.4 full Blueprint editor toolkit: real tabs, toolbar, selected Components node, viewport and native Details slots; property visibility filtered for task; loaded asset, no compile/save",
+    "evidence": "G:/Codex/TrackOwnPawnEvidence20260930/CapturesPublished/capture-evidence.json",
+    "viewport": null,
+    "ru": {
+      "title": "Panzer IV: класс физического катка",
+      "text": "BP_Wheel_PanzerIV → Class Defaults: Wheel, Suspension. Значения примера."
+    },
+    "en": {
+      "title": "Panzer IV physical wheel class",
+      "text": "BP_Wheel_PanzerIV → Class Defaults: Wheel and Suspension. Example values."
+    }
+  },
+  "reader-panzer-wheel-setups-context": {
+    "archived": true,
+    "image": "/assets/images/unreal/reader-panzer-wheel-setups-context.png",
+    "width": 2000,
+    "height": 1100,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+    "location": "Blueprint Editor → Components → VehicleMovementComp → Details",
+    "kind": "blueprint-context",
+    "date": "2026-09-30",
+    "engine": "5.4",
+    "sha256": "ad47798fcfdf3c006bc77571ea611d768871ecfeb92c6274f3740d3f7357b21b",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV.Default__BP_PanzerIV_C:VehicleMovementComp",
+    "request": {
+      "id": "reader-panzer-wheel-setups-context",
+      "kind": "blueprint-context",
+      "date": "2026-09-30",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+      "component": "VehicleMovementComp",
+      "width": 2000,
+      "height": 1100,
+      "scale": 1,
+      "fields": [
+        "WheelSetups"
+      ],
+      "only": [
+        "WheelClass",
+        "BoneName"
+      ],
+      "expand": [
+        "WheelSetups",
+        "WheelSetups[2]",
+        "WheelSetups.WheelSetups[2]",
+        "WheelSetups[12]",
+        "WheelSetups.WheelSetups[12]"
+      ]
+    },
+    "nativeCapture": "Native Unreal Engine 5.4 full Blueprint editor toolkit: real tabs, toolbar, selected Components node, viewport and native Details slots; property visibility filtered for task; loaded asset, no compile/save",
+    "evidence": "G:/Codex/TrackOwnPawnEvidence20260930/CapturesPublished/capture-evidence.json",
+    "viewport": "Unlit; camera framed on actual running-gear Skeletal Mesh bounds",
+    "ru": {
+      "title": "Panzer IV: Wheel Setups",
+      "text": "VehicleMovementComp → Wheel Setup → Wheel Setups. Раскрыты катки правого и левого бортов: индексы 2 и 12."
+    },
+    "en": {
+      "title": "Panzer IV Wheel Setups",
+      "text": "VehicleMovementComp → Wheel Setup → Wheel Setups. Right and left road-wheel entries at indices 2 and 12 are expanded."
+    }
+  },
+  "reader-panzer-ground-context": {
+    "image": "/assets/images/unreal/reader-panzer-ground-context.png",
+    "width": 2000,
+    "height": 1050,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+    "location": "Blueprint Editor → Components → TrackSolver_L → Details",
+    "kind": "blueprint-context",
+    "date": "2026-09-30",
+    "engine": "5.4",
+    "sha256": "c22b86b123e338a1ddb493b97abb55c5b5784e36a4ee85a395624307f62a00d6",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV.BP_PanzerIV_C:TrackSolver_L_GEN_VARIABLE",
+    "request": {
+      "id": "reader-panzer-ground-context",
+      "kind": "blueprint-context",
+      "date": "2026-09-30",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+      "component": "TrackSolver_L",
+      "width": 2000,
+      "height": 1050,
+      "scale": 1,
+      "fields": [
+        "bAutoTraceGround",
+        "TrackContactWidth",
+        "GroundContactOffset",
+        "SurfaceQueryMode"
+      ]
+    },
+    "nativeCapture": "Native Unreal Engine 5.4 full Blueprint editor toolkit: real tabs, toolbar, selected Components node, viewport and native Details slots; property visibility filtered for task; loaded asset, no compile/save",
+    "evidence": "G:/Codex/TrackOwnPawnEvidence20260930/CapturesPublished/capture-evidence.json",
+    "viewport": "Unlit; camera framed on actual running-gear Skeletal Mesh bounds",
+    "ru": {
+      "title": "Panzer IV: контакт с поверхностью",
+      "text": "TrackSolver_L → Details: Setup → Trace, Collision. Значения примера."
+    },
+    "en": {
+      "title": "Panzer IV ground contact",
+      "text": "TrackSolver_L → Details: Setup → Trace and Collision. Example values."
+    }
+  },
+  "reader-panzer-quality-context": {
+    "image": "/assets/images/unreal/reader-panzer-quality-context.png",
+    "width": 2000,
+    "height": 1050,
+    "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+    "location": "Blueprint Editor → Components → TrackSolver_L → Details",
+    "kind": "blueprint-context",
+    "date": "2026-09-30",
+    "engine": "5.4",
+    "sha256": "4f052f90b42942e0037402213a4084cc20dbb41f588136fe992712bb90ed1925",
+    "sourceObject": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV.BP_PanzerIV_C:TrackSolver_L_GEN_VARIABLE",
+    "request": {
+      "id": "reader-panzer-quality-context",
+      "kind": "blueprint-context",
+      "date": "2026-09-30",
+      "asset": "/TrackSplineBuilder/TreadAndTraverseDemo/02_PanzerIV_Demo/Blueprint/Pawn/BP_PanzerIV",
+      "component": "TrackSolver_L",
+      "width": 2000,
+      "height": 1050,
+      "scale": 1,
+      "fields": [
+        "RuntimeQualitySelectionPolicy",
+        "LocallyControlledRuntimeQualityMode",
+        "RemoteRuntimeQualityMode"
+      ]
+    },
+    "nativeCapture": "Native Unreal Engine 5.4 full Blueprint editor toolkit: real tabs, toolbar, selected Components node, viewport and native Details slots; property visibility filtered for task; loaded asset, no compile/save",
+    "evidence": "G:/Codex/TrackOwnPawnEvidence20260930/CapturesPublished/capture-evidence.json",
+    "viewport": "Unlit; camera framed on actual running-gear Skeletal Mesh bounds",
+    "ru": {
+      "title": "Panzer IV: выбор качества",
+      "text": "TrackSolver_L → Details → Runtime → Quality Selection. В другом Solver заданы те же режимы."
+    },
+    "en": {
+      "title": "Panzer IV quality selection",
+      "text": "TrackSolver_L → Details → Runtime → Quality Selection. The other Solver uses the same modes."
+    }
+  },
+  "reader-plugin-track-spline-builder": {
+    "image": "/assets/images/unreal/reader-plugin-track-spline-builder.png",
+    "width": 1500,
+    "height": 560,
+    "asset": "G:/Codex/TrackControlSimplification20260928/Stage/Plugins/TrackSplineBuilder/TrackSplineBuilder.uplugin",
+    "location": "Edit → Plugins → Search: Track Spline Builder",
+    "kind": "pluginbrowser",
+    "date": "2026-10-01",
+    "engine": "5.4",
+    "sha256": "21a9b56136e6f6fa0abdd6a43f9c7b41f0200965c4389b5cd144830f4e9c23ee",
+    "sourceObject": "../../../../../../../Codex/TrackControlSimplification20260928/Stage/Plugins/TrackSplineBuilder/TrackSplineBuilder.uplugin",
+    "plugin": "TrackSplineBuilder",
+    "enabled": true,
+    "nativeCapture": "Native Unreal Engine 5.4 Plugins browser Slate tab, filtered by its own search box; hidden docking area; no settings changes",
+    "ru": {
+      "title": "Track Spline Builder в Plugins",
+      "text": "Edit → Plugins: поиск Track Spline Builder; флажок включён."
+    },
+    "en": {
+      "title": "Track Spline Builder in Plugins",
+      "text": "Edit → Plugins: Track Spline Builder search with its checkbox enabled."
     }
   }
 }

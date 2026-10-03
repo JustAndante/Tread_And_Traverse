@@ -8,11 +8,14 @@ product: track
 doc_section: nodes
 ---
 
+<p class="doc-breadcrumb">Documentation / Track Spline Builder / Reference</p>
 
 # Track Blueprint nodes
 
 Nodes for manual setup and control of `Track Spline Builder` and
-`Track Physics Solver`. Expand a node preview to inspect its pins.
+`Track Physics Solver`. Each table row shows a native Unreal Editor 5.4 screenshot with Advanced pins expanded. Select an image to open it at full size.
+
+This reference covers all **26** BlueprintCallable/BlueprintPure functions declared by the Track plugin, including two internal calls. Inherited Unreal Engine nodes and compatibility property Getter/Setter accessors are outside that function list.
 
 ## Normal graph
 
@@ -30,9 +33,9 @@ Configure the components first. Manual calls serve separate purposes:
 | `Set Track Speed` / `Set Distance Offset` | Drive link travel explicitly instead of reading wheel rotation. |
 
 These are separate actions, not a startup sequence. For your own vehicle, start
-with [component setup]({{ '/docs/track-physics-solver.en.html#quick-start' | relative_url }}).
+with [component setup]({{ '/docs/track-manual-integration.en.html#components' | relative_url }}).
 
-{% include unreal-shot.html id='t80-track-startup' %}
+{% include unreal-shot.html id='reader-startup' %}
 
 <a id="builder-nodes"></a>
 
@@ -50,7 +53,7 @@ with [component setup]({{ '/docs/track-physics-solver.en.html#quick-start' | rel
 | Node | Purpose |
 |---|---|
 | `Get Expected Link Count` | Calculates the expected main-link count without rebuilding instances. |
-| `Clear Auto Created Instances` | Removes only automatically created instance components before replacing that layer manually. |
+| `Clear Auto Created Instances` | Clears link and connector instances in outputs resolved by Builder references or names, including explicitly assigned outputs. The ISM components themselves remain. |
 
 ## Stateless Track Spline Builder nodes
 
@@ -63,6 +66,15 @@ These Blueprint Function Library calls are for graphs that intentionally supply 
 | `Calculate Track Link Count` | Calculates the link count without creating instances. |
 
 The component API is preferred for vehicles because it retains settings, orientation state, and scratch storage between frames.
+
+## Track Spline Builder — Movement phases
+
+These pure functions return a new phase; they do not update link instances. Their compact Blueprint nodes omit pin labels, so the inputs are named here.
+
+| Node | Purpose |
+|---|---|
+| `Advance Wheel Rotation Phase` | Adds `Current Angle Degrees` and `Delta Angle Degrees`, wrapping the result to an equivalent bounded angle. `Freeze Motion` preserves the previous phase. Returns degrees. |
+| `Advance Track Distance Phase` | Adds `Current Distance` and `Delta Distance`, wrapping around the closed `Track Spline` length while retaining overshoot. Returns centimetres. |
 
 <a id="solver-nodes"></a>
 
@@ -106,9 +118,23 @@ wants every client to use the same visual cost.
 |---|---|
 | `Get Solved Track Point Count` | Returns the point count from the latest solved physical loop. |
 
+## Track Physics Solver — Internal call
+
+| Node | Purpose |
+|---|---|
+| `Rebuild Track Spline Now` | Internal wrapper for `Rebuild Track Physics Spline` with `Snap = true`. Marked `BlueprintInternalUseOnly`; use the public rebuild node in your own graph. |
+
 ## Common mistakes
 
 - Do not run `Rebuild Track` every frame; use an offset-only update for movement.
 - Do not combine automatic Tick with manual `Update Track Physics Spline` calls.
 - Reset physics or perform a snapped rebuild after changing control-point topology.
 - The builder must read the same target spline written by its paired solver.
+
+## Demo vehicle helpers
+
+| Node | Purpose |
+|---|---|
+| `Apply Tracked Vehicle Differential Drive (Internal)` | Demo-internal Chaos steering bridge: drives the outer side and brakes the inner side. Not a required track-build call. |
+| `Get Tracked Vehicle Engine RPM` | Returns symmetric RPM from both wheel groups or the optional shared smoothed RPM component. |
+| `Set Tracked Vehicle Automatic Downshift Guard Enabled` | On a **Tracked Vehicle Engine RPM** component, enables or disables only the turn downshift guard. It does not change spline calculation or symmetric RPM. |

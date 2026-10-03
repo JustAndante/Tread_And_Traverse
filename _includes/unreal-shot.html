@@ -1,10 +1,56 @@
 {% assign shot = site.data.unreal_shots[include.id] %}
 {% assign caption = shot[page.lang] %}
-<figure class="doc-figure unreal-shot" data-unreal-shot="{{ include.id }}" style="max-width: {{ shot.width | plus: 20 }}px">
-  <a class="unreal-shot__image" href="{{ shot.image | relative_url }}" target="_blank" rel="noopener" aria-label="{{ caption.title | escape }} — {% if page.lang == 'ru' %}открыть полный размер{% else %}open full size{% endif %}">
+{% assign directions = site.data.unreal_shot_annotations[include.id] %}
+{% assign full_size_url = shot.image | relative_url %}
+{% if include.directed and directions %}
+{% capture full_size_url %}{{ '/unreal-shot.html' | relative_url }}?id={{ include.id | url_encode }}&amp;directed=1&amp;lang={{ page.lang }}&amp;numbered=0&amp;highlighted=0&amp;measured=0{% endcapture %}
+{% endif %}
+{% if page.lang == 'ru' %}
+{% if include.numbered or include.highlighted or include.measured %}
+{% capture full_size_url %}{{ '/unreal-shot.html' | relative_url }}?id={{ include.id | url_encode }}&amp;numbered={% if include.numbered %}1{% else %}0{% endif %}&amp;highlighted={% if include.highlighted %}1{% else %}0{% endif %}&amp;measured={% if include.measured %}1{% else %}0{% endif %}{% endcapture %}
+{% endif %}
+{% endif %}
+<figure class="doc-figure unreal-shot" data-unreal-shot="{{ include.id }}" style="max-width: {{ shot.width | plus: 20 }}px; --shot-width: {{ shot.width }}">
+  <a class="unreal-shot__image" href="{{ full_size_url }}" target="_blank" rel="noopener" aria-label="{{ caption.title | escape }} — {% if page.lang == 'ru' %}открыть полный размер{% else %}open full size{% endif %}">
     <img src="{{ shot.image | relative_url }}" alt="{{ caption.title | escape }}" width="{{ shot.width }}" height="{{ shot.height }}" loading="lazy" decoding="async">
+    {% if include.directed and directions %}
+    <svg class="unreal-shot__annotations shot-directions" viewBox="0 0 {{ shot.width }} {{ shot.height }}" aria-hidden="true" focusable="false">
+      <defs><marker id="arrow-{{ include.id }}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10" /></marker></defs>
+      {% for line in directions.arrows %}<line x1="{{ line[0] }}" y1="{{ line[1] }}" x2="{{ line[2] }}" y2="{{ line[3] }}" marker-end="url(#arrow-{{ include.id }})" />{% endfor %}
+      {% for line in directions.underlines %}<line x1="{{ line[0] }}" y1="{{ line[1] }}" x2="{{ line[2] }}" y2="{{ line[3] }}" />{% endfor %}
+    </svg>
+    {% endif %}
+    {% if include.numbered and shot.callouts %}
+    {% if page.lang == 'ru' %}
+    <svg class="unreal-shot__annotations" viewBox="0 0 {{ shot.width }} {{ shot.height }}" aria-hidden="true" focusable="false">
+      {% for callout in shot.callouts %}
+      {% assign cx = callout.x | times: shot.width | divided_by: 100.0 %}
+      {% assign cy = callout.y | times: shot.height | divided_by: 100.0 %}
+      <circle cx="{{ cx }}" cy="{{ cy }}" r="20" />
+      <text class="unreal-shot__callout" x="{{ cx }}" y="{{ cy }}">{{ callout.number | default: forloop.index }}</text>
+      {% endfor %}
+    </svg>
+    {% else %}
+    {% for callout in shot.callouts %}<span class="unreal-shot__callout" style="--callout-x: {{ callout.x }}%; --callout-y: {{ callout.y }}%" aria-hidden="true">{{ callout.number | default: forloop.index }}</span>{% endfor %}
+    {% endif %}
+    {% endif %}
+    {% if include.measured and shot.measurements %}
+    <svg class="unreal-shot__annotations shot-measurements" viewBox="0 0 {{ shot.width }} {{ shot.height }}" aria-hidden="true" focusable="false">
+      {% for mark in shot.measurements %}
+      <g style="--measure-color: {{ mark.color }}" class="shot-measurement">
+        <line x1="{{ mark.x1 }}" y1="{{ mark.y1 }}" x2="{{ mark.x2 }}" y2="{{ mark.y2 }}" />
+        <polygon points="{{ mark.head }}" />
+        <polyline class="shot-measurement__leader" points="{{ mark.leader }}" />
+        <text x="{{ mark.label.center }}" y="{{ mark.label.y | plus: 28 }}">{{ mark.label.text | escape }}</text>
+      </g>
+      {% endfor %}
+    </svg>
+    {% endif %}
+    {% if include.highlighted and shot.highlights %}
+    {% for highlight in shot.highlights %}<span class="unreal-shot__highlight" style="left: {{ highlight.x }}%; top: {{ highlight.y }}%; width: {{ highlight.width }}%; height: {{ highlight.height }}%" aria-hidden="true"></span>{% endfor %}
+    {% endif %}
   </a>
   <figcaption><strong>{{ caption.title }}.</strong> {{ caption.text }}
-    <span class="unreal-shot__hint">{% if page.lang == 'ru' %}Нажмите на снимок, чтобы открыть полный размер.{% else %}Select the image to open it at full size.{% endif %}</span>
+    {% unless page.product == 'track' %}<span class="unreal-shot__hint">{% if page.lang == 'ru' %}Нажмите на снимок, чтобы открыть полный размер.{% else %}Select the image to open it at full size.{% endif %}</span>{% endunless %}
   </figcaption>
 </figure>

@@ -2,167 +2,121 @@
 layout: default
 lang: en
 page_kind: reference
-title: "Track — Chaos Vehicle Movement"
-description: "Drivable vehicle prerequisites: chassis physics, wheels, suspension, transmission and input"
+title: "Track — Chaos Vehicles integration"
+description: "The Chaos data required by the track: animated bones, wheel indices, and travel speed"
 product: track
 doc_section: chaos
 ---
 
-<p class="doc-breadcrumb">Vehicle foundation · Before visual tracks</p>
+<p class="doc-breadcrumb">Track · Vehicle data sources</p>
 
-# Chaos vehicle movement
+# Chaos Vehicles integration
 
 <div class="task-outcome" markdown="1">
-**Result:** the chassis drives, brakes and rests on suspension without visual links.
-Then connect Builder and, if needed, Solver.
+**This page covers how tracks use vehicle data.** For chassis, Physics Asset,
+suspension, powertrain, and input setup, see
+[Epic's official UE 5.4 vehicle setup guide](https://dev.epicgames.com/documentation/en-us/unreal-engine/how-to-set-up-vehicles-in-unreal-engine?application_version=5.4).
 </div>
+
+The included `BP_TrackVehicle_Master` already contains track components and
+shared logic. For one of its five variants, start with the
+[overview]({{ '/docs/track-physics-solver.en.html' | relative_url }}).
+For your own Pawn, use [manual integration]({{ '/docs/track-manual-integration.en.html' | relative_url }}).
 
 ## Before you start {#prerequisites}
 
-This is standard **Chaos Vehicles in UE 5.4**, not Chaos Modular Vehicles.
-Prepare your chassis/running-gear mesh, skeleton, Physics Asset and Pawn input.
-The track-shape generator's wheel rig does not replace Chaos physics wheels.
+You need an updating running-gear Skeletal Mesh and one travel source per
+side: a Chaos wheel, bone rotation, or speed from your own movement system.
+Without those inputs, Builder can place links but cannot advance them correctly.
 
-If another movement system already drives your vehicle, do not add a competing
-movement component. Feed Blueprint side speed to Builder; its built-in wheel
-drive requires runtime Chaos data.
+## Vehicle support at a surface edge {#physical-support}
 
-## 1. Prepare the physical vehicle {#physical-base}
+Chaos **Wheel Width** and Solver **Track Contact Width** do not define the same physical width.
 
-1. Enable **Chaos Vehicles** in Plugins and restart the editor.
-2. Create your Blueprint from `WheeledVehiclePawn`; assign its Skeletal Mesh
-   and Physics Asset to `Mesh`.
-3. Check centimeter scale and wheel centers/axes against the model.
-   The standard asset convention is X forward and Z up.
-4. Configure chassis collision, mass and center of mass in the physics setup.
-   The chassis must collide with the ground; decorative links must not add a
-   second set of suspension forces.
-5. Enable chassis physics simulation in the vehicle mesh setup.
-   Ensure the Pawn receives possession and your input mapping.
+- In UE 5.4 **Sweep Shape = Spherecast** queries a sphere of **Wheel Radius**; **Wheel Width** does not narrow that query. A Panzer IV road-wheel radius of 41.7 cm gives an 83.4 cm sphere diameter, so it can find support beside the visible wheel.
+- **Track Contact Width** distributes lateral surface samples for the visual track shape. Solver does not apply suspension forces to the chassis, so reducing this field does not remove Chaos support.
+- If the vehicle itself hangs at an edge, inspect suspension query hits and Physics Asset collision first. If the chassis falls but the visible track stays on the ledge, inspect Solver's queries and contact width instead.
 
-## 2. Create physical wheel classes {#wheel-classes}
+All five saved examples use **Wheel Width = 26 cm** and **Spherecast**; both Solvers have **Track Contact Width = 44 cm**. These are saved settings, not verified narrow-ledge support. In PIE, **`p.Vehicle.ShowSuspensionRaycasts 1`** displays suspension queries and **`p.Vehicle.ShowRaycastComponent 1`** shows hit components. Compare the hit with the visible wheel before changing settings; do not change radius, Solver width and query type together.
 
-Create a Blueprint from `ChaosVehicleWheel`. Identical wheels may share a
-class; different radii or suspension need their own settings.
+## Bones and animation {#animated-bones}
 
-| Field | Purpose |
+Solver builds the loop from the bone centers named in its settings. If road
+wheels follow suspension, the Skeletal Mesh pose must update before Solver
+reads those centers. Chaos physics-wheel bones and visible road-wheel bones
+may differ: connect them in your AnimBP and give Solver the **visible** center
+names. Without animation, Solver uses stationary bone centers.
+[Names and shape]({{ '/docs/track-wheel-shape.en.html' | relative_url }}).
+
+### Update order {#tick-order}
+
+The mesh pose must contain the latest suspension and wheel transforms before Solver reads it.
+On **Mesh → Details → Optimization → Advanced**, use
+**Visibility Based Anim Tick Option = Always Tick Pose and Refresh Bones**
+so hidden vehicles still supply current bone transforms.
+
+Set Solver's **Component Tick → Advanced → Tick Group = Post Physics**.
+In this integration Solver updates its connected Builder after calculating the spline;
+moving an independent Builder's tick group is not a substitute for that ordering.
+[Own-Pawn preparation and animation]({{ '/docs/track-manual-integration.en.html' | relative_url }}).
+
+## Wheel Setups and indices {#wheel-setups}
+
+When Builder takes travel from Chaos, its wheel index refers to the
+`Vehicle Movement Component → Wheel Setups` array, starting at **0**. It is
+not the number in a bone name. Pick a wheel whose speed represents the side
+in question, and recheck the index if the array order changes. That wheel's
+physical radius lives in the Chaos Wheel Class; Solver's contact radii are
+separate settings.
+
+In the current Panzer IV demo, **Skeletal Bone** reads the visible angle from
+`VehicleMesh`, **LM_Wheel_01** on the left or **RM_Wheel_01** on the right, about **Y**.
+**Chaos Wheel Index = 12 / 2** still supplies the respective physical rolling radius.
+This follows Blueprint's averaged or stopped visible phase; **Chaos Wheel** instead
+reads the physical angle directly. [Travel-source setup]({{ '/docs/track-links-motion.en.html#rotation-sources' | relative_url }}).
+
+Return rollers in the demo vehicles shape the upper track run. Solver uses
+them for the visual loop; they are not part of Chaos physics `Wheel Setups`.
+[Wheel shape]({{ '/docs/track-wheel-shape.en.html' | relative_url }}).
+
+If Chaos does not drive your vehicle, feed Builder side speed using its manual
+mode; this does not require another movement component.
+[Link travel]({{ '/docs/track-links-motion.en.html' | relative_url }}).
+
+## Chassis steering in the supplied example {#example-steering}
+
+The five variants inherit control from `BP_TrackVehicle_Master`: Chaos handles
+longitudinal travel while steering divides drive and braking between sides.
+Builder does not steer the chassis; it displays each side's link travel.
+For your own Pawn, keep its working steering logic and feed the left and right
+Builders movement from their respective sides.
+
+## Optional RPM component {#rpm-component}
+
+For independently controlled sides, the example includes one
+`Tracked Vehicle Engine RPM` component that can be added once per vehicle.
+It is **not added to the saved demo master**. It derives presentation
+RPM from both sides; `Get Tracked Vehicle Engine RPM` exposes that value for
+audio and UI. Its downshift protection only works with control logic that
+passes the turn state to the component. Builder and Solver do not require it.
+
+If using this component, arrange `Wheel Setups` in two contiguous side
+groups. `First Side Wheel Count = 0` halves an even array; set the first
+side's count when the groups differ.
+
+## Troubleshooting {#troubleshooting}
+
+| Observation | Check |
 | --- | --- |
-| `Wheel Radius` | Physical rolling radius in cm. Builder reads this runtime radius for travel; it is not the Solver contact radius. |
-| `Wheel Width` | Physical wheel width, not visual track width. |
-| `Axle Type` / `Affected by Engine` | Drive selection. A defined axle type lets differential setup determine engine drive rather than the flag alone. |
-| `Affected by Steering` | Steering the wheel itself; not a replacement for differential side drive/braking. |
-| `Affected by Brake`, `Affected by Handbrake` | Brake inputs affecting this wheel. |
-| `Suspension Max Raise / Max Drop` | Up/down travel, checked against chassis geometry. |
-| `Spring Rate / Spring Preload / Suspension Damping Ratio` | Mass support, preload and oscillation damping; tune on your own vehicle. |
-| `Friction Force Multiplier`, slip settings | Physical wheel grip; do not compensate with Builder's visual speed. |
+| Chassis moves but links do not | Builder speed mode, valid runtime wheel index, or manual side speed. |
+| Loop ignores suspension travel | Anim Class, pose update, bone names, and Solver bindings. |
+| One side travels incorrectly | `Wheel Setups` order and that side's wheel index. |
 
-{% include unreal-shot.html id='t80-chaos-wheel' %}
-
-## 3. Match Wheel Setups and animation {#wheel-setups}
-
-In `Vehicle Movement Component → Wheel Setups`, give each entry a
-`Wheel Class` and exact `Bone Name` (or intentional offset for your design).
-Array indices start at **0**; they are not the numbers embedded in bone names.
-
-If your external steering/RPM Blueprint divides the array into left and right
-groups, its order must match that split. This is an integration contract,
-not a universal Chaos restriction.
-
-For suspension animation, create a `VehicleAnimationInstance` AnimBP for the running-gear skeleton.
-On the mesh component, open `Animation`, select
-`Animation Mode = Use Animation Blueprint` and assign that AnimBP in `Anim Class`.
-Solver can also generate a spline from stationary bones. The AnimBP supplies
-their animated positions and the bone-driven rotation used by `Skeletal Bone` mode.
-
-{% include unreal-shot.html id='t80-chaos-animation-class' %}
-
-In its AnimGraph, `Wheel Controller` transfers wheel state to the skeleton pose.
-It operates in Component Space: a local-pose route needs `Local To Component`
-before it and `Component To Local` before output. The example fragment below
-starts directly with `Mesh Space Ref Pose`; it is not the complete animation
-graph or a requirement to copy the rest of T‑80's running gear.
-
-{% include unreal-shot.html id='t80-chaos-wheel-controller' %}
-
-Additional arms and visual wheels
-may use separate animation. Solver must read its chosen centers **after**
-the required pose update. Chaos and visual road-wheel bones need not have the same name.
-
-{% include unreal-shot.html id='t80-chaos-wheel-binding' %}
-
-In the T‑80 example, Chaos index 6 binds `LM_Wheel_01_Virtual`, while Solver
-uses `LM_Wheel_01`. Do not interchange these without checking your AnimBP.
-[Hierarchy and naming roles]({{ '/docs/track-wheel-shape.en.html#bone-hierarchy' | relative_url }}).
-
-## 4. Configure engine and transmission {#powertrain}
-
-| Movement Component section | Check |
-| --- | --- |
-| `Engine Setup` | Nonzero `Torque Curve`, positive `Max Torque`, suitable `Max RPM` and idle RPM. |
-| `Transmission Setup` | Forward/reverse ratios, `Final Ratio`, automatic/manual mode and shift time. |
-| `Change Up RPM / Change Down RPM` | Reachable upshift threshold and a downshift threshold that avoids constant hunting. |
-| `Differential Setup` | Engine torque reaches the intended driven wheels. |
-
-The curve defines the **shape of torque versus RPM**. UE 5.4 normalizes its
-maximum and applies `Max Torque` (N·m). Curve height is not another independent
-power multiplier.
-
-{% include unreal-shot.html id='t80-chaos-engine' %}
-
-## RPM component for a tracked vehicle {#rpm-component}
-
-For independent side control, one `Tracked Vehicle Engine RPM` component per
-Actor is recommended. In Chaos UE 5.4, loaded engine RPM is derived from the last
-driven wheel in the array. When that wheel belongs to the braked side, RPM and
-gear selection can disagree with the speed of the other side.
-
-The component calculates presentation RPM from both sides. Read it through
-`Get Tracked Vehicle Engine RPM` for audio and UI. The downshift guard works
-with the example's side-control logic, which passes the steering state to the
-component. Adding the component alone does not connect the guard to an arbitrary
-vehicle controller.
-
-Arrange `Wheel Setups` as two contiguous groups, one side followed by the other.
-`First Side Wheel Count = 0` splits an even array in half; for unequal groups,
-enter the first side's wheel count. `Protect Automatic Downshifts While Turning`
-is enabled by default. Disable that protection if another system owns gear
-selection; presentation RPM remains active.
-
-{% include unreal-shot.html id='t80-chaos-rpm-component' %}
-
-This component is optional for Builder and Solver.
-[Side control]({{ '/docs/track-links-motion.en.html#vehicle-steering' | relative_url }}).
-
-## 5. Connect input and test separately {#verify}
-
-Feed throttle, brake, handbrake and your chosen steering method into Movement.
-Update values on release rather than leaving a nonzero input latched.
-On a flat surface verify:
-
-1. The chassis rests on suspension without sinking or self-collision bouncing.
-2. Throttle moves it, brakes stop it, and reverse works.
-3. Automatic shifting works at sufficient RPM and intended wheels receive torque.
-4. Both steering directions behave correctly.
-5. Only then add the visual track loop.
-
-Tracked steering needs independent side drive/braking: `Set Steering Input`
-alone does not implement it. The demonstration integration uses clutch-braking,
-a separate layer above Chaos, not a Track Solver feature.
-[Side-steering example]({{ '/docs/track-links-motion.en.html#vehicle-steering' | relative_url }}).
-
-## If the vehicle does not move {#troubleshooting}
-
-| Symptom | Check before tuning visual tracks |
-| --- | --- |
-| Input arrives but chassis stays still | Possession, chassis simulation, engine/differential, wheel bindings, latched brake. |
-| Wheels float or sink | Scale, radii, offsets, bone names, suspension direction and travel. |
-| Chassis moves but links stop | Now check Builder's speed mode and a valid runtime Chaos wheel index. |
-
-Epic references: [Chaos Vehicle setup (UE 5.4)](https://dev.epicgames.com/documentation/en-us/unreal-engine/how-to-set-up-vehicles-in-unreal-engine?application_version=5.4)
-and [mesh/skeleton preparation](https://dev.epicgames.com/documentation/en-us/unreal-engine/vehicle-art-setup-in-unreal-engine?application_version=5.4).
-Field names and torque-curve behavior here were also checked against UE 5.4 source.
+If the **chassis itself** will not move or its physics wheels do not support
+it, check [Epic's vehicle guide](https://dev.epicgames.com/documentation/en-us/unreal-engine/how-to-set-up-vehicles-in-unreal-engine?application_version=5.4)
+before tuning visual track settings.
 
 <div class="page-nav" markdown="1">
-[← Quick start]({{ '/docs/track-physics-solver.en.html' | relative_url }})
-[Next: bones and shape →]({{ '/docs/track-wheel-shape.en.html' | relative_url }})
+[← Overview]({{ '/docs/track-physics-solver.en.html' | relative_url }})
+[Manual integration →]({{ '/docs/track-manual-integration.en.html' | relative_url }})
 </div>

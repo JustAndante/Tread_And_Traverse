@@ -8,12 +8,13 @@ product: track
 doc_section: settings
 ---
 
+<p class="doc-breadcrumb">Documentation / Track Spline Builder / Reference</p>
 
 # Track Physics Solver settings
 
 This page collects the settings of the `Track Physics Solver`. Use the
-[short guide]({{ '/docs/track-physics-solver.en.html' | relative_url }}) for
-first setup and task-based help. Callable actions are listed separately in the
+[Own-Pawn Solver chapter]({{ '/docs/track-own-pawn-solver.en.html' | relative_url }}) for
+step-by-step setup. Callable actions are listed separately in the
 [Blueprint node reference]({{ '/docs/track-blueprint-nodes.en.html' | relative_url }}).
 
 <a id="solver-settings"></a>
@@ -41,14 +42,23 @@ centimeters unless stated otherwise.
 | `Auto Detect Wheel Counts` | On | Searches sequential bone names and stops when the numbered road-wheel or top-roller sequence ends. |
 | `Wheel Auto-Detection Limit` (Advanced) | 32 | Maximum numbered bones checked for each road-wheel and top-roller prefix. Visible only while automatic count detection is enabled. |
 
-### Generated and saved source data (read-only)
+<a id="generated-and-saved-source-data-read-only"></a>
+
+### Generated and saved source data (read-only) {#control-points}
 
 These fields appear near the source setup but are solver-owned data rather than
 normal controls.
 
+**Control Points** describe source bindings, offsets and solve participation.
+They are not the final spline points used by Builder. To change the generated
+shape, edit the bone names, radii and other Setup fields, not this read-only array.
+[Automatic refresh](#automatic-controls).
+
 | Field | Meaning |
 | --- | --- |
 | `Control Points` | Generated control-point definitions used to build the desired loop. The bone-rig generator owns this array in the normal workflow. |
+
+<a id="road-wheels"></a>
 
 ## Setup: road wheels
 
@@ -64,7 +74,9 @@ normal controls.
 | `Trace Ground Between Road Wheels` | On | Ground-traces the generated lower detail points between neighboring road-wheel centers. Disable only when a rigid/interpolated lower run is desired. |
 | `Road Wheel Contact Radius` | 39 cm | Solver shape and road-wheel contact radius, not link speed. Builder uses a runtime Chaos radius only for wheel drive; manual travel uses `Track Speed`. |
 
-{% include unreal-shot.html id='t80-track-road-wheels' %}
+{% include unreal-shot.html id='five-track-road-wheels' %}
+
+<a id="top-rollers"></a>
 
 ## Setup: top rollers
 
@@ -91,19 +103,20 @@ All child settings in this section hide when `Generate Top Rollers` is disabled.
 | `Speed Tension Full` (Advanced) | 950 cm/s | Speed where tension reaches full strength. |
 | `Speed Tension Strength` (Advanced) | 0.85 | Fraction of upper sag removed at full speed. |
 
-{% include unreal-shot.html id='t80-track-top-rollers' %}
+{% include unreal-shot.html id='five-track-top-rollers' %}
+
+<a id="end-wheels"></a>
 
 ## Setup: end wheels
 
-`End Wheels` covers the front idler/end wheel and the rear drive wheel. The
-names are mechanical roles; either end may be a sprocket on a different vehicle
-as long as the configured bones and radii match the loop order.
+`End Wheels` defines the front and rear wrap arcs. These fields identify positions
+in the loop, not which end physically drives the vehicle; the sprocket may be at either end.
 
 | Setting | Default | Purpose |
 | --- | ---: | --- |
 | `Generate End Wheels` | On | Generates the front and rear end-wheel arcs that connect the upper and lower runs. |
 | `Front End Wheel Bone` | `LF_Wheel_00` | Bone used as the center of the front end-wheel wrap. |
-| `Rear Drive Wheel Bone` | `LB_Wheel_08` | Bone used as the center of the rear end-wheel wrap and, by default, the visual track-distance driver. |
+| `Rear Drive Wheel Bone` | `LB_Wheel_08` | Bone at the center of the rear wrap. Builder's travel source is selected separately. |
 | `Front End Wheel Wrap Radius` | 55 cm | Radius of the generated track-center arc around the front end wheel. |
 | `Rear Drive Wheel Wrap Radius` | 0 cm | Radius around the rear drive wheel. A value of 0 reuses `Front End Wheel Wrap Radius`. |
 | `Wrap Points Per End Wheel` | 3 | Number of main generated control points on each end-wheel arc. More points describe the circle more closely but add solve work. |
@@ -115,7 +128,7 @@ as long as the configured bones and radii match the loop order.
 | `Transition Detail Points` (Advanced) | 2 | Trace-point count on each lower transition. |
 | `Transition Sag To Next` (Advanced) | 0 cm | Extra lower-transition sag before the next control. |
 
-{% include unreal-shot.html id='t80-track-end-wheels' %}
+{% include unreal-shot.html id='five-track-end-wheels' %}
 
 ## Setup: shape
 
@@ -149,9 +162,9 @@ as long as the configured bones and radii match the loop order.
 | `Snap Trace Points To Ground` | On | Places accepted trace points directly on the contact result. When disabled, the solver uses `Ground Alignment Strength` for a softer blend. |
 | `Ground Trace Length` | 350 cm | Total downward search length available to automatically generated trace points. |
 | `Ground Trace Start Height` | 120 cm | Distance above the generated point where its downward trace begins. |
-| `Track Contact Width` | 0 cm | Single full width used by generated probes and runtime contact. A value of 0 uses only the center probe; otherwise use approximately the physical shoe width. |
+| <a id="track-contact-width"></a> `Track Contact Width` | 0 cm | Distance between the outer transverse samples. A value of 0 keeps the samples on the centerline. Sphere queries extend the outer reach by Ground Trace Radius on each side; see [width setup]({{ '/docs/track-ground-contact.en.html#contact-width' | relative_url }}). |
 | `Ground Trace Shape` (Advanced) | Sphere | `Line` uses a zero-radius ray. `Sphere` sweeps the configured radius and is more tolerant of small gaps and sharp mesh details. |
-| `Ground Trace Radius` (Advanced) | 3 cm | Sphere radius used when `Ground Trace Shape` is `Sphere`. |
+| <a id="ground-trace-radius"></a> `Ground Trace Radius` (Advanced) | 3 cm | Sphere radius used when `Ground Trace Shape` is `Sphere`. |
 | `Ground Alignment Strength` (Advanced) | 0.35 | Blend toward the accepted surface when direct ground snapping is disabled. |
 | `Maximum Ground Snap Distance` (Advanced) | 26 cm | Rejects a contact if accepting it would move the point farther than this distance. This prevents distant or unrelated surfaces from capturing the track. |
 | `Maximum Ground Search Drop` (Advanced) | 90 cm | Rejects a surface found too far below the generated track point, even if it lies inside the full trace length. |
@@ -165,14 +178,14 @@ change Chaos vehicle collision. Choose `Object Types` or `Trace Channel` when
 tracks must follow movable platforms or another explicitly configured surface;
 otherwise keep the release default `World Static Only`.
 
-{% include unreal-shot.html id='t80-track-ground' %}
+{% include unreal-shot.html id='five-track-ground' %}
 
 ### Thickness, width and accepted surfaces {#trace-filtering}
 
 | Setting | Default | Purpose |
 | --- | ---: | --- |
 | `Ground Contact Offset` | 0 cm | Raises ground-supported points above the hit by the shoe thickness below the centerline. Does not shift wheel wraps or the upper run. |
-| `Auto Trace Fan Count` | 1 | Lateral probes across Track Contact Width. 1 is center-only; more probes resolve obstacle edges at additional query cost. |
+| `Auto Trace Fan Count` | 1 | Requested transverse sample count. Positive Track Contact Width uses at least three samples, center and both edges, even at 1. Zero width checks only the center; more samples add query cost. Cheap Remote does not trace. |
 | `Min Surface Up Dot` | 0.35 | Minimum dot product of the hit normal and vehicle up; toward 1 accepts only more upward-facing surfaces. |
 | `Fan Edge Lift Threshold` | 3 cm | Height difference between lateral probes that identifies a raised obstacle edge. |
 | `Fan Edge Lift Bias` | 1.0 | Bias toward the raised sample after Fan Edge Lift Threshold is exceeded, rather than averaging evenly. |
@@ -190,11 +203,12 @@ otherwise keep the release default `World Static Only`.
 | `Trace Memory Time` | 0.12 s | Maximum age of a hit eligible for reuse. |
 | `Trace Memory Max Distance` | 45 cm | Maximum point travel before a remembered hit is discarded. |
 
-## Diagnostics use a separate component
+## Debug drawing in Solver
 
-Debug drawing, point-map recording, and the copy-ready log belong to the
-editor-only [Track Physics Diagnostics]({{ '/docs/track-diagnostics-reference.en.html' | relative_url }})
-component. These are not Solver settings; the component is excluded from cooked builds.
+`Draw Wheel Guide Circles`, `Draw Solved Track Loop`, and `Draw Interval` live
+under Solver's `Debug Drawing` category. They are editor-only; there is no
+separate diagnostics component or point-history recorder.
+[How to use the drawing]({{ '/docs/track-diagnostics-reference.en.html' | relative_url }}).
 
 ## Setup utilities
 
@@ -259,8 +273,8 @@ component. These are not Solver settings; the component is excluded from cooked 
 | `Downward Speed Multiplier` | 3.0 | Fast Follow multiplier while a point moves downward toward support. |
 | `Spring Strength` | 45.0 | Acceleration strength toward the target shape in Spring mode. |
 | `Spring Max Point Speed` | 2500 cm/s | Spring-mode point speed cap; not a Physical Chain setting. |
-| `Pin Non-Trace Points (Guided)` | On | Pins non-traced points to generated guide positions in guided modes. |
-| `Free Point Physics Weight` | 0.35 | Physics participation of non-traced points when guided pinning is disabled. |
+| `Pin Non-Trace Points (Guided)` | On | Restricts free simulation of non-traced points on generated guides. Despite the label, this also applies in Physical Chain, not only Fast Follow / Spring. |
+| `Free Point Physics Weight` | 0.35 | Fallback physics weight for non-traced points with no assigned weight when pinning is disabled. Also used by Physical Chain. |
 
 ### Owner movement and inertia {#owner-inertia}
 
@@ -286,18 +300,19 @@ component. These are not Solver settings; the component is excluded from cooked 
 | Setting | Default | Purpose |
 | --- | ---: | --- |
 | `Spline Point Type` (Advanced) | Curve | Unreal spline interpolation type written to solved spline points. `Curve` is the intended normal track output. |
-| <a id="update-track-builder-after-solve"></a> `Update Track Builder After Solve` | On | Updates the matching `Track Spline Builder` after the solver changes the spline, keeping rendered link instances synchronized. |
 | `Skip Stable Builder Updates` (Advanced) | On | Avoids rebuilding link transforms when the solved spline has not moved enough to produce a visible change. |
 | `Builder Update Movement Threshold` (Advanced) | 0.15 cm | Maximum point movement below which a stable Builder update may be skipped. |
-| <a id="track-builder"></a> `Track Builder` | None | Name of the `Track Spline Builder` component driven by this solver. If unassigned, setup helpers can resolve a matching builder on the same actor. |
+| <a id="track-builder"></a> `Track Builder` | None | This side's Builder, updated after the solve. None means spline-only output. A missing selected name does not silently select another Builder. |
 
-{% include unreal-shot.html id='t80-track-startup' %}
+<a id="update-track-builder-after-solve"></a><a id="update-linked-builder"></a>
+Linked-Builder updates are controlled by **Track Builder**, not a separate switch.
+Older projects may retain **Auto (Legacy)** selection.
 
 ## Runtime
 
 | Setting | Default | Purpose |
 | --- | ---: | --- |
-| <a id="solve-track-on-beginplay"></a> `Solve Track On BeginPlay` | On | Generates controls when requested, solves the spline after the configured delay, and refreshes the paired Builder. |
+| <a id="solve-track-on-beginplay"></a><a id="automatic-initialization"></a> `Automatic Initialization` | On | After the delay, prepares controls, solves the spline and initializes the connected Builder. Builder waits for the first successful solve. Solver retries if the source is not ready. Disable for your own Blueprint-managed startup. |
 | `Manual / Fallback Quality` | Full Physical | Used directly by `Manual`, and as the safe fallback before `External` receives a value. `Full Physical` runs the normal traced solver, `Cheap Remote` keeps the inexpensive procedural shape, and `Advanced Material Track` enables the persistent material-chain renderer. |
 | `Quality Selection` | Manual | `Manual` never overrides the selected quality. `Local Ownership` gives a locally controlled player Pawn its local quality and all other Pawns the remote quality. `Local Ownership + Distance` also divides remote Pawns into near and far groups using the nearest local camera. `External` accepts an explicit local Blueprint/C++ decision. |
 | `Locally Controlled Quality` | Full Physical | Quality used for a Pawn controlled by a local human Player Controller. AI controllers are not treated as a local player. |
@@ -308,10 +323,9 @@ component. These are not Solver settings; the component is excluded from cooked 
 | `Selection Update Interval` | 0.25 s | How often automatic ownership/distance selection is reevaluated. Use `Refresh Runtime Quality Selection` after an immediate possession or camera change. |
 | `Lower Shoe Tangent Scale` | 0.55 | Cheap Remote spline tangent length along the lower shoe run. |
 | `Lower Transition Tangent Scale` | 0.35 | Cheap Remote tangent length where the lower run enters an end-wheel arc. |
-| `BeginPlay Rebuild Delay` (Advanced) | 0.2 s | Delay before the scheduled BeginPlay rebuild. It allows skeletal and vehicle components to initialize first. |
-| <a id="generate-controls-on-beginplay"></a> `Generate Controls On BeginPlay` | On | Generates controls from suspension and wheel bones before the scheduled BeginPlay rebuild. Keep it enabled for normal setup. |
+| <a id="beginplay-rebuild-delay"></a><a id="initialization-delay"></a> `Initialization Delay` (Advanced) | 0.2 s | Minimum delay after BeginPlay. Missing sources are retried; the linked Builder still waits for the first valid solve. |
 | <a id="solve-every-tick"></a> `Solve Every Tick` | On | Enables continuous runtime solving while respecting `Solve Interval`. |
-| `Solve Interval` (Advanced) | 0.033 s | Minimum time between solves. A value of 0 solves every component tick; larger values reduce work but also reduce response cadence. |
+| <a id="solve-interval"></a> `Solve Interval` (Advanced) | 0.033 s | Minimum time between solves. A value of 0 solves every component tick; larger values reduce work but also reduce response cadence. |
 | `Max Solve Delta Time` (Advanced) | 0.05 s | Maximum time step accepted by one solve. Longer accumulated frames are clamped to protect the physical integration from large jumps. |
 
 Quality selection is deliberately local and is not replicated. This lets every
@@ -319,4 +333,21 @@ player choose an appropriate rendering cost without changing authoritative
 vehicle state. For complete project-side control, set the policy to `External`
 and call `Set External Runtime Quality`; call `Clear External Runtime Quality`
 to return to `Manual / Fallback Quality`.
+
+{% include unreal-shot.html id='reader-startup' %}
+
+<a id="generate-controls-on-beginplay"></a><a id="regenerate-saved-controls-on-start"></a>
+### Automatic control-point refresh {#automatic-controls}
+
+Solver creates missing control points automatically. Changes to wheel settings,
+the source mesh or its source bone layout regenerate the bindings; ordinary
+suspension motion only updates their positions. Continuous solving checks generation
+inputs every **0.25 s**; initialization and explicit rebuilds check immediately.
+
+Unchanged saved Full-mode controls are reused. Older layouts without an input
+fingerprint are accepted as the initial state to preserve their shape on upgrade.
+Legacy Blueprint calls remain compatible. For an explicit regeneration use
+[Generate Controls From Wheel Rig]({{ '/docs/track-blueprint-nodes.en.html' | relative_url }}).
+Invalid new bindings retain the previous controls and prevent a new spline from
+being written until the source is corrected.
 

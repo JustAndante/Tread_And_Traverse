@@ -1,0 +1,1594 @@
+{
+  "Generate Controls From Wheel Rig": {
+    "image": "/assets/images/track-nodes/track-node-generate-controls-from-wheel-rig.png",
+    "width": 492,
+    "height": 231,
+    "scale": 1.5,
+    "function": "/Script/TrackSplineBuilder.TrackPhysicsSolverComponent:GenerateControlPointsFromWheelRig",
+    "pins": [
+      {
+        "name": "execute",
+        "displayName": "",
+        "category": "exec",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "input",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "then",
+        "displayName": "",
+        "category": "exec",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "output",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "self",
+        "displayName": "Target",
+        "category": "object",
+        "subcategory": "None",
+        "type": "/Script/TrackSplineBuilder.TrackPhysicsSolverComponent",
+        "direction": "input",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      }
+    ],
+    "engine": "5.4.4",
+    "capture": "Native Unreal Engine 5.4 K2 call-function node created by FNodeFactory and captured from its actual Slate widget; transient unsaved graph, native pins/defaults, advanced pins expanded",
+    "evidence": "G:/Codex/TrackNativeNodes20260929/Captures/capture-evidence.json",
+    "sha256": "a26726b91b1c428043f88114cea97229a7f39e96a3933601d17cedcf4719e51d"
+  },
+  "Rebuild Track": {
+    "image": "/assets/images/track-nodes/track-node-rebuild-track.png",
+    "width": 486,
+    "height": 231,
+    "scale": 1.5,
+    "function": "/Script/TrackSplineBuilder.TrackSplineBuilderComponent:RebuildTrack",
+    "pins": [
+      {
+        "name": "execute",
+        "displayName": "",
+        "category": "exec",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "input",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "then",
+        "displayName": "",
+        "category": "exec",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "output",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "self",
+        "displayName": "Target",
+        "category": "object",
+        "subcategory": "None",
+        "type": "/Script/TrackSplineBuilder.TrackSplineBuilderComponent",
+        "direction": "input",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "ReturnValue",
+        "displayName": "Return Value",
+        "category": "int",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "output",
+        "default": "0",
+        "hidden": false,
+        "advanced": false
+      }
+    ],
+    "engine": "5.4.4",
+    "capture": "Native Unreal Engine 5.4 K2 call-function node created by FNodeFactory and captured from its actual Slate widget; transient unsaved graph, native pins/defaults, advanced pins expanded",
+    "evidence": "G:/Codex/TrackNativeNodes20260929/Captures/capture-evidence.json",
+    "sha256": "f291efca6743db31aca002707d3f58e3767715fe4335f3e89392e635ce73d69b"
+  },
+  "Set Track Speed": {
+    "image": "/assets/images/track-nodes/track-node-set-track-speed.png",
+    "width": 486,
+    "height": 284,
+    "scale": 1.5,
+    "function": "/Script/TrackSplineBuilder.TrackSplineBuilderComponent:SetTrackSpeed",
+    "pins": [
+      {
+        "name": "execute",
+        "displayName": "",
+        "category": "exec",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "input",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "then",
+        "displayName": "",
+        "category": "exec",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "output",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "self",
+        "displayName": "Target",
+        "category": "object",
+        "subcategory": "None",
+        "type": "/Script/TrackSplineBuilder.TrackSplineBuilderComponent",
+        "direction": "input",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "NewTrackSpeed",
+        "displayName": "New Track Speed",
+        "category": "real",
+        "subcategory": "float",
+        "type": "None",
+        "direction": "input",
+        "default": "0.0",
+        "hidden": false,
+        "advanced": false
+      }
+    ],
+    "engine": "5.4.4",
+    "capture": "Native Unreal Engine 5.4 K2 call-function node created by FNodeFactory and captured from its actual Slate widget; transient unsaved graph, native pins/defaults, advanced pins expanded",
+    "evidence": "G:/Codex/TrackNativeNodes20260929/Captures/capture-evidence.json",
+    "sha256": "e703ce87778bc8d4480372b580e2761c1fef02fdda70420c60a07f5477bc1589"
+  },
+  "Update Track Offset": {
+    "image": "/assets/images/track-nodes/track-node-update-track-offset.png",
+    "width": 494,
+    "height": 303,
+    "scale": 1.5,
+    "function": "/Script/TrackSplineBuilder.TrackSplineBuilderComponent:UpdateTrackOffset",
+    "pins": [
+      {
+        "name": "execute",
+        "displayName": "",
+        "category": "exec",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "input",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "then",
+        "displayName": "",
+        "category": "exec",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "output",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "self",
+        "displayName": "Target",
+        "category": "object",
+        "subcategory": "None",
+        "type": "/Script/TrackSplineBuilder.TrackSplineBuilderComponent",
+        "direction": "input",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "bMarkRenderStateDirty",
+        "displayName": "Mark Render State Dirty",
+        "category": "bool",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "input",
+        "default": "true",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "ReturnValue",
+        "displayName": "Return Value",
+        "category": "int",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "output",
+        "default": "0",
+        "hidden": false,
+        "advanced": false
+      }
+    ],
+    "engine": "5.4.4",
+    "capture": "Native Unreal Engine 5.4 K2 call-function node created by FNodeFactory and captured from its actual Slate widget; transient unsaved graph, native pins/defaults, advanced pins expanded",
+    "evidence": "G:/Codex/TrackNativeNodes20260929/Captures/capture-evidence.json",
+    "sha256": "ed9bd2843c3affd4677a23ba2fe42272e2c794b6a5dbb7492d8c6c8e61dbac11"
+  },
+  "Set Distance Offset": {
+    "image": "/assets/images/track-nodes/track-node-set-distance-offset.png",
+    "width": 486,
+    "height": 335,
+    "scale": 1.5,
+    "function": "/Script/TrackSplineBuilder.TrackSplineBuilderComponent:SetDistanceOffset",
+    "pins": [
+      {
+        "name": "execute",
+        "displayName": "",
+        "category": "exec",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "input",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "then",
+        "displayName": "",
+        "category": "exec",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "output",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "self",
+        "displayName": "Target",
+        "category": "object",
+        "subcategory": "None",
+        "type": "/Script/TrackSplineBuilder.TrackSplineBuilderComponent",
+        "direction": "input",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "NewDistanceOffset",
+        "displayName": "New Distance Offset",
+        "category": "real",
+        "subcategory": "float",
+        "type": "None",
+        "direction": "input",
+        "default": "0.0",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "bUpdateNow",
+        "displayName": "Update Now",
+        "category": "bool",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "input",
+        "default": "true",
+        "hidden": false,
+        "advanced": false
+      }
+    ],
+    "engine": "5.4.4",
+    "capture": "Native Unreal Engine 5.4 K2 call-function node created by FNodeFactory and captured from its actual Slate widget; transient unsaved graph, native pins/defaults, advanced pins expanded",
+    "evidence": "G:/Codex/TrackNativeNodes20260929/Captures/capture-evidence.json",
+    "sha256": "ec2be5950d99fedbab36ba90c75ca4d0a2f6a300d1cb02ca0650adbd72a16020"
+  },
+  "Get Expected Link Count": {
+    "image": "/assets/images/track-nodes/track-node-get-expected-link-count.png",
+    "width": 486,
+    "height": 183,
+    "scale": 1.5,
+    "function": "/Script/TrackSplineBuilder.TrackSplineBuilderComponent:GetExpectedLinkCount",
+    "pins": [
+      {
+        "name": "self",
+        "displayName": "Target",
+        "category": "object",
+        "subcategory": "None",
+        "type": "/Script/TrackSplineBuilder.TrackSplineBuilderComponent",
+        "direction": "input",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "ReturnValue",
+        "displayName": "Return Value",
+        "category": "int",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "output",
+        "default": "0",
+        "hidden": false,
+        "advanced": false
+      }
+    ],
+    "engine": "5.4.4",
+    "capture": "Native Unreal Engine 5.4 K2 call-function node created by FNodeFactory and captured from its actual Slate widget; transient unsaved graph, native pins/defaults, advanced pins expanded",
+    "evidence": "G:/Codex/TrackNativeNodes20260929/Captures/capture-evidence.json",
+    "sha256": "32e2061ea040471345cffc2415cc3cd793eae53913403f74f2d55a7fe7801ebd"
+  },
+  "Clear Auto Created Instances": {
+    "image": "/assets/images/track-nodes/track-node-clear-auto-created-instances.png",
+    "width": 486,
+    "height": 231,
+    "scale": 1.5,
+    "function": "/Script/TrackSplineBuilder.TrackSplineBuilderComponent:ClearAutoCreatedInstances",
+    "pins": [
+      {
+        "name": "execute",
+        "displayName": "",
+        "category": "exec",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "input",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "then",
+        "displayName": "",
+        "category": "exec",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "output",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "self",
+        "displayName": "Target",
+        "category": "object",
+        "subcategory": "None",
+        "type": "/Script/TrackSplineBuilder.TrackSplineBuilderComponent",
+        "direction": "input",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      }
+    ],
+    "engine": "5.4.4",
+    "capture": "Native Unreal Engine 5.4 K2 call-function node created by FNodeFactory and captured from its actual Slate widget; transient unsaved graph, native pins/defaults, advanced pins expanded",
+    "evidence": "G:/Codex/TrackNativeNodes20260929/Captures/capture-evidence.json",
+    "sha256": "26d169236de290b11e52566aebaa36f115f86305284338f6075f4a277c165630"
+  },
+  "Rebuild Track From Spline": {
+    "image": "/assets/images/track-nodes/track-node-rebuild-track-from-spline.png",
+    "width": 500,
+    "height": 369,
+    "scale": 1.5,
+    "function": "/Script/TrackSplineBuilder.TrackSplineBlueprintLibrary:RebuildTrackFromSpline",
+    "pins": [
+      {
+        "name": "execute",
+        "displayName": "",
+        "category": "exec",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "input",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "then",
+        "displayName": "",
+        "category": "exec",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "output",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "self",
+        "displayName": "Target",
+        "category": "object",
+        "subcategory": "None",
+        "type": "/Script/TrackSplineBuilder.TrackSplineBlueprintLibrary",
+        "direction": "input",
+        "default": "",
+        "hidden": true,
+        "advanced": false
+      },
+      {
+        "name": "Spline",
+        "displayName": "Spline",
+        "category": "object",
+        "subcategory": "None",
+        "type": "/Script/Engine.SplineComponent",
+        "direction": "input",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "InstancedMesh",
+        "displayName": "Instanced Mesh",
+        "category": "object",
+        "subcategory": "None",
+        "type": "/Script/Engine.InstancedStaticMeshComponent",
+        "direction": "input",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "TrackLinkMesh",
+        "displayName": "Track Link Mesh",
+        "category": "object",
+        "subcategory": "None",
+        "type": "/Script/Engine.StaticMesh",
+        "direction": "input",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "Settings",
+        "displayName": "Settings",
+        "category": "struct",
+        "subcategory": "None",
+        "type": "/Script/TrackSplineBuilder.TrackSplineBuildSettings",
+        "direction": "input",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "ReturnValue",
+        "displayName": "Return Value",
+        "category": "int",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "output",
+        "default": "0",
+        "hidden": false,
+        "advanced": false
+      }
+    ],
+    "engine": "5.4.4",
+    "capture": "Native Unreal Engine 5.4 K2 call-function node created by FNodeFactory and captured from its actual Slate widget; transient unsaved graph, native pins/defaults, advanced pins expanded",
+    "evidence": "G:/Codex/TrackNativeNodes20260929/Captures/capture-evidence.json",
+    "sha256": "ddc516e9d8a702c68546c87c60bf972967d566159c80f25a084f73c6788e5120"
+  },
+  "Update Track Offset From Spline": {
+    "image": "/assets/images/track-nodes/track-node-update-track-offset-from-spline.png",
+    "width": 494,
+    "height": 360,
+    "scale": 1.5,
+    "function": "/Script/TrackSplineBuilder.TrackSplineBlueprintLibrary:UpdateTrackOffsetFromSpline",
+    "pins": [
+      {
+        "name": "execute",
+        "displayName": "",
+        "category": "exec",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "input",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "then",
+        "displayName": "",
+        "category": "exec",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "output",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "self",
+        "displayName": "Target",
+        "category": "object",
+        "subcategory": "None",
+        "type": "/Script/TrackSplineBuilder.TrackSplineBlueprintLibrary",
+        "direction": "input",
+        "default": "",
+        "hidden": true,
+        "advanced": false
+      },
+      {
+        "name": "Spline",
+        "displayName": "Spline",
+        "category": "object",
+        "subcategory": "None",
+        "type": "/Script/Engine.SplineComponent",
+        "direction": "input",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "InstancedMesh",
+        "displayName": "Instanced Mesh",
+        "category": "object",
+        "subcategory": "None",
+        "type": "/Script/Engine.InstancedStaticMeshComponent",
+        "direction": "input",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "Settings",
+        "displayName": "Settings",
+        "category": "struct",
+        "subcategory": "None",
+        "type": "/Script/TrackSplineBuilder.TrackSplineBuildSettings",
+        "direction": "input",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "bMarkRenderStateDirty",
+        "displayName": "Mark Render State Dirty",
+        "category": "bool",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "input",
+        "default": "true",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "ReturnValue",
+        "displayName": "Return Value",
+        "category": "int",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "output",
+        "default": "0",
+        "hidden": false,
+        "advanced": false
+      }
+    ],
+    "engine": "5.4.4",
+    "capture": "Native Unreal Engine 5.4 K2 call-function node created by FNodeFactory and captured from its actual Slate widget; transient unsaved graph, native pins/defaults, advanced pins expanded",
+    "evidence": "G:/Codex/TrackNativeNodes20260929/Captures/capture-evidence.json",
+    "sha256": "1bb08cd85be07cb7b455e6cd03621353e484117396c9f1a14c8c28c6f08ed149"
+  },
+  "Calculate Track Link Count": {
+    "image": "/assets/images/track-nodes/track-node-calculate-track-link-count.png",
+    "width": 396,
+    "height": 195,
+    "scale": 1.5,
+    "function": "/Script/TrackSplineBuilder.TrackSplineBlueprintLibrary:CalculateTrackLinkCount",
+    "pins": [
+      {
+        "name": "self",
+        "displayName": "Target",
+        "category": "object",
+        "subcategory": "None",
+        "type": "/Script/TrackSplineBuilder.TrackSplineBlueprintLibrary",
+        "direction": "input",
+        "default": "",
+        "hidden": true,
+        "advanced": false
+      },
+      {
+        "name": "Spline",
+        "displayName": "Spline",
+        "category": "object",
+        "subcategory": "None",
+        "type": "/Script/Engine.SplineComponent",
+        "direction": "input",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "Settings",
+        "displayName": "Settings",
+        "category": "struct",
+        "subcategory": "None",
+        "type": "/Script/TrackSplineBuilder.TrackSplineBuildSettings",
+        "direction": "input",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "ReturnValue",
+        "displayName": "Return Value",
+        "category": "int",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "output",
+        "default": "0",
+        "hidden": false,
+        "advanced": false
+      }
+    ],
+    "engine": "5.4.4",
+    "capture": "Native Unreal Engine 5.4 K2 call-function node created by FNodeFactory and captured from its actual Slate widget; transient unsaved graph, native pins/defaults, advanced pins expanded",
+    "evidence": "G:/Codex/TrackNativeNodes20260929/Captures/capture-evidence.json",
+    "sha256": "7a5528870acf0c234ca8f783681b4eea0b04b1a4973349ddf2a0eaffce8bdf47"
+  },
+  "Update Track Physics Spline": {
+    "image": "/assets/images/track-nodes/track-node-update-track-physics-spline.png",
+    "width": 492,
+    "height": 335,
+    "scale": 1.5,
+    "function": "/Script/TrackSplineBuilder.TrackPhysicsSolverComponent:UpdateTrackSpline",
+    "pins": [
+      {
+        "name": "execute",
+        "displayName": "",
+        "category": "exec",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "input",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "then",
+        "displayName": "",
+        "category": "exec",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "output",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "self",
+        "displayName": "Target",
+        "category": "object",
+        "subcategory": "None",
+        "type": "/Script/TrackSplineBuilder.TrackPhysicsSolverComponent",
+        "direction": "input",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "DeltaTime",
+        "displayName": "Delta Time",
+        "category": "real",
+        "subcategory": "float",
+        "type": "None",
+        "direction": "input",
+        "default": "0.0",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "bSnap",
+        "displayName": "Snap",
+        "category": "bool",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "input",
+        "default": "false",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "ReturnValue",
+        "displayName": "Return Value",
+        "category": "int",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "output",
+        "default": "0",
+        "hidden": false,
+        "advanced": false
+      }
+    ],
+    "engine": "5.4.4",
+    "capture": "Native Unreal Engine 5.4 K2 call-function node created by FNodeFactory and captured from its actual Slate widget; transient unsaved graph, native pins/defaults, advanced pins expanded",
+    "evidence": "G:/Codex/TrackNativeNodes20260929/Captures/capture-evidence.json",
+    "sha256": "d58f123d4194fb90225358264c80b23b762c3a94c57484ba140623ec7171cdb1"
+  },
+  "Auto Assign Components": {
+    "image": "/assets/images/track-nodes/track-node-auto-assign-components.png",
+    "width": 492,
+    "height": 231,
+    "scale": 1.5,
+    "function": "/Script/TrackSplineBuilder.TrackPhysicsSolverComponent:AutoAssignComponents",
+    "pins": [
+      {
+        "name": "execute",
+        "displayName": "",
+        "category": "exec",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "input",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "then",
+        "displayName": "",
+        "category": "exec",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "output",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "self",
+        "displayName": "Target",
+        "category": "object",
+        "subcategory": "None",
+        "type": "/Script/TrackSplineBuilder.TrackPhysicsSolverComponent",
+        "direction": "input",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      }
+    ],
+    "engine": "5.4.4",
+    "capture": "Native Unreal Engine 5.4 K2 call-function node created by FNodeFactory and captured from its actual Slate widget; transient unsaved graph, native pins/defaults, advanced pins expanded",
+    "evidence": "G:/Codex/TrackNativeNodes20260929/Captures/capture-evidence.json",
+    "sha256": "b513bfaaccdf0179bff3ffab2d4eae6aaa7c0e883f81daad07ffb10cbcabe86b"
+  },
+  "Validate Setup": {
+    "image": "/assets/images/track-nodes/track-node-validate-setup.png",
+    "width": 492,
+    "height": 231,
+    "scale": 1.5,
+    "function": "/Script/TrackSplineBuilder.TrackPhysicsSolverComponent:ValidateSetup",
+    "pins": [
+      {
+        "name": "execute",
+        "displayName": "",
+        "category": "exec",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "input",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "then",
+        "displayName": "",
+        "category": "exec",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "output",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "self",
+        "displayName": "Target",
+        "category": "object",
+        "subcategory": "None",
+        "type": "/Script/TrackSplineBuilder.TrackPhysicsSolverComponent",
+        "direction": "input",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "ReturnValue",
+        "displayName": "Return Value",
+        "category": "int",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "output",
+        "default": "0",
+        "hidden": false,
+        "advanced": false
+      }
+    ],
+    "engine": "5.4.4",
+    "capture": "Native Unreal Engine 5.4 K2 call-function node created by FNodeFactory and captured from its actual Slate widget; transient unsaved graph, native pins/defaults, advanced pins expanded",
+    "evidence": "G:/Codex/TrackNativeNodes20260929/Captures/capture-evidence.json",
+    "sha256": "9427ca4f17bdf8d68dccc236b03a062ad2aa498c04120382c53abdf24634f3a3"
+  },
+  "Rebuild Track Physics Spline": {
+    "image": "/assets/images/track-nodes/track-node-rebuild-track-physics-spline.png",
+    "width": 492,
+    "height": 282,
+    "scale": 1.5,
+    "function": "/Script/TrackSplineBuilder.TrackPhysicsSolverComponent:RebuildTrackSpline",
+    "pins": [
+      {
+        "name": "execute",
+        "displayName": "",
+        "category": "exec",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "input",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "then",
+        "displayName": "",
+        "category": "exec",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "output",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "self",
+        "displayName": "Target",
+        "category": "object",
+        "subcategory": "None",
+        "type": "/Script/TrackSplineBuilder.TrackPhysicsSolverComponent",
+        "direction": "input",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "bSnap",
+        "displayName": "Snap",
+        "category": "bool",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "input",
+        "default": "true",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "ReturnValue",
+        "displayName": "Return Value",
+        "category": "int",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "output",
+        "default": "0",
+        "hidden": false,
+        "advanced": false
+      }
+    ],
+    "engine": "5.4.4",
+    "capture": "Native Unreal Engine 5.4 K2 call-function node created by FNodeFactory and captured from its actual Slate widget; transient unsaved graph, native pins/defaults, advanced pins expanded",
+    "evidence": "G:/Codex/TrackNativeNodes20260929/Captures/capture-evidence.json",
+    "sha256": "f8a401aa7dda58719f3d2bf13412c3e33364adc409da20d5ff74a7401cbacf6b"
+  },
+  "Reset Track Physics State": {
+    "image": "/assets/images/track-nodes/track-node-reset-track-physics-state.png",
+    "width": 492,
+    "height": 231,
+    "scale": 1.5,
+    "function": "/Script/TrackSplineBuilder.TrackPhysicsSolverComponent:ResetPhysicsState",
+    "pins": [
+      {
+        "name": "execute",
+        "displayName": "",
+        "category": "exec",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "input",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "then",
+        "displayName": "",
+        "category": "exec",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "output",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "self",
+        "displayName": "Target",
+        "category": "object",
+        "subcategory": "None",
+        "type": "/Script/TrackSplineBuilder.TrackPhysicsSolverComponent",
+        "direction": "input",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      }
+    ],
+    "engine": "5.4.4",
+    "capture": "Native Unreal Engine 5.4 K2 call-function node created by FNodeFactory and captured from its actual Slate widget; transient unsaved graph, native pins/defaults, advanced pins expanded",
+    "evidence": "G:/Codex/TrackNativeNodes20260929/Captures/capture-evidence.json",
+    "sha256": "06164bdebec6b36bef5a503fda3b092b791971653375011f5c9645eef4975170"
+  },
+  "Refresh Runtime Quality Selection": {
+    "image": "/assets/images/track-nodes/track-node-refresh-runtime-quality-selection.png",
+    "width": 492,
+    "height": 231,
+    "scale": 1.5,
+    "function": "/Script/TrackSplineBuilder.TrackPhysicsSolverComponent:RefreshRuntimeQualitySelection",
+    "pins": [
+      {
+        "name": "execute",
+        "displayName": "",
+        "category": "exec",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "input",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "then",
+        "displayName": "",
+        "category": "exec",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "output",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "self",
+        "displayName": "Target",
+        "category": "object",
+        "subcategory": "None",
+        "type": "/Script/TrackSplineBuilder.TrackPhysicsSolverComponent",
+        "direction": "input",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      }
+    ],
+    "engine": "5.4.4",
+    "capture": "Native Unreal Engine 5.4 K2 call-function node created by FNodeFactory and captured from its actual Slate widget; transient unsaved graph, native pins/defaults, advanced pins expanded",
+    "evidence": "G:/Codex/TrackNativeNodes20260929/Captures/capture-evidence.json",
+    "sha256": "ab0c465e67c1531a8866602d4d5ee0e34d5ec39f5d1134193079c98732069b0f"
+  },
+  "Set External Runtime Quality": {
+    "image": "/assets/images/track-nodes/track-node-set-external-runtime-quality.png",
+    "width": 495,
+    "height": 318,
+    "scale": 1.5,
+    "function": "/Script/TrackSplineBuilder.TrackPhysicsSolverComponent:SetExternalRuntimeQualityMode",
+    "pins": [
+      {
+        "name": "execute",
+        "displayName": "",
+        "category": "exec",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "input",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "then",
+        "displayName": "",
+        "category": "exec",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "output",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "self",
+        "displayName": "Target",
+        "category": "object",
+        "subcategory": "None",
+        "type": "/Script/TrackSplineBuilder.TrackPhysicsSolverComponent",
+        "direction": "input",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "NewRuntimeQualityMode",
+        "displayName": "New Runtime Quality Mode",
+        "category": "byte",
+        "subcategory": "None",
+        "type": "/Script/TrackSplineBuilder.ETrackRuntimeQualityMode",
+        "direction": "input",
+        "default": "FullPhysical",
+        "hidden": false,
+        "advanced": false
+      }
+    ],
+    "engine": "5.4.4",
+    "capture": "Native Unreal Engine 5.4 K2 call-function node created by FNodeFactory and captured from its actual Slate widget; transient unsaved graph, native pins/defaults, advanced pins expanded",
+    "evidence": "G:/Codex/TrackNativeNodes20260929/Captures/capture-evidence.json",
+    "sha256": "a9efd6501e638c3405b982f2247131dc3eef9830ae2fbb4a095e3351d97a957e"
+  },
+  "Clear External Runtime Quality": {
+    "image": "/assets/images/track-nodes/track-node-clear-external-runtime-quality.png",
+    "width": 492,
+    "height": 231,
+    "scale": 1.5,
+    "function": "/Script/TrackSplineBuilder.TrackPhysicsSolverComponent:ClearExternalRuntimeQualityMode",
+    "pins": [
+      {
+        "name": "execute",
+        "displayName": "",
+        "category": "exec",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "input",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "then",
+        "displayName": "",
+        "category": "exec",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "output",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "self",
+        "displayName": "Target",
+        "category": "object",
+        "subcategory": "None",
+        "type": "/Script/TrackSplineBuilder.TrackPhysicsSolverComponent",
+        "direction": "input",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      }
+    ],
+    "engine": "5.4.4",
+    "capture": "Native Unreal Engine 5.4 K2 call-function node created by FNodeFactory and captured from its actual Slate widget; transient unsaved graph, native pins/defaults, advanced pins expanded",
+    "evidence": "G:/Codex/TrackNativeNodes20260929/Captures/capture-evidence.json",
+    "sha256": "779930440558a83455b53c09c4fddbabf036bfbb651558fe6028390baf5524b6"
+  },
+  "Get Effective Runtime Quality": {
+    "image": "/assets/images/track-nodes/track-node-get-effective-runtime-quality.png",
+    "width": 492,
+    "height": 183,
+    "scale": 1.5,
+    "function": "/Script/TrackSplineBuilder.TrackPhysicsSolverComponent:GetEffectiveRuntimeQualityMode",
+    "pins": [
+      {
+        "name": "self",
+        "displayName": "Target",
+        "category": "object",
+        "subcategory": "None",
+        "type": "/Script/TrackSplineBuilder.TrackPhysicsSolverComponent",
+        "direction": "input",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "ReturnValue",
+        "displayName": "Return Value",
+        "category": "byte",
+        "subcategory": "None",
+        "type": "/Script/TrackSplineBuilder.ETrackRuntimeQualityMode",
+        "direction": "output",
+        "default": "FullPhysical",
+        "hidden": false,
+        "advanced": false
+      }
+    ],
+    "engine": "5.4.4",
+    "capture": "Native Unreal Engine 5.4 K2 call-function node created by FNodeFactory and captured from its actual Slate widget; transient unsaved graph, native pins/defaults, advanced pins expanded",
+    "evidence": "G:/Codex/TrackNativeNodes20260929/Captures/capture-evidence.json",
+    "sha256": "ecf9c08788fbf4ec2f25b27af3e78b6d385794d1e9fb91921702d7ab9e07a0c8"
+  },
+  "Get Solved Track Point Count": {
+    "image": "/assets/images/track-nodes/track-node-get-solved-track-point-count.png",
+    "width": 492,
+    "height": 183,
+    "scale": 1.5,
+    "function": "/Script/TrackSplineBuilder.TrackPhysicsSolverComponent:GetSolvedPointCount",
+    "pins": [
+      {
+        "name": "self",
+        "displayName": "Target",
+        "category": "object",
+        "subcategory": "None",
+        "type": "/Script/TrackSplineBuilder.TrackPhysicsSolverComponent",
+        "direction": "input",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "ReturnValue",
+        "displayName": "Return Value",
+        "category": "int",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "output",
+        "default": "0",
+        "hidden": false,
+        "advanced": false
+      }
+    ],
+    "engine": "5.4.4",
+    "capture": "Native Unreal Engine 5.4 K2 call-function node created by FNodeFactory and captured from its actual Slate widget; transient unsaved graph, native pins/defaults, advanced pins expanded",
+    "evidence": "G:/Codex/TrackNativeNodes20260929/Captures/capture-evidence.json",
+    "sha256": "f7af66f15a0f2fb72a463afc61c17d44169c67bd3664272e32ffe9a1c5dd80d8"
+  },
+  "Apply Tracked Vehicle Differential Drive (Internal)": {
+    "image": "/assets/images/track-nodes/track-node-apply-tracked-vehicle-differential-drive-internal.png",
+    "width": 592,
+    "height": 564,
+    "scale": 1.5,
+    "function": "/Script/TrackSplineBuilder.TrackedVehicleBlueprintLibrary:ApplyTrackedVehicleDifferentialDrive",
+    "pins": [
+      {
+        "name": "execute",
+        "displayName": "",
+        "category": "exec",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "input",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "then",
+        "displayName": "",
+        "category": "exec",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "output",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "self",
+        "displayName": "Target",
+        "category": "object",
+        "subcategory": "None",
+        "type": "/Script/TrackSplineBuilder.TrackedVehicleBlueprintLibrary",
+        "direction": "input",
+        "default": "",
+        "hidden": true,
+        "advanced": false
+      },
+      {
+        "name": "VehicleMovement",
+        "displayName": "Vehicle Movement",
+        "category": "object",
+        "subcategory": "None",
+        "type": "/Script/ChaosVehicles.ChaosWheeledVehicleMovementComponent",
+        "direction": "input",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "bEnabled",
+        "displayName": "Enabled",
+        "category": "bool",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "input",
+        "default": "false",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "ForwardInput",
+        "displayName": "Forward Input",
+        "category": "real",
+        "subcategory": "float",
+        "type": "None",
+        "direction": "input",
+        "default": "0.0",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "TurnInput",
+        "displayName": "Turn Input",
+        "category": "real",
+        "subcategory": "float",
+        "type": "None",
+        "direction": "input",
+        "default": "0.0",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "MaximumDriveTorque",
+        "displayName": "Maximum Drive Torque",
+        "category": "real",
+        "subcategory": "float",
+        "type": "None",
+        "direction": "input",
+        "default": "0.0",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "TurnGearRatio",
+        "displayName": "Turn Gear Ratio",
+        "category": "real",
+        "subcategory": "float",
+        "type": "None",
+        "direction": "input",
+        "default": "0.0",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "bBlockLeftSide",
+        "displayName": "Block Left Side",
+        "category": "bool",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "output",
+        "default": "false",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "bBlockRightSide",
+        "displayName": "Block Right Side",
+        "category": "bool",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "output",
+        "default": "false",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "FirstSideWheelCount",
+        "displayName": "First Side Wheel Count",
+        "category": "int",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "input",
+        "default": "0",
+        "hidden": false,
+        "advanced": true
+      }
+    ],
+    "engine": "5.4.4",
+    "capture": "Native Unreal Engine 5.4 K2 call-function node created by FNodeFactory and captured from its actual Slate widget; transient unsaved graph, native pins/defaults, advanced pins expanded",
+    "evidence": "G:/Codex/TrackNativeNodes20260929/Captures/capture-evidence.json",
+    "sha256": "7a8ed24e4e00d789fd71a5c5235ff593ed54594e4d86f2188c9b27aff4e39e49"
+  },
+  "Get Tracked Vehicle Engine RPM": {
+    "image": "/assets/images/track-nodes/track-node-get-tracked-vehicle-engine-rpm.png",
+    "width": 519,
+    "height": 232,
+    "scale": 1.5,
+    "function": "/Script/TrackSplineBuilder.TrackedVehicleBlueprintLibrary:GetTrackedVehicleEngineRPM",
+    "pins": [
+      {
+        "name": "self",
+        "displayName": "Target",
+        "category": "object",
+        "subcategory": "None",
+        "type": "/Script/TrackSplineBuilder.TrackedVehicleBlueprintLibrary",
+        "direction": "input",
+        "default": "",
+        "hidden": true,
+        "advanced": false
+      },
+      {
+        "name": "VehicleMovement",
+        "displayName": "Vehicle Movement",
+        "category": "object",
+        "subcategory": "None",
+        "type": "/Script/ChaosVehicles.ChaosWheeledVehicleMovementComponent",
+        "direction": "input",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "FirstSideWheelCount",
+        "displayName": "First Side Wheel Count",
+        "category": "int",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "input",
+        "default": "0",
+        "hidden": false,
+        "advanced": true
+      },
+      {
+        "name": "ReturnValue",
+        "displayName": "Return Value",
+        "category": "real",
+        "subcategory": "float",
+        "type": "None",
+        "direction": "output",
+        "default": "0.0",
+        "hidden": false,
+        "advanced": false
+      }
+    ],
+    "engine": "5.4.4",
+    "capture": "Native Unreal Engine 5.4 K2 call-function node created by FNodeFactory and captured from its actual Slate widget; transient unsaved graph, native pins/defaults, advanced pins expanded",
+    "evidence": "G:/Codex/TrackNativeNodes20260929/Captures/capture-evidence.json",
+    "sha256": "c8262393ae5c68427d7e465c43fb225a515eb5ab420cc6b22179f8e87dbf6083"
+  },
+  "Advance Wheel Rotation Phase": {
+    "image": "/assets/images/track-nodes/track-node-advance-wheel-rotation-phase.png",
+    "width": 453,
+    "height": 227,
+    "scale": 1.5,
+    "function": "/Script/TrackSplineBuilder.TrackSplineBlueprintLibrary:AdvanceWheelRotationPhase",
+    "pins": [
+      {
+        "name": "self",
+        "displayName": "Target",
+        "category": "object",
+        "subcategory": "None",
+        "type": "/Script/TrackSplineBuilder.TrackSplineBlueprintLibrary",
+        "direction": "input",
+        "default": "",
+        "hidden": true,
+        "advanced": false
+      },
+      {
+        "name": "CurrentAngleDegrees",
+        "displayName": "Current Angle Degrees",
+        "category": "real",
+        "subcategory": "double",
+        "type": "None",
+        "direction": "input",
+        "default": "0.0",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "DeltaAngleDegrees",
+        "displayName": "Delta Angle Degrees",
+        "category": "real",
+        "subcategory": "double",
+        "type": "None",
+        "direction": "input",
+        "default": "0.0",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "bFreezeMotion",
+        "displayName": "Freeze Motion",
+        "category": "bool",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "input",
+        "default": "false",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "ReturnValue",
+        "displayName": "Return Value",
+        "category": "real",
+        "subcategory": "double",
+        "type": "None",
+        "direction": "output",
+        "default": "0.0",
+        "hidden": false,
+        "advanced": false
+      }
+    ],
+    "engine": "5.4.4",
+    "capture": "Native Unreal Engine 5.4 K2 call-function node created by FNodeFactory and captured from its actual Slate widget; transient unsaved graph, native pins/defaults, advanced pins expanded",
+    "evidence": "G:/Codex/TrackNativeNodes20260929/Expanded/capture-evidence.json",
+    "sha256": "7cec7fa77cf25be54a4d38c6172be92ae7f3a40625f623db8dc346cb28b26c7f"
+  },
+  "Advance Track Distance Phase": {
+    "image": "/assets/images/track-nodes/track-node-advance-track-distance-phase.png",
+    "width": 453,
+    "height": 216,
+    "scale": 1.5,
+    "function": "/Script/TrackSplineBuilder.TrackSplineBlueprintLibrary:AdvanceTrackDistancePhase",
+    "pins": [
+      {
+        "name": "self",
+        "displayName": "Target",
+        "category": "object",
+        "subcategory": "None",
+        "type": "/Script/TrackSplineBuilder.TrackSplineBlueprintLibrary",
+        "direction": "input",
+        "default": "",
+        "hidden": true,
+        "advanced": false
+      },
+      {
+        "name": "CurrentDistance",
+        "displayName": "Current Distance",
+        "category": "real",
+        "subcategory": "double",
+        "type": "None",
+        "direction": "input",
+        "default": "0.0",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "DeltaDistance",
+        "displayName": "Delta Distance",
+        "category": "real",
+        "subcategory": "double",
+        "type": "None",
+        "direction": "input",
+        "default": "0.0",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "TrackSpline",
+        "displayName": "Track Spline",
+        "category": "object",
+        "subcategory": "None",
+        "type": "/Script/Engine.SplineComponent",
+        "direction": "input",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "ReturnValue",
+        "displayName": "Return Value",
+        "category": "real",
+        "subcategory": "double",
+        "type": "None",
+        "direction": "output",
+        "default": "0.0",
+        "hidden": false,
+        "advanced": false
+      }
+    ],
+    "engine": "5.4.4",
+    "capture": "Native Unreal Engine 5.4 K2 call-function node created by FNodeFactory and captured from its actual Slate widget; transient unsaved graph, native pins/defaults, advanced pins expanded",
+    "evidence": "G:/Codex/TrackNativeNodes20260929/Expanded/capture-evidence.json",
+    "sha256": "d0208110a304d79c5152ad3231855d4dbd0cdf945a1a80ec16dd8c1142a610c8"
+  },
+  "Set Tracked Vehicle Automatic Downshift Guard Enabled": {
+    "image": "/assets/images/track-nodes/track-node-set-tracked-vehicle-automatic-downshift-guard-enabled.png",
+    "width": 656,
+    "height": 282,
+    "scale": 1.5,
+    "function": "/Script/TrackSplineBuilder.TrackedVehicleRPMComponent:SetAutomaticDownshiftGuardEnabled",
+    "pins": [
+      {
+        "name": "execute",
+        "displayName": "",
+        "category": "exec",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "input",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "then",
+        "displayName": "",
+        "category": "exec",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "output",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "self",
+        "displayName": "Target",
+        "category": "object",
+        "subcategory": "None",
+        "type": "/Script/TrackSplineBuilder.TrackedVehicleRPMComponent",
+        "direction": "input",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "bEnabled",
+        "displayName": "Enabled",
+        "category": "bool",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "input",
+        "default": "false",
+        "hidden": false,
+        "advanced": false
+      }
+    ],
+    "engine": "5.4.4",
+    "capture": "Native Unreal Engine 5.4 K2 call-function node created by FNodeFactory and captured from its actual Slate widget; transient unsaved graph, native pins/defaults, advanced pins expanded",
+    "evidence": "G:/Codex/TrackNativeNodes20260929/Expanded/capture-evidence.json",
+    "sha256": "babadcd7616273c9e9dfab44caac5bebf77b2ae28251cc3fbb2c77fe25b6a110"
+  },
+  "Rebuild Track Spline Now": {
+    "image": "/assets/images/track-nodes/track-node-rebuild-track-spline-now.png",
+    "width": 492,
+    "height": 231,
+    "scale": 1.5,
+    "function": "/Script/TrackSplineBuilder.TrackPhysicsSolverComponent:RebuildTrackSplineNow",
+    "pins": [
+      {
+        "name": "execute",
+        "displayName": "",
+        "category": "exec",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "input",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "then",
+        "displayName": "",
+        "category": "exec",
+        "subcategory": "None",
+        "type": "None",
+        "direction": "output",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      },
+      {
+        "name": "self",
+        "displayName": "Target",
+        "category": "object",
+        "subcategory": "None",
+        "type": "/Script/TrackSplineBuilder.TrackPhysicsSolverComponent",
+        "direction": "input",
+        "default": "",
+        "hidden": false,
+        "advanced": false
+      }
+    ],
+    "engine": "5.4.4",
+    "capture": "Native Unreal Engine 5.4 K2 call-function node created by FNodeFactory and captured from its actual Slate widget; transient unsaved graph, native pins/defaults, advanced pins expanded",
+    "evidence": "G:/Codex/TrackNativeNodes20260929/Expanded/capture-evidence.json",
+    "sha256": "4bb18821c7f36ef08cf133330f9596658c6a7613f3fc220c873b8d8e0d37e842"
+  }
+}

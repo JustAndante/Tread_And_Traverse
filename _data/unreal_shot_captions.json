@@ -1,122 +1,232 @@
 {
-  "t80-track-components": {
+  "reader-panzer-wheel-road-current": {
     "ru": {
-      "title": "Компоненты гусениц Т‑80",
-      "text": "Сплайны AutoSplineTrack_L/R прикреплены к Mesh. На каждом борту — отдельные Builder и Solver; TrackedVehicleEngineRPM используется один на машину."
+      "title": "Panzer IV: нижние катки",
+      "text": "BP_Wheel_PanzerIV → Class Defaults. Сохранённые параметры нижних катков."
     },
     "en": {
-      "title": "T‑80 track components",
-      "text": "AutoSplineTrack_L/R are parented to Mesh. Each side has its own Builder and Solver; one TrackedVehicleEngineRPM serves the vehicle."
+      "title": "Panzer IV: road wheels",
+      "text": "BP_Wheel_PanzerIV → Class Defaults. Saved road-wheel values."
     }
   },
-  "t80-track-solver-bindings": {
+  "reader-panzer-wheel-front-current": {
     "ru": {
-      "title": "Привязки Solver Т‑80",
-      "text": "Левый Solver: AutoSplineTrack_L, TrackSplineBuilder_L и Mesh. В правом Solver выберите AutoSplineTrack_R и TrackSplineBuilder_R; Source Mesh Component остаётся Mesh."
+      "title": "Panzer IV: передний крайний каток",
+      "text": "BP_PanzerIV_Bogies_EndWheel_Front → Class Defaults."
     },
     "en": {
-      "title": "T‑80 Solver bindings",
-      "text": "Left Solver: AutoSplineTrack_L, TrackSplineBuilder_L and Mesh. On the right Solver select AutoSplineTrack_R and TrackSplineBuilder_R; Source Mesh Component remains Mesh."
+      "title": "Panzer IV: front end wheel",
+      "text": "BP_PanzerIV_Bogies_EndWheel_Front → Class Defaults."
     }
   },
-  "t80-track-startup": {
+  "reader-panzer-wheel-rear-current": {
     "ru": {
-      "title": "Автоматический запуск Solver",
-      "text": "Target Spline и Track Builder назначены компонентам левого борта. Генерация контура при запуске, расчёт каждый кадр и обновление Builder включены."
+      "title": "Panzer IV: задний крайний каток",
+      "text": "BP_PanzerIV_Bogies_EndWheel_Rear → Class Defaults."
     },
     "en": {
-      "title": "Automatic Solver startup",
-      "text": "Target Spline and Track Builder reference the left-side components. Startup generation, per-frame solving and Builder updates are enabled."
+      "title": "Panzer IV: rear end wheel",
+      "text": "BP_PanzerIV_Bogies_EndWheel_Rear → Class Defaults."
     }
   },
-  "t80-track-road-wheels": {
+  "reader-panzer-wheel-array-current": {
     "ru": {
-      "title": "Привязки катков левого борта",
-      "text": "Source Mesh Component = Mesh: из этого компонента считываются кости LM_Wheel_01, LM_Wheel_02 и далее. Contact Radius задаёт радиус обвода катка сплайном, в сантиметрах."
+      "title": "Panzer IV: весь массив Wheel Setups",
+      "text": "VehicleMovementComp → Wheel Setup. Раскрыты крайние катки, первые и последние нижние обоих бортов; все 20 элементов видны целиком."
     },
     "en": {
-      "title": "Left-side road-wheel bindings",
-      "text": "Source Mesh Component = Mesh: Solver reads LM_Wheel_01, LM_Wheel_02 and subsequent bones from this component. Contact Radius specifies the spline's wheel-wrap radius in centimetres."
+      "title": "Panzer IV: complete Wheel Setups array",
+      "text": "VehicleMovementComp → Wheel Setup. End wheels plus the first and last road wheels on both sides are expanded; all 20 entries are visible."
     }
   },
-  "t80-track-end-wheels": {
+  "reader-panzer-builder-current": {
     "ru": {
-      "title": "Концевые колёса Т‑80",
-      "text": "Левый борт: LF_Wheel_00 и LB_Wheel_07. Для правого назначьте RF_Wheel_00 и RB_Wheel_07 в тех же полях. Wrap Radius задаёт радиус обвода каждого колеса."
+      "title": "Panzer IV: звенья и видимый каток",
+      "text": "TrackBuilder_L → Track → Settings; Update → Wheel Drive. Текущая схема Skeletal Bone."
     },
     "en": {
-      "title": "T‑80 end wheels",
-      "text": "Left side: LF_Wheel_00 and LB_Wheel_07. Assign RF_Wheel_00 and RB_Wheel_07 in the same fields on the right. Wrap Radius sets each wheel's track-wrap radius."
+      "title": "Panzer IV: links and visible wheel",
+      "text": "TrackBuilder_L → Track → Settings; Update → Wheel Drive. Current Skeletal Bone setup."
     }
   },
-  "t80-track-top-rollers": {
+  "reader-panzer-solver-upper-tuning": {
     "ru": {
-      "title": "Поддерживающие ролики Т‑80",
-      "text": "Префикс и суффикс выбирают верхние кости левого борта. Allow Top Roller Detach и Top Run Physics отвечают за верхнюю ветвь."
+      "title": "Panzer IV: верхняя ветвь",
+      "text": "TrackSolver_L → Setup → Top Rollers → Advanced. Провис и натяжение при движении."
     },
     "en": {
-      "title": "T‑80 top rollers",
-      "text": "The prefix and suffix select the left-side upper bones. Allow Top Roller Detach and Top Run Physics control the upper run."
+      "title": "Panzer IV: upper run",
+      "text": "TrackSolver_L → Setup → Top Rollers → Advanced. Sag and speed tension."
     }
   },
-  "t80-track-ground": {
+  "reader-panzer-solver-chain-tuning": {
     "ru": {
-      "title": "Контакт с поверхностью",
-      "text": "Пример Т‑80: World Static Only, ширина 44 см, смещение 3 см и Sphere-трассировка радиусом 4 см. Это настройки модели, не универсальный пресет."
+      "title": "Panzer IV: физическая цепь",
+      "text": "TrackSolver_L → Simulation. Изменённые параметры цепи примера."
     },
     "en": {
-      "title": "Ground contact",
-      "text": "T‑80 example: World Static Only, 44 cm width, 3 cm offset and a 4 cm sphere trace. These are model settings, not a universal preset."
+      "title": "Panzer IV: physical chain",
+      "text": "TrackSolver_L → Simulation. Selected changed example chain parameters."
     }
   },
-  "t80-track-quality": {
+  "chaos-debug-drawing": {
     "ru": {
-      "title": "Качество по владельцу машины",
-      "text": "Local Ownership выбирает Full Physical для управляемой машины и Cheap Remote для удалённой. Такая политика задана у всех трёх примеров."
+      "title": "Solver: Debug Drawing",
+      "text": "Panzer IV: включены окружности катков и сплайн; Draw Interval = 0 s."
     },
     "en": {
-      "title": "Quality by vehicle ownership",
-      "text": "Local Ownership selects Full Physical for the locally controlled vehicle and Cheap Remote for remote vehicles. All three examples use this policy."
+      "title": "Solver debug drawing settings",
+      "text": "Native Panzer IV Solver Details with wheel-guide circles and solved spline enabled; draw interval is zero."
     }
   },
-  "t80-track-mesh": {
+  "chaos-wheel-setups-expanded": {
     "ru": {
-      "title": "Меш трака и ориентация",
-      "text": "Левый борт Т‑80: SM_Track, 82 трака, равномерное размещение, оси X/Z."
+      "title": "Panzer IV: Wheel Setups",
+      "text": "Крайние катки и первый/последний нижние катки обоих бортов."
     },
     "en": {
-      "title": "Track mesh and orientation",
-      "text": "T‑80 left side: SM_Track, 82 links, even distribution and X/Z mesh axes."
+      "title": "Expanded Panzer IV Wheel Setups",
+      "text": "Native Details showing end wheels and first/last road wheels on both sides."
     }
   },
-  "t80-track-connectors": {
+  "chaos-affected-engine": {
     "ru": {
-      "title": "Настройки коннектора Т‑80",
-      "text": "SM_TrackConnector смещён на 8 см вдоль сплайна относительно трака. Local Offset и Rotation Offset — нулевые; Scale — 1."
+      "title": "Panzer IV: привод катка Chaos",
+      "text": "Wheel Class заднего крайнего катка → Affected by Engine."
     },
     "en": {
-      "title": "T‑80 connector settings",
-      "text": "SM_TrackConnector is offset 8 cm along the spline from each link. Local Offset and Rotation Offset are zero; Scale is 1."
+      "title": "Chaos wheel engine drive",
+      "text": "Native rear end-wheel Class Defaults with Affected by Engine enabled."
     }
   },
-  "t80-track-drive": {
+  "chaos-drive-bone": {
     "ru": {
-      "title": "Движение от кости колеса",
-      "text": "У Т‑80 Builder читает Skeletal Bone LM_Wheel_01. Solver обновляет форму, а вращение колеса задаёт продвижение траков."
+      "title": "Solver: задний крайний каток",
+      "text": "TrackSolver_L → Rear Drive Wheel Bone."
     },
     "en": {
-      "title": "Motion from a wheel bone",
-      "text": "The T‑80 Builder reads Skeletal Bone LM_Wheel_01. The Solver updates the shape; wheel rotation advances the links."
+      "title": "Solver rear end-wheel bone",
+      "text": "Native TrackSolver_L Rear Drive Wheel Bone; this selects a spline guide, not a driven physics wheel."
     }
   },
-  "t80-steering-ratio": {
+  "chaos-wheel-source": {
     "ru": {
-      "title": "Где настроить силу поворота",
-      "text": "Turn Gear Ratio находится в Tank Variant → Movement → Tracked Steering. Он умножает поворотный момент, а не скорость визуальных траков."
+      "title": "Builder: вариант Chaos Wheel",
+      "text": "Прямое чтение физического катка, индекс 12. Текущее демо использует Skeletal Bone."
     },
     "en": {
-      "title": "Where to adjust steering strength",
-      "text": "Turn Gear Ratio is in Tank Variant → Movement → Tracked Steering. It multiplies steering torque, not visual link speed."
+      "title": "Builder: Chaos Wheel alternative",
+      "text": "Direct physical-wheel reading at index 12, independent of the Solver rear guide. The current demo uses Skeletal Bone."
+    }
+  },
+  "chaos-panzer-solver-tick": {
+    "ru": {
+      "title": "Panzer IV: порядок обновления Solver",
+      "text": "TrackSolver_L → Tick Group = Post Physics."
+    },
+    "en": {
+      "title": "Panzer IV Solver tick group",
+      "text": "Native TrackSolver_L Details with Tick Group set to Post Physics."
+    }
+  },
+  "chaos-abp-owner": {
+    "ru": {
+      "title": "ABP_PanzerIV: ссылка на Pawn",
+      "text": "Event Graph → инициализация TrackDemoVehicle."
+    },
+    "en": {
+      "title": "Animation Blueprint owner reference",
+      "text": "Native Event Graph caches the Panzer IV Pawn owner."
+    }
+  },
+  "chaos-wheel-controller": {
+    "ru": {
+      "title": "ABP_PanzerIV: Wheel Controller",
+      "text": "AnimGraph: подвеска Chaos, затем вращение катков."
+    },
+    "en": {
+      "title": "Wheel Controller and visual rotation",
+      "text": "Native AnimGraph applies Wheel Controller suspension before Modify Bone rotation nodes."
+    }
+  },
+  "chaos-abp-results": {
+    "ru": {
+      "title": "ABP_PanzerIV: готовые углы левого борта",
+      "text": "Результаты Pawn → Make Rotator."
+    },
+    "en": {
+      "title": "Ready Pawn rotation phases",
+      "text": "Native AnimGraph receives four per-side rotation phases, without showing master calculation graphs."
+    }
+  },
+  "chaos-abp-bone": {
+    "ru": {
+      "title": "ABP_PanzerIV: параметры нижнего катка",
+      "text": "Transform (Modify) Bone → LM_Wheel_01."
+    },
+    "en": {
+      "title": "Road-wheel Modify Bone settings",
+      "text": "Native LM_Wheel_01 Modify Bone Details: preserve translation, replace rotation in Component Space, preserve scale."
+    }
+  },
+  "chaos-abp-rotation": {
+    "ru": {
+      "title": "ABP_PanzerIV: применение вращения",
+      "text": "RoadWheelAngularVelocity_L → Make Rotator → Rotation нижних катков."
+    },
+    "en": {
+      "title": "Apply the left road-wheel phase",
+      "text": "Native left-side road-wheel getter connects Make Rotator Pitch to the Modify Bone Rotation input."
+    }
+  },
+  "chaos-ground-contact": {
+    "ru": {
+      "title": "Panzer IV: радиусы у контакта с грунтом",
+      "text": "Фиолетовый — Solver 33 см; голубой — Chaos 41,7 см; жёлтый — сплайн."
+    },
+    "en": {
+      "title": "Road-wheel radii at ground contact",
+      "text": "Native game viewport: purple Solver wheel guides, cyan runtime Chaos wheel radius, yellow solved spline."
+    }
+  },
+  "reader-plugin-chaos-vehicles": {
+    "ru": {
+      "title": "Chaos Vehicles в Plugins",
+      "text": "UE 5.4: ChaosVehiclesPlugin включён."
+    },
+    "en": {
+      "title": "Chaos Vehicles in Plugins",
+      "text": "Native UE 5.4 Plugins browser with ChaosVehiclesPlugin enabled and the Chaos Vehicles search filter."
+    }
+  },
+  "reader-plugin-enhanced-input": {
+    "ru": {
+      "title": "Enhanced Input в Plugins",
+      "text": "UE 5.4: плагин ввода демо включён."
+    },
+    "en": {
+      "title": "Enhanced Input in Plugins",
+      "text": "Native UE 5.4 Plugins browser with EnhancedInput enabled and the Enhanced Input search filter."
+    }
+  },
+  "reader-panzer-animation-context": {
+    "ru": {
+      "title": "Panzer IV: Animation Blueprint",
+      "text": "BP_PanzerIV → Mesh (VehicleMesh) → Details → Animation."
+    },
+    "en": {
+      "title": "Panzer IV Animation Blueprint assignment",
+      "text": "User-supplied Blueprint Editor screenshot showing Mesh (VehicleMesh) selected and its Animation settings in Details."
+    }
+  },
+  "five-panzer-assets": {
+    "ru": {
+      "title": "Ассеты Panzer IV",
+      "text": "02_PanzerIV_Demo."
+    },
+    "en": {
+      "title": "Panzer IV assets",
+      "text": "Combined assets from the 02_PanzerIV_Demo subfolders: Blueprint, Animation Blueprint, Physics Asset, Skeleton and Skeletal Mesh."
     }
   },
   "t80-weapon-profile": {
@@ -389,114 +499,753 @@
       "text": "Get Weapon HUD Screen Data for MainGun returns distinct aim-ray, muzzle-trace and ballistic positions. Use the matching output for each marker."
     }
   },
-  "t80-link-mesh-preview": {
+  "five-master-components": {
     "ru": {
-      "title": "Основное трак: пример Т‑80",
-      "text": "Реальная геометрия SM_Track в отдельной preview-сцене Unreal. Это один повторяемый элемент, не вся гусеница. Масштаб кадра подобран для просмотра детали."
+      "title": "BP_TrackVehicle_Master: компоненты",
+      "text": ""
     },
     "en": {
-      "title": "Main link: T‑80 example",
-      "text": "Actual SM_Track geometry rendered in a separate Unreal preview scene. This is one repeated element, not the whole track. Framing fits this part independently."
+      "title": "Shared master components",
+      "text": "Two TrackSpline, TrackSolver, and TrackBuilder sets, plus link and connector output components."
     }
   },
-  "t80-connector-mesh-preview": {
+  "five-variant-solver": {
+    "callouts": [
+      {
+        "number": 1,
+        "x": 84,
+        "y": 17.4
+      },
+      {
+        "number": 2,
+        "x": 84,
+        "y": 31.7
+      },
+      {
+        "number": 3,
+        "x": 84,
+        "y": 44.3
+      },
+      {
+        "number": 4,
+        "x": 84,
+        "y": 58.6
+      },
+      {
+        "number": 4,
+        "x": 84,
+        "y": 71.1
+      },
+      {
+        "number": 5,
+        "x": 84,
+        "y": 80.1
+      },
+      {
+        "number": 6,
+        "x": 91,
+        "y": 83.6
+      },
+      {
+        "number": 5,
+        "x": 84,
+        "y": 87.3
+      },
+      {
+        "number": 6,
+        "x": 91,
+        "y": 90.9
+      }
+    ],
     "ru": {
-      "title": "Коннектор: пример Т‑80",
-      "text": "SM_TrackConnector — отдельный парный элемент между тракими. Назначается в Connector Mesh, а не в Track Link Mesh. Исходный меш показан отдельно; его масштаб кадра не задаёт масштаб сборки."
+      "title": "Panzer IV: TrackSolver_L",
+      "text": ""
     },
     "en": {
-      "title": "Connector: T‑80 example",
-      "text": "SM_TrackConnector is a separate paired element between links. Assign it to Connector Mesh, not Track Link Mesh. This isolated view does not specify assembly scale."
+      "title": "Solver settings for one side",
+      "text": "Panzer IV left side. Numbers correspond to the list above."
     }
   },
-  "t80-chaos-wheel": {
+  "five-example-builder": {
+    "callouts": [
+      {
+        "x": 84,
+        "y": 23.9
+      },
+      {
+        "x": 84,
+        "y": 32.2
+      },
+      {
+        "x": 84,
+        "y": 51.5
+      },
+      {
+        "x": 84,
+        "y": 63.1
+      },
+      {
+        "x": 84,
+        "y": 84.5
+      }
+    ],
     "ru": {
-      "title": "Физическое колесо Chaos: пример Т‑80",
-      "text": "Радиус, привод и подвеска класса BP_T80UWheel. Эти значения относятся к конкретной машине; переносить их на другой вес и геометрию без настройки нельзя."
+      "title": "Panzer IV: TrackBuilder_L",
+      "text": ""
     },
     "en": {
-      "title": "Physical Chaos wheel: T‑80 example",
-      "text": "Radius, drive and suspension in BP_T80UWheel. These values belong to this vehicle; another mass and geometry need their own tuning."
+      "title": "Builder settings for one side",
+      "text": "Panzer IV left side. Numbers correspond to the list above."
     }
   },
-  "t80-chaos-wheel-binding": {
+  "five-track-connectors": {
     "ru": {
-      "title": "Связь Chaos с костью: пример Т‑80",
-      "text": "Wheel Setups[6] использует BP_T80UWheel и LM_Wheel_01_Virtual. Индекс массива начинается с 0; Solver читает другой центр — LM_Wheel_01."
+      "title": "Panzer IV: соединители",
+      "text": "TrackBuilder_L → Connector."
     },
     "en": {
-      "title": "Chaos bone binding: T‑80 example",
-      "text": "Wheel Setups[6] uses BP_T80UWheel and LM_Wheel_01_Virtual. Array indices start at 0; Solver reads a different center, LM_Wheel_01."
+      "title": "Connector settings in the Panzer IV variant",
+      "text": "Builder uses the shared SM_Connector mesh; spline offset and transform are separate from the main link."
     }
   },
-  "t80-chaos-animation-class": {
+  "five-track-drive": {
     "ru": {
-      "title": "Назначение AnimBP: пример Т‑80",
-      "text": "На Mesh (внутреннее имя VehicleMesh) выбран Use Animation Blueprint и назначен ABP_T80U_Body. Для своей машины выберите AnimBP совместимого скелета."
+      "title": "Вариант прямого привода Chaos Wheel",
+      "text": "TrackBuilder_L → Wheel Drive. Не текущая схема Skeletal Bone."
     },
     "en": {
-      "title": "Assigning the AnimBP: T‑80 example",
-      "text": "Mesh (internal name VehicleMesh) uses Use Animation Blueprint with ABP_T80U_Body assigned. Select an AnimBP compatible with your own skeleton."
+      "title": "Direct Chaos Wheel travel alternative",
+      "text": "Reads physical wheel index 12 from Wheel Setups, not the bone-name number. This is not the current Skeletal Bone demo setup."
     }
   },
-  "t80-chaos-wheel-controller": {
+  "five-track-end-wheels": {
     "ru": {
-      "title": "Передача колёс в позу: пример Т‑80",
-      "text": "Настоящий фрагмент AnimGraph: Mesh Space Ref Pose передаёт компонентную позу в Wheel Controller. Дальше граф продолжает обработку ходовой; на снимке показан только вход этого процесса."
+      "title": "Panzer IV: крайние катки",
+      "text": "TrackSolver_L → End Wheels."
     },
     "en": {
-      "title": "Wheel state to pose: T‑80 example",
-      "text": "Actual AnimGraph fragment: Mesh Space Ref Pose supplies a component-space pose to Wheel Controller. Running-gear processing continues beyond this entry fragment."
+      "title": "Panzer IV end wheels",
+      "text": "The left Solver uses LF_Wheel_00 and LB_Wheel_99, with separate front and rear wrap radii."
     }
   },
-  "track-diagnostics-defaults": {
+  "five-track-ground": {
     "ru": {
-      "title": "Где включить диагностику",
-      "text": "Исходная панель Track Physics Diagnostics, не настроенная машина и не результат теста. После временного добавления компонента на Actor выберите Solver Component и включите Draw Debug; подробную запись включайте только для короткого воспроизведения."
+      "title": "Panzer IV: контакт с поверхностью",
+      "text": "TrackSolver_L."
     },
     "en": {
-      "title": "Where to enable diagnostics",
-      "text": "Native Track Physics Diagnostics defaults, not a configured vehicle or test result. Temporarily add it to the Actor, select Solver Component and enable Draw Debug; use detailed recording only for a short reproduction."
+      "title": "Panzer IV ground contact",
+      "text": "A World Static Only example: 44 cm contact width, 4.95 cm offset, and a 4 cm sphere trace. These are model settings, not universal defaults."
     }
   },
-  "t80-chaos-engine": {
+  "five-track-mesh": {
     "ru": {
-      "title": "Двигатель и коробка Chaos: пример Т‑80",
-      "text": "Здесь задаются момент, диапазон RPM и пороги автомата. Это настройки движения корпуса, не параметры визуальных траков. Кривая и передачи раскрываются в своих структурах."
+      "title": "Panzer IV: меш и ориентация",
+      "text": "TrackBuilder_L."
     },
     "en": {
-      "title": "Chaos engine and transmission: T‑80 example",
-      "text": "Torque, RPM range and automatic shift thresholds belong to chassis movement, not visual links. Expand the curve and transmission structures to edit their contents."
+      "title": "Link mesh and orientation",
+      "text": "The Panzer IV left Builder uses SM_Track and TrackSpline_L. Settings shows 101 fixed links, even distribution, and Planar Track orientation with X/Z axes."
     }
   },
-  "t80-two-tracks-without-connector": {
+  "five-track-quality": {
     "ru": {
-      "title": "Без коннектора",
-      "text": "Два соседних трака SM_Track. Между ними остаётся место для соединительной детали."
+      "title": "Политика качества Solver",
+      "text": "Local Ownership."
     },
     "en": {
-      "title": "Without a connector",
-      "text": "Two adjacent SM_Track links, with the space for their connecting part left empty."
+      "title": "Quality by local ownership",
+      "text": "Local Ownership selects Full Physical for the controlled tank and Cheap Remote for another player; selection updates every 0.25 s."
     }
   },
-  "t80-two-tracks-with-connector": {
+  "five-track-road-wheels": {
     "ru": {
-      "title": "С коннектором",
-      "text": "Та же пара с SM_TrackConnector между траками. Исходные меши показаны в preview-сцене Unreal."
+      "title": "Panzer IV: нижние катки",
+      "text": "TrackSolver_L → Road Wheels."
     },
     "en": {
-      "title": "With a connector",
-      "text": "The same pair with SM_TrackConnector between the links. Original meshes rendered in an Unreal preview scene."
+      "title": "Panzer IV road wheels",
+      "text": "The left Solver reads VehicleMesh bones with prefix LM_Wheel_; eight road wheels start at index 1, with a 33 cm contact radius."
     }
   },
-  "t80-chaos-rpm-component": {
+  "five-track-startup": {
     "ru": {
-      "title": "Tracked Vehicle Engine RPM на Т‑80",
-      "text": "First Side Wheel Count = 0: массив колёс делится пополам. Защита понижения передачи в повороте включена."
+      "title": "Panzer IV: запуск Solver",
+      "text": "Снимок прежней конфигурации."
     },
     "en": {
-      "title": "Tracked Vehicle Engine RPM on the T‑80",
-      "text": "First Side Wheel Count = 0 splits the wheel array in half. Turn downshift protection is enabled."
+      "title": "Panzer IV Solver startup",
+      "text": "Archived earlier startup UI. Current fields are Automatic Initialization and Solve Every Tick; controls refresh automatically."
+    }
+  },
+  "five-track-top-rollers": {
+    "ru": {
+      "title": "Panzer IV: верхние ролики",
+      "text": "TrackSolver_L → Top Rollers."
+    },
+    "en": {
+      "title": "Panzer IV top rollers",
+      "text": "Rollers follow the TopWheel##_L naming pattern; detachment and upper-run physics are enabled for this variant."
+    }
+  },
+  "five-link-mesh-preview": {
+    "ru": {
+      "title": "SM_Track: меш звена",
+      "text": ""
+    },
+    "en": {
+      "title": "Shared track link",
+      "text": "Native preview of SM_Track from the plugin's included Content. One mesh repeats along the spline."
+    }
+  },
+  "five-browser-master": {
+    "ru": {
+      "title": "BP_TrackVehicle_Master",
+      "text": "VehicleCore/Blueprint/Pawn."
+    },
+    "en": {
+      "title": "Master and five demonstration variants",
+      "text": "The variant folders are under TreadAndTraverseDemo. The shared BP_TrackVehicle_Master is under VehicleCore/Blueprint/Pawn."
+    }
+  },
+  "five-browser-map": {
+    "ru": {
+      "title": "VehicleDemo",
+      "text": "DemoShared/Maps."
+    },
+    "en": {
+      "title": "VehicleDemo map in Content Browser",
+      "text": "TreadAndTraverseDemo/DemoShared/Maps inside the plugin's content."
+    }
+  },
+  "five-demo-pie": {
+    "ru": {
+      "title": "VehicleDemo: режим Play",
+      "text": ""
+    },
+    "en": {
+      "title": "VehicleDemo in Play",
+      "text": "Controls, vehicle selection, speed, and gear."
+    }
+  },
+  "five-connector-mesh-preview": {
+    "ru": {
+      "title": "SM_Connector: меш соединителя",
+      "text": ""
+    },
+    "en": {
+      "title": "Shared connector",
+      "text": "Native preview of SM_Connector from the plugin's included Content. It forms a separate layer between primary links."
+    }
+  },
+  "five-layout-t34": {
+    "ru": {
+      "title": "T-34: боковой вид",
+      "text": ""
+    },
+    "en": {
+      "title": "T-34 — side view",
+      "text": "Five large road wheels per side. There are no return rollers; the upper run spans between the end wheels."
+    }
+  },
+  "five-layout-panzer-iv": {
+    "ru": {
+      "title": "Panzer IV: боковой вид",
+      "text": ""
+    },
+    "en": {
+      "title": "Panzer IV — side view",
+      "text": "Eight road wheels and four return rollers per side. The rollers support the upper track run."
+    }
+  },
+  "five-layout-panther": {
+    "ru": {
+      "title": "Panther: боковой вид",
+      "text": ""
+    },
+    "en": {
+      "title": "Panther — side view",
+      "text": "Overlapping road wheels form a dense visible row. This layout has no return rollers."
+    }
+  },
+  "five-layout-churchill": {
+    "ru": {
+      "title": "Churchill: боковой вид",
+      "text": ""
+    },
+    "en": {
+      "title": "Churchill — side view",
+      "text": "Eleven road wheels and six return rollers per side. This is the longest lower run of the five layouts."
+    }
+  },
+  "five-layout-sherman": {
+    "ru": {
+      "title": "Sherman: боковой вид",
+      "text": ""
+    },
+    "en": {
+      "title": "Sherman — side view",
+      "text": "Six road wheels are grouped into three pairs per side, with three return rollers above them."
+    }
+  },
+  "five-solver-source-mesh": {
+    "ru": {
+      "title": "Panzer IV: источник костей",
+      "text": "TrackSolver_L → Source Mesh Component."
+    },
+    "en": {
+      "title": "Solver bone source",
+      "text": "Archived earlier mesh binding. The current demo uses VehicleMesh with SK_PanzerIV."
+    }
+  },
+  "five-panzer-wheel-debug": {
+    "ru": {
+      "title": "Panzer IV: отладка Solver",
+      "text": "Жёлтая линия — сплайн; фиолетовые окружности — радиусы Solver."
+    },
+    "en": {
+      "title": "Panzer IV Solver debug view",
+      "text": "Solved loop in yellow and left-side wheel guides in purple. Vehicle meshes and demo-map geometry are hidden."
+    }
+  },
+  "five-panzer-mesh-isometric": {
+    "ru": {
+      "title": "SK_PanzerIV: ходовая",
+      "text": ""
+    },
+    "en": {
+      "title": "Panzer IV running gear",
+      "text": "SK_PanzerIV Skeletal Mesh in its reference pose, without the separate hull and track links."
+    }
+  },
+  "five-mesh-track-isometric": {
+    "ru": {
+      "title": "SM_Track: звено",
+      "text": ""
+    },
+    "en": {
+      "title": "Track link — SM_Track",
+      "text": "The single track-link Static Mesh, shown in a three-quarter view."
+    }
+  },
+  "five-mesh-connector-isometric": {
+    "ru": {
+      "title": "SM_Connector: соединитель",
+      "text": ""
+    },
+    "en": {
+      "title": "Connector — SM_Connector",
+      "text": "The connector Static Mesh placed between adjacent track links."
+    }
+  },
+  "five-mesh-t80hull-isometric": {
+    "ru": {
+      "title": "SM_DemoHull: корпус",
+      "text": ""
+    },
+    "en": {
+      "title": "Hull — SM_DemoHull",
+      "text": "The shared hull Static Mesh used by the demonstration vehicles."
+    }
+  },
+  "five-input-assets": {
+    "ru": {
+      "title": "Ассеты ввода",
+      "text": "VehicleCore/Blueprint/Input."
+    },
+    "en": {
+      "title": "Demo input assets",
+      "text": "IMC_TrackDemo and eleven Input Actions in VehicleCore/Blueprint/Input."
+    }
+  },
+  "five-show-plugin-content": {
+    "ru": {
+      "title": "Settings → Show Plugin Content",
+      "text": ""
+    },
+    "en": {
+      "title": "Show Plugin Content",
+      "text": "The plugin-content visibility option in the Content Browser Settings menu."
+    }
+  },
+  "five-level-isometric": {
+    "ru": {
+      "title": "VehicleDemo: испытательная площадка",
+      "text": ""
+    },
+    "en": {
+      "title": "VehicleDemo map",
+      "text": "A three-quarter view of the demonstration course with slopes, steps and uneven surfaces."
+    }
+  },
+  "five-demo-current-ui": {
+    "ru": {
+      "title": "Panzer IV на VehicleDemo",
+      "text": ""
+    },
+    "en": {
+      "title": "Demo in Play mode",
+      "text": "Panzer IV on VehicleDemo with the current controls and vehicle-selection overlay."
+    }
+  },
+  "five-panzer-isometric": {
+    "ru": {
+      "title": "BP_PanzerIV: машина в сборе",
+      "text": ""
+    },
+    "en": {
+      "title": "Assembled Panzer IV",
+      "text": "BP_PanzerIV on VehicleDemo with the shared hull, track links and connectors."
+    }
+  },
+  "reader-solver-bindings": {
+    "ru": {
+      "title": "Panzer IV: связи TrackSolver_L",
+      "text": "Details → Output."
+    },
+    "en": {
+      "title": "Solver bindings: left side",
+      "text": "Select TrackSolver_L in Components. Output binds TrackSpline_L and TrackBuilder_L; Setup → Source selects VehicleMesh."
+    }
+  },
+  "reader-builder-bindings": {
+    "ru": {
+      "title": "Panzer IV: сплайн TrackBuilder_L",
+      "text": "Details → Track."
+    },
+    "en": {
+      "title": "Builder spline binding",
+      "text": "Select TrackBuilder_L in Components. Details → Track → Source Spline references TrackSpline_L."
+    }
+  },
+  "reader-auto-output": {
+    "ru": {
+      "title": "Автоматический вывод нового Builder",
+      "text": "Имена ISM левого борта."
+    },
+    "en": {
+      "title": "Names for automatically created components",
+      "text": "Illustrative new-Builder configuration for the left side, with automatic ISM creation and separate link/connector names. These are temporary example values, not the saved Panzer IV explicit-ISM configuration."
+    }
+  },
+  "reader-solver-fields": {
+    "ru": {
+      "title": "Panzer IV: кости и размеры катков",
+      "text": "TrackSolver_L."
+    },
+    "en": {
+      "title": "Panzer IV Solver bones and wheel dimensions",
+      "text": "Current TrackSolver_L Details. Numbers match the setting groups in the Own-Pawn Solver chapter, with 3–6 repeated on the running-gear debug view."
+    }
+  },
+  "reader-builder-fields": {
+    "ru": {
+      "title": "Panzer IV: звенья и прокрутка",
+      "text": "TrackBuilder_L."
+    },
+    "en": {
+      "title": "Builder links and animation for the left side",
+      "text": "TrackBuilder_L Details on Panzer IV. 1: link mesh; 2: count; 3: orientation; 4: rotation source. Use dimensions and a wheel index appropriate to your model."
+    }
+  },
+  "reader-builder-connectors": {
+    "ru": {
+      "title": "Panzer IV: соединители",
+      "text": "TrackBuilder_L → Connector."
+    },
+    "en": {
+      "title": "Builder connector layer",
+      "text": "Details → Connector contains Build Connector Layer and Connector Mesh, followed by offset, rotation and scale. The image shows the Panzer IV left side."
+    }
+  },
+  "reader-startup": {
+    "ru": {
+      "title": "Panzer IV: запуск и обновление",
+      "text": "TrackSolver_L."
+    },
+    "en": {
+      "title": "Solver automatic initialization and updates",
+      "text": "TrackSolver_L has Automatic Initialization and Solve Every Tick enabled. Independent control-generation and Builder-publication switches are no longer exposed."
+    }
+  },
+  "reader-content-browser": {
+    "ru": {
+      "title": "Content Browser: TreadAndTraverseDemo",
+      "text": ""
+    },
+    "en": {
+      "title": "Locating Settings",
+      "text": "Full Content Browser view. Settings is at the upper right, highlighted in yellow; the adjacent image shows its menu. Open a Content Browser through Window → Content Browser."
+    }
+  },
+  "reader-shared-meshes": {
+    "ru": {
+      "title": "Общие меши",
+      "text": "DemoShared/Mesh."
+    },
+    "en": {
+      "title": "Shared demo meshes",
+      "text": "DemoShared/Mesh contains SM_Connector, SM_DemoHull and SM_Track. The shared hull name is vehicle-neutral."
+    }
+  },
+  "reader-debug-t34": {
+    "ru": {
+      "title": "T-34: отладка Solver",
+      "text": "Линия — контур; окружности — радиусы катков."
+    },
+    "en": {
+      "title": "T-34 — running gear with debug draw",
+      "text": "Hull and link meshes are hidden. Purple circles show Solver wheel radii and the yellow line shows the solved contour. Demo-map geometry is excluded from the frame."
+    }
+  },
+  "reader-debug-panzer": {
+    "ru": {
+      "title": "Panzer IV: отладка Solver",
+      "text": "Жёлтая линия — сплайн; фиолетовые окружности — радиусы Solver."
+    },
+    "en": {
+      "title": "Panzer IV — running gear with debug draw",
+      "text": "Hull and link meshes are hidden. Blue circles show Solver wheel radii and the yellow line shows the solved contour. Demo-map geometry is excluded from the frame."
+    }
+  },
+  "reader-debug-panther": {
+    "ru": {
+      "title": "Panther: отладка Solver",
+      "text": "Линия — контур; окружности — радиусы катков."
+    },
+    "en": {
+      "title": "Panther — running gear with debug draw",
+      "text": "Hull and link meshes are hidden. Blue circles show Solver wheel radii and the yellow line shows the solved contour. Demo-map geometry is excluded from the frame."
+    }
+  },
+  "reader-debug-churchill": {
+    "ru": {
+      "title": "Churchill: отладка Solver",
+      "text": "Линия — контур; окружности — радиусы катков."
+    },
+    "en": {
+      "title": "Churchill — running gear with debug draw",
+      "text": "Hull and link meshes are hidden. Blue circles show Solver wheel radii and the yellow line shows the solved contour. Demo-map geometry is excluded from the frame."
+    }
+  },
+  "reader-debug-sherman": {
+    "ru": {
+      "title": "Sherman: отладка Solver",
+      "text": "Линия — контур; окружности — радиусы катков."
+    },
+    "en": {
+      "title": "Sherman — running gear with debug draw",
+      "text": "Hull and link meshes are hidden. Blue circles show Solver wheel radii and the yellow line shows the solved contour. Demo-map geometry is excluded from the frame."
+    }
+  },
+  "chaos-mesh-animation": {
+    "ru": {
+      "title": "Panzer IV: Animation Blueprint",
+      "text": "VehicleMesh → Animation."
+    },
+    "en": {
+      "title": "VehicleMesh Animation Blueprint",
+      "text": "BP_PanzerIV VehicleMesh uses Animation Mode: Use Animation Blueprint and Anim Class: ABP_PanzerIV_C."
+    }
+  },
+  "chaos-mesh-pose-tick": {
+    "ru": {
+      "title": "Panzer IV: обновление позы",
+      "text": "VehicleMesh → Optimization → Advanced."
+    },
+    "en": {
+      "title": "VehicleMesh pose and bone updates",
+      "text": "Optimization → Advanced uses Always Tick Pose and Refresh Bones. The native Details search is set to Visibility Based."
+    }
+  },
+  "chaos-solver-tick": {
+    "ru": {
+      "title": "Solver: Tick Group",
+      "text": "Component Tick → Advanced."
+    },
+    "en": {
+      "title": "Solver class Tick Group",
+      "text": "Native Track Physics Solver defaults: Component Tick → Advanced → Tick Group = Post Physics. Runtime component prerequisites also order it after the source mesh and Chaos."
+    }
+  },
+  "chaos-wheel-setups": {
+    "ru": {
+      "title": "Panzer IV: Wheel Setups",
+      "text": "VehicleMovementComp; раскрыты элементы [2] и [12]."
+    },
+    "en": {
+      "title": "Panzer IV physical wheel array",
+      "text": "VehicleMovementComp Wheel Setups has 20 entries. Index [2] is RM_Wheel_01 and [12] is LM_Wheel_01; entries 0–9 belong to the right side and 10–19 to the left."
+    }
+  },
+  "chaos-wheel-radius": {
+    "ru": {
+      "title": "BP_Wheel_PanzerIV: радиус катка",
+      "text": "Class Defaults → Wheel Radius."
+    },
+    "en": {
+      "title": "Chaos physical wheel radius",
+      "text": "BP_Wheel_PanzerIV Class Defaults: Wheel Radius is 41.7 cm. This is the physics wheel radius, not the Solver contact circle."
+    }
+  },
+  "chaos-solver-radius": {
+    "ru": {
+      "title": "Panzer IV: радиусы Solver",
+      "text": "TrackSolver_L."
+    },
+    "en": {
+      "title": "Solver contour radii",
+      "text": "TrackSolver_L uses 33 cm road wheels, 18 cm top rollers, 51 cm front and 45 cm rear end wheels to shape the visual contour."
+    }
+  },
+  "chaos-builder-r": {
+    "ru": {
+      "title": "Panzer IV: привод правого борта",
+      "text": "TrackBuilder_R → Wheel Drive."
+    },
+    "en": {
+      "title": "Right Builder: wheel index 2",
+      "text": "TrackBuilder_R uses TrackSpline_R and Chaos Wheel rotation. Chaos Wheel Index 2 selects RM_Wheel_01 from Wheel Setups."
+    }
+  },
+  "chaos-builder-l": {
+    "ru": {
+      "title": "Panzer IV: привод левого борта",
+      "text": "TrackBuilder_L → Wheel Drive."
+    },
+    "en": {
+      "title": "Left Builder: wheel index 12",
+      "text": "TrackBuilder_L uses TrackSpline_L and Chaos Wheel rotation. Chaos Wheel Index 12 selects LM_Wheel_01 from Wheel Setups."
+    }
+  },
+  "chaos-track-speed": {
+    "ru": {
+      "title": "Пример настройки Track Speed",
+      "text": "Отдельная конфигурация Builder."
+    },
+    "en": {
+      "title": "Builder explicit track speed mode",
+      "text": "Illustrative settings: Animate From Track Speed enabled, wheel rotation drive disabled, and Track Speed at 100 cm/s. These temporary values are not saved to the demo."
+    }
+  },
+  "chaos-speed-nodes": {
+    "ru": {
+      "title": "Пример Blueprint: скорость каждого борта",
+      "text": "Схема не входит в демонстрационные Blueprint."
+    },
+    "en": {
+      "title": "Two speeds and two Builders",
+      "text": "Illustrative compiled Blueprint: UpdateTrackSpeeds writes Left Speed and Right Speed to separate Builder targets. The graph was tested in memory and is not added to the demo."
+    }
+  },
+  "chaos-input-nodes": {
+    "ru": {
+      "title": "Газ и тормоз",
+      "text": "BP_TrackVehicle_Master → UpdateDriving."
+    },
+    "en": {
+      "title": "UpdateDriving throttle and brake inputs",
+      "text": "Native BP_TrackVehicle_Master → UpdateDriving graph fragment: ForwardInput supplies throttle and the brake branch supplies Set Brake Input on Chaos."
+    }
+  },
+  "chaos-steering-nodes": {
+    "ru": {
+      "title": "Управление бортами",
+      "text": "BP_TrackVehicle_Master → UpdateDriving."
+    },
+    "en": {
+      "title": "UpdateDriving track-side control",
+      "text": "Existing demo graph: the internal helper receives TurnInput, Chaos Movement and the first side wheel count, then stores track-block states for animation."
+    }
+  },
+  "chaos-rpm-component": {
+    "ru": {
+      "title": "Пример добавления Tracked Vehicle Engine RPM",
+      "text": "Отдельный Blueprint; в демонстрационных машинах компонент отсутствует."
+    },
+    "en": {
+      "title": "Optional RPM component in Components",
+      "text": "An illustrative unsaved Blueprint with one Tracked Vehicle Engine RPM component. The Components tree is filtered by RPM; this is not the saved demo tree."
+    }
+  },
+  "chaos-rpm-nodes": {
+    "ru": {
+      "title": "Пример Blueprint: чтение RPM",
+      "text": ""
+    },
+    "en": {
+      "title": "Reading presentation RPM",
+      "text": "Illustrative chain: Vehicle Movement Component → Cast To ChaosWheeledVehicleMovementComponent → Get Tracked Vehicle Engine RPM. Return Value supplies RPM; the downstream consumer is not shown."
+    }
+  },
+  "chaos-rpm-defaults": {
+    "ru": {
+      "title": "Tracked Vehicle Engine RPM: параметры",
+      "text": "Значения класса по умолчанию."
+    },
+    "en": {
+      "title": "RPM wheel grouping and gearbox guard",
+      "text": "Tracked Vehicle Engine RPM class defaults. First Side Wheel Count 0 splits an even array in half. Automatic-downshift protection is a separate Advanced Compatibility option."
+    }
+  },
+  "reader-panzer-mesh-physics-context": {
+    "ru": {
+      "title": "Panzer IV: меш и физика",
+      "text": "BP_PanzerIV → Mesh (VehicleMesh) → Details: Mesh, Physics."
+    },
+    "en": {
+      "title": "Panzer IV mesh and physics",
+      "text": "BP_PanzerIV → Mesh (VehicleMesh) → Details: Mesh and Physics."
+    }
+  },
+  "reader-panzer-wheel-class-context": {
+    "ru": {
+      "title": "Panzer IV: класс физического катка",
+      "text": "BP_Wheel_PanzerIV → Class Defaults: Wheel, Suspension. Значения примера."
+    },
+    "en": {
+      "title": "Panzer IV physical wheel class",
+      "text": "BP_Wheel_PanzerIV → Class Defaults: Wheel and Suspension. Example values."
+    }
+  },
+  "reader-panzer-wheel-setups-context": {
+    "ru": {
+      "title": "Panzer IV: Wheel Setups",
+      "text": "VehicleMovementComp → Wheel Setup → Wheel Setups. Раскрыты катки правого и левого бортов: индексы 2 и 12."
+    },
+    "en": {
+      "title": "Panzer IV Wheel Setups",
+      "text": "VehicleMovementComp → Wheel Setup → Wheel Setups. Right and left road-wheel entries at indices 2 and 12 are expanded."
+    }
+  },
+  "reader-panzer-ground-context": {
+    "ru": {
+      "title": "Panzer IV: контакт с поверхностью",
+      "text": "TrackSolver_L → Details: Setup → Trace, Collision. Значения примера."
+    },
+    "en": {
+      "title": "Panzer IV ground contact",
+      "text": "TrackSolver_L → Details: Setup → Trace and Collision. Example values."
+    }
+  },
+  "reader-panzer-quality-context": {
+    "ru": {
+      "title": "Panzer IV: выбор качества",
+      "text": "TrackSolver_L → Details → Runtime → Quality Selection. В другом Solver заданы те же режимы."
+    },
+    "en": {
+      "title": "Panzer IV quality selection",
+      "text": "TrackSolver_L → Details → Runtime → Quality Selection. The other Solver uses the same modes."
+    }
+  },
+  "reader-plugin-track-spline-builder": {
+    "ru": {
+      "title": "Track Spline Builder в Plugins",
+      "text": "Edit → Plugins: поиск Track Spline Builder; флажок включён."
+    },
+    "en": {
+      "title": "Track Spline Builder in Plugins",
+      "text": "Edit → Plugins: Track Spline Builder search with its checkbox enabled."
     }
   }
 }

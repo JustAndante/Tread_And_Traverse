@@ -1,0 +1,14 @@
+.doc-review-change {
+  background: color-mix(in srgb, #f3d45d 24%, transparent);
+  color: inherit;
+  border-radius: .12em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.doc-review-media { outline: 2px solid #ccb44d; outline-offset: 3px; }
+.local-editor .doc-review__toggle[aria-pressed="true"] { border-color: #b6a044; color: #e1ca70; }
+html[data-theme="light"] .local-editor .doc-review__toggle[aria-pressed="true"] { color: #66520b; }
+@media print {
+  .doc-review-change { background: transparent; }
+  .doc-review-media { outline: none; }
+}

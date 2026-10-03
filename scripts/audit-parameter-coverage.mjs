@@ -2,8 +2,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 const project=process.argv[2];
 if(!project)throw Error('Pass the Unreal project directory.');
-const inventory=JSON.parse(fs.readFileSync(path.join(project,'Saved/Codex/IllustratedDocs_20260906/pilot/capture-evidence.json'),'utf8'));
-const objects=inventory.inventory.find(x=>x.asset.includes('BP_T80U_Variant')).objects;
+const inventoryOption=process.argv.find(arg=>arg.startsWith('--inventory='));
+const inventoryPath=inventoryOption?.slice('--inventory='.length)||path.join(project,'Saved/Codex/IllustratedDocs_20260906/pilot/capture-evidence.json');
+if(inventoryOption&&!fs.existsSync(inventoryPath))throw Error('Inventory file not found: '+inventoryPath);
+const inventory=fs.existsSync(inventoryPath)?JSON.parse(fs.readFileSync(inventoryPath,'utf8')):null;
+const reflectedLabels=new Map();
+for(const entry of inventory?.inventory||[])for(const object of Object.values(entry.objects||{})){
+  for(const property of object.properties||[])if(property.label)reflectedLabels.set(property.name,property.label);
+}
 const normalize=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
 function declarations(file) {
   const s=fs.readFileSync(file,'utf8'), result=[];
@@ -23,18 +29,17 @@ function declarations(file) {
 }
 const header=path.join(project,'Plugins/TrackSplineBuilder/Source/TrackSplineBuilder/Public');
 const report={};
-for(const [kind,component,file] of [['solver','TrackPhysicsSolver_L','TrackPhysicsSolverComponent.h'],['builder','TrackSplineBuilder_L','TrackSplineBuilderComponent.h'],['builderSettings','TrackSplineBuilder_L','TrackSplineBuilderTypes.h']]){
+for(const [kind,file] of [['solver','TrackPhysicsSolverComponent.h'],['builder','TrackSplineBuilderComponent.h'],['builderSettings','TrackSplineBuilderTypes.h']]){
   let props=declarations(path.join(header,file));
   if(kind==='builderSettings'){
     const source=fs.readFileSync(path.join(header,file),'utf8');
     const settings=source.slice(source.indexOf('struct TRACKSPLINEBUILDER_API FTrackSplineBuildSettings'));
     props=props.filter(p=>new RegExp('\\b'+p.name+'\\s*=').test(settings));
   }
-  const names=new Map(objects[component].properties.map(p=>[p.name,p.label]));
   report[kind]={declaredEditable:props.length,locales:{}};
   for(const lang of ['ru','en']){
     const text=normalize(fs.readFileSync('docs/track-'+(kind==='solver'?'settings-reference':'builder-settings')+'.'+lang+'.md','utf8'));
-    report[kind].locales[lang]={missing:props.map(p=>({...p,label:p.label||names.get(p.name)||p.name.replace(/^b(?=[A-Z])/,'').replace(/([a-z])([A-Z])/g,'$1 $2')})).filter(p=>!text.includes(normalize(p.label))&&!text.includes(normalize(p.name)))};
+    report[kind].locales[lang]={missing:props.map(p=>({...p,label:p.label||reflectedLabels.get(p.name)||p.name.replace(/^b(?=[A-Z])/,'').replace(/([a-z])([A-Z])/g,'$1 $2')})).filter(p=>!text.includes(normalize(p.label))&&!text.includes(normalize(p.name)))};
   }
 }
 fs.mkdirSync('test-results',{recursive:true});

@@ -1,12 +1,27 @@
 {% if page.lang == 'ru' %}
-## Иерархия: что читает Solver {#bone-hierarchy}
+## Кости ходовой {#bone-hierarchy}
 
-`Source Mesh Component` задаёт компонент, из которого Solver читает положения
-костей катков. Имена в настройках должны совпадать с именами в этом компоненте.
-Кости располагаются в центрах колёс; при анимации подвески они наследуют
-перемещение её рычагов. Конкретную цепочку родителей Solver не проверяет.
-AnimBP обновляет позу подвески, но для построения контура по неподвижным костям
-не требуется.
+В [Source Mesh Component]({{ '/docs/track-settings-reference.ru.html#source-mesh-component' | relative_url }}) выбирается компонент Skeletal Mesh, содержащий кости
+катков. У Panzer IV это `VehicleMesh` с моделью `SK_PanzerIV`.
+
+**Ходовая** — весь этот узел: катки, верхние ролики и подвеска;
+«кости ходовой» включают кости катков и элементов подвески.
+Solver использует положения назначенных костей катков и верхних роликов
+как центры окружностей обвода.
+
+{% include unreal-shot.html id='reader-solver-bindings' %}
+
+Имена берутся из **Skeleton Tree** выбранного Skeletal Mesh и задаются в Solver двумя способами:
+
+- **Крайние катки:** полные имена костей в [Front End Wheel Bone]({{ '/docs/track-settings-reference.ru.html#front-end-wheel-bone' | relative_url }}) и [Rear Drive Wheel Bone]({{ '/docs/track-settings-reference.ru.html#rear-drive-wheel-bone' | relative_url }}).
+- **Катки и верхние ролики:** последовательность имён из префикса, номера и суффикса.
+  Для катков используются [Road Wheel Prefix]({{ '/docs/track-settings-reference.ru.html#road-wheel-prefix' | relative_url }}) и [Road Wheel Suffix]({{ '/docs/track-settings-reference.ru.html#road-wheel-suffix' | relative_url }}),
+  для роликов — [Top Roller Bone Prefix]({{ '/docs/track-settings-reference.ru.html#top-roller-bone-prefix' | relative_url }}) и [Top Roller Bone Suffix]({{ '/docs/track-settings-reference.ru.html#top-roller-bone-suffix' | relative_url }}).
+
+При работе подвески центры катков должны перемещаться вместе с её элементами.
+Это движение обеспечивает анимация Skeletal Mesh, обычно через Animation Blueprint.
+Solver читает текущую позу и не требует определённой иерархии родителей костей.
+Для неподвижной ходовой достаточно исходной позы.
 {% else %}
 ## Hierarchy: what Solver reads {#bone-hierarchy}
 
@@ -16,19 +31,11 @@ Place bones at wheel centers and parent them so they follow suspension motion
 when animated. Solver does not enforce a particular parent chain.
 An AnimBP updates the suspension pose but is not required to generate a loop
 from stationary bones.
+
+{% include unreal-shot.html id='reader-solver-bindings' %}
 {% endif %}
 
 {% if page.lang == 'ru' %}
-```text
-Корень машины
-└─ Корпус
-   ├─ Центр переднего концевого колеса
-   ├─ Рычаг подвески (необязательно)
-   │  └─ Центр опорного катка
-   ├─ Центры остальных катков
-   ├─ Центр заднего концевого колеса
-   └─ Центры верхних роликов (если есть)
-```
 {% else %}
 ```text
 Vehicle root
@@ -43,62 +50,61 @@ Vehicle root
 {% endif %}
 
 {% if page.lang == 'ru' %}
-Это схема ролей, **не обязательный скелет**. Префикс не создаёт физику:
-выбранный центр должен действительно двигаться с нужной подвеской.
-Wheel Setups Chaos может указывать на другой, вспомогательный набор костей.
+### Кости Panzer IV {#panzer-bone-example}
 
-### Пример имён Т‑80 {#t80-bone-example}
+В `SK_PanzerIV` используются следующие группы костей:
 
-Сокращённый настоящий фрагмент `SK_T80U_Rollers`; промежуточные однотипные
-ветви опущены. Свою модель перестраивать ради совпадения не требуется.
+| Катки | Левый борт | Правый борт |
+| --- | --- | --- |
+| Передний крайний | `LF_Wheel_00` | `RF_Wheel_00` |
+| Опорные катки, 8 на борт | `LM_Wheel_01` … `LM_Wheel_08` | `RM_Wheel_01` … `RM_Wheel_08` |
+| Задний крайний | `LB_Wheel_99` | `RB_Wheel_99` |
+| Верхние ролики, 4 на борт | `TopWheel01_L` … `TopWheel04_L` | `TopWheel01_R` … `TopWheel04_R` |
 {% else %}
 This is a role map, **not a required skeleton**. Prefixes do not create physics:
 each center must actually follow its suspension. Chaos Wheel Setups may bind
 a different helper-bone set.
 
-### T‑80 naming example {#t80-bone-example}
+### Panzer IV demo names {#panzer-bone-example}
 
-A shortened real `SK_T80U_Rollers` hierarchy; repeated branches are omitted.
-You do not need to restructure your model to match it.
+These are actual running-gear bone names from `SK_PanzerIV`, grouped
+by role. This is **not** its parent-chain layout: parent the arm and wheel
+center so the latter follows suspension travel.
 {% endif %}
 
+{% unless page.lang == 'ru' %}
 ```text
-SK_T80U_Rollers
-└─ SK_T80U
-   └─ TankBody
-      └─ Body
-         ├─ LF_Wheel_00
-         ├─ Suspension01_L
-         │  └─ LM_Wheel_01
-         ├─ Suspension02_L
-         │  └─ LM_Wheel_02
-         ├─ …
-         ├─ LB_Wheel_07
-         ├─ TopWheel01_L … TopWheel05_L
-         └─ LM_Wheel_01_Virtual … LM_Wheel_06_Virtual
+SK_PanzerIV
+├─ слева / left: LF_Wheel_00, LM_Wheel_01 … LM_Wheel_08, LB_Wheel_99
+├─ справа / right: RF_Wheel_00, RM_Wheel_01 … RM_Wheel_08, RB_Wheel_99
+└─ верхние / upper: TopWheel01_L … TopWheel04_L,
+                     TopWheel01_R … TopWheel04_R
 ```
+{% endunless %}
 
 {% if page.lang == 'ru' %}
-| Роль | Поля генератора | Результат |
-| --- | --- | --- |
-| Катки слева | Prefix `LM_Wheel_`, First Index `1`, Index Digits `2`, Suffix пустой | `LM_Wheel_01`, `LM_Wheel_02`… |
-| Катки справа | Prefix `RM_Wheel_`, остальные правила те же | `RM_Wheel_01`… |
-| Крайние колёса | Два точных имени, не префикс катков | `LF_Wheel_00` / `LB_Wheel_07` слева; `RF_Wheel_00` / `RB_Wheel_07` справа |
-| Верхние ролики | Prefix `TopWheel`, First Index `1`, Digits `2`, Suffix `_L` или `_R` | `TopWheel01_L` |
-| Физическое колесо Chaos в примере | `Wheel Setups → Bone Name`, не road-wheel prefix Solver | `LM_Wheel_01_Virtual` |
+Например, для левых катков [Road Wheel Prefix]({{ '/docs/track-settings-reference.ru.html#road-wheel-prefix' | relative_url }}) = `LM_Wheel_`,
+[First Road Wheel Index]({{ '/docs/track-settings-reference.ru.html#first-road-wheel-index' | relative_url }}) = `1` и [Road Wheel Index Digits]({{ '/docs/track-settings-reference.ru.html#road-wheel-index-digits' | relative_url }}) = `2` дают имена
+с двухзначными номерами: `LM_Wheel_01`, `LM_Wheel_02` и далее.
+[Road Wheel Suffix]({{ '/docs/track-settings-reference.ru.html#road-wheel-suffix' | relative_url }}) в этом примере пустой.
+У верхних роликов суффикс `_L` или `_R` добавляется после номера.
 
-Буквы `L/R` и `M/F/B` — соглашение **примера**, не команды плагина.
-Можно использовать другие имена. В Auto Detect номера должны идти подряд:
-пропуск может оборвать найденный ряд. `Index Digits = 2` превращает 1 в 01,
-а не задаёт число колёс. Суффикс добавляется **после** цифр.
+Названия костей определяются Skeletal Mesh; в собственных моделях допускается
+другая система именования. При включённом [Auto Detect Wheel Counts]({{ '/docs/track-settings-reference.ru.html#auto-detect-wheel-counts' | relative_url }})
+нумерация должна быть непрерывной: отсутствие очередной кости завершает поиск ряда.
+
+Привязки физических катков в Chaos задаются отдельно через
+[Wheel Setups → Bone Name]({{ '/docs/track-chaos-vehicle.ru.html#wheel-setups' | relative_url }}).
+Они могут указывать на вспомогательные кости, движение которых Animation Blueprint
+передаёт видимым каткам.
 {% else %}
 | Role | Generator fields | Result |
 | --- | --- | --- |
 | Left road wheels | Prefix `LM_Wheel_`, First Index `1`, Index Digits `2`, empty Suffix | `LM_Wheel_01`, `LM_Wheel_02`… |
 | Right road wheels | Prefix `RM_Wheel_`, same remaining rules | `RM_Wheel_01`… |
-| End wheels | Two explicit names, not the road-wheel prefix | `LF_Wheel_00` / `LB_Wheel_07` left; `RF_Wheel_00` / `RB_Wheel_07` right |
+| End wheels | Two explicit names, not the road-wheel prefix | `LF_Wheel_00` / `LB_Wheel_99` left; `RF_Wheel_00` / `RB_Wheel_99` right |
 | Top rollers | Prefix `TopWheel`, First Index `1`, Digits `2`, Suffix `_L` or `_R` | `TopWheel01_L` |
-| This example's Chaos wheel | `Wheel Setups → Bone Name`, not Solver's road-wheel prefix | `LM_Wheel_01_Virtual` |
+| Physical Chaos wheel | `Wheel Setups → Bone Name`, separate from the Solver prefix | May use helper bones; check your AnimBP |
 
 `L/R` and `M/F/B` are **example conventions**, not plugin commands.
 Other names are valid. Auto Detect expects consecutive numbers; a gap can truncate

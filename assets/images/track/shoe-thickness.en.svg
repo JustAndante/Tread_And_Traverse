@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="330" viewBox="0 0 1000 330" role="img" aria-labelledby="title desc">
+  <title id="title">Shoe thickness below the spline</title>
+  <desc id="desc">Schematic side section: Ground Contact Offset separates the spline from the surface to leave room for the bottom of the shoe.</desc>
+  <rect width="1000" height="330" fill="#17191d"/>
+  <g font-family="system-ui, sans-serif" font-size="23" fill="#e2e5e9">
+    <path d="M255 164H480L507 187V236H229V187Z" fill="#313740" stroke="#aeb7c5" stroke-width="2"/>
+    <path d="M90 190H575" stroke="#b6a0e8" stroke-width="2" stroke-dasharray="7 6"/>
+    <circle cx="368" cy="190" r="4" fill="#b6a0e8"/>
+    <text x="92" y="171" fill="#c6b5ee">Spline</text>
+    <path d="M90 238H910" stroke="#abb3bd" stroke-width="2"/>
+    <text x="92" y="284" fill="#aeb7c5">Surface</text>
+    <path d="M570 191V235M564 199L570 191L576 199M564 227L570 235L576 227" fill="none" stroke="#e8b876" stroke-width="2"/>
+    <path d="M585 213H624" stroke="#e8b876" stroke-width="1.5"/>
+    <text x="640" y="221" fill="#e8b876">Ground Contact Offset</text>
+    <text x="255" y="114" font-size="21">Track shoe · side view</text>
+    <text x="255" y="308" font-size="18" fill="#909aa8">Account for the mesh below the spline</text>
+  </g>
+</svg>

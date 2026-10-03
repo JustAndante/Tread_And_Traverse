@@ -2,74 +2,100 @@
 layout: default
 lang: ru
 page_kind: reference
-title: "Track — Форма по колёсам"
+title: "Track — Форма по каткам"
 description: "Настройка костей, радиусов и формы гусеницы по ходовой"
 product: track
 doc_section: wheel-shape
 ---
 
-<p class="doc-breadcrumb">Сборка гусеницы · Шаг 1 из 3</p>
+<p class="doc-breadcrumb">Настройка гусеницы / Кости и контур</p>
 
-# Форма по колёсам
+# Форма по каткам {#форма-по-колёсам}
 
-<div class="task-outcome" markdown="1">
-**Результат:** Замкнутый контур огибает правильные колёса; подвеска меняет форму без смены числа точек.
-</div>
+[Solver]({{ '/docs/track-settings-reference.ru.html' | relative_url }}) рассчитывает контур гусеницы по положениям костей и заданным радиусам катков.
+При анимации подвески положения обновляются, и контур следует за катками.
 
-## Что потребуется {#prerequisites}
+## Исходные данные {#prerequisites}
 
-Здесь описана настройка Solver по костям катков: компонент считывает их положения
-и строит сплайн вокруг колёс. Для вручную заданного сплайна без Solver эти привязки не нужны.
-[Быстрый старт]({{ '/docs/track-physics-solver.ru.html' | relative_url }}).
+Для расчёта нужны компонент Skeletal Mesh ходовой, имена костей катков и радиусы,
+по которым гусеница огибает эти катки. Выберите `TrackSolver_L` в **Components**;
+ниже настраивается левый борт. Базовую форму проверяют при выключенном [Enable Ground Tracing]({{ '/docs/track-settings-reference.ru.html#enable-ground-tracing' | relative_url }});
+[контакт с поверхностью]({{ '/docs/track-ground-contact.ru.html' | relative_url }}) настраивают после привязки катков.
 
-
-<figure class="doc-figure">
-  <img src="{{ '/assets/images/track/wheel-shape.svg' | relative_url }}" alt="Переднее и заднее крайние колёса, опорные катки и верхние ролики">
-  <figcaption>Сначала сопоставьте роли колёс с костями рига, затем настраивайте радиусы обвода.</figcaption>
-</figure>
-
-Здесь задаётся исходный контур гусеницы. Сначала добейтесь правильной формы без
-контакта с землёй и только затем настраивайте поверхность.
+{% include unreal-shot.html id='five-panzer-wheel-debug' %}
 
 {% include track-bone-hierarchy.md %}
 
-## Подготовьте кости
+## Привязка костей и генерация контура
 
-1. Используйте последовательные имена опорных катков.
-2. Задайте отдельные префиксы для левой и правой стороны.
-3. Укажите крайние колёса и поддерживающие ролики отдельно.
-4. `Generate Controls On BeginPlay` включён по умолчанию: исходные точки
-   создаются автоматически при запуске. Ручная регенерация после изменения
-   структуры описана в [справочнике нод]({{ '/docs/track-blueprint-nodes.ru.html' | relative_url }}).
+1. Выберите [Source Mesh Component]({{ '/docs/track-settings-reference.ru.html#source-mesh-component' | relative_url }}) с костями ходовой.
+2. В группе **Road Wheels** задайте [префикс, начальный индекс и суффикс нижних катков]({{ '/docs/track-settings-reference.ru.html#road-wheels' | relative_url }}) левого борта по именам из **Skeleton Tree**.
+3. Укажите [верхние ролики]({{ '/docs/track-settings-reference.ru.html#top-rollers' | relative_url }}) и [крайние катки]({{ '/docs/track-settings-reference.ru.html#end-wheels' | relative_url }}).
+4. Задайте радиусы каждой группы катков. При запуске **Play** Solver с настройками по умолчанию автоматически рассчитывает контур и записывает его в выбранный **Target Spline**.
 
-{% include unreal-shot.html id='t80-track-road-wheels' %}
+{% include unreal-shot.html id='five-track-road-wheels' %}
 
-## Проверьте радиусы
+## Автоопределение количества катков {#auto-wheel-counts}
 
-- Радиус в Solver описывает геометрию контакта колеса со сплайном.
-- При приводе от колеса путь траков вычисляется по углу и runtime-радиусу
-  колеса Chaos, не по радиусу Solver. При ручном приводе используется заданная
-  скорость `Track Speed` в см/с; радиус Chaos для неё не нужен.
-- Добавляйте поддерживающий ролик только там, где верхняя ветвь действительно
-  должна иметь опору.
+[Auto Detect Wheel Counts]({{ '/docs/track-settings-reference.ru.html#auto-detect-wheel-counts' | relative_url }})
+считает нижние катки и верхние ролики по настроенным префиксу, суффиксу,
+начальному индексу и числу цифр. Это поиск имён костей, а не распознавание геометрии меша.
+После первой найденной кости Solver читает последовательные номера до первого пропуска;
+область поиска ограничена [Wheel Auto-Detection Limit]({{ '/docs/track-settings-reference.ru.html#wheel-auto-detection-limit' | relative_url }}).
+Если совпадений нет, используется заданное вручную количество.
 
-{% include unreal-shot.html id='t80-track-end-wheels' %}
+Для ручного количества выключите Auto Detect Wheel Counts и задайте
+[Road Wheel Count]({{ '/docs/track-settings-reference.ru.html#road-wheel-count' | relative_url }}) и
+[Top Roller Count]({{ '/docs/track-settings-reference.ru.html#top-roller-count' | relative_url }}).
+Радиусы и имена двух крайних катков в обоих случаях задаются отдельно.
 
-{% include unreal-shot.html id='t80-track-top-rollers' %}
+## Радиусы обвода
 
-## Результат
+- Радиус Solver задаёт окружность вокруг центра катка, которую огибает рассчитанный контур. Он не меняет размер катка Chaos.
+- Радиусы крайних катков задаются отдельно в [Front End Wheel Wrap Radius]({{ '/docs/track-settings-reference.ru.html#front-end-wheel-wrap-radius' | relative_url }})
+  и [Rear Drive Wheel Wrap Radius]({{ '/docs/track-settings-reference.ru.html#rear-drive-wheel-wrap-radius' | relative_url }}); катков и роликов — в [Road Wheel Contact Radius]({{ '/docs/track-settings-reference.ru.html#road-wheel-contact-radius' | relative_url }})
+  и [Top Roller Contact Radius]({{ '/docs/track-settings-reference.ru.html#top-roller-contact-radius' | relative_url }}).
+- Расчёт скорости использует другой источник: текущий радиус катка Chaos
+  при приводе от вращения или [Track Speed]({{ '/docs/track-builder-settings.ru.html#track-speed' | relative_url }}) при ручной подаче скорости.
+  Подробности — в разделе [«Источники прокрутки»]({{ '/docs/track-links-motion.ru.html#rotation-sources' | relative_url }}).
 
-- контур проходит по ожидаемой стороне каждого колеса;
-- левая и правая стороны симметричны;
-- крайние переходы не имеют резких изломов;
-- изменение подвески двигает контур без смены количества точек.
+{% include unreal-shot.html id='five-track-end-wheels' %}
+
+{% include unreal-shot.html id='five-track-top-rollers' %}
+
+### Замена ходовой во время игры {#runtime-wheel-change}
+
+Если Blueprint заменяет Skeletal Mesh, имена костей или радиусы катков во время игры,
+обновите соответствующие поля Solver. При включённом [Solve Every Tick]({{ '/docs/track-settings-reference.ru.html#solve-every-tick' | relative_url }})
+Solver обнаруживает изменения и пересоздаёт [управляющие точки]({{ '/docs/track-settings-reference.ru.html#control-points' | relative_url }}) —
+привязки, по которым рассчитывается контур. Обычный ход подвески не требует пересоздания этих привязок.
+
+Для немедленного пересчёта вызовите [Rebuild Track Physics Spline]({{ '/docs/track-blueprint-nodes.ru.html#rebuild-track-physics-spline' | relative_url }})
+со `Snap`. Для отдельного пересоздания привязок есть
+[Generate Controls From Wheel Rig]({{ '/docs/track-blueprint-nodes.ru.html#generate-controls-from-wheel-rig' | relative_url }}).
+Вызывать генерацию каждый кадр не требуется. [Правила автоматического обновления]({{ '/docs/track-settings-reference.ru.html#automatic-controls' | relative_url }}).
+
+## Проверка контура
+
+- Контур проходит по ожидаемой стороне каждого катка;
+- Каждый борт связан со своими костями;
+- Крайние переходы не имеют резких изломов;
+- При ходе подвески контур следует за катками.
+
+Для другого борта повторите настройку с его компонентом Solver и именами костей.
 
 Полный список полей: [Geometry Source и Wheels]({{ '/docs/track-settings-reference.ru.html#geometry-source' | relative_url }}).
 
-## Если не работает {#troubleshooting}
+## Диагностика {#troubleshooting}
 
-Проверьте имена и порядок костей до изменения радиусов и контакта с землёй.
-[Диагностика по симптомам]({{ '/docs/track-troubleshooting.ru.html' | relative_url }}).
+| Симптом | Проверка |
+| --- | --- |
+| После замены ходовой контур остался прежним | Сверьте Source Mesh Component и имена костей. Невалидная новая привязка не заменяет сохранённые точки. После исправления запустите расчёт; для явного пересоздания используйте Generate Controls From Wheel Rig. [Правила автоматического обновления]({{ '/docs/track-settings-reference.ru.html#automatic-controls' | relative_url }}). |
+| После нескольких катков ряд обрывается | При [Auto Detect Wheel Counts]({{ '/docs/track-settings-reference.ru.html#auto-detect-wheel-counts' | relative_url }}) проверьте непрерывные индексы, [First Road Wheel Index]({{ '/docs/track-settings-reference.ru.html#first-road-wheel-index' | relative_url }}) и [Road Wheel Index Digits]({{ '/docs/track-settings-reference.ru.html#road-wheel-index-digits' | relative_url }}); в ручном режиме — [Road Wheel Count]({{ '/docs/track-settings-reference.ru.html#road-wheel-count' | relative_url }}). |
+| Контур огибает не те катки | Сверьте имена с Skeleton Tree и [Source Mesh Component]({{ '/docs/track-settings-reference.ru.html#source-mesh-component' | relative_url }}) до изменения радиусов. |
+| Левая и правая стороны не совпадают | Сравните префиксы, суффиксы и имена крайних катков в двух Solver. |
+
+[Другие симптомы]({{ '/docs/track-troubleshooting.ru.html' | relative_url }}).
 
 <div class="page-nav" markdown="1">
 [← Руководство]({{ '/docs/track-physics-solver.ru.html' | relative_url }})

@@ -10,65 +10,62 @@ doc_section: troubleshooting
 
 <p class="doc-breadcrumb">Помощь</p>
 
-# Быстрая диагностика
+# Диагностика
 
-<div class="task-outcome" markdown="1">
-**Результат:** найден первый проверяемый источник проблемы; меняется одна
-группа настроек, а не вся конфигурация сразу.
-</div>
+Проверки сгруппированы по наблюдаемому симптому: форма контура, контакт с
+поверхностью, ориентация и скорость звеньев, движение демонстрационной машины.
 
 ## Что подготовить {#prerequisites}
 
-Запишите версию плагина, точный симптом и шаги воспроизведения. Для сетевой
-проблемы укажите роль: сервер, владелец или наблюдающий клиент.
+Укажите Blueprint машины, компонент и борт, на котором видна проблема.
+Запишите версию плагина, симптом и действия, после которых он появляется.
+Для сетевой сцены уточните, в каком окне PIE выполнена проверка: сервер, владелец машины или другой клиент.
 
 
-Начинайте с видимого симптома. Не меняйте несколько групп настроек одновременно.
-
-## Начните с симптома {#symptoms}
+## Симптомы и проверки {#symptoms}
 
 | Симптом | Сначала проверьте |
 | --- | --- |
-| Корпус не едет | Сначала физика, колёса, двигатель и ввод: [настройка Chaos]({{ '/docs/track-chaos-vehicle.ru.html#troubleshooting' | relative_url }}). |
-| Контур не появился | В автоматическом маршруте — `Target Spline`, `Source Mesh Component`, имена костей и `Validate Setup`. В ручном — замкнутый Source Spline и запуск Builder. |
-| Стороны идут в разные направления | `Reverse Track Direction`, ось вращения и `Use Skeletal Direction For Chaos`. |
-| Скорость траков не совпадает с машиной | Для привода от колеса — источник, индекс Chaos и runtime-радиус. Для ручной скорости — значение в см/с и отсутствие второго источника прокрутки. |
-| Гусеница реагирует на корпус | `World Static Only` и collision profile поверхности. |
-| Траки переворачиваются | Локальные оси/pivot меша и `Orientation Mode`. |
-| Между соседними траками неравномерные зазоры | `Distribute Evenly Around Spline`, замкнутый сплайн и pivot меша. При фиксированном числе траков равномерное изменение шага вместе с длиной деформируемого контура нормально. |
-| Дрожание в покое | Стабильность ground hit и конкурирующие поверхности. |
+| Корпус не едет | Сначала физика, катки, двигатель и ввод: [настройка машины в Chaos Vehicles — руководство Epic](https://dev.epicgames.com/documentation/en-us/unreal-engine/how-to-set-up-vehicles-in-unreal-engine?application_version=5.4). |
+| Контур не появился | При использовании Solver проверьте [Target Spline]({{ '/docs/track-settings-reference.ru.html#target-spline' | relative_url }}), [Source Mesh Component]({{ '/docs/track-settings-reference.ru.html#source-mesh-component' | relative_url }}), имена костей и [Validate Setup]({{ '/docs/track-blueprint-nodes.ru.html#validate-setup' | relative_url }}). Без Solver — замкнутый [Source Spline]({{ '/docs/track-builder-settings.ru.html#source-spline' | relative_url }}) и [Initialize Without Solver]({{ '/docs/track-builder-settings.ru.html#initialize-without-solver' | relative_url }}). |
+| Стороны идут в разные направления | [Reverse Track Direction]({{ '/docs/track-builder-settings.ru.html#reverse-track-direction' | relative_url }}), ось вращения и [Use Skeletal Direction For Chaos]({{ '/docs/track-builder-settings.ru.html#use-skeletal-direction-for-chaos' | relative_url }}). |
+| Скорость звеньев не совпадает с машиной | Для привода от катка — [источник, индекс Chaos и радиус]({{ '/docs/track-links-motion.ru.html#wheel-index' | relative_url }}). Для ручной скорости — [Track Speed]({{ '/docs/track-builder-settings.ru.html#track-speed' | relative_url }}) в см/с и выключенный Drive Offset From Wheel Rotation. |
+| Гусеница реагирует на корпус | [Surface Query Mode]({{ '/docs/track-settings-reference.ru.html#surface-query-mode' | relative_url }}) = `World Static Only`; [фильтр и коллизии поверхности]({{ '/docs/track-ground-contact.ru.html' | relative_url }}). |
+| Звенья переворачиваются | [локальные оси и опорную точку (pivot) меша]({{ '/docs/track-links-motion.ru.html#orientation' | relative_url }}) и [Orientation Mode]({{ '/docs/track-builder-settings.ru.html#orientation-mode' | relative_url }}). |
+| Между соседними звеньями неравномерные зазоры | [Distribute Evenly Around Spline]({{ '/docs/track-builder-settings.ru.html#distribute-evenly-around-spline' | relative_url }}), замкнутый сплайн и pivot меша. При фиксированном числе звеньев равномерное изменение шага вместе с длиной деформируемого контура нормально. |
+| Дрожание в покое | [Контакт с поверхностью]({{ '/docs/track-ground-contact.ru.html#troubleshooting' | relative_url }}) и наличие пересекающихся коллизий. |
 
-### Отдельно: управление бортами в примере Т‑80 {#example-steering}
+### Управление бортами в демо {#example-steering}
 
-Эти проверки относятся к демонстрационной clutch-braking интеграции, а не ко
-всем пользователям Builder. `Tracked Vehicle Engine RPM` — необязательный
-помощник этой схемы; при другой системе движения он не требуется.
+Демонстрационные машины поворачивают за счёт раздельного управления тягой и
+торможением бортов. Дополнительный компонент
+[Tracked Vehicle Engine RPM]({{ '/docs/track-blueprint-nodes.ru.html#rpm-component' | relative_url }})
+нужен для сглаженных оборотов звука/интерфейса и, при подключении к управлению,
+защиты автоматического понижения передачи. В сохранённом мастере демо он не добавлен;
+сама гусеница работает без него.
 
 | Симптом примера | Что проверить |
 | --- | --- |
-| Поворот слишком слабый или резкий | `Maximum Drive Torque` и положительный `Turn Gear Ratio` в настройке бортов, отдельно от передаточных чисел коробки. |
-| В повороте коробка сразу падает на первую | Если используете RPM-помощник, не дублируйте его; проверьте разбиение ведущих колёс на две последовательные группы и automatic. |
-| При реальном замедлении нет понижения | `Change Down RPM`, automatic и то же разбиение колёс по сторонам. |
+| Поворот слишком слабый или резкий | Ввод поворота, распределение тяги и торможения между бортами, настройки движения машины. |
+| При повороте коробка сразу переключается на первую передачу | Если используется RPM-компонент — [защиту понижения и её подключение]({{ '/docs/track-blueprint-nodes.ru.html#rpm-wheel-groups' | relative_url }}); также разбиение катков по бортам и настройки автоматической коробки Chaos. |
+| При замедлении передача не понижается | `Change Down RPM`, автоматический режим коробки и разбиение катков по бортам. |
 
-## Если первой проверки недостаточно
+## Уточнение причины
 
-1. Верните последнюю рабочую группу настроек.
-2. Воспроизведите проблему на одной стороне машины.
-3. Проверьте точное поле через поиск по плагину.
-4. Только затем включайте [editor-only диагностику]({{ '/docs/track-diagnostics-reference.ru.html' | relative_url }}).
+1. Воспроизведите проблему на одной машине и одном борту. Запишите текущие значения изменённых полей.
+2. Если проблема появилась после изменения параметров, верните только эту группу к последним рабочим значениям.
+3. Для ошибки формы выберите Solver этого борта и вызовите [Validate Setup]({{ '/docs/track-blueprint-nodes.ru.html#validate-setup' | relative_url }}). Исправьте найденные привязки до настройки радиусов и физики.
+4. Сопоставьте положения катков и рассчитанный контур через [отладочную отрисовку]({{ '/docs/track-diagnostics-reference.ru.html' | relative_url }}).
 
 [Открыть полный справочник настроек]({{ '/docs/track-settings-reference.ru.html' | relative_url }}).
 
 Если проверки выше не объясняют воспроизводимую проблему,
-[создайте структурированный bug report](https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=bug_report.yml).
+[отправьте отчёт об ошибке](https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=bug_report.yml).
 
-{% include unreal-shot.html id='t80-track-drive' %}
-
-## Проверьте исправление {#verify-fix}
+## Проверка исправления {#verify-fix}
 
 Повторите те же шаги и убедитесь, что исчез именно исходный симптом.
-Если он остаётся, приложите к отчёту настройки и результат проверок выше;
-не маскируйте проблему одновременным изменением нескольких параметров.
+Если проблема сохраняется, приложите к отчёту настройки и результаты проверок.
 
 <div class="page-nav" markdown="1">
 [← Качество и сеть]({{ '/docs/track-quality-network.ru.html' | relative_url }})

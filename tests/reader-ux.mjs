@@ -27,6 +27,7 @@ try {
       const root=document.querySelector('[data-doc-article]')||document.querySelector('main');
       const ids=[...document.querySelectorAll('[id]')].map(e=>e.id);
       return {ids,duplicates:ids.filter((id,i)=>ids.indexOf(id)!==i),width:document.documentElement.scrollWidth,
+        mobileTableLabels:root.querySelectorAll('.mobile-table-label').length,
         tables:root.querySelectorAll('table').length,
         tableColumnMismatches:[...root.querySelectorAll('table')].flatMap((table,index)=>{
           const columns=row=>[...row.cells].reduce((n,c)=>n+c.colSpan,0);
@@ -38,6 +39,7 @@ try {
         links:[...root.querySelectorAll('a[href]')].map(a=>a.href)};
     });
     evidence.pages.push({path,...result});
+    if(!/\/docs\/track-/.test(path) && result.mobileTableLabels)evidence.failures.push({path,unexpectedMobileTableLabels:result.mobileTableLabels});
     if(result.duplicates.length)evidence.failures.push({path,duplicateIds:result.duplicates});
     if(result.rawTables)evidence.failures.push({path,rawTables:result.rawTables});
     if(result.tableColumnMismatches.length)evidence.failures.push({path,tableColumnMismatches:result.tableColumnMismatches});
@@ -50,7 +52,7 @@ try {
     const url=new URL(href);if(!href.startsWith(base))continue;
     const target=pageMap.get(url.pathname);
     if(target && url.hash && !target.ids.includes(decodeURIComponent(url.hash.slice(1))))evidence.failures.push({from:p.path,brokenAnchor:url.pathname+url.hash});
-    if(!target && url.pathname.endsWith('.html'))evidence.failures.push({from:p.path,missingPage:url.pathname});
+    if(!target && url.pathname.endsWith('.html') && !fs.existsSync('_site'+url.pathname.slice(new URL(base).pathname.length)))evidence.failures.push({from:p.path,missingPage:url.pathname});
   }
   await goto('/docs/weapon-installations.ru.html');
   let found=await search('Установка на родителе');
@@ -76,10 +78,60 @@ try {
   await goto('/docs/vehicle-weapon-system.ru.html');await screenshot('weapon-start-desktop');
   await page.locator('[data-theme-toggle]').click();await screenshot('weapon-start-light');
   await page.setViewportSize({width:1200,height:900});
+  for(const path of paths.filter(path=>/\/docs\/track-.*\.(ru|en)\.html$/.test(path))){
+    await goto(path);
+    assert.equal(await page.locator('[data-doc-article] > .doc-breadcrumb').count(),1,`${path}: Track page should have one navigation breadcrumb`);
+    assert(await page.locator('[data-product-rail]').isVisible(),`${path}: compact rail is missing`);
+    await page.locator('[data-rail-toggle]').click();
+    await page.waitForFunction(()=>{
+      const panel=document.querySelector('[data-product-sidebar]'),active=panel.querySelector('.product-nav a.is-active');
+      const box=panel.getBoundingClientRect(),item=active.getBoundingClientRect();
+      return item.top>=box.top&&item.bottom<=box.bottom;
+    });
+    const outcome=page.locator('[data-doc-article] .task-outcome');
+    if(await outcome.count())assert.equal(await outcome.first().evaluate(e=>getComputedStyle(e).backgroundColor),'rgba(0, 0, 0, 0)',`${path}: outcome should not be a filled card`);
+    const activeNav=await page.evaluate(()=>{
+      const sidebar=document.querySelector('.product-sidebar');
+      const active=sidebar?.querySelector('.product-nav a.is-active');
+      if(!sidebar||!active)return null;
+      const bounds=sidebar.getBoundingClientRect(),item=active.getBoundingClientRect();
+      return {visible:item.top>=bounds.top&&item.bottom<=bounds.bottom,top:item.top,bottom:item.bottom,sidebarTop:bounds.top,sidebarBottom:bounds.bottom};
+    });
+    assert(activeNav?.visible,`${path}: active left-navigation item is outside its scroll area: ${JSON.stringify(activeNav)}`);
+    await page.keyboard.press('Escape');
+    const overlaps=await page.evaluate(()=>{
+      const nav=document.querySelector('.site-nav').getBoundingClientRect();
+      const article=document.querySelector('[data-doc-article]');
+      return [...article.querySelectorAll(':scope > .doc-breadcrumb, :scope > h1:first-of-type')].filter(element=>{
+        const range=document.createRange();
+        range.selectNodeContents(element);
+        const text=range.getBoundingClientRect();
+        return text.left<nav.right&&text.right>nav.left&&text.top<nav.bottom&&text.bottom>nav.top;
+      }).map(element=>element.tagName);
+    });
+    assert.equal(overlaps.length,0,`${path}: title or breadcrumb overlaps desktop navigation: ${overlaps.join(', ')}`);
+  }
   await goto('/docs/track-settings-reference.ru.html');
   assert.equal(await page.locator('[data-doc-sidebar]').getAttribute('open'),null);
   assert(await page.locator('[data-doc-article]').evaluate(a=>a.getBoundingClientRect().top)<300);
+  await page.locator('[data-rail-search]').click();
+  found=await search('Target Spline');
+  assert(found.some(result=>result.href.includes('track-settings-reference.ru.html#entry-target-spline')));
   await screenshot('solver-reference-1200');
+  for(const [path,name] of [
+    ['/docs/track-manual-integration.ru.html','manual-integration-1200'],
+    ['/docs/track-chaos-vehicle.ru.html','chaos-integration-1200'],
+    ['/docs/track-wheel-shape.ru.html','wheel-shape-1200'],
+    ['/docs/track-ground-contact.ru.html','ground-contact-1200']
+  ]) { await goto(path); await screenshot(name); }
+  for(const width of [930,390]) {
+    await page.setViewportSize({width,height:844});
+    for(const path of paths.filter(path=>/\/docs\/track-.*\.(ru|en)\.html$/.test(path))) {
+      await goto(path);
+      const documentWidth=await page.evaluate(()=>document.documentElement.scrollWidth);
+      assert(documentWidth<=width,`${path}: horizontal overflow at ${width}px (${documentWidth}px)`);
+    }
+  }
   await page.setViewportSize({width:390,height:844});
   await goto('/docs/vehicle-weapon-system.ru.html');
   assert(await page.locator('.site-header').evaluate(e=>e.getBoundingClientRect().height)<140);
@@ -103,6 +155,34 @@ try {
     await goto(path);
     assert(await page.evaluate(()=>document.documentElement.scrollWidth)<=390,path+' mobile overflow');
   }
+  await goto('/docs/track-settings-reference.ru.html');
+  await page.locator('[data-doc-article] table').first().scrollIntoViewIfNeeded();
+  const mobileTable=await page.locator('[data-doc-article] table').first().evaluate(table=>{
+    const row=table.tBodies[0].rows[0];
+    const labels=[...row.querySelectorAll('.mobile-table-label')];
+    const values=[...row.querySelectorAll('.mobile-table-value')];
+    return {display:getComputedStyle(table).display,labels:labels.map(label=>label.textContent),labelHidden:labels.every(label=>label.getAttribute('aria-hidden')==='true'),
+      values:values.map(value=>value.textContent.trim()),valueRights:values.map(value=>value.getBoundingClientRect().right),
+      cellBorders:[...row.cells].map(cell=>getComputedStyle(cell).borderBottomWidth)};
+  });
+  assert.equal(mobileTable.display,'block');
+  assert.deepEqual(mobileTable.labels,['По умолчанию','Назначение']);
+  assert(mobileTable.labelHidden && mobileTable.values[1].includes('Track Spline Builder'));
+  assert(mobileTable.valueRights.every(right=>right<=390) && mobileTable.cellBorders.every(border=>border==='0px'),JSON.stringify(mobileTable));
+  await screenshot('solver-reference-mobile-table');
+  await goto('/docs/track-links-motion.ru.html');
+  await page.locator('[data-doc-article] table.mobile-stacked-table').first().scrollIntoViewIfNeeded();
+  await screenshot('track-motion-mobile-table');
+  await goto('/docs/track-blueprint-nodes.ru.html');
+  await page.locator('[data-doc-toggle="product"]').click();
+  await page.waitForFunction(()=>{
+    const panel=document.querySelector('[data-product-sidebar]');
+    const active=panel?.querySelector('.product-nav a.is-active');
+    if(!panel||!active)return false;
+    const box=panel.getBoundingClientRect(),item=active.getBoundingClientRect();
+    return item.top>=box.top&&item.bottom<=box.bottom;
+  });
+  await page.keyboard.press('Escape');
   await goto('/docs/vehicle-weapon-blueprint-nodes.ru.html#entry-configure-weapon-axis-aim-and-stabilization');
   await page.waitForFunction(()=>document.querySelector('tr:target')?.getBoundingClientRect().top<innerHeight);
   await screenshot('weapon-nodes-mobile');

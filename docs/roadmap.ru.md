@@ -28,7 +28,7 @@ description: "Публичная дорожная карта Track Spline Builde
 ## Уже доступно
 
 - двуязычная публичная документация обоих runtime-модулей;
-- Track Builder, физический Solver, quality modes и editor-only диагностика;
+- Track Builder, физический Solver, quality modes и editor-only отладочная отрисовка;
 - профильный multi-turret Vehicle Weapon System со стабилизацией, traces,
   баллистикой, настраиваемым оружием, HUD-данными и opt-in репликацией;
 - публичные Blueprint-ноды и проверка конфигурации;

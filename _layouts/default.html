@@ -4,15 +4,17 @@
     <meta charset="UTF-8">
     <script>
       (function () {
+        var key = {% if page.product == 'track' %}"tt-track-theme"{% else %}"tt-theme"{% endif %};
         var saved;
-        try { saved = localStorage.getItem("tt-theme"); } catch (error) {}
-        var preferred = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        try { saved = localStorage.getItem(key); } catch (error) {}
+        var preferred = {% if page.product == 'track' %}"dark"{% else %}window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"{% endif %};
         document.documentElement.dataset.theme = saved || preferred;
       }());
     </script>
 {% seo %}
     <link rel="preconnect" href="https://fonts.gstatic.com">
     <link rel="preload" href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700,800&display=swap" as="style" type="text/css" crossorigin>
+    {% if page.product == 'track' %}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@600;700&amp;display=swap">{% endif %}
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#111316">
     <link rel="icon" type="image/svg+xml" href="{{ '/assets/favicon.svg' | relative_url }}">
@@ -20,7 +22,8 @@
     <link rel="stylesheet" href="{{ '/assets/css/reader.css?v=' | append: site.github.build_revision | relative_url }}">
     {% include head-custom.html %}
   </head>
-  <body>
+  <body{% if page.product == 'track' %} class="track-document"{% endif %}>
+    <div id="top" aria-hidden="true"></div>
     <a id="skip-to-content" href="#content">{% if page.lang == 'ru' %}Перейти к содержанию{% else %}Skip to content{% endif %}</a>
 
     <header class="site-header">
@@ -41,21 +44,46 @@
         {% if ru_page.lang == 'ru' %}{% assign ru_url = ru_page.url %}{% endif %}
         {% if en_page.lang == 'en' %}{% assign en_url = en_page.url %}{% endif %}
         <nav class="site-nav" aria-label="{% if page.lang == 'ru' %}Основная навигация{% else %}Main navigation{% endif %}">
+          {% if page.product == 'track' %}
+          <div class="site-nav__primary">
+            <a class="site-nav__link" href="{% if page.lang == 'ru' %}{{ '/ru/' | relative_url }}{% else %}{{ '/en/' | relative_url }}{% endif %}">{% if page.lang == 'ru' %}Документация{% else %}Documentation{% endif %}</a>
+            <a class="site-nav__link" href="https://www.fab.com/sellers/Andante%20Project">Fab</a>
+            <a class="site-nav__link site-nav__link--secondary" href="{% if page.lang == 'ru' %}{{ '/docs/roadmap.ru.html' | relative_url }}{% else %}{{ '/docs/roadmap.en.html' | relative_url }}{% endif %}">Roadmap</a>
+            <a class="site-nav__link site-nav__link--secondary" href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>
+          </div>
+          <form class="site-search" role="search" data-site-search-form data-search-index="{{ '/search-index.json' | relative_url }}">
+            <span class="site-search__icon" aria-hidden="true"></span>
+            <input type="search" data-site-search-input aria-label="{% if page.lang == 'ru' %}Поиск по документации{% else %}Search documentation{% endif %}" aria-expanded="false" aria-controls="site-search-results" autocomplete="off" placeholder="{% if page.lang == 'ru' %}Поиск{% else %}Search{% endif %}">
+            <div id="site-search-results" class="site-search__results" data-site-search-results hidden></div>
+          </form>
+          {% endif %}
+          <div class="site-nav__end">
           <a data-language-link hreflang="ru" lang="ru" class="site-nav__link {% if page.lang == 'ru' %}is-active{% endif %}" href="{{ ru_url | relative_url }}">Русский</a>
           <a data-language-link hreflang="en" lang="en" class="site-nav__link {% if page.lang == 'en' %}is-active{% endif %}" href="{{ en_url | relative_url }}">English</a>
+          {% unless page.product == 'track' %}
           <a class="site-nav__link site-nav__utility {% if page.doc_section == 'roadmap' %}is-active{% endif %}" href="{% if page.lang == 'ru' %}{{ '/docs/roadmap.ru.html' | relative_url }}{% else %}{{ '/docs/roadmap.en.html' | relative_url }}{% endif %}">Roadmap</a>
           <a class="site-nav__link site-nav__utility" href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=bug_report.yml">{% if page.lang == 'ru' %}Сообщить об ошибке{% else %}Report a bug{% endif %}</a>
+          {% endunless %}
           <details class="site-more">
             <summary>{% if page.lang == 'ru' %}Ещё{% else %}More{% endif %}</summary>
             <div>
               <a href="{% if page.lang == 'ru' %}{{ '/docs/roadmap.ru.html' | relative_url }}{% else %}{{ '/docs/roadmap.en.html' | relative_url }}{% endif %}">Roadmap</a>
+              {% if page.product == 'track' %}<button type="button" data-site-search-open>{% if page.lang == 'ru' %}Поиск по сайту{% else %}Search site{% endif %}</button>{% endif %}
+              {% if page.product == 'track' %}<a href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>{% endif %}
               <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=bug_report.yml">{% if page.lang == 'ru' %}Сообщить об ошибке{% else %}Report a bug{% endif %}</a>
+              {% if page.product == 'track' %}
+              <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=feature_request.yml">{% if page.lang == 'ru' %}Предложить идею{% else %}Suggest an idea{% endif %}</a>
+              <a href="https://www.youtube.com/channel/UCYhmcNfCTzbTkSqaNLWj_eQ">YouTube</a>
+              <a href="https://www.linkedin.com/in/jstandante/?locale=en-US">LinkedIn</a>
+              <a href="https://www.artstation.com/andante_project">ArtStation</a>
+              {% endif %}
             </div>
           </details>
           <button class="theme-toggle" type="button" data-theme-toggle aria-label="{% if page.lang == 'ru' %}Переключить тему{% else %}Toggle theme{% endif %}">
             <span class="theme-toggle__icon" data-theme-icon aria-hidden="true">◐</span>
             <span data-theme-label>{% if page.lang == 'ru' %}Тема{% else %}Theme{% endif %}</span>
           </button>
+          </div>
         </nav>
         {% if page.page_kind == 'reference' %}
         <div class="doc-tools">
@@ -66,11 +94,22 @@
       </div>
     </header>
 
-    <main id="content" class="main-content page-kind-{{ page.page_kind | default: 'reference' }}" role="main">
+    <main id="content" class="main-content page-kind-{{ page.page_kind | default: 'reference' }}{% if page.product %} product-{{ page.product }}{% endif %}{% if page.guide_quickstart %} track-quickstart{% endif %}" role="main">
       {% if page.page_kind == 'reference' %}
       <div class="reference-shell {% if page.product %}has-product{% endif %}">
         {% if page.product %}
         <aside class="product-sidebar" aria-label="{% if page.lang == 'ru' %}Разделы плагина{% else %}Plugin sections{% endif %}">
+          {% if page.product == 'track' %}
+          <div class="product-rail" data-product-rail>
+            <button class="product-rail__utility" type="button" data-rail-search aria-controls="product-panel" aria-expanded="false" aria-label="{% if page.lang == 'ru' %}Поиск по плагину{% else %}Search this plugin{% endif %}" title="{% if page.lang == 'ru' %}Поиск по плагину{% else %}Search this plugin{% endif %}">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+            </button>
+            <nav class="product-rail__groups" data-rail-groups aria-label="{% if page.lang == 'ru' %}Разделы документации{% else %}Documentation sections{% endif %}"></nav>
+            <button class="product-rail__utility" type="button" data-doc-toggle="outline" aria-controls="outline-panel" aria-expanded="false" aria-label="{% if page.lang == 'ru' %}На этой странице{% else %}On this page{% endif %}" title="{% if page.lang == 'ru' %}На этой странице{% else %}On this page{% endif %}">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h.01M3 12h.01M3 19h.01"/></svg>
+            </button>
+          </div>
+          {% endif %}
           <details id="product-panel" class="product-sidebar__panel" data-product-sidebar open>
             <summary>
               <span>{% if page.product == 'track' %}Track Spline Builder{% else %}Vehicle Weapon System{% endif %}</span>
@@ -81,41 +120,68 @@
                 {% if page.lang == 'ru' %}← Вся документация{% else %}← All documentation{% endif %}
               </a>
 
+              {% if page.product == 'track' %}<p class="product-version">Unreal Engine 5.4</p>{% endif %}
+
               <label class="doc-search">
                 <span>{% if page.lang == 'ru' %}Поиск по плагину{% else %}Search this plugin{% endif %}</span>
-                <input type="search" data-doc-search autocomplete="off" placeholder="{% if page.lang == 'ru' %}Настройка, задача или нода…{% else %}Setting, task, or node…{% endif %}">
+                <input type="search" data-doc-search autocomplete="off" placeholder="{% if page.lang == 'ru' %}Поиск по плагину…{% else %}Search this plugin…{% endif %}">
               </label>
               <div class="doc-search-results" data-doc-search-results hidden></div>
               <p class="doc-search-status" data-doc-search-status role="status" aria-live="polite"></p>
 
               {% if page.product == 'track' %}
               <nav class="product-nav">
-                <section class="product-nav__group">
-                  <strong>{% if page.lang == 'ru' %}Начало{% else %}Start{% endif %}</strong>
-                  <a data-search-page href="{% if page.lang == 'ru' %}{{ '/docs/track-physics-solver.ru.html' | relative_url }}{% else %}{{ '/docs/track-physics-solver.en.html' | relative_url }}{% endif %}">{% if page.lang == 'ru' %}Быстрый старт{% else %}Quick start{% endif %}</a>
-                </section>
-                <section class="product-nav__group">
-                  <strong>{% if page.lang == 'ru' %}Сборка гусеницы{% else %}Build the track{% endif %}</strong>
-                  <a data-search-page href="{% if page.lang == 'ru' %}{{ '/docs/track-chaos-vehicle.ru.html' | relative_url }}{% else %}{{ '/docs/track-chaos-vehicle.en.html' | relative_url }}{% endif %}">{% if page.lang == 'ru' %}0. Движение в Chaos{% else %}0. Chaos movement{% endif %}</a>
-                  <a data-search-page href="{% if page.lang == 'ru' %}{{ '/docs/track-wheel-shape.ru.html' | relative_url }}{% else %}{{ '/docs/track-wheel-shape.en.html' | relative_url }}{% endif %}">{% if page.lang == 'ru' %}1. Форма по колёсам{% else %}1. Wheel shape{% endif %}</a>
-                  <a data-search-page href="{% if page.lang == 'ru' %}{{ '/docs/track-ground-contact.ru.html' | relative_url }}{% else %}{{ '/docs/track-ground-contact.en.html' | relative_url }}{% endif %}">{% if page.lang == 'ru' %}2. Контакт с поверхностью{% else %}2. Ground contact{% endif %}</a>
-                  <a data-search-page href="{% if page.lang == 'ru' %}{{ '/docs/track-links-motion.ru.html' | relative_url }}{% else %}{{ '/docs/track-links-motion.en.html' | relative_url }}{% endif %}">{% if page.lang == 'ru' %}3. Траки и движение{% else %}3. Links and motion{% endif %}</a>
-                </section>
-                <section class="product-nav__group">
-                  <strong>{% if page.lang == 'ru' %}Запуск и поставка{% else %}Run and ship{% endif %}</strong>
-                  <a data-search-page href="{% if page.lang == 'ru' %}{{ '/docs/track-quality-network.ru.html' | relative_url }}{% else %}{{ '/docs/track-quality-network.en.html' | relative_url }}{% endif %}">{% if page.lang == 'ru' %}Качество и сеть{% else %}Quality and network{% endif %}</a>
-                </section>
-                <section class="product-nav__group">
-                  <strong>{% if page.lang == 'ru' %}Помощь{% else %}Help{% endif %}</strong>
-                  <a data-search-page href="{% if page.lang == 'ru' %}{{ '/docs/track-troubleshooting.ru.html' | relative_url }}{% else %}{{ '/docs/track-troubleshooting.en.html' | relative_url }}{% endif %}">{% if page.lang == 'ru' %}Диагностика{% else %}Troubleshooting{% endif %}</a>
-                </section>
-                <section class="product-nav__group">
-                  <strong>{% if page.lang == 'ru' %}Справочник{% else %}Reference{% endif %}</strong>
-                  <a data-search-page href="{% if page.lang == 'ru' %}{{ '/docs/track-builder-settings.ru.html' | relative_url }}{% else %}{{ '/docs/track-builder-settings.en.html' | relative_url }}{% endif %}">{% if page.lang == 'ru' %}Настройки Builder{% else %}Builder settings{% endif %}</a>
-                  <a data-search-page href="{% if page.lang == 'ru' %}{{ '/docs/track-settings-reference.ru.html' | relative_url }}{% else %}{{ '/docs/track-settings-reference.en.html' | relative_url }}{% endif %}">{% if page.lang == 'ru' %}Настройки Solver{% else %}Solver settings{% endif %}</a>
-                  <a data-search-page href="{% if page.lang == 'ru' %}{{ '/docs/track-diagnostics-reference.ru.html' | relative_url }}{% else %}{{ '/docs/track-diagnostics-reference.en.html' | relative_url }}{% endif %}">{% if page.lang == 'ru' %}Диагностика Solver{% else %}Solver diagnostics{% endif %}</a>
-                  <a data-search-page href="{% if page.lang == 'ru' %}{{ '/docs/track-blueprint-nodes.ru.html' | relative_url }}{% else %}{{ '/docs/track-blueprint-nodes.en.html' | relative_url }}{% endif %}">Blueprint-{% if page.lang == 'ru' %}ноды{% else %}nodes{% endif %}</a>
-                </section>
+                <p class="product-nav__root">{% if page.lang == 'ru' %}Документация Track Spline Builder{% else %}Track Spline Builder Documentation{% endif %}</p>
+                <details class="product-nav__group" open>
+                  <summary>{% if page.lang == 'ru' %}Начало{% else %}Start{% endif %}</summary>
+                  <div class="product-nav__children">
+                    <a data-search-page href="{% if page.lang == 'ru' %}{{ '/docs/track-physics-solver.ru.html' | relative_url }}{% else %}{{ '/docs/track-physics-solver.en.html' | relative_url }}{% endif %}">{% if page.lang == 'ru' %}Обзор{% else %}Overview{% endif %}</a>
+                    {% if page.lang == 'ru' %}
+                    <a data-search-page href="{% if page.lang == 'ru' %}{{ '/docs/track-demo-play.ru.html' | relative_url }}{% else %}{{ '/docs/track-demo-play.en.html' | relative_url }}{% endif %}">{% if page.lang == 'ru' %}Установка и запуск демо{% else %}Run the demo{% endif %}</a>
+                    <a data-search-page href="{% if page.lang == 'ru' %}{{ '/docs/track-five-examples.ru.html' | relative_url }}{% else %}{{ '/docs/track-five-examples.en.html' | relative_url }}{% endif %}">{% if page.lang == 'ru' %}Пять примеров{% else %}Five layouts explained{% endif %}</a>
+                    {% else %}
+                    <a data-search-page href="{% if page.lang == 'ru' %}{{ '/docs/track-five-examples.ru.html' | relative_url }}{% else %}{{ '/docs/track-five-examples.en.html' | relative_url }}{% endif %}">{% if page.lang == 'ru' %}Устройство пяти схем{% else %}Five layouts explained{% endif %}</a>
+                    <a data-search-page href="{% if page.lang == 'ru' %}{{ '/docs/track-demo-play.ru.html' | relative_url }}{% else %}{{ '/docs/track-demo-play.en.html' | relative_url }}{% endif %}">{% if page.lang == 'ru' %}Установка и запуск демо{% else %}Run the demo{% endif %}</a>
+                    {% endif %}
+                    <strong class="pawn-nav-heading">{% if page.lang == 'ru' %}Свой Pawn{% else %}Your own Pawn{% endif %}</strong>
+                    <div class="product-nav__children pawn-nav-children">
+                      <a data-search-page href="{{ '/docs/track-manual-integration.' | append: page.lang | append: '.html' | relative_url }}">{% if page.lang == 'ru' %}Подготовка{% else %}Preparation{% endif %}</a>
+                      <a data-search-page href="{{ '/docs/track-own-pawn-solver.' | append: page.lang | append: '.html' | relative_url }}">Solver</a>
+                      <a data-search-page href="{{ '/docs/track-own-pawn-builder.' | append: page.lang | append: '.html' | relative_url }}">{% if page.lang == 'ru' %}Builder и проверка{% else %}Builder and checks{% endif %}</a>
+                    </div>
+                    <a data-search-page href="{{ '/docs/track-terms.' | append: page.lang | append: '.html' | relative_url }}">{% if page.lang == 'ru' %}Термины{% else %}Terms{% endif %}</a>
+                  </div>
+                </details>
+                <details class="product-nav__group" open>
+                  <summary>{% if page.lang == 'ru' %}Сборка гусеницы{% else %}Build the track{% endif %}</summary>
+                  <div class="product-nav__children">
+                    <a data-search-page href="{% if page.lang == 'ru' %}{{ '/docs/track-chaos-vehicle.ru.html' | relative_url }}{% else %}{{ '/docs/track-chaos-vehicle.en.html' | relative_url }}{% endif %}">{% if page.lang == 'ru' %}Стыковка с Chaos{% else %}Chaos integration{% endif %}</a>
+                    <a data-search-page href="{% if page.lang == 'ru' %}{{ '/docs/track-wheel-shape.ru.html' | relative_url }}{% else %}{{ '/docs/track-wheel-shape.en.html' | relative_url }}{% endif %}">{% if page.lang == 'ru' %}Форма по каткам{% else %}Wheel shape{% endif %}</a>
+                    <a data-search-page href="{% if page.lang == 'ru' %}{{ '/docs/track-ground-contact.ru.html' | relative_url }}{% else %}{{ '/docs/track-ground-contact.en.html' | relative_url }}{% endif %}">{% if page.lang == 'ru' %}Контакт с поверхностью{% else %}Ground contact{% endif %}</a>
+                    <a data-search-page href="{% if page.lang == 'ru' %}{{ '/docs/track-links-motion.ru.html' | relative_url }}{% else %}{{ '/docs/track-links-motion.en.html' | relative_url }}{% endif %}">{% if page.lang == 'ru' %}Звенья и движение{% else %}Links and motion{% endif %}</a>
+                  </div>
+                </details>
+                <details class="product-nav__group" open>
+                  <summary>{% if page.lang == 'ru' %}Запуск и поставка{% else %}Run and ship{% endif %}</summary>
+                  <div class="product-nav__children">
+                    <a data-search-page href="{% if page.lang == 'ru' %}{{ '/docs/track-quality-network.ru.html' | relative_url }}{% else %}{{ '/docs/track-quality-network.en.html' | relative_url }}{% endif %}">{% if page.lang == 'ru' %}Качество и сеть{% else %}Quality and network{% endif %}</a>
+                  </div>
+                </details>
+                <details class="product-nav__group" open>
+                  <summary>{% if page.lang == 'ru' %}Помощь{% else %}Help{% endif %}</summary>
+                  <div class="product-nav__children">
+                    <a data-search-page href="{% if page.lang == 'ru' %}{{ '/docs/track-troubleshooting.ru.html' | relative_url }}{% else %}{{ '/docs/track-troubleshooting.en.html' | relative_url }}{% endif %}">{% if page.lang == 'ru' %}Диагностика{% else %}Troubleshooting{% endif %}</a>
+                  </div>
+                </details>
+                <details class="product-nav__group" open>
+                  <summary>{% if page.lang == 'ru' %}Справочник{% else %}Reference{% endif %}</summary>
+                  <div class="product-nav__children">
+                    <a data-search-page href="{% if page.lang == 'ru' %}{{ '/docs/track-builder-settings.ru.html' | relative_url }}{% else %}{{ '/docs/track-builder-settings.en.html' | relative_url }}{% endif %}">{% if page.lang == 'ru' %}Настройки Builder{% else %}Builder settings{% endif %}</a>
+                    <a data-search-page href="{% if page.lang == 'ru' %}{{ '/docs/track-settings-reference.ru.html' | relative_url }}{% else %}{{ '/docs/track-settings-reference.en.html' | relative_url }}{% endif %}">{% if page.lang == 'ru' %}Настройки Solver{% else %}Solver settings{% endif %}</a>
+                    <a data-search-page href="{% if page.lang == 'ru' %}{{ '/docs/track-diagnostics-reference.ru.html' | relative_url }}{% else %}{{ '/docs/track-diagnostics-reference.en.html' | relative_url }}{% endif %}">{% if page.lang == 'ru' %}Диагностика Solver{% else %}Solver diagnostics{% endif %}</a>
+                    <a data-search-page href="{% if page.lang == 'ru' %}{{ '/docs/track-blueprint-nodes.ru.html' | relative_url }}{% else %}{{ '/docs/track-blueprint-nodes.en.html' | relative_url }}{% endif %}">Blueprint-{% if page.lang == 'ru' %}ноды{% else %}nodes{% endif %}</a>
+                  </div>
+                </details>
               </nav>
               {% else %}
               <nav class="product-nav">
@@ -146,6 +212,12 @@
               {% endif %}
             </div>
           </details>
+          {% if page.product == 'track' %}
+          <button class="product-rail-toggle" type="button" data-rail-toggle aria-controls="product-panel" aria-expanded="false" aria-label="{% if page.lang == 'ru' %}Развернуть панель{% else %}Expand sidebar{% endif %}" title="{% if page.lang == 'ru' %}Развернуть панель{% else %}Expand sidebar{% endif %}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4v16M4 12h10m-4-4 4 4-4 4"/></svg>
+            <span data-rail-toggle-label>{% if page.lang == 'ru' %}Развернуть панель{% else %}Expand sidebar{% endif %}</span>
+          </button>
+          {% endif %}
         </aside>
         {% endif %}
         <article class="doc-article" data-doc-article>
@@ -165,16 +237,70 @@
       {{ content }}
       {% endif %}
 
-      <footer class="site-footer">
-        <span>© 2026 JustAndante. All rights reserved.</span>
-        <a href="{% if page.lang == 'ru' %}{{ '/docs/roadmap.ru.html' | relative_url }}{% else %}{{ '/docs/roadmap.en.html' | relative_url }}{% endif %}">{% if page.lang == 'ru' %}Дорожная карта{% else %}Roadmap{% endif %}</a>
-        <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=bug_report.yml">{% if page.lang == 'ru' %}Баг-репорт{% else %}Bug report{% endif %}</a>
-        <a href="{{ site.github.repository_url }}">GitHub</a>
-      </footer>
     </main>
 
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div class="site-footer__masthead">
+          <a class="site-brand site-footer__brand" href="{{ '/' | relative_url }}" aria-label="Tread & Traverse">
+            <span class="site-brand__mark">T&T</span>
+            <span class="site-brand__copy">
+              <strong>Tread & Traverse</strong>
+              <small>Unreal Engine Vehicle Systems</small>
+            </span>
+          </a>
+          <nav class="site-footer__social" aria-label="{% if page.lang == 'ru' %}Внешние площадки{% else %}External profiles{% endif %}">
+            <a href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>
+            <a href="https://www.youtube.com/channel/UCYhmcNfCTzbTkSqaNLWj_eQ">YouTube</a>
+            <a href="https://www.linkedin.com/in/jstandante/?locale=en-US">LinkedIn</a>
+            <a href="https://www.artstation.com/andante_project">ArtStation</a>
+          </nav>
+        </div>
+
+        <div class="site-footer__groups">
+          <nav class="site-footer__group" aria-label="{% if page.lang == 'ru' %}Документация{% else %}Documentation{% endif %}">
+            <h2>{% if page.lang == 'ru' %}Документация{% else %}Documentation{% endif %}</h2>
+            <a href="{% if page.lang == 'ru' %}{{ '/ru/' | relative_url }}{% else %}{{ '/en/' | relative_url }}{% endif %}">{% if page.lang == 'ru' %}Все разделы{% else %}All sections{% endif %}</a>
+            <a href="{% if page.lang == 'ru' %}{{ '/docs/track-physics-solver.ru.html' | relative_url }}{% else %}{{ '/docs/track-physics-solver.en.html' | relative_url }}{% endif %}">Track Spline Builder</a>
+            <a href="{% if page.lang == 'ru' %}{{ '/docs/vehicle-weapon-system.ru.html' | relative_url }}{% else %}{{ '/docs/vehicle-weapon-system.en.html' | relative_url }}{% endif %}">Vehicle Weapon System</a>
+          </nav>
+          <nav class="site-footer__group" aria-label="{% if page.lang == 'ru' %}Справочник{% else %}Reference{% endif %}">
+            <h2>{% if page.lang == 'ru' %}Справочник{% else %}Reference{% endif %}</h2>
+            <a href="{% if page.lang == 'ru' %}{{ '/docs/track-builder-settings.ru.html' | relative_url }}{% else %}{{ '/docs/track-builder-settings.en.html' | relative_url }}{% endif %}">{% if page.lang == 'ru' %}Настройки Builder{% else %}Builder settings{% endif %}</a>
+            <a href="{% if page.lang == 'ru' %}{{ '/docs/track-settings-reference.ru.html' | relative_url }}{% else %}{{ '/docs/track-settings-reference.en.html' | relative_url }}{% endif %}">{% if page.lang == 'ru' %}Настройки Solver{% else %}Solver settings{% endif %}</a>
+            <a href="{% if page.lang == 'ru' %}{{ '/docs/track-blueprint-nodes.ru.html' | relative_url }}{% else %}{{ '/docs/track-blueprint-nodes.en.html' | relative_url }}{% endif %}">Blueprint-{% if page.lang == 'ru' %}ноды{% else %}nodes{% endif %}</a>
+          </nav>
+          <nav class="site-footer__group" aria-label="{% if page.lang == 'ru' %}Проект{% else %}Project{% endif %}">
+            <h2>{% if page.lang == 'ru' %}Проект{% else %}Project{% endif %}</h2>
+            <a href="{% if page.lang == 'ru' %}{{ '/docs/roadmap.ru.html' | relative_url }}{% else %}{{ '/docs/roadmap.en.html' | relative_url }}{% endif %}">Roadmap</a>
+            <a href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>
+            <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=bug_report.yml">{% if page.lang == 'ru' %}Сообщить об ошибке{% else %}Report a bug{% endif %}</a>
+            <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=feature_request.yml">{% if page.lang == 'ru' %}Предложить идею{% else %}Suggest an idea{% endif %}</a>
+          </nav>
+          <nav class="site-footer__group" aria-label="Andante Project">
+            <h2>Andante Project</h2>
+            <a href="https://www.fab.com/sellers/Andante%20Project">Fab</a>
+            <a href="https://www.artstation.com/andante_project">ArtStation</a>
+            <a href="https://www.youtube.com/channel/UCYhmcNfCTzbTkSqaNLWj_eQ">YouTube</a>
+            <a href="https://www.linkedin.com/in/jstandante/?locale=en-US">LinkedIn</a>
+          </nav>
+        </div>
+
+        <div class="site-footer__bottom">
+          <span>© 2026 JustAndante. All rights reserved.</span>
+          <a class="site-footer__top" href="#top">{% if page.lang == 'ru' %}Наверх{% else %}Back to top{% endif %} <span aria-hidden="true">↑</span></a>
+        </div>
+      </div>
+    </footer>
+
+    {% if page.product == 'track' and page.doc_section == 'nodes' %}
+    <script type="application/json" id="track-node-shot-data" data-search-ignore>{{ site.data.track_node_shots | jsonify }}</script>
+    <script src="{{ '/assets/js/track-native-nodes.js?v=' | append: site.github.build_revision | relative_url }}" data-baseurl="{{ site.baseurl }}"></script>
+    {% else %}
     <script src="{{ '/assets/js/blueprint-nodes.js?v=' | append: site.github.build_revision | relative_url }}"></script>
+    {% endif %}
     <script src="{{ '/assets/js/docs-navigation.js?v=' | append: site.github.build_revision | relative_url }}"></script>
+    <script src="{{ '/assets/js/site-search.js?v=' | append: site.github.build_revision | relative_url }}"></script>
 
     <script>
       (function () {
@@ -194,7 +320,7 @@
         if (toggle) {
           toggle.addEventListener("click", function () {
             root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-            try { localStorage.setItem("tt-theme", root.dataset.theme); } catch (error) {}
+            try { localStorage.setItem({% if page.product == 'track' %}"tt-track-theme"{% else %}"tt-theme"{% endif %}, root.dataset.theme); } catch (error) {}
             renderTheme();
           });
         }

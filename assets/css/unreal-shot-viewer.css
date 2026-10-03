@@ -1,0 +1,25 @@
+:root { color-scheme: dark; font: 15px/1.5 system-ui, sans-serif; background: #101114; color: #ebedf2; }
+* { box-sizing: border-box; }
+body { margin: 0; height: 100dvh; display: flex; flex-direction: column; }
+.viewer-toolbar { padding: .7rem 1rem; border-bottom: 1px solid #383a40; display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.5rem; }
+h1 { margin: 0; font-size: 1rem; font-weight: 600; flex: 1 1 18rem; }
+nav { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+button, nav a { font: inherit; color: inherit; background: #25272d; border: 1px solid #555963; border-radius: .35rem; padding: .35rem .7rem; cursor: pointer; text-decoration: none; }
+button[aria-pressed="true"] { border-color: #70d7ee; color: #8ce8fa; }
+:focus-visible { outline: 2px solid #8ce8fa; outline-offset: 3px; }
+#viewport { flex: 1; min-height: 0; overflow: auto; padding: 1rem; }
+#canvas { position: relative; margin: auto; }
+#canvas img, #annotations { display: block; width: 100%; height: 100%; }
+#annotations { position: absolute; inset: 0; pointer-events: none; }
+#annotations .shot-direction { stroke: #ff6868; stroke-width: 4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+#annotations circle { fill: #098cba; stroke: white; stroke-width: 3; }
+#annotations text { fill: white; font: 700 24px system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
+#annotations rect { fill: none; stroke: #ffc857; stroke-width: 3; vector-effect: non-scaling-stroke; }
+#annotations .shot-measurement:is(line, polyline) { fill: none; stroke: var(--measure-color); stroke-width: 1.8; }
+#annotations .shot-measurement__leader { stroke-width: 1.3; opacity: .85; }
+#annotations .shot-measurement:is(polygon) { fill: var(--measure-color); }
+#annotations .shot-measurement:is(text) { fill: #202329; stroke: none; font-size: 28px; font-weight: 500; }
+#caption { flex: none; margin: 0; padding: .35rem 1rem .7rem; color: #b9bec8; }
+#caption:empty { display: none; }
+[hidden] { display: none !important; }
+@media(max-width: 500px) { .viewer-toolbar { padding: .6rem; } #viewport { padding: .5rem; } }
