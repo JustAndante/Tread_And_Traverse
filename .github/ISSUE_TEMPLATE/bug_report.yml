@@ -9,21 +9,13 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thank you for helping improve Tread & Traverse. English and Russian reports are both welcome.
+        Thank you for helping improve Tread & Traverse.
 
-        Спасибо за помощь в улучшении Tread & Traverse. Можно писать на русском или английском.
+        Спасибо за помощь в улучшении Tread & Traverse.
 
         This is a public issue. Remove passwords, license keys, private project content, and personal information before submitting logs or screenshots.
 
-  - type: checkboxes
-    id: preflight
-    attributes:
-      label: Before submitting / Перед отправкой
-      options:
-        - label: I searched existing issues for the same problem / Я проверил существующие issues
-          required: true
-        - label: I removed secrets and private data from attachments / Я удалил секреты и приватные данные
-          required: true
+        Отчёт будет публичным. Перед отправкой удалите из логов и скриншотов пароли, лицензионные ключи, закрытые материалы проекта и личные данные.
 
   - type: dropdown
     id: system
