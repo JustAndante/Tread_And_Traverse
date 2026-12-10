@@ -1,0 +1,28 @@
+name: Документация
+description: Сообщить о неточности или предложить исправление.
+title: "[Docs]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Укажите неточность и, если возможно, предложите исправление.
+        Сообщение публичное: не прикладывайте ключи лицензий и приватные файлы проекта.
+  - type: input
+    id: page_url
+    attributes:
+      label: Страница документации
+      placeholder: https://justandante.github.io/Tread_And_Traverse/docs/...
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Что нужно исправить
+      placeholder: Укажите раздел или процитируйте фрагмент.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Предлагаемое исправление
+      description: Необязательно. Можно приложить снимок или ссылку на источник.
