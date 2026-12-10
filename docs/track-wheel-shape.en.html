@@ -1,0 +1,830 @@
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8">
+    <script>
+      (function () {
+        var key = "tt-docs-theme";
+        var saved;
+        try {
+          saved = localStorage.getItem(key);
+          if (saved !== "dark" && saved !== "light") {
+            saved = localStorage.getItem("tt-track-theme") || localStorage.getItem("tt-theme");
+            if (saved === "dark" || saved === "light") localStorage.setItem(key, saved);
+          }
+        } catch (error) {}
+        var preferred = "dark";
+        document.documentElement.dataset.themeStorageKey = key;
+        document.documentElement.dataset.theme = saved || preferred;
+      }());
+    </script>
+
+<!-- Begin Jekyll SEO tag v2.9.0 -->
+<title>Track — Automatic wheel counts | Tread &amp; Traverse</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Track — Automatic wheel counts" />
+<meta property="og:locale" content="en" />
+<meta name="description" content="Automatic road wheel and return roller counts: bone naming, search range, and the Panzer IV example" />
+<meta name="twitter:description" property="og:description" content="Automatic road wheel and return roller counts: bone naming, search range, and the Panzer IV example" />
+<link rel="canonical" href="https://justandante.github.io/Tread_And_Traverse/docs/track-wheel-shape.en.html" />
+<meta property="og:url" content="https://justandante.github.io/Tread_And_Traverse/docs/track-wheel-shape.en.html" />
+<meta property="og:site_name" content="Tread &amp; Traverse" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Track — Automatic wheel counts" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"Automatic road wheel and return roller counts: bone naming, search range, and the Panzer IV example","headline":"Track — Automatic wheel counts","url":"https://justandante.github.io/Tread_And_Traverse/docs/track-wheel-shape.en.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link rel="preload" href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700,800&display=swap" as="style" type="text/css" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@600;700&amp;display=swap">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111316">
+    <link rel="icon" type="image/svg+xml" href="/Tread_And_Traverse/assets/favicon.svg">
+    <link rel="stylesheet" href="/Tread_And_Traverse/assets/css/style.css?v=">
+    <link rel="stylesheet" href="/Tread_And_Traverse/assets/css/reader.css?v=">
+    <!-- start custom head snippets, customize with your own _includes/head-custom.html file -->
+
+<!-- Setup Google Analytics -->
+
+
+
+<!-- You can set your favicon here -->
+<!-- link rel="shortcut icon" type="image/x-icon" href="/Tread_And_Traverse/favicon.ico" -->
+
+<!-- end custom head snippets -->
+
+  </head>
+  <body class="docs-document has-docs-sidebar track-document">
+    <div id="top" aria-hidden="true"></div>
+    <a id="skip-to-content" href="#content">Skip to content</a>
+
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-brand" href="/Tread_And_Traverse/" aria-label="Tread & Traverse">
+          <span class="site-brand__mark">T&T</span>
+          <span class="site-brand__copy">
+            <strong>Tread & Traverse</strong>
+            <small>Unreal Engine Vehicle Systems</small>
+          </span>
+        </a>
+
+        
+        
+        
+        
+        
+        
+        
+        <nav class="site-nav" aria-label="Main navigation">
+          
+          <div class="site-nav__primary">
+            <a class="site-nav__link" href="/Tread_And_Traverse/en/">Documentation</a>
+            <a class="site-nav__link" href="https://www.fab.com/sellers/Andante%20Project">Fab</a>
+            <a class="site-nav__link site-nav__link--secondary" href="/Tread_And_Traverse/docs/roadmap.en.html">Roadmap</a>
+            <a class="site-nav__link site-nav__link--secondary" href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>
+          </div>
+          <form class="site-search" role="search" data-site-search-form data-search-index="/Tread_And_Traverse/search-index.json">
+            <span class="site-search__icon" aria-hidden="true"></span>
+            <input type="search" data-site-search-input aria-label="Search documentation" aria-expanded="false" aria-controls="site-search-results" autocomplete="off" placeholder="Search">
+            <div id="site-search-results" class="site-search__results" data-site-search-results hidden></div>
+          </form>
+          
+          <div class="site-nav__end">
+          <a data-language-link hreflang="ru" lang="ru" class="site-nav__link " href="/Tread_And_Traverse/docs/track-wheel-shape.ru.html">Русский</a>
+          <a data-language-link hreflang="en" lang="en" class="site-nav__link is-active" href="/Tread_And_Traverse/docs/track-wheel-shape.en.html">English</a>
+          
+          <details class="site-more">
+            <summary>More</summary>
+            <div>
+              <a href="/Tread_And_Traverse/docs/roadmap.en.html">Roadmap</a>
+              <button type="button" data-site-search-open>Search site</button>
+              <a href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>
+              <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=bug_report.yml">Report a bug</a>
+              
+              <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=feature_request.yml">Suggest an idea</a>
+              <a href="https://www.youtube.com/channel/UCYhmcNfCTzbTkSqaNLWj_eQ">YouTube</a>
+              <a href="https://www.linkedin.com/in/jstandante/?locale=en-US">LinkedIn</a>
+              <a href="https://www.artstation.com/andante_project">ArtStation</a>
+              
+            </div>
+          </details>
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme">
+            <span class="theme-toggle__icon" data-theme-icon aria-hidden="true">◐</span>
+            <span data-theme-label>Theme</span>
+          </button>
+          </div>
+        </nav>
+        
+        <div class="doc-tools">
+          <button type="button" data-doc-toggle="product" aria-controls="product-panel" aria-expanded="false">Sections & search</button>
+          <button type="button" data-doc-toggle="outline" aria-controls="outline-panel" aria-expanded="false">On this page</button>
+        </div>
+        
+      </div>
+    </header>
+
+    <main id="content" class="main-content page-kind-reference docs-reader product-track" role="main">
+      
+      <div class="reference-shell has-product">
+        
+        <aside class="product-sidebar" aria-label="Plugin sections">
+          
+          <div class="product-rail" data-product-rail>
+            
+            <button class="product-rail__utility" type="button" data-rail-search aria-controls="product-panel" aria-expanded="false" aria-label="Search this plugin" title="Search this plugin">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+            </button>
+            <nav class="product-rail__groups" data-rail-groups aria-label="Documentation sections"></nav>
+            <button class="product-rail__utility" type="button" data-doc-toggle="outline" aria-controls="outline-panel" aria-expanded="false" aria-label="On this page" title="On this page">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h.01M3 12h.01M3 19h.01"/></svg>
+            </button>
+          </div>
+          
+          <details id="product-panel" class="product-sidebar__panel" data-product-sidebar open>
+            <summary>
+              <span>Track Spline Builder</span>
+              <span class="doc-sidebar__chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="product-sidebar__body">
+              <a class="product-sidebar__back" href="/Tread_And_Traverse/en/">← All documentation</a>
+              
+
+<nav class="docs-entry-nav" data-nav-section="entry" aria-label="Getting started with Track Spline Builder">
+
+  <a data-search-page href="/Tread_And_Traverse/docs/track-physics-solver.en.html" >Introduction</a>
+
+  <a data-search-page href="/Tread_And_Traverse/docs/quick-start.en.html" >Quick Start</a>
+
+  <a data-search-page href="/Tread_And_Traverse/docs/compatibility.en.html" >Compatibility</a>
+
+</nav>
+
+
+
+              <p class="product-version">Unreal Engine 5.4</p>
+
+              <label class="doc-search">
+                <span>Search this plugin</span>
+                <input type="search" data-doc-search  autocomplete="off" placeholder="Search this plugin…">
+              </label>
+              <div class="doc-search-results" data-doc-search-results hidden></div>
+              <p class="doc-search-status" data-doc-search-status role="status" aria-live="polite"></p>
+
+              <nav class="product-nav" aria-label="Documentation sections">
+
+  
+    
+    <details class="product-nav__group" data-nav-section="start" open>
+      <summary>Getting Started</summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-demo-play.en.html" >Run the Demo</a>
+  
+
+  
+    
+    <details class="product-nav__branch" >
+      <summary><span>Examples</span></summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-five-examples.en.html" >Five Track Layouts</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-demo-content.en.html" >Demo Contents</a>
+  
+
+</div>
+    </details>
+  
+
+  
+    
+    <details class="product-nav__branch" open>
+      <summary><span>Your Own Pawn</span></summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-overview.en.html" >0. Prepare the Pawn</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-manual-integration.en.html" >1. Suspension and Animation</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-components.en.html" >2. Add the Components</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-solver.en.html" >3. Set Up Solver</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-builder.en.html" >4. Set Up Builder</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-check.en.html" >5. Check in Play</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-demo-nodes.en.html" >Drive and Steering</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-engine-rpm.en.html" >Engine RPM</a>
+  
+
+</div>
+    </details>
+  
+
+</div>
+    </details>
+  
+    
+    <details class="product-nav__group" data-nav-section="components" open>
+      <summary>Components</summary>
+      <div class="product-nav__children">
+  
+    
+    <details class="product-nav__branch" open>
+      <summary><a data-search-page href="/Tread_And_Traverse/docs/track-solver.en.html" >Track Physics Solver</a></summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-wheel-shape.en.html" aria-current="page">Automatic Wheel Setup</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-quality-network.en.html" >Solver Network Profiles</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-settings-reference.en.html" >Solver Settings</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-solver-nodes.en.html" >Solver Blueprint Nodes</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-diagnostics-reference.en.html" >Solver Diagnostics</a>
+  
+
+</div>
+    </details>
+  
+
+  
+    
+    <details class="product-nav__branch" >
+      <summary><a data-search-page href="/Tread_And_Traverse/docs/track-builder.en.html" >Track Spline Builder</a></summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-links-motion.en.html" >Links and Motion</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-manual-spline.en.html" >Builder Without Solver</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-builder-settings.en.html" >Builder Settings</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-builder-nodes.en.html" >Builder Blueprint Nodes</a>
+  
+
+</div>
+    </details>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-wheel-contact.en.html" >Physical Wheel Contact</a>
+  
+
+</div>
+    </details>
+  
+    
+    <details class="product-nav__group" data-nav-section="help" >
+      <summary>Help</summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-troubleshooting.en.html" >Report a Bug</a>
+  
+
+</div>
+    </details>
+  
+
+</nav>
+
+            </div>
+          </details>
+          
+          <button class="product-rail-toggle" type="button" data-rail-toggle aria-controls="product-panel" aria-expanded="false" aria-label="Expand sidebar" title="Expand sidebar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4v16M4 12h10m-4-4 4 4-4 4"/></svg>
+            <span data-rail-toggle-label>Expand sidebar</span>
+          </button>
+          
+        </aside>
+        
+        <article class="doc-article" data-doc-article>
+          
+          
+
+<nav class="doc-breadcrumb" data-search-ignore aria-label="Breadcrumb">
+  <a href="/Tread_And_Traverse/en/">Documentation</a>
+  
+    / <a href="/Tread_And_Traverse/docs/track-physics-solver.en.html">Track Spline Builder</a>
+     / <span>Components</span> / <a href="/Tread_And_Traverse/docs/track-solver.en.html">Track Physics Solver</a>
+    / <span aria-current="page">Automatic Wheel Setup</span>
+  
+</nav>
+
+          <h1 id="форма-по-колёсам">Automatic wheel counts</h1>
+
+<p>Solver can determine the number of lower road wheels and upper return rollers from bone names. See <a href="/Tread_And_Traverse/docs/track-own-pawn-solver.en.html">initial Solver setup</a>.</p>
+
+<p><a hidden="" id="prerequisites" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-own-pawn-solver.en.html#solver-output"></a>
+<a hidden="" id="bone-hierarchy" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-own-pawn-solver.en.html#bone-hierarchy"></a>
+<a hidden="" id="panzer-bone-example" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-own-pawn-solver.en.html#bone-hierarchy"></a>
+<a hidden="" id="привязка-костей-и-генерация-контура" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-own-pawn-solver.en.html#wheel-rig"></a>
+<a hidden="" id="радиусы-обвода" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-own-pawn-solver.en.html#wheel-rig"></a>
+<a hidden="" id="wrap-arcs" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-own-pawn-solver.en.html#wrap-arcs"></a>
+<a hidden="" id="проверка-контура" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-troubleshooting.en.html#solver"></a>
+<a hidden="" id="troubleshooting" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-troubleshooting.en.html#solver"></a>
+<a hidden="" id="demo-layout-switch" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-demo-play.en.html#play"></a>
+<a hidden="" id="runtime-wheel-change" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-solver-nodes.en.html#rebuild-track-physics-spline"></a>
+<a hidden="" id="replace-existing-rig" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-solver-nodes.en.html#rebuild-track-physics-spline"></a>
+<a hidden="" id="rebuild-new-rig" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-solver-nodes.en.html#rebuild-track-physics-spline"></a>
+<a hidden="" id="automatic-rig-solve" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-settings-reference.en.html#solve-every-tick"></a></p>
+
+<h2 id="auto-wheel-counts">Detect wheel counts automatically</h2>
+
+<p>Under <strong>Setup → Source</strong>, enable <a href="/Tread_And_Traverse/docs/track-settings-reference.en.html#auto-detect-wheel-counts">Auto Detect Wheel Counts</a>.</p>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="solver-auto-count-panel" style="max-width: 970px; --shot-width: 950">
+  <a class="unreal-shot__image unreal-shot__image--cropped" style="aspect-ratio: 660 / 243; --shot-full-height: 261.3168724279835%; --shot-crop-top: -40.74074074074074%; --shot-full-width: 143.93939393939394%; --shot-crop-left: -0.0%" data-crop-height="243" data-crop-top="99" data-crop-width="660" data-crop-left="0" href="/Tread_And_Traverse/unreal-shot.html?id=solver-auto-count-panel&amp;annotation=wheel-auto-count-switch&amp;directed=1&amp;lang=en&amp;numbered=0&amp;highlighted=0&amp;measured=0" target="_blank" rel="noopener" aria-label="Automatic counts in Setup → Source — open full size" data-baked-art=""><img src="/Tread_And_Traverse/assets/images/baked/a1bf6b96698b077dfcb5e82d.png" alt="Automatic counts in Setup → Source" width="950" height="635" loading="lazy" decoding="async" /></a>
+  <figcaption><strong>Automatic counts in Setup → Source.</strong>
+    
+  </figcaption>
+</figure>
+
+<h3 id="wheel-bone-pattern">Bone name pattern</h3>
+
+<p>Solver combines a <strong>prefix, numeric index, and suffix</strong> into a bone name. Set the pattern independently for each row and side. The table shows the left-side <strong>SK_PanzerIV</strong> settings and an example for your own mesh.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Row</th>
+      <th>Build the first name</th>
+      <th>Starting index / digits</th>
+      <th>First bone names</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Panzer IV · lower road wheels</td>
+      <td><code class="language-plaintext highlighter-rouge">LM_Wheel_</code> + <code class="language-plaintext highlighter-rouge">01</code></td>
+      <td>1 / 2</td>
+      <td><span style="white-space: nowrap"><code>LM_Wheel_01</code><br /><code>LM_Wheel_02</code></span></td>
+    </tr>
+    <tr>
+      <td>Panzer IV · upper return rollers</td>
+      <td><code class="language-plaintext highlighter-rouge">TopWheel</code> + <code class="language-plaintext highlighter-rouge">01</code> + <code class="language-plaintext highlighter-rouge">_L</code></td>
+      <td>1 / 2</td>
+      <td><span style="white-space: nowrap"><code>TopWheel01_L</code><br /><code>TopWheel02_L</code></span></td>
+    </tr>
+    <tr>
+      <td>Custom mesh · example</td>
+      <td><code class="language-plaintext highlighter-rouge">roller_</code> + <code class="language-plaintext highlighter-rouge">007</code> + <code class="language-plaintext highlighter-rouge">_left</code></td>
+      <td>7 / 3</td>
+      <td><span style="white-space: nowrap"><code>roller_007_left</code><br /><code>roller_008_left</code></span></td>
+    </tr>
+  </tbody>
+</table>
+
+<p>On the Panzer IV, lower road wheel names use a side-specific prefix (<code class="language-plaintext highlighter-rouge">LM_Wheel_</code> for left, <code class="language-plaintext highlighter-rouge">RM_Wheel_</code> for right). Upper rollers use a side-specific suffix (<code class="language-plaintext highlighter-rouge">_L</code> or <code class="language-plaintext highlighter-rouge">_R</code>). Your own mesh can use different names with the same structure.</p>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="review-reader-solver-fields" style="max-width: 1320px; --shot-width: 1300">
+  <a class="unreal-shot__image unreal-shot__image--cropped" style="aspect-ratio: 780 / 246; --shot-full-height: 752.0325203252032%; --shot-crop-top: -173.17073170731706%; --shot-full-width: 166.66666666666666%; --shot-crop-left: -0.0%" data-crop-height="246" data-crop-top="426" data-crop-width="780" data-crop-left="0" href="/Tread_And_Traverse/unreal-shot.html?id=review-reader-solver-fields&amp;annotation=wheel-pattern-road&amp;directed=1&amp;lang=en&amp;numbered=0&amp;highlighted=0&amp;measured=0" target="_blank" rel="noopener" aria-label="Lower road wheels — open full size" data-baked-art=""><img src="/Tread_And_Traverse/assets/images/baked/06fce0cf1b2f4c08383fc61f.png" alt="Lower road wheels" width="1300" height="1850" loading="lazy" decoding="async" /></a>
+  <figcaption><strong>Lower road wheels.</strong> <code>LM_Wheel_</code> + <code>01</code> → <code>LM_Wheel_01</code>. The suffix is empty.
+    
+  </figcaption>
+</figure>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="review-reader-solver-fields" style="max-width: 1320px; --shot-width: 1300">
+  <a class="unreal-shot__image unreal-shot__image--cropped" style="aspect-ratio: 780 / 326; --shot-full-height: 567.4846625766871%; --shot-crop-top: -222.3926380368098%; --shot-full-width: 166.66666666666666%; --shot-crop-left: -0.0%" data-crop-height="326" data-crop-top="725" data-crop-width="780" data-crop-left="0" href="/Tread_And_Traverse/unreal-shot.html?id=review-reader-solver-fields&amp;annotation=wheel-pattern-top&amp;directed=1&amp;lang=en&amp;numbered=0&amp;highlighted=0&amp;measured=0" target="_blank" rel="noopener" aria-label="Upper return rollers: Top Rollers — open full size" data-baked-art=""><img src="/Tread_And_Traverse/assets/images/baked/4be137d7238cc032f8889c36.png" alt="Upper return rollers: Top Rollers" width="1300" height="1850" loading="lazy" decoding="async" /></a>
+  <figcaption><strong>Upper return rollers: Top Rollers.</strong> <code>TopWheel</code> + <code>01</code> + <code>_L</code> → <code>TopWheel01_L</code>.
+    
+  </figcaption>
+</figure>
+
+<p>The diagram shows the eight lower road wheels and four upper return rollers on the left side. Solver includes the upper row when <a href="/Tread_And_Traverse/docs/track-settings-reference.en.html#generate-top-rollers">Generate Top Rollers</a> is enabled.</p>
+
+<figure class="doc-figure doc-diagram" data-track-diagram="panzer-bone-profile" id="panzer-bone-elevation">
+  <a href="/Tread_And_Traverse/assets/images/track/panzer-bone-layout.en.svg" target="_blank" rel="noopener" aria-label="Enlarge the SK_PanzerIV left-side bone diagram (new tab)" title="Open larger diagram">
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 40 1120 484" width="1120" height="484" role="img" aria-labelledby="panzer-bone-layout-title panzer-bone-layout-desc">
+  <title id="panzer-bone-layout-title">SK_PanzerIV: left-side bones</title>
+  <desc id="panzer-bone-layout-desc">Side view, not to scale. The front is on the left. Full bone names: end wheels at either end, return rollers in one row, and road wheels in two rows below.</desc>
+  <rect y="40" width="1120" height="484" fill="#181a1e" />
+  <g fill="#25292e" stroke="#747b83" stroke-width="2" stroke-linejoin="round">
+    <path data-profile="barrel" d="M119 124h33l8 5 226-2 24-7v26l-24-5-226-2-8 5h-33l-7-5v-10z" />
+    <g data-profile="turret">
+      <path d="M420 169h277l-6 11H424z" fill="#202328" />
+      <path d="M590 106V94h5V84q0-6 10-8h44q9 1 10 8v10h5v14z" />
+      <path d="M597 86h59m-54 13h9m22 0h15" fill="none" opacity=".53" />
+      <path d="M686 129l22-10h33l15 9v28l-8 8-46 5-13-11z" fill="#22262b" />
+      <path d="M402 161l7-34 18-16 38-11h152l49 7 29 18 13 29-9 18H422z" />
+      <path d="M386 134q6-14 18-16h13l12 7-4 27-9 9h-15l-12-8z" fill="#30353b" />
+      <path d="M429 122l-7 43m20-48 26-8h148l43 6m6-7 11 14 12 43" fill="none" opacity=".56" />
+      <path d="M534 125h51l6 6v22l-7 6h-50l-6-6v-22zM552 142h9" fill="none" opacity=".45" />
+    </g>
+    <path d="M155 278l18-29 96-25 26-44h531l30 12h80l24 46 38 15 12 43-45 62H208l-37-40z" />
+    <path d="M267 223h35l22-41m407 0h96l30 17h77m-754 53 149-18h501l146 43" fill="none" opacity=".48" />
+  </g>
+  <path fill="#32373e" stroke="#878e97" stroke-width="2" fill-rule="evenodd" d="
+    M144 308 Q145 269 194 251 L313 231 Q322 228 333 228 H818 Q832 228 847 234
+    L964 276 Q1011 287 1013 327 Q1017 363 986 385 L914 413 Q891 423 866 423
+    H295 Q265 423 242 413 L181 381 Q138 359 144 308 Z
+    M155 310 Q156 278 198 262 L315 242 Q323 239 335 239 H817 Q831 239 843 244
+    L960 286 Q1000 297 1002 328 Q1005 356 980 375 L909 403 Q887 412 866 412
+    H295 Q268 412 247 403 L186 371 Q151 353 155 310 Z" />
+  <path d="M335 228v11m48-11v11m48-11v11m48-11v11m48-11v11m48-11v11m48-11v11m48-11v11m48-11v11m48-11v11m48-11v11
+    M295 412v11m48-11v11m48-11v11m48-11v11m48-11v11m48-11v11m48-11v11m48-11v11m48-11v11m48-11v11m48-11v11m48-11v11" fill="none" stroke="#979ea5" stroke-width="1.3" opacity=".53" />
+  
+    <g transform="translate(207 313)">
+      <circle r="55" fill="#343941" stroke="#a4abb4" stroke-width="2" />
+      <circle r="49" fill="#2b2f35" stroke="#676f79" stroke-width="1.5" />
+      <circle r="13.2" fill="#434952" stroke="#8a929c" stroke-width="1.5" />
+    </g>
+  
+    <g transform="translate(331 258)">
+      <circle r="19" fill="#343941" stroke="#a4abb4" stroke-width="2" />
+      <circle r="13" fill="#2b2f35" stroke="#676f79" stroke-width="1.5" />
+      <circle r="4.56" fill="#434952" stroke="#8a929c" stroke-width="1.5" />
+    </g>
+  
+    <g transform="translate(497 258)">
+      <circle r="19" fill="#343941" stroke="#a4abb4" stroke-width="2" />
+      <circle r="13" fill="#2b2f35" stroke="#676f79" stroke-width="1.5" />
+      <circle r="4.56" fill="#434952" stroke="#8a929c" stroke-width="1.5" />
+    </g>
+  
+    <g transform="translate(662 258)">
+      <circle r="19" fill="#343941" stroke="#a4abb4" stroke-width="2" />
+      <circle r="13" fill="#2b2f35" stroke="#676f79" stroke-width="1.5" />
+      <circle r="4.56" fill="#434952" stroke="#8a929c" stroke-width="1.5" />
+    </g>
+  
+    <g transform="translate(827 258)">
+      <circle r="19" fill="#343941" stroke="#a4abb4" stroke-width="2" />
+      <circle r="13" fill="#2b2f35" stroke="#676f79" stroke-width="1.5" />
+      <circle r="4.56" fill="#434952" stroke="#8a929c" stroke-width="1.5" />
+    </g>
+  
+    <g transform="translate(955 330)">
+      <circle r="48" fill="#343941" stroke="#a4abb4" stroke-width="2" />
+      <circle r="42" fill="#2b2f35" stroke="#676f79" stroke-width="1.5" />
+      <circle r="11.52" fill="#434952" stroke="#8a929c" stroke-width="1.5" />
+    </g>
+  
+    <g transform="translate(293 372)">
+      <circle r="38" fill="#343941" stroke="#a4abb4" stroke-width="2" />
+      <circle r="32" fill="#2b2f35" stroke="#676f79" stroke-width="1.5" />
+      <circle r="9.12" fill="#434952" stroke="#8a929c" stroke-width="1.5" />
+    </g>
+  
+    <g transform="translate(375 372)">
+      <circle r="38" fill="#343941" stroke="#a4abb4" stroke-width="2" />
+      <circle r="32" fill="#2b2f35" stroke="#676f79" stroke-width="1.5" />
+      <circle r="9.12" fill="#434952" stroke="#8a929c" stroke-width="1.5" />
+    </g>
+  
+    <g transform="translate(457 372)">
+      <circle r="38" fill="#343941" stroke="#a4abb4" stroke-width="2" />
+      <circle r="32" fill="#2b2f35" stroke="#676f79" stroke-width="1.5" />
+      <circle r="9.12" fill="#434952" stroke="#8a929c" stroke-width="1.5" />
+    </g>
+  
+    <g transform="translate(539 372)">
+      <circle r="38" fill="#343941" stroke="#a4abb4" stroke-width="2" />
+      <circle r="32" fill="#2b2f35" stroke="#676f79" stroke-width="1.5" />
+      <circle r="9.12" fill="#434952" stroke="#8a929c" stroke-width="1.5" />
+    </g>
+  
+    <g transform="translate(621 372)">
+      <circle r="38" fill="#343941" stroke="#a4abb4" stroke-width="2" />
+      <circle r="32" fill="#2b2f35" stroke="#676f79" stroke-width="1.5" />
+      <circle r="9.12" fill="#434952" stroke="#8a929c" stroke-width="1.5" />
+    </g>
+  
+    <g transform="translate(703 372)">
+      <circle r="38" fill="#343941" stroke="#a4abb4" stroke-width="2" />
+      <circle r="32" fill="#2b2f35" stroke="#676f79" stroke-width="1.5" />
+      <circle r="9.12" fill="#434952" stroke="#8a929c" stroke-width="1.5" />
+    </g>
+  
+    <g transform="translate(785 372)">
+      <circle r="38" fill="#343941" stroke="#a4abb4" stroke-width="2" />
+      <circle r="32" fill="#2b2f35" stroke="#676f79" stroke-width="1.5" />
+      <circle r="9.12" fill="#434952" stroke="#8a929c" stroke-width="1.5" />
+    </g>
+  
+    <g transform="translate(867 372)">
+      <circle r="38" fill="#343941" stroke="#a4abb4" stroke-width="2" />
+      <circle r="32" fill="#2b2f35" stroke="#676f79" stroke-width="1.5" />
+      <circle r="9.12" fill="#434952" stroke="#8a929c" stroke-width="1.5" />
+    </g>
+  
+  
+    
+
+<g data-bone="LF_Wheel_00" data-bone-row="end" fill="#e7e9ed">
+  <path d="M 207 313 V 246 L 174 193" fill="none" stroke="#aeb6c0" stroke-width="1.5" />
+  <circle cx="207" cy="313" r="3" />
+  <text x="174" y="177" text-anchor="middle" dominant-baseline="central" font-family="Consolas,monospace" font-size="23">LF_Wheel_00</text>
+</g>
+
+  
+    
+
+<g data-bone="TopWheel04_L" data-bone-row="top" fill="#e7e9ed">
+  <path d="M 331 258 V 239 L 291 230" fill="none" stroke="#aeb6c0" stroke-width="1.5" />
+  <circle cx="331" cy="258" r="3" />
+  <text x="291" y="214" text-anchor="middle" dominant-baseline="central" font-family="Consolas,monospace" font-size="23">TopWheel04_L</text>
+</g>
+
+  
+    
+
+<g data-bone="TopWheel03_L" data-bone-row="top" fill="#e7e9ed">
+  <path d="M 497 258 V 239 L 474 230" fill="none" stroke="#aeb6c0" stroke-width="1.5" />
+  <circle cx="497" cy="258" r="3" />
+  <text x="474" y="214" text-anchor="middle" dominant-baseline="central" font-family="Consolas,monospace" font-size="23">TopWheel03_L</text>
+</g>
+
+  
+    
+
+<g data-bone="TopWheel02_L" data-bone-row="top" fill="#e7e9ed">
+  <path d="M 662 258 V 239 L 657 230" fill="none" stroke="#aeb6c0" stroke-width="1.5" />
+  <circle cx="662" cy="258" r="3" />
+  <text x="657" y="214" text-anchor="middle" dominant-baseline="central" font-family="Consolas,monospace" font-size="23">TopWheel02_L</text>
+</g>
+
+  
+    
+
+<g data-bone="TopWheel01_L" data-bone-row="top" fill="#e7e9ed">
+  <path d="M 827 258 V 239 L 840 230" fill="none" stroke="#aeb6c0" stroke-width="1.5" />
+  <circle cx="827" cy="258" r="3" />
+  <text x="840" y="214" text-anchor="middle" dominant-baseline="central" font-family="Consolas,monospace" font-size="23">TopWheel01_L</text>
+</g>
+
+  
+    
+
+<g data-bone="LB_Wheel_99" data-bone-row="end" fill="#e7e9ed">
+  <path d="M 955 330 V 249 L 961 193" fill="none" stroke="#aeb6c0" stroke-width="1.5" />
+  <circle cx="955" cy="330" r="3" />
+  <text x="961" y="177" text-anchor="middle" dominant-baseline="central" font-family="Consolas,monospace" font-size="23">LB_Wheel_99</text>
+</g>
+
+  
+    
+
+<g data-bone="LM_Wheel_08" data-bone-row="road" fill="#e7e9ed">
+  <path d="M 293 372 V 412 L 244 436" fill="none" stroke="#aeb6c0" stroke-width="1.5" />
+  <circle cx="293" cy="372" r="3" />
+  <text x="244" y="452" text-anchor="middle" dominant-baseline="central" font-family="Consolas,monospace" font-size="23">LM_Wheel_08</text>
+</g>
+
+  
+    
+
+<g data-bone="LM_Wheel_07" data-bone-row="road" fill="#e7e9ed">
+  <path d="M 375 372 V 412 L 341 477" fill="none" stroke="#aeb6c0" stroke-width="1.5" />
+  <circle cx="375" cy="372" r="3" />
+  <text x="341" y="493" text-anchor="middle" dominant-baseline="central" font-family="Consolas,monospace" font-size="23">LM_Wheel_07</text>
+</g>
+
+  
+    
+
+<g data-bone="LM_Wheel_06" data-bone-row="road" fill="#e7e9ed">
+  <path d="M 457 372 V 412 L 432 436" fill="none" stroke="#aeb6c0" stroke-width="1.5" />
+  <circle cx="457" cy="372" r="3" />
+  <text x="432" y="452" text-anchor="middle" dominant-baseline="central" font-family="Consolas,monospace" font-size="23">LM_Wheel_06</text>
+</g>
+
+  
+    
+
+<g data-bone="LM_Wheel_05" data-bone-row="road" fill="#e7e9ed">
+  <path d="M 539 372 V 412 L 528 477" fill="none" stroke="#aeb6c0" stroke-width="1.5" />
+  <circle cx="539" cy="372" r="3" />
+  <text x="528" y="493" text-anchor="middle" dominant-baseline="central" font-family="Consolas,monospace" font-size="23">LM_Wheel_05</text>
+</g>
+
+  
+    
+
+<g data-bone="LM_Wheel_04" data-bone-row="road" fill="#e7e9ed">
+  <path d="M 621 372 V 412 L 620 436" fill="none" stroke="#aeb6c0" stroke-width="1.5" />
+  <circle cx="621" cy="372" r="3" />
+  <text x="620" y="452" text-anchor="middle" dominant-baseline="central" font-family="Consolas,monospace" font-size="23">LM_Wheel_04</text>
+</g>
+
+  
+    
+
+<g data-bone="LM_Wheel_03" data-bone-row="road" fill="#e7e9ed">
+  <path d="M 703 372 V 412 L 715 477" fill="none" stroke="#aeb6c0" stroke-width="1.5" />
+  <circle cx="703" cy="372" r="3" />
+  <text x="715" y="493" text-anchor="middle" dominant-baseline="central" font-family="Consolas,monospace" font-size="23">LM_Wheel_03</text>
+</g>
+
+  
+    
+
+<g data-bone="LM_Wheel_02" data-bone-row="road" fill="#e7e9ed">
+  <path d="M 785 372 V 412 L 808 436" fill="none" stroke="#aeb6c0" stroke-width="1.5" />
+  <circle cx="785" cy="372" r="3" />
+  <text x="808" y="452" text-anchor="middle" dominant-baseline="central" font-family="Consolas,monospace" font-size="23">LM_Wheel_02</text>
+</g>
+
+  
+    
+
+<g data-bone="LM_Wheel_01" data-bone-row="road" fill="#e7e9ed">
+  <path d="M 867 372 V 412 L 902 477" fill="none" stroke="#aeb6c0" stroke-width="1.5" />
+  <circle cx="867" cy="372" r="3" />
+  <text x="902" y="493" text-anchor="middle" dominant-baseline="central" font-family="Consolas,monospace" font-size="23">LM_Wheel_01</text>
+</g>
+
+  
+</svg>
+
+  </a>
+  <figcaption><strong>SK_PanzerIV: left-side bones.</strong></figcaption>
+</figure>
+
+<h3 id="wheel-search-range">Automatic search range</h3>
+
+<p><a href="/Tread_And_Traverse/docs/track-settings-reference.en.html#wheel-auto-detection-limit">Wheel Auto-Detection Limit</a> under <strong>Setup → Source → Advanced</strong> limits the index range for each row. With a starting index of <strong>1</strong> and a limit of <strong>32</strong>, Solver checks <code class="language-plaintext highlighter-rouge">01</code>–<code class="language-plaintext highlighter-rouge">32</code>. It skips missing indices before the first match, then stops at the first gap.</p>
+
+<p>For example, if a pattern has <code class="language-plaintext highlighter-rouge">01</code>–<code class="language-plaintext highlighter-rouge">08</code> and <code class="language-plaintext highlighter-rouge">10</code>–<code class="language-plaintext highlighter-rouge">20</code>, Solver finds <strong>eight wheels</strong>. The search stops at the missing <code class="language-plaintext highlighter-rouge">09</code> even though <code class="language-plaintext highlighter-rouge">10</code>–<code class="language-plaintext highlighter-rouge">20</code> are within the range.</p>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="solver-auto-count-panel" style="max-width: 970px; --shot-width: 950">
+  <a class="unreal-shot__image unreal-shot__image--cropped" style="aspect-ratio: 660 / 347; --shot-full-height: 182.9971181556196%; --shot-crop-top: -58.5014409221902%; --shot-full-width: 143.93939393939394%; --shot-crop-left: -0.0%" data-crop-height="347" data-crop-top="203" data-crop-width="660" data-crop-left="0" href="/Tread_And_Traverse/unreal-shot.html?id=solver-auto-count-panel&amp;annotation=wheel-auto-count-limit&amp;directed=1&amp;lang=en&amp;numbered=0&amp;highlighted=0&amp;measured=0" target="_blank" rel="noopener" aria-label="Automatic detection limit — open full size" data-baked-art=""><img src="/Tread_And_Traverse/assets/images/baked/a1b3d467546a9bb2e133955c.png" alt="Automatic detection limit" width="950" height="635" loading="lazy" decoding="async" /></a>
+  <figcaption><strong>Automatic detection limit.</strong> Setup → Source → Advanced.
+    
+  </figcaption>
+</figure>
+
+<p>If Solver finds no bone in the range, it uses that row’s configured count. The Panzer IV demo shows the manual setup: automatic detection is off and both wheel counts are set manually.</p>
+
+          
+
+<nav class="page-nav doc-pagination" data-doc-pagination data-search-ignore aria-label="Documentation pagination">
+  <a rel="prev" href="/Tread_And_Traverse/docs/track-solver.en.html"><span aria-hidden="true">←</span> Track Physics Solver</a>
+  <a rel="next" href="/Tread_And_Traverse/docs/track-quality-network.en.html">Solver Network Profiles <span aria-hidden="true">→</span></a>
+</nav>
+
+
+          
+          
+        </article>
+        
+        <aside class="doc-sidebar" aria-label="On this page">
+          <details id="outline-panel" class="doc-sidebar__panel" data-doc-sidebar open>
+            <summary>
+              <span>On this page</span>
+              <span class="doc-sidebar__chevron" aria-hidden="true"></span>
+            </summary>
+            <nav class="doc-sidebar__nav" data-doc-outline></nav>
+          </details>
+        </aside>
+        
+      </div>
+      
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div class="site-footer__masthead">
+          <a class="site-brand site-footer__brand" href="/Tread_And_Traverse/" aria-label="Tread & Traverse">
+            <span class="site-brand__mark">T&T</span>
+            <span class="site-brand__copy">
+              <strong>Tread & Traverse</strong>
+              <small>Unreal Engine Vehicle Systems</small>
+            </span>
+          </a>
+          <nav class="site-footer__social" aria-label="External profiles">
+            <a href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>
+            <a href="https://www.youtube.com/channel/UCYhmcNfCTzbTkSqaNLWj_eQ">YouTube</a>
+            <a href="https://www.linkedin.com/in/jstandante/?locale=en-US">LinkedIn</a>
+            <a href="https://www.artstation.com/andante_project">ArtStation</a>
+          </nav>
+        </div>
+
+        <div class="site-footer__groups">
+          <nav class="site-footer__group" aria-label="Documentation">
+  <h2>Documentation</h2>
+  <a href="/Tread_And_Traverse/en/">All sections</a>
+  
+    <a href="/Tread_And_Traverse/docs/track-physics-solver.en.html">Introduction</a><a href="/Tread_And_Traverse/docs/quick-start.en.html">Quick Start</a><a href="/Tread_And_Traverse/docs/compatibility.en.html">Compatibility</a>
+  
+</nav>
+<nav class="site-footer__group" aria-label="Reference">
+  <h2>Reference</h2>
+  
+    <a href="/Tread_And_Traverse/docs/track-builder-settings.en.html">Builder Settings</a>
+    <a href="/Tread_And_Traverse/docs/track-settings-reference.en.html">Solver Settings</a>
+    <a href="/Tread_And_Traverse/docs/track-solver-nodes.en.html">Solver Blueprint Nodes</a>
+    <a href="/Tread_And_Traverse/docs/track-builder-nodes.en.html">Builder Blueprint Nodes</a>
+  
+</nav>
+
+          <nav class="site-footer__group" aria-label="Project">
+            <h2>Project</h2>
+            <a href="/Tread_And_Traverse/docs/roadmap.en.html">Roadmap</a>
+            <a href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>
+            <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=bug_report.yml">Report a bug</a>
+            <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=feature_request.yml">Suggest an idea</a>
+          </nav>
+          <nav class="site-footer__group" aria-label="Andante Project">
+            <h2>Andante Project</h2>
+            <a href="https://www.fab.com/sellers/Andante%20Project">Fab</a>
+            <a href="https://www.artstation.com/andante_project">ArtStation</a>
+            <a href="https://www.youtube.com/channel/UCYhmcNfCTzbTkSqaNLWj_eQ">YouTube</a>
+            <a href="https://www.linkedin.com/in/jstandante/?locale=en-US">LinkedIn</a>
+          </nav>
+        </div>
+
+        <div class="site-footer__bottom">
+          <span>© 2026 JustAndante. All rights reserved.</span>
+          <small class="docs-translation-note">English translation generated with AI.</small>
+          <a class="site-footer__top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+        </div>
+      </div>
+    </footer>
+
+    
+    <script src="/Tread_And_Traverse/assets/js/blueprint-nodes.js?v="></script>
+    
+    <script src="/Tread_And_Traverse/assets/js/docs-navigation.js?v="></script>
+    <script src="/Tread_And_Traverse/assets/js/site-search.js?v="></script>
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var toggle = document.querySelector("[data-theme-toggle]");
+        var icon = document.querySelector("[data-theme-icon]");
+        var label = document.querySelector("[data-theme-label]");
+        var isRussian = root.lang.toLowerCase().indexOf("ru") === 0;
+
+        function renderTheme() {
+          var dark = root.dataset.theme === "dark";
+          if (icon) icon.textContent = dark ? "☾" : "☀";
+          if (label) label.textContent = dark ? (isRussian ? "Тёмная" : "Dark") : (isRussian ? "Светлая" : "Light");
+          if (toggle) toggle.setAttribute("aria-pressed", dark ? "true" : "false");
+        }
+
+        if (toggle) {
+          toggle.addEventListener("click", function () {
+            root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+            try { localStorage.setItem(root.dataset.themeStorageKey, root.dataset.theme); } catch (error) {}
+            renderTheme();
+          });
+        }
+        renderTheme();
+
+      }());
+    </script>
+  </body>
+</html>
+
+
+

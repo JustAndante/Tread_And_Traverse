@@ -1,0 +1,758 @@
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8">
+    <script>
+      (function () {
+        var key = "tt-docs-theme";
+        var saved;
+        try {
+          saved = localStorage.getItem(key);
+          if (saved !== "dark" && saved !== "light") {
+            saved = localStorage.getItem("tt-track-theme") || localStorage.getItem("tt-theme");
+            if (saved === "dark" || saved === "light") localStorage.setItem(key, saved);
+          }
+        } catch (error) {}
+        var preferred = "dark";
+        document.documentElement.dataset.themeStorageKey = key;
+        document.documentElement.dataset.theme = saved || preferred;
+      }());
+    </script>
+
+<!-- Begin Jekyll SEO tag v2.9.0 -->
+<title>Track — Links and motion | Tread &amp; Traverse</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Track — Links and motion" />
+<meta property="og:locale" content="en" />
+<meta name="description" content="Choose link placement, orientation, and a source of track motion" />
+<meta name="twitter:description" property="og:description" content="Choose link placement, orientation, and a source of track motion" />
+<link rel="canonical" href="https://justandante.github.io/Tread_And_Traverse/docs/track-links-motion.en.html" />
+<meta property="og:url" content="https://justandante.github.io/Tread_And_Traverse/docs/track-links-motion.en.html" />
+<meta property="og:site_name" content="Tread &amp; Traverse" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Track — Links and motion" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"Choose link placement, orientation, and a source of track motion","headline":"Track — Links and motion","url":"https://justandante.github.io/Tread_And_Traverse/docs/track-links-motion.en.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link rel="preload" href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700,800&display=swap" as="style" type="text/css" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@600;700&amp;display=swap">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111316">
+    <link rel="icon" type="image/svg+xml" href="/Tread_And_Traverse/assets/favicon.svg">
+    <link rel="stylesheet" href="/Tread_And_Traverse/assets/css/style.css?v=">
+    <link rel="stylesheet" href="/Tread_And_Traverse/assets/css/reader.css?v=">
+    <!-- start custom head snippets, customize with your own _includes/head-custom.html file -->
+
+<!-- Setup Google Analytics -->
+
+
+
+<!-- You can set your favicon here -->
+<!-- link rel="shortcut icon" type="image/x-icon" href="/Tread_And_Traverse/favicon.ico" -->
+
+<!-- end custom head snippets -->
+
+  </head>
+  <body class="docs-document has-docs-sidebar track-document">
+    <div id="top" aria-hidden="true"></div>
+    <a id="skip-to-content" href="#content">Skip to content</a>
+
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-brand" href="/Tread_And_Traverse/" aria-label="Tread & Traverse">
+          <span class="site-brand__mark">T&T</span>
+          <span class="site-brand__copy">
+            <strong>Tread & Traverse</strong>
+            <small>Unreal Engine Vehicle Systems</small>
+          </span>
+        </a>
+
+        
+        
+        
+        
+        
+        
+        
+        <nav class="site-nav" aria-label="Main navigation">
+          
+          <div class="site-nav__primary">
+            <a class="site-nav__link" href="/Tread_And_Traverse/en/">Documentation</a>
+            <a class="site-nav__link" href="https://www.fab.com/sellers/Andante%20Project">Fab</a>
+            <a class="site-nav__link site-nav__link--secondary" href="/Tread_And_Traverse/docs/roadmap.en.html">Roadmap</a>
+            <a class="site-nav__link site-nav__link--secondary" href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>
+          </div>
+          <form class="site-search" role="search" data-site-search-form data-search-index="/Tread_And_Traverse/search-index.json">
+            <span class="site-search__icon" aria-hidden="true"></span>
+            <input type="search" data-site-search-input aria-label="Search documentation" aria-expanded="false" aria-controls="site-search-results" autocomplete="off" placeholder="Search">
+            <div id="site-search-results" class="site-search__results" data-site-search-results hidden></div>
+          </form>
+          
+          <div class="site-nav__end">
+          <a data-language-link hreflang="ru" lang="ru" class="site-nav__link " href="/Tread_And_Traverse/docs/track-links-motion.ru.html">Русский</a>
+          <a data-language-link hreflang="en" lang="en" class="site-nav__link is-active" href="/Tread_And_Traverse/docs/track-links-motion.en.html">English</a>
+          
+          <details class="site-more">
+            <summary>More</summary>
+            <div>
+              <a href="/Tread_And_Traverse/docs/roadmap.en.html">Roadmap</a>
+              <button type="button" data-site-search-open>Search site</button>
+              <a href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>
+              <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=bug_report.yml">Report a bug</a>
+              
+              <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=feature_request.yml">Suggest an idea</a>
+              <a href="https://www.youtube.com/channel/UCYhmcNfCTzbTkSqaNLWj_eQ">YouTube</a>
+              <a href="https://www.linkedin.com/in/jstandante/?locale=en-US">LinkedIn</a>
+              <a href="https://www.artstation.com/andante_project">ArtStation</a>
+              
+            </div>
+          </details>
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme">
+            <span class="theme-toggle__icon" data-theme-icon aria-hidden="true">◐</span>
+            <span data-theme-label>Theme</span>
+          </button>
+          </div>
+        </nav>
+        
+        <div class="doc-tools">
+          <button type="button" data-doc-toggle="product" aria-controls="product-panel" aria-expanded="false">Sections & search</button>
+          <button type="button" data-doc-toggle="outline" aria-controls="outline-panel" aria-expanded="false">On this page</button>
+        </div>
+        
+      </div>
+    </header>
+
+    <main id="content" class="main-content page-kind-reference docs-reader product-track" role="main">
+      
+      <div class="reference-shell has-product">
+        
+        <aside class="product-sidebar" aria-label="Plugin sections">
+          
+          <div class="product-rail" data-product-rail>
+            
+            <button class="product-rail__utility" type="button" data-rail-search aria-controls="product-panel" aria-expanded="false" aria-label="Search this plugin" title="Search this plugin">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+            </button>
+            <nav class="product-rail__groups" data-rail-groups aria-label="Documentation sections"></nav>
+            <button class="product-rail__utility" type="button" data-doc-toggle="outline" aria-controls="outline-panel" aria-expanded="false" aria-label="On this page" title="On this page">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h.01M3 12h.01M3 19h.01"/></svg>
+            </button>
+          </div>
+          
+          <details id="product-panel" class="product-sidebar__panel" data-product-sidebar open>
+            <summary>
+              <span>Track Spline Builder</span>
+              <span class="doc-sidebar__chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="product-sidebar__body">
+              <a class="product-sidebar__back" href="/Tread_And_Traverse/en/">← All documentation</a>
+              
+
+<nav class="docs-entry-nav" data-nav-section="entry" aria-label="Getting started with Track Spline Builder">
+
+  <a data-search-page href="/Tread_And_Traverse/docs/track-physics-solver.en.html" >Introduction</a>
+
+  <a data-search-page href="/Tread_And_Traverse/docs/quick-start.en.html" >Quick Start</a>
+
+  <a data-search-page href="/Tread_And_Traverse/docs/compatibility.en.html" >Compatibility</a>
+
+</nav>
+
+
+
+              <p class="product-version">Unreal Engine 5.4</p>
+
+              <label class="doc-search">
+                <span>Search this plugin</span>
+                <input type="search" data-doc-search  autocomplete="off" placeholder="Search this plugin…">
+              </label>
+              <div class="doc-search-results" data-doc-search-results hidden></div>
+              <p class="doc-search-status" data-doc-search-status role="status" aria-live="polite"></p>
+
+              <nav class="product-nav" aria-label="Documentation sections">
+
+  
+    
+    <details class="product-nav__group" data-nav-section="start" open>
+      <summary>Getting Started</summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-demo-play.en.html" >Run the Demo</a>
+  
+
+  
+    
+    <details class="product-nav__branch" >
+      <summary><span>Examples</span></summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-five-examples.en.html" >Five Track Layouts</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-demo-content.en.html" >Demo Contents</a>
+  
+
+</div>
+    </details>
+  
+
+  
+    
+    <details class="product-nav__branch" open>
+      <summary><span>Your Own Pawn</span></summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-overview.en.html" >0. Prepare the Pawn</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-manual-integration.en.html" >1. Suspension and Animation</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-components.en.html" >2. Add the Components</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-solver.en.html" >3. Set Up Solver</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-builder.en.html" >4. Set Up Builder</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-check.en.html" >5. Check in Play</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-demo-nodes.en.html" >Drive and Steering</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-engine-rpm.en.html" >Engine RPM</a>
+  
+
+</div>
+    </details>
+  
+
+</div>
+    </details>
+  
+    
+    <details class="product-nav__group" data-nav-section="components" open>
+      <summary>Components</summary>
+      <div class="product-nav__children">
+  
+    
+    <details class="product-nav__branch" >
+      <summary><a data-search-page href="/Tread_And_Traverse/docs/track-solver.en.html" >Track Physics Solver</a></summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-wheel-shape.en.html" >Automatic Wheel Setup</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-quality-network.en.html" >Solver Network Profiles</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-settings-reference.en.html" >Solver Settings</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-solver-nodes.en.html" >Solver Blueprint Nodes</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-diagnostics-reference.en.html" >Solver Diagnostics</a>
+  
+
+</div>
+    </details>
+  
+
+  
+    
+    <details class="product-nav__branch" open>
+      <summary><a data-search-page href="/Tread_And_Traverse/docs/track-builder.en.html" >Track Spline Builder</a></summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-links-motion.en.html" aria-current="page">Links and Motion</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-manual-spline.en.html" >Builder Without Solver</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-builder-settings.en.html" >Builder Settings</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-builder-nodes.en.html" >Builder Blueprint Nodes</a>
+  
+
+</div>
+    </details>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-wheel-contact.en.html" >Physical Wheel Contact</a>
+  
+
+</div>
+    </details>
+  
+    
+    <details class="product-nav__group" data-nav-section="help" >
+      <summary>Help</summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-troubleshooting.en.html" >Report a Bug</a>
+  
+
+</div>
+    </details>
+  
+
+</nav>
+
+            </div>
+          </details>
+          
+          <button class="product-rail-toggle" type="button" data-rail-toggle aria-controls="product-panel" aria-expanded="false" aria-label="Expand sidebar" title="Expand sidebar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4v16M4 12h10m-4-4 4 4-4 4"/></svg>
+            <span data-rail-toggle-label>Expand sidebar</span>
+          </button>
+          
+        </aside>
+        
+        <article class="doc-article" data-doc-article>
+          
+          
+
+<nav class="doc-breadcrumb" data-search-ignore aria-label="Breadcrumb">
+  <a href="/Tread_And_Traverse/en/">Documentation</a>
+  
+    / <a href="/Tread_And_Traverse/docs/track-physics-solver.en.html">Track Spline Builder</a>
+     / <span>Components</span> / <a href="/Tread_And_Traverse/docs/track-builder.en.html">Track Spline Builder</a>
+    / <span aria-current="page">Links and Motion</span>
+  
+</nav>
+
+          <h1 id="звенья-и-движение">Track links and motion</h1>
+
+<p>Placement controls where links sit along the spline. Orientation controls their rotation. The motion source sets how far the chain moves as a whole along the loop.</p>
+
+<p><a hidden="" id="prerequisites" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-own-pawn-builder.en.html#builder-source"></a>
+<a id="разместите-звенья"></a>
+<a id="link-count-spacing"></a></p>
+
+<h2 id="spacing-modes">Link count and pitch</h2>
+
+<h3 id="fixed-link-count">Fixed link count</h3>
+
+<p>To keep the link count constant as the loop length changes, enable <a href="/Tread_And_Traverse/docs/track-builder-settings.en.html#use-fixed-link-count">Use Fixed Link Count</a> and set <a href="/Tread_And_Traverse/docs/track-builder-settings.en.html#link-count">Link Count</a>.</p>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="reader29-builder-fixed-details" style="max-width: 960px; --shot-width: 940">
+  <a class="unreal-shot__image" href="/Tread_And_Traverse/assets/images/unreal/reader29-builder-fixed-details.png" target="_blank" rel="noopener" aria-label=" — open full size">
+    <img src="/Tread_And_Traverse/assets/images/unreal/reader29-builder-fixed-details.png" alt="" width="940" height="360" loading="lazy" decoding="async" />
+    
+    
+    
+    
+  </a>
+  <figcaption><strong>.</strong> 
+    
+  </figcaption>
+</figure>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="reader29-builder-fixed" style="max-width: 1140px; --shot-width: 1120">
+  <a class="unreal-shot__image" href="/Tread_And_Traverse/assets/images/unreal/reader29-builder-fixed.png" target="_blank" rel="noopener" aria-label="Fixed link count — open full size">
+    <img src="/Tread_And_Traverse/assets/images/unreal/reader29-builder-fixed.png" alt="Fixed link count" width="1120" height="380" loading="lazy" decoding="async" />
+    
+    
+    
+    
+  </a>
+  <figcaption><strong>Fixed link count.</strong> 50 links are spaced evenly at 20 cm on a 10 m closed spline.
+    
+  </figcaption>
+</figure>
+
+<h3 id="target-link-spacing">Target pitch</h3>
+
+<p>With <code class="language-plaintext highlighter-rouge">Use Fixed Link Count</code> disabled, Builder divides the closed spline length by <a href="/Tread_And_Traverse/docs/track-builder-settings.en.html#target-link-spacing">Target Link Spacing</a> and rounds down. If the spline length changes, Builder recalculates the count on the next update and adds or removes links as needed. The count cannot exceed <a href="/Tread_And_Traverse/docs/track-builder-settings.en.html#max-instances">Max Instances</a>.</p>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="reader29-builder-target-limit-details" style="max-width: 960px; --shot-width: 940">
+  <a class="unreal-shot__image" href="/Tread_And_Traverse/assets/images/unreal/reader29-builder-target-limit-details.png" target="_blank" rel="noopener" aria-label=" — open full size">
+    <img src="/Tread_And_Traverse/assets/images/unreal/reader29-builder-target-limit-details.png" alt="" width="940" height="895" loading="lazy" decoding="async" />
+    
+    
+    
+    
+  </a>
+  <figcaption><strong>.</strong> 
+    
+  </figcaption>
+</figure>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="reader29-builder-target-10m" style="max-width: 1140px; --shot-width: 1120">
+  <a class="unreal-shot__image unreal-shot__image--cropped" style="aspect-ratio: 1120 / 210; --shot-full-height: 180.95238095238096%; --shot-crop-top: -38.095238095238095%" data-crop-height="210" data-crop-top="80" href="/Tread_And_Traverse/assets/images/unreal/reader29-builder-target-10m.png" target="_blank" rel="noopener" aria-label=" — open full size">
+    <img src="/Tread_And_Traverse/assets/images/unreal/reader29-builder-target-10m.png" alt="" width="1120" height="380" loading="lazy" decoding="async" />
+    
+    
+    
+    
+  </a>
+  <figcaption><strong>.</strong> A target pitch of 16 cm gives 62 links.
+    
+  </figcaption>
+</figure>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="reader29-builder-target-20m" style="max-width: 1140px; --shot-width: 1120">
+  <a class="unreal-shot__image unreal-shot__image--cropped" style="aspect-ratio: 1120 / 210; --shot-full-height: 180.95238095238096%; --shot-crop-top: -38.095238095238095%" data-crop-height="210" data-crop-top="80" href="/Tread_And_Traverse/assets/images/unreal/reader29-builder-target-20m.png" target="_blank" rel="noopener" aria-label=" — open full size">
+    <img src="/Tread_And_Traverse/assets/images/unreal/reader29-builder-target-20m.png" alt="" width="1120" height="380" loading="lazy" decoding="async" />
+    
+    
+    
+    
+  </a>
+  <figcaption><strong>.</strong> 
+    
+  </figcaption>
+</figure>
+
+<h3 id="even-spacing">Even spacing</h3>
+
+<p>On a closed spline, <a href="/Tread_And_Traverse/docs/track-builder-settings.en.html#distribute-evenly-around-spline">Distribute Evenly Around Spline</a> equalizes every gap, including the seam. With target pitch and even spacing disabled, any leftover length goes into the seam between the first and last links.</p>
+
+<p>Pitch is measured between link pivots. Use the mesh length along the travel direction to choose the target pitch.</p>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="reader29-builder-even-details" style="max-width: 960px; --shot-width: 940">
+  <a class="unreal-shot__image" href="/Tread_And_Traverse/assets/images/unreal/reader29-builder-even-details.png" target="_blank" rel="noopener" aria-label=" — open full size">
+    <img src="/Tread_And_Traverse/assets/images/unreal/reader29-builder-even-details.png" alt="" width="940" height="360" loading="lazy" decoding="async" />
+    
+    
+    
+    
+  </a>
+  <figcaption><strong>.</strong> 
+    
+  </figcaption>
+</figure>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="reader29-builder-seam" style="max-width: 1140px; --shot-width: 1120">
+  <a class="unreal-shot__image" href="/Tread_And_Traverse/assets/images/unreal/reader29-builder-seam.png" target="_blank" rel="noopener" aria-label=" — open full size">
+    <img src="/Tread_And_Traverse/assets/images/unreal/reader29-builder-seam.png" alt="" width="1120" height="380" loading="lazy" decoding="async" />
+    
+    
+    
+    
+  </a>
+  <figcaption><strong>.</strong> On a 10 m loop, neighboring pivots are 16 cm apart. At the seam they are 24 cm apart: the regular pitch plus 8 cm of leftover length.
+    
+  </figcaption>
+</figure>
+
+<h3 id="mesh-roles">Connectors</h3>
+
+<p>If the joint between links uses a separate mesh, enable <a href="/Tread_And_Traverse/docs/track-builder-settings.en.html#build-connector-layer">Build Connector Layer</a>. <a href="/Tread_And_Traverse/docs/track-builder-settings.en.html#connector-distance-offset">Connector Distance Offset</a> shifts that layer along the spline.</p>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="reader29-builder-connector-details" style="max-width: 960px; --shot-width: 940">
+  <a class="unreal-shot__image" href="/Tread_And_Traverse/assets/images/unreal/reader29-builder-connector-details.png" target="_blank" rel="noopener" aria-label=" — open full size">
+    <img src="/Tread_And_Traverse/assets/images/unreal/reader29-builder-connector-details.png" alt="" width="940" height="345" loading="lazy" decoding="async" />
+    
+    
+    
+    
+  </a>
+  <figcaption><strong>.</strong> 
+    
+  </figcaption>
+</figure>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="builder-lower-branch-connector" style="max-width: 1140px; --shot-width: 1120">
+  <a class="unreal-shot__image" href="/Tread_And_Traverse/assets/images/unreal/builder-lower-branch-connector.png" target="_blank" rel="noopener" aria-label="Connectors on the lower run — open full size">
+    <img src="/Tread_And_Traverse/assets/images/unreal/builder-lower-branch-connector.png" alt="Connectors on the lower run" width="1120" height="380" loading="lazy" decoding="async" />
+    
+    
+    
+    
+  </a>
+  <figcaption><strong>Connectors on the lower run.</strong> The yellow connectors are offset 7.81 cm along the spline, about half the pitch, to meet the joints between links.
+    
+  </figcaption>
+</figure>
+
+<h2 id="orientation">Link orientation</h2>
+
+<h3 id="planar-track">Planar Track</h3>
+
+<p>For a track that stays in the plane of the vehicle’s side, use <a href="/Tread_And_Traverse/docs/track-builder-settings.en.html#orientation-mode">Orientation Mode = Planar Track</a>.</p>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="builder-lower-branch-orientation-details" style="max-width: 946px; --shot-width: 926">
+  <a class="unreal-shot__image" href="/Tread_And_Traverse/assets/images/unreal/builder-lower-branch-orientation-details.png" target="_blank" rel="noopener" aria-label=" — open full size">
+    <img src="/Tread_And_Traverse/assets/images/unreal/builder-lower-branch-orientation-details.png" alt="" width="926" height="245" loading="lazy" decoding="async" />
+    
+    
+    
+    
+  </a>
+  <figcaption><strong>.</strong> 
+    
+  </figcaption>
+</figure>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="reader29-builder-planar" style="max-width: 1140px; --shot-width: 1120">
+  <a class="unreal-shot__image" href="/Tread_And_Traverse/assets/images/unreal/reader29-builder-planar.png" target="_blank" rel="noopener" aria-label=" — open full size">
+    <img src="/Tread_And_Traverse/assets/images/unreal/reader29-builder-planar.png" alt="" width="1120" height="380" loading="lazy" decoding="async" />
+    
+    
+    
+    
+  </a>
+  <figcaption><strong>.</strong> Lower run of the track in plane.
+    
+  </figcaption>
+</figure>
+
+<h3 id="spline-rotation">Spline Rotation</h3>
+
+<p>With <a href="/Tread_And_Traverse/docs/track-builder-settings.en.html#orientation-mode">Orientation Mode = Spline Rotation</a>, links inherit the spline rotation, including roll around the tangent.</p>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="reader29-builder-spline-details" style="max-width: 960px; --shot-width: 940">
+  <a class="unreal-shot__image" href="/Tread_And_Traverse/assets/images/unreal/reader29-builder-spline-details.png" target="_blank" rel="noopener" aria-label=" — open full size">
+    <img src="/Tread_And_Traverse/assets/images/unreal/reader29-builder-spline-details.png" alt="" width="940" height="360" loading="lazy" decoding="async" />
+    
+    
+    
+    
+  </a>
+  <figcaption><strong>.</strong> 
+    
+  </figcaption>
+</figure>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="reader29-builder-spline" style="max-width: 1140px; --shot-width: 1120">
+  <a class="unreal-shot__image" href="/Tread_And_Traverse/assets/images/unreal/reader29-builder-spline.png" target="_blank" rel="noopener" aria-label=" — open full size">
+    <img src="/Tread_And_Traverse/assets/images/unreal/reader29-builder-spline.png" alt="" width="1120" height="380" loading="lazy" decoding="async" />
+    
+    
+    
+    
+  </a>
+  <figcaption><strong>.</strong> The links follow the twist of the spline.
+    
+  </figcaption>
+</figure>
+
+<p><a id="rotation-sources"></a></p>
+
+<h2 id="drive-source">Motion sources</h2>
+
+<h3 id="skeletal-bone">Skeletal Bone</h3>
+
+<p>To make track motion follow wheel animation, enable <a href="/Tread_And_Traverse/docs/track-builder-settings.en.html#drive-offset-from-wheel-rotation">Drive Offset From Wheel Rotation</a> and set <a href="/Tread_And_Traverse/docs/track-builder-settings.en.html#rotation-source">Rotation Source</a> to <code class="language-plaintext highlighter-rouge">Skeletal Bone</code>. Set <a href="/Tread_And_Traverse/docs/track-builder-settings.en.html#drive-wheel-name">Drive Wheel Name</a> to the wheel bone and <a href="/Tread_And_Traverse/docs/track-builder-settings.en.html#drive-rotation-axis">Drive Rotation Axis</a> to its local rotation axis.</p>
+
+<p><a id="wheel-index"></a></p>
+
+<p>The Actor needs one <code class="language-plaintext highlighter-rouge">Chaos Wheeled Vehicle Movement</code> component. Set <a href="/Tread_And_Traverse/docs/track-builder-settings.en.html#chaos-wheel-index">Chaos Wheel Index</a> to the index of a wheel on the corresponding side.</p>
+
+<p><a id="skeletal-radius-help"></a></p>
+
+<p>Builder converts bone rotation to distance along the spline. In <a href="/Tread_And_Traverse/docs/track-builder-settings.en.html#skeletal-drive-radius">Skeletal Drive Radius</a>, enter the radius used by the wheel animation. If it matches the physical radius, leave <code class="language-plaintext highlighter-rouge">0</code>: Builder will use the Chaos radius at the specified index.</p>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="review-reader-panzer-builder-drive" style="max-width: 2020px; --shot-width: 2000">
+  <a class="unreal-shot__image unreal-shot__image--cropped" style="aspect-ratio: 670 / 215; --shot-full-height: 604.6511627906976%; --shot-crop-top: -305.5813953488372%; --shot-full-width: 298.5074626865672%; --shot-crop-left: -194.62686567164178%" data-crop-height="215" data-crop-top="657" data-crop-width="670" data-crop-left="1304" href="/Tread_And_Traverse/assets/images/unreal/radius-sync-review-reader-panzer-builder-drive.png" target="_blank" rel="noopener" aria-label="Skeletal bone as the motion source — open full size">
+    <img src="/Tread_And_Traverse/assets/images/unreal/radius-sync-review-reader-panzer-builder-drive.png" alt="Skeletal bone as the motion source" width="2000" height="1300" loading="lazy" decoding="async" />
+    
+    
+    
+    
+  </a>
+  <figcaption><strong>Skeletal bone as the motion source.</strong> Panzer IV → TrackBuilder_L → Wheel Drive.
+    
+  </figcaption>
+</figure>
+
+<h3 id="chaos-wheel">Chaos Wheel</h3>
+
+<p>With <code class="language-plaintext highlighter-rouge">Drive Offset From Wheel Rotation</code> enabled, set <code class="language-plaintext highlighter-rouge">Rotation Source = Chaos Wheel</code>. Builder uses the physical wheel’s angle and radius. The Actor needs one <code class="language-plaintext highlighter-rouge">Chaos Wheeled Vehicle Movement</code> component. Set <a href="/Tread_And_Traverse/docs/track-builder-settings.en.html#chaos-wheel-index">Chaos Wheel Index</a> to the wheel index on the corresponding side.</p>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="editorial-chaos-wheel-drive" style="max-width: 1320px; --shot-width: 1300">
+  <a class="unreal-shot__image unreal-shot__image--cropped" style="aspect-ratio: 845 / 162; --shot-full-height: 506.17283950617286%; --shot-crop-top: -232.09876543209876%; --shot-full-width: 153.84615384615384%; --shot-crop-left: -1.4201183431952662%" data-crop-height="162" data-crop-top="376" data-crop-width="845" data-crop-left="12" href="/Tread_And_Traverse/assets/images/unreal/editorial-chaos-wheel-drive.png" target="_blank" rel="noopener" aria-label="Chaos wheel as the motion source — open full size">
+    <img src="/Tread_And_Traverse/assets/images/unreal/editorial-chaos-wheel-drive.png" alt="Chaos wheel as the motion source" width="1300" height="820" loading="lazy" decoding="async" />
+    
+    
+    
+    
+  </a>
+  <figcaption><strong>Chaos wheel as the motion source.</strong> TrackBuilder_L → Wheel Drive.
+    
+  </figcaption>
+</figure>
+
+<h3 id="track-speed-input">Track Speed</h3>
+
+<p>For a specified linear speed, enable <a href="/Tread_And_Traverse/docs/track-builder-settings.en.html#animate-from-track-speed">Animate From Track Speed</a> and disable <a href="/Tread_And_Traverse/docs/track-builder-settings.en.html#drive-offset-from-wheel-rotation">Drive Offset From Wheel Rotation</a>. With wheel drive enabled, Builder does not use <code class="language-plaintext highlighter-rouge">Track Speed</code>, even if rotation data is unavailable.</p>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="editorial-track-speed" style="max-width: 1320px; --shot-width: 1300">
+  <a class="unreal-shot__image unreal-shot__image--cropped" style="aspect-ratio: 840 / 325; --shot-full-height: 252.30769230769232%; --shot-crop-top: -115.38461538461539%; --shot-full-width: 154.76190476190476%; --shot-crop-left: -1.1904761904761905%" data-crop-height="325" data-crop-top="375" data-crop-width="840" data-crop-left="10" href="/Tread_And_Traverse/assets/images/unreal/editorial-track-speed.png" target="_blank" rel="noopener" aria-label="Motion at a specified speed — open full size">
+    <img src="/Tread_And_Traverse/assets/images/unreal/editorial-track-speed.png" alt="Motion at a specified speed" width="1300" height="820" loading="lazy" decoding="async" />
+    
+    
+    
+    
+  </a>
+  <figcaption><strong>Motion at a specified speed.</strong> TrackBuilder_L → Update and Wheel Drive.
+    
+  </figcaption>
+</figure>
+
+<p><a hidden="" id="проверка-движения" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-own-pawn-check.en.html#motion"></a>
+<a hidden="" id="troubleshooting" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-troubleshooting.en.html#bug-report"></a></p>
+
+<p><a href="/Tread_And_Traverse/docs/track-own-pawn-check.en.html#motion">Check in Play</a> · <a href="/Tread_And_Traverse/docs/track-troubleshooting.en.html#bug-report">Report a bug</a></p>
+
+          
+
+<nav class="page-nav doc-pagination" data-doc-pagination data-search-ignore aria-label="Documentation pagination">
+  <a rel="prev" href="/Tread_And_Traverse/docs/track-builder.en.html"><span aria-hidden="true">←</span> Track Spline Builder</a>
+  <a rel="next" href="/Tread_And_Traverse/docs/track-manual-spline.en.html">Builder Without Solver <span aria-hidden="true">→</span></a>
+</nav>
+
+
+          
+          
+        </article>
+        
+        <aside class="doc-sidebar" aria-label="On this page">
+          <details id="outline-panel" class="doc-sidebar__panel" data-doc-sidebar open>
+            <summary>
+              <span>On this page</span>
+              <span class="doc-sidebar__chevron" aria-hidden="true"></span>
+            </summary>
+            <nav class="doc-sidebar__nav" data-doc-outline></nav>
+          </details>
+        </aside>
+        
+      </div>
+      
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div class="site-footer__masthead">
+          <a class="site-brand site-footer__brand" href="/Tread_And_Traverse/" aria-label="Tread & Traverse">
+            <span class="site-brand__mark">T&T</span>
+            <span class="site-brand__copy">
+              <strong>Tread & Traverse</strong>
+              <small>Unreal Engine Vehicle Systems</small>
+            </span>
+          </a>
+          <nav class="site-footer__social" aria-label="External profiles">
+            <a href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>
+            <a href="https://www.youtube.com/channel/UCYhmcNfCTzbTkSqaNLWj_eQ">YouTube</a>
+            <a href="https://www.linkedin.com/in/jstandante/?locale=en-US">LinkedIn</a>
+            <a href="https://www.artstation.com/andante_project">ArtStation</a>
+          </nav>
+        </div>
+
+        <div class="site-footer__groups">
+          <nav class="site-footer__group" aria-label="Documentation">
+  <h2>Documentation</h2>
+  <a href="/Tread_And_Traverse/en/">All sections</a>
+  
+    <a href="/Tread_And_Traverse/docs/track-physics-solver.en.html">Introduction</a><a href="/Tread_And_Traverse/docs/quick-start.en.html">Quick Start</a><a href="/Tread_And_Traverse/docs/compatibility.en.html">Compatibility</a>
+  
+</nav>
+<nav class="site-footer__group" aria-label="Reference">
+  <h2>Reference</h2>
+  
+    <a href="/Tread_And_Traverse/docs/track-builder-settings.en.html">Builder Settings</a>
+    <a href="/Tread_And_Traverse/docs/track-settings-reference.en.html">Solver Settings</a>
+    <a href="/Tread_And_Traverse/docs/track-solver-nodes.en.html">Solver Blueprint Nodes</a>
+    <a href="/Tread_And_Traverse/docs/track-builder-nodes.en.html">Builder Blueprint Nodes</a>
+  
+</nav>
+
+          <nav class="site-footer__group" aria-label="Project">
+            <h2>Project</h2>
+            <a href="/Tread_And_Traverse/docs/roadmap.en.html">Roadmap</a>
+            <a href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>
+            <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=bug_report.yml">Report a bug</a>
+            <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=feature_request.yml">Suggest an idea</a>
+          </nav>
+          <nav class="site-footer__group" aria-label="Andante Project">
+            <h2>Andante Project</h2>
+            <a href="https://www.fab.com/sellers/Andante%20Project">Fab</a>
+            <a href="https://www.artstation.com/andante_project">ArtStation</a>
+            <a href="https://www.youtube.com/channel/UCYhmcNfCTzbTkSqaNLWj_eQ">YouTube</a>
+            <a href="https://www.linkedin.com/in/jstandante/?locale=en-US">LinkedIn</a>
+          </nav>
+        </div>
+
+        <div class="site-footer__bottom">
+          <span>© 2026 JustAndante. All rights reserved.</span>
+          <small class="docs-translation-note">English translation generated with AI.</small>
+          <a class="site-footer__top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+        </div>
+      </div>
+    </footer>
+
+    
+    <script src="/Tread_And_Traverse/assets/js/blueprint-nodes.js?v="></script>
+    
+    <script src="/Tread_And_Traverse/assets/js/docs-navigation.js?v="></script>
+    <script src="/Tread_And_Traverse/assets/js/site-search.js?v="></script>
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var toggle = document.querySelector("[data-theme-toggle]");
+        var icon = document.querySelector("[data-theme-icon]");
+        var label = document.querySelector("[data-theme-label]");
+        var isRussian = root.lang.toLowerCase().indexOf("ru") === 0;
+
+        function renderTheme() {
+          var dark = root.dataset.theme === "dark";
+          if (icon) icon.textContent = dark ? "☾" : "☀";
+          if (label) label.textContent = dark ? (isRussian ? "Тёмная" : "Dark") : (isRussian ? "Светлая" : "Light");
+          if (toggle) toggle.setAttribute("aria-pressed", dark ? "true" : "false");
+        }
+
+        if (toggle) {
+          toggle.addEventListener("click", function () {
+            root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+            try { localStorage.setItem(root.dataset.themeStorageKey, root.dataset.theme); } catch (error) {}
+            renderTheme();
+          });
+        }
+        renderTheme();
+
+      }());
+    </script>
+  </body>
+</html>
+
+
+

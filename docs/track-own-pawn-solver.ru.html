@@ -1,0 +1,1164 @@
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+  <head>
+    <meta charset="UTF-8">
+    <script>
+      (function () {
+        var key = "tt-docs-theme";
+        var saved;
+        try {
+          saved = localStorage.getItem(key);
+          if (saved !== "dark" && saved !== "light") {
+            saved = localStorage.getItem("tt-track-theme") || localStorage.getItem("tt-theme");
+            if (saved === "dark" || saved === "light") localStorage.setItem(key, saved);
+          }
+        } catch (error) {}
+        var preferred = "dark";
+        document.documentElement.dataset.themeStorageKey = key;
+        document.documentElement.dataset.theme = saved || preferred;
+      }());
+    </script>
+
+<!-- Begin Jekyll SEO tag v2.9.0 -->
+<title>Track — Свой Pawn — Настройка Solver | Tread &amp; Traverse</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Track — Свой Pawn — Настройка Solver" />
+<meta property="og:locale" content="ru" />
+<meta name="description" content="Связи Solver, кости и радиусы катков, контакт с поверхностью и основной профиль расчёта" />
+<meta name="twitter:description" property="og:description" content="Связи Solver, кости и радиусы катков, контакт с поверхностью и основной профиль расчёта" />
+<link rel="canonical" href="https://justandante.github.io/Tread_And_Traverse/docs/track-own-pawn-solver.ru.html" />
+<meta property="og:url" content="https://justandante.github.io/Tread_And_Traverse/docs/track-own-pawn-solver.ru.html" />
+<meta property="og:site_name" content="Tread &amp; Traverse" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Track — Свой Pawn — Настройка Solver" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"Связи Solver, кости и радиусы катков, контакт с поверхностью и основной профиль расчёта","headline":"Track — Свой Pawn — Настройка Solver","url":"https://justandante.github.io/Tread_And_Traverse/docs/track-own-pawn-solver.ru.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link rel="preload" href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700,800&display=swap" as="style" type="text/css" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@600;700&amp;display=swap">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111316">
+    <link rel="icon" type="image/svg+xml" href="/Tread_And_Traverse/assets/favicon.svg">
+    <link rel="stylesheet" href="/Tread_And_Traverse/assets/css/style.css?v=">
+    <link rel="stylesheet" href="/Tread_And_Traverse/assets/css/reader.css?v=">
+    <!-- start custom head snippets, customize with your own _includes/head-custom.html file -->
+
+<!-- Setup Google Analytics -->
+
+
+
+<!-- You can set your favicon here -->
+<!-- link rel="shortcut icon" type="image/x-icon" href="/Tread_And_Traverse/favicon.ico" -->
+
+<!-- end custom head snippets -->
+
+  </head>
+  <body class="docs-document has-docs-sidebar track-document">
+    <div id="top" aria-hidden="true"></div>
+    <a id="skip-to-content" href="#content">Перейти к содержанию</a>
+
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-brand" href="/Tread_And_Traverse/" aria-label="Tread & Traverse">
+          <span class="site-brand__mark">T&T</span>
+          <span class="site-brand__copy">
+            <strong>Tread & Traverse</strong>
+            <small>Unreal Engine Vehicle Systems</small>
+          </span>
+        </a>
+
+        
+        
+        
+        
+        
+        
+        
+        <nav class="site-nav" aria-label="Основная навигация">
+          
+          <div class="site-nav__primary">
+            <a class="site-nav__link" href="/Tread_And_Traverse/ru/">Документация</a>
+            <a class="site-nav__link" href="https://www.fab.com/sellers/Andante%20Project">Fab</a>
+            <a class="site-nav__link site-nav__link--secondary" href="/Tread_And_Traverse/docs/roadmap.ru.html">Roadmap</a>
+            <a class="site-nav__link site-nav__link--secondary" href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>
+          </div>
+          <form class="site-search" role="search" data-site-search-form data-search-index="/Tread_And_Traverse/search-index.json">
+            <span class="site-search__icon" aria-hidden="true"></span>
+            <input type="search" data-site-search-input aria-label="Поиск по документации" aria-expanded="false" aria-controls="site-search-results" autocomplete="off" placeholder="Поиск">
+            <div id="site-search-results" class="site-search__results" data-site-search-results hidden></div>
+          </form>
+          
+          <div class="site-nav__end">
+          <a data-language-link hreflang="ru" lang="ru" class="site-nav__link is-active" href="/Tread_And_Traverse/docs/track-own-pawn-solver.ru.html">Русский</a>
+          <a data-language-link hreflang="en" lang="en" class="site-nav__link " href="/Tread_And_Traverse/docs/track-own-pawn-solver.en.html">English</a>
+          
+          <details class="site-more">
+            <summary>Ещё</summary>
+            <div>
+              <a href="/Tread_And_Traverse/docs/roadmap.ru.html">Roadmap</a>
+              <button type="button" data-site-search-open>Поиск по сайту</button>
+              <a href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>
+              <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=bug_report.yml">Сообщить об ошибке</a>
+              
+              <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=feature_request.yml">Предложить идею</a>
+              <a href="https://www.youtube.com/channel/UCYhmcNfCTzbTkSqaNLWj_eQ">YouTube</a>
+              <a href="https://www.linkedin.com/in/jstandante/?locale=en-US">LinkedIn</a>
+              <a href="https://www.artstation.com/andante_project">ArtStation</a>
+              
+            </div>
+          </details>
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Переключить тему">
+            <span class="theme-toggle__icon" data-theme-icon aria-hidden="true">◐</span>
+            <span data-theme-label>Тема</span>
+          </button>
+          </div>
+        </nav>
+        
+        <div class="doc-tools">
+          <button type="button" data-doc-toggle="product" aria-controls="product-panel" aria-expanded="false">Разделы и поиск</button>
+          <button type="button" data-doc-toggle="outline" aria-controls="outline-panel" aria-expanded="false">На странице</button>
+        </div>
+        
+      </div>
+    </header>
+
+    <main id="content" class="main-content page-kind-reference docs-reader product-track" role="main">
+      
+      <div class="reference-shell has-product">
+        
+        <aside class="product-sidebar" aria-label="Разделы плагина">
+          
+          <div class="product-rail" data-product-rail>
+            
+            <button class="product-rail__utility" type="button" data-rail-search aria-controls="product-panel" aria-expanded="false" aria-label="Поиск по плагину" title="Поиск по плагину">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+            </button>
+            <nav class="product-rail__groups" data-rail-groups aria-label="Разделы документации"></nav>
+            <button class="product-rail__utility" type="button" data-doc-toggle="outline" aria-controls="outline-panel" aria-expanded="false" aria-label="На этой странице" title="На этой странице">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h.01M3 12h.01M3 19h.01"/></svg>
+            </button>
+          </div>
+          
+          <details id="product-panel" class="product-sidebar__panel" data-product-sidebar open>
+            <summary>
+              <span>Track Spline Builder</span>
+              <span class="doc-sidebar__chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="product-sidebar__body">
+              <a class="product-sidebar__back" href="/Tread_And_Traverse/ru/">← Вся документация</a>
+              
+
+<nav class="docs-entry-nav" data-nav-section="entry" aria-label="Начало работы с Track Spline Builder">
+
+  <a data-search-page href="/Tread_And_Traverse/docs/track-physics-solver.ru.html" >Введение</a>
+
+  <a data-search-page href="/Tread_And_Traverse/docs/quick-start.ru.html" >Быстрый старт</a>
+
+  <a data-search-page href="/Tread_And_Traverse/docs/compatibility.ru.html" >Совместимость</a>
+
+</nav>
+
+
+
+              <p class="product-version">Unreal Engine 5.4</p>
+
+              <label class="doc-search">
+                <span>Поиск по плагину</span>
+                <input type="search" data-doc-search  autocomplete="off" placeholder="Поиск по плагину…">
+              </label>
+              <div class="doc-search-results" data-doc-search-results hidden></div>
+              <p class="doc-search-status" data-doc-search-status role="status" aria-live="polite"></p>
+
+              <nav class="product-nav" aria-label="Разделы документации">
+
+  
+    
+    <details class="product-nav__group" data-nav-section="start" open>
+      <summary>Начало работы</summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-demo-play.ru.html" >Запуск демо</a>
+  
+
+  
+    
+    <details class="product-nav__branch" >
+      <summary><span>Примеры</span></summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-five-examples.ru.html" >Пять ходовых</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-demo-content.ru.html" >Состав демо</a>
+  
+
+</div>
+    </details>
+  
+
+  
+    
+    <details class="product-nav__branch" open>
+      <summary><span>Свой Pawn</span></summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-overview.ru.html" >0. Подготовка Pawn</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-manual-integration.ru.html" >1. Настройка ходовой и анимации</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-components.ru.html" >2. Добавление компонентов</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-solver.ru.html" aria-current="page">3. Настройка Solver</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-builder.ru.html" >4. Настройка Builder</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-check.ru.html" >5. Проверка в Play</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-demo-nodes.ru.html" >Привод и поворот</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-engine-rpm.ru.html" >Обороты двигателя</a>
+  
+
+</div>
+    </details>
+  
+
+</div>
+    </details>
+  
+    
+    <details class="product-nav__group" data-nav-section="components" >
+      <summary>Компоненты</summary>
+      <div class="product-nav__children">
+  
+    
+    <details class="product-nav__branch" >
+      <summary><a data-search-page href="/Tread_And_Traverse/docs/track-solver.ru.html" >Track Physics Solver</a></summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-wheel-shape.ru.html" >Автоподсчёт катков</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-quality-network.ru.html" >Сетевые профили Solver</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-settings-reference.ru.html" >Параметры Solver</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-solver-nodes.ru.html" >Blueprint-ноды Solver</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-diagnostics-reference.ru.html" >Диагностика Solver</a>
+  
+
+</div>
+    </details>
+  
+
+  
+    
+    <details class="product-nav__branch" >
+      <summary><a data-search-page href="/Tread_And_Traverse/docs/track-builder.ru.html" >Track Spline Builder</a></summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-links-motion.ru.html" >Звенья и движение</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-manual-spline.ru.html" >Builder без Solver</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-builder-settings.ru.html" >Параметры Builder</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-builder-nodes.ru.html" >Blueprint-ноды Builder</a>
+  
+
+</div>
+    </details>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-wheel-contact.ru.html" >Физический контакт катка</a>
+  
+
+</div>
+    </details>
+  
+    
+    <details class="product-nav__group" data-nav-section="help" >
+      <summary>Помощь</summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-troubleshooting.ru.html" >Сообщить об ошибке</a>
+  
+
+</div>
+    </details>
+  
+
+</nav>
+
+            </div>
+          </details>
+          
+          <button class="product-rail-toggle" type="button" data-rail-toggle aria-controls="product-panel" aria-expanded="false" aria-label="Развернуть панель" title="Развернуть панель">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4v16M4 12h10m-4-4 4 4-4 4"/></svg>
+            <span data-rail-toggle-label>Развернуть панель</span>
+          </button>
+          
+        </aside>
+        
+        <article class="doc-article" data-doc-article>
+          
+          
+
+<nav class="doc-breadcrumb" data-search-ignore aria-label="Положение в документации">
+  <a href="/Tread_And_Traverse/ru/">Документация</a>
+  
+    / <a href="/Tread_And_Traverse/docs/track-physics-solver.ru.html">Track Spline Builder</a>
+     / <span>Начало работы</span> / <span>Свой Pawn</span>
+    / <span aria-current="page">3. Настройка Solver</span>
+  
+</nav>
+
+          <h1 id="3-настройка-solver">3. Настройка Solver</h1>
+
+<p><a id="3-solver"></a>
+<a id="shape"></a></p>
+
+<p>Параметры Solver левого борта <strong>Panzer IV</strong> задаются в <strong>Components → TrackSolver_L</strong>.
+<a href="/Tread_And_Traverse/docs/track-solver.ru.html">Solver</a> рассчитывает контур гусеницы по положениям костей катков с учётом поверхности.</p>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="editorial-solver-components" style="max-width: 740px; --shot-width: 720">
+  <a class="unreal-shot__image" href="/Tread_And_Traverse/assets/images/unreal/editorial-solver-components.png" target="_blank" rel="noopener" aria-label="Panzer IV: выбран Solver — открыть полный размер">
+    <img src="/Tread_And_Traverse/assets/images/unreal/editorial-solver-components.png" alt="Panzer IV: выбран Solver" width="720" height="620" loading="lazy" decoding="async" />
+    
+    
+    
+    
+  </a>
+  <figcaption><strong>Panzer IV: выбран Solver.</strong> Components → TrackSolver_L.
+    
+  </figcaption>
+</figure>
+
+<p>Полное описание полей — в <a href="/Tread_And_Traverse/docs/track-settings-reference.ru.html">справочнике Solver</a>.</p>
+
+<h2 id="solver-output">Связи компонентов</h2>
+
+<p><a id="bindings"></a>
+<a id="solver-source"></a>
+<a id="1-связи-компонентов--output"></a></p>
+
+<p>В <strong>Details → Output</strong> назначаются <strong>Target Spline</strong> и <strong>Track Builder</strong>, затем в <strong>Setup → Source</strong> — <strong>Source Mesh Component</strong>:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Поле</th>
+      <th>Panzer IV</th>
+      <th>Назначение</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#target-spline">Target Spline</a></td>
+      <td><code class="language-plaintext highlighter-rouge">TrackSpline_L</code></td>
+      <td>Сплайн, в который Solver записывает контур.</td>
+    </tr>
+    <tr>
+      <td><a href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#track-builder">Track Builder</a></td>
+      <td><code class="language-plaintext highlighter-rouge">TrackBuilder_L</code></td>
+      <td>Builder этого борта.</td>
+    </tr>
+    <tr>
+      <td><a href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#source-mesh-component">Source Mesh Component</a></td>
+      <td><code class="language-plaintext highlighter-rouge">VehicleMesh</code></td>
+      <td>Skeletal Mesh с костями катков.</td>
+    </tr>
+  </tbody>
+</table>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="review-reader-solver-fields" style="max-width: 1320px; --shot-width: 1300">
+  <a class="unreal-shot__image unreal-shot__image--cropped" style="aspect-ratio: 1300 / 428; --shot-full-height: 432.2429906542056%; --shot-crop-top: -0.0%" data-crop-height="428" data-crop-top="0" href="/Tread_And_Traverse/unreal-shot.html?id=review-reader-solver-fields&amp;annotation=solver-bindings&amp;directed=1&amp;lang=ru&amp;numbered=0&amp;highlighted=0&amp;measured=0" target="_blank" rel="noopener" aria-label="Panzer IV: связи Solver — открыть полный размер" data-baked-art=""><img src="/Tread_And_Traverse/assets/images/baked/3fece60d2dbeefb9caa75363.png" alt="Panzer IV: связи Solver" width="1300" height="1850" loading="lazy" decoding="async" /></a>
+  <figcaption><strong>Panzer IV: связи Solver.</strong> TrackSolver_L → Output и Setup → Source.
+    
+  </figcaption>
+</figure>
+
+<h2 id="wheel-rig">Кости и размеры катков</h2>
+
+<p>В примере показана ручная настройка количества нижних катков и верхних роликов: <strong>Source → Auto Detect Wheel Counts = Off</strong>. <a href="/Tread_And_Traverse/docs/track-wheel-shape.ru.html#auto-wheel-counts">Автоподсчёт по именам костей</a>.</p>
+
+<details class="doc-config" id="bone-hierarchy">
+  <summary>Где расположены кости SK_PanzerIV?</summary>
+  <figure class="doc-figure doc-diagram" data-track-diagram="panzer-bone-profile">
+  <a href="/Tread_And_Traverse/assets/images/track/panzer-bone-layout.svg" target="_blank" rel="noopener" aria-label="Увеличить схему костей левого борта SK_PanzerIV (новая вкладка)" title="Открыть схему крупнее">
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 40 1120 484" width="1120" height="484" role="img" aria-labelledby="panzer-bone-layout-title panzer-bone-layout-desc">
+  <title id="panzer-bone-layout-title">SK_PanzerIV: кости левого борта</title>
+  <desc id="panzer-bone-layout-desc">Схема сбоку, без масштаба. Нос слева. Полные имена костей: крайние катки по сторонам, верхние ролики в одном ряду, нижние катки в двух рядах под гусеницей.</desc>
+  <rect y="40" width="1120" height="484" fill="#181a1e" />
+  <g fill="#25292e" stroke="#747b83" stroke-width="2" stroke-linejoin="round">
+    <path data-profile="barrel" d="M119 124h33l8 5 226-2 24-7v26l-24-5-226-2-8 5h-33l-7-5v-10z" />
+    <g data-profile="turret">
+      <path d="M420 169h277l-6 11H424z" fill="#202328" />
+      <path d="M590 106V94h5V84q0-6 10-8h44q9 1 10 8v10h5v14z" />
+      <path d="M597 86h59m-54 13h9m22 0h15" fill="none" opacity=".53" />
+      <path d="M686 129l22-10h33l15 9v28l-8 8-46 5-13-11z" fill="#22262b" />
+      <path d="M402 161l7-34 18-16 38-11h152l49 7 29 18 13 29-9 18H422z" />
+      <path d="M386 134q6-14 18-16h13l12 7-4 27-9 9h-15l-12-8z" fill="#30353b" />
+      <path d="M429 122l-7 43m20-48 26-8h148l43 6m6-7 11 14 12 43" fill="none" opacity=".56" />
+      <path d="M534 125h51l6 6v22l-7 6h-50l-6-6v-22zM552 142h9" fill="none" opacity=".45" />
+    </g>
+    <path d="M155 278l18-29 96-25 26-44h531l30 12h80l24 46 38 15 12 43-45 62H208l-37-40z" />
+    <path d="M267 223h35l22-41m407 0h96l30 17h77m-754 53 149-18h501l146 43" fill="none" opacity=".48" />
+  </g>
+  <path fill="#32373e" stroke="#878e97" stroke-width="2" fill-rule="evenodd" d="
+    M144 308 Q145 269 194 251 L313 231 Q322 228 333 228 H818 Q832 228 847 234
+    L964 276 Q1011 287 1013 327 Q1017 363 986 385 L914 413 Q891 423 866 423
+    H295 Q265 423 242 413 L181 381 Q138 359 144 308 Z
+    M155 310 Q156 278 198 262 L315 242 Q323 239 335 239 H817 Q831 239 843 244
+    L960 286 Q1000 297 1002 328 Q1005 356 980 375 L909 403 Q887 412 866 412
+    H295 Q268 412 247 403 L186 371 Q151 353 155 310 Z" />
+  <path d="M335 228v11m48-11v11m48-11v11m48-11v11m48-11v11m48-11v11m48-11v11m48-11v11m48-11v11m48-11v11m48-11v11
+    M295 412v11m48-11v11m48-11v11m48-11v11m48-11v11m48-11v11m48-11v11m48-11v11m48-11v11m48-11v11m48-11v11m48-11v11" fill="none" stroke="#979ea5" stroke-width="1.3" opacity=".53" />
+  
+    <g transform="translate(207 313)">
+      <circle r="55" fill="#343941" stroke="#a4abb4" stroke-width="2" />
+      <circle r="49" fill="#2b2f35" stroke="#676f79" stroke-width="1.5" />
+      <circle r="13.2" fill="#434952" stroke="#8a929c" stroke-width="1.5" />
+    </g>
+  
+    <g transform="translate(331 258)">
+      <circle r="19" fill="#343941" stroke="#a4abb4" stroke-width="2" />
+      <circle r="13" fill="#2b2f35" stroke="#676f79" stroke-width="1.5" />
+      <circle r="4.56" fill="#434952" stroke="#8a929c" stroke-width="1.5" />
+    </g>
+  
+    <g transform="translate(497 258)">
+      <circle r="19" fill="#343941" stroke="#a4abb4" stroke-width="2" />
+      <circle r="13" fill="#2b2f35" stroke="#676f79" stroke-width="1.5" />
+      <circle r="4.56" fill="#434952" stroke="#8a929c" stroke-width="1.5" />
+    </g>
+  
+    <g transform="translate(662 258)">
+      <circle r="19" fill="#343941" stroke="#a4abb4" stroke-width="2" />
+      <circle r="13" fill="#2b2f35" stroke="#676f79" stroke-width="1.5" />
+      <circle r="4.56" fill="#434952" stroke="#8a929c" stroke-width="1.5" />
+    </g>
+  
+    <g transform="translate(827 258)">
+      <circle r="19" fill="#343941" stroke="#a4abb4" stroke-width="2" />
+      <circle r="13" fill="#2b2f35" stroke="#676f79" stroke-width="1.5" />
+      <circle r="4.56" fill="#434952" stroke="#8a929c" stroke-width="1.5" />
+    </g>
+  
+    <g transform="translate(955 330)">
+      <circle r="48" fill="#343941" stroke="#a4abb4" stroke-width="2" />
+      <circle r="42" fill="#2b2f35" stroke="#676f79" stroke-width="1.5" />
+      <circle r="11.52" fill="#434952" stroke="#8a929c" stroke-width="1.5" />
+    </g>
+  
+    <g transform="translate(293 372)">
+      <circle r="38" fill="#343941" stroke="#a4abb4" stroke-width="2" />
+      <circle r="32" fill="#2b2f35" stroke="#676f79" stroke-width="1.5" />
+      <circle r="9.12" fill="#434952" stroke="#8a929c" stroke-width="1.5" />
+    </g>
+  
+    <g transform="translate(375 372)">
+      <circle r="38" fill="#343941" stroke="#a4abb4" stroke-width="2" />
+      <circle r="32" fill="#2b2f35" stroke="#676f79" stroke-width="1.5" />
+      <circle r="9.12" fill="#434952" stroke="#8a929c" stroke-width="1.5" />
+    </g>
+  
+    <g transform="translate(457 372)">
+      <circle r="38" fill="#343941" stroke="#a4abb4" stroke-width="2" />
+      <circle r="32" fill="#2b2f35" stroke="#676f79" stroke-width="1.5" />
+      <circle r="9.12" fill="#434952" stroke="#8a929c" stroke-width="1.5" />
+    </g>
+  
+    <g transform="translate(539 372)">
+      <circle r="38" fill="#343941" stroke="#a4abb4" stroke-width="2" />
+      <circle r="32" fill="#2b2f35" stroke="#676f79" stroke-width="1.5" />
+      <circle r="9.12" fill="#434952" stroke="#8a929c" stroke-width="1.5" />
+    </g>
+  
+    <g transform="translate(621 372)">
+      <circle r="38" fill="#343941" stroke="#a4abb4" stroke-width="2" />
+      <circle r="32" fill="#2b2f35" stroke="#676f79" stroke-width="1.5" />
+      <circle r="9.12" fill="#434952" stroke="#8a929c" stroke-width="1.5" />
+    </g>
+  
+    <g transform="translate(703 372)">
+      <circle r="38" fill="#343941" stroke="#a4abb4" stroke-width="2" />
+      <circle r="32" fill="#2b2f35" stroke="#676f79" stroke-width="1.5" />
+      <circle r="9.12" fill="#434952" stroke="#8a929c" stroke-width="1.5" />
+    </g>
+  
+    <g transform="translate(785 372)">
+      <circle r="38" fill="#343941" stroke="#a4abb4" stroke-width="2" />
+      <circle r="32" fill="#2b2f35" stroke="#676f79" stroke-width="1.5" />
+      <circle r="9.12" fill="#434952" stroke="#8a929c" stroke-width="1.5" />
+    </g>
+  
+    <g transform="translate(867 372)">
+      <circle r="38" fill="#343941" stroke="#a4abb4" stroke-width="2" />
+      <circle r="32" fill="#2b2f35" stroke="#676f79" stroke-width="1.5" />
+      <circle r="9.12" fill="#434952" stroke="#8a929c" stroke-width="1.5" />
+    </g>
+  
+  
+    
+
+<g data-bone="LF_Wheel_00" data-bone-row="end" fill="#e7e9ed">
+  <path d="M 207 313 V 246 L 174 193" fill="none" stroke="#aeb6c0" stroke-width="1.5" />
+  <circle cx="207" cy="313" r="3" />
+  <text x="174" y="177" text-anchor="middle" dominant-baseline="central" font-family="Consolas,monospace" font-size="23">LF_Wheel_00</text>
+</g>
+
+  
+    
+
+<g data-bone="TopWheel04_L" data-bone-row="top" fill="#e7e9ed">
+  <path d="M 331 258 V 239 L 291 230" fill="none" stroke="#aeb6c0" stroke-width="1.5" />
+  <circle cx="331" cy="258" r="3" />
+  <text x="291" y="214" text-anchor="middle" dominant-baseline="central" font-family="Consolas,monospace" font-size="23">TopWheel04_L</text>
+</g>
+
+  
+    
+
+<g data-bone="TopWheel03_L" data-bone-row="top" fill="#e7e9ed">
+  <path d="M 497 258 V 239 L 474 230" fill="none" stroke="#aeb6c0" stroke-width="1.5" />
+  <circle cx="497" cy="258" r="3" />
+  <text x="474" y="214" text-anchor="middle" dominant-baseline="central" font-family="Consolas,monospace" font-size="23">TopWheel03_L</text>
+</g>
+
+  
+    
+
+<g data-bone="TopWheel02_L" data-bone-row="top" fill="#e7e9ed">
+  <path d="M 662 258 V 239 L 657 230" fill="none" stroke="#aeb6c0" stroke-width="1.5" />
+  <circle cx="662" cy="258" r="3" />
+  <text x="657" y="214" text-anchor="middle" dominant-baseline="central" font-family="Consolas,monospace" font-size="23">TopWheel02_L</text>
+</g>
+
+  
+    
+
+<g data-bone="TopWheel01_L" data-bone-row="top" fill="#e7e9ed">
+  <path d="M 827 258 V 239 L 840 230" fill="none" stroke="#aeb6c0" stroke-width="1.5" />
+  <circle cx="827" cy="258" r="3" />
+  <text x="840" y="214" text-anchor="middle" dominant-baseline="central" font-family="Consolas,monospace" font-size="23">TopWheel01_L</text>
+</g>
+
+  
+    
+
+<g data-bone="LB_Wheel_99" data-bone-row="end" fill="#e7e9ed">
+  <path d="M 955 330 V 249 L 961 193" fill="none" stroke="#aeb6c0" stroke-width="1.5" />
+  <circle cx="955" cy="330" r="3" />
+  <text x="961" y="177" text-anchor="middle" dominant-baseline="central" font-family="Consolas,monospace" font-size="23">LB_Wheel_99</text>
+</g>
+
+  
+    
+
+<g data-bone="LM_Wheel_08" data-bone-row="road" fill="#e7e9ed">
+  <path d="M 293 372 V 412 L 244 436" fill="none" stroke="#aeb6c0" stroke-width="1.5" />
+  <circle cx="293" cy="372" r="3" />
+  <text x="244" y="452" text-anchor="middle" dominant-baseline="central" font-family="Consolas,monospace" font-size="23">LM_Wheel_08</text>
+</g>
+
+  
+    
+
+<g data-bone="LM_Wheel_07" data-bone-row="road" fill="#e7e9ed">
+  <path d="M 375 372 V 412 L 341 477" fill="none" stroke="#aeb6c0" stroke-width="1.5" />
+  <circle cx="375" cy="372" r="3" />
+  <text x="341" y="493" text-anchor="middle" dominant-baseline="central" font-family="Consolas,monospace" font-size="23">LM_Wheel_07</text>
+</g>
+
+  
+    
+
+<g data-bone="LM_Wheel_06" data-bone-row="road" fill="#e7e9ed">
+  <path d="M 457 372 V 412 L 432 436" fill="none" stroke="#aeb6c0" stroke-width="1.5" />
+  <circle cx="457" cy="372" r="3" />
+  <text x="432" y="452" text-anchor="middle" dominant-baseline="central" font-family="Consolas,monospace" font-size="23">LM_Wheel_06</text>
+</g>
+
+  
+    
+
+<g data-bone="LM_Wheel_05" data-bone-row="road" fill="#e7e9ed">
+  <path d="M 539 372 V 412 L 528 477" fill="none" stroke="#aeb6c0" stroke-width="1.5" />
+  <circle cx="539" cy="372" r="3" />
+  <text x="528" y="493" text-anchor="middle" dominant-baseline="central" font-family="Consolas,monospace" font-size="23">LM_Wheel_05</text>
+</g>
+
+  
+    
+
+<g data-bone="LM_Wheel_04" data-bone-row="road" fill="#e7e9ed">
+  <path d="M 621 372 V 412 L 620 436" fill="none" stroke="#aeb6c0" stroke-width="1.5" />
+  <circle cx="621" cy="372" r="3" />
+  <text x="620" y="452" text-anchor="middle" dominant-baseline="central" font-family="Consolas,monospace" font-size="23">LM_Wheel_04</text>
+</g>
+
+  
+    
+
+<g data-bone="LM_Wheel_03" data-bone-row="road" fill="#e7e9ed">
+  <path d="M 703 372 V 412 L 715 477" fill="none" stroke="#aeb6c0" stroke-width="1.5" />
+  <circle cx="703" cy="372" r="3" />
+  <text x="715" y="493" text-anchor="middle" dominant-baseline="central" font-family="Consolas,monospace" font-size="23">LM_Wheel_03</text>
+</g>
+
+  
+    
+
+<g data-bone="LM_Wheel_02" data-bone-row="road" fill="#e7e9ed">
+  <path d="M 785 372 V 412 L 808 436" fill="none" stroke="#aeb6c0" stroke-width="1.5" />
+  <circle cx="785" cy="372" r="3" />
+  <text x="808" y="452" text-anchor="middle" dominant-baseline="central" font-family="Consolas,monospace" font-size="23">LM_Wheel_02</text>
+</g>
+
+  
+    
+
+<g data-bone="LM_Wheel_01" data-bone-row="road" fill="#e7e9ed">
+  <path d="M 867 372 V 412 L 902 477" fill="none" stroke="#aeb6c0" stroke-width="1.5" />
+  <circle cx="867" cy="372" r="3" />
+  <text x="902" y="493" text-anchor="middle" dominant-baseline="central" font-family="Consolas,monospace" font-size="23">LM_Wheel_01</text>
+</g>
+
+  
+</svg>
+
+  </a>
+  <figcaption><strong>SK_PanzerIV: кости левого борта.</strong></figcaption>
+</figure>
+
+  <p>Имена костей правого борта соотносятся буквой <code>R</code> и&nbsp;<code>L</code>. В <strong>Skeleton Tree</strong> все эти кости — прямые дочерние кости <code>Body</code>. Solver не требует определенного родителя: важны положения назначенных костей в текущей позе.</p>
+</details>
+
+<h3 id="нижние-катки--road-wheels">Нижние катки — Road Wheels</h3>
+
+<p><a id="3-нижние-катки--road-wheels"></a></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Поле</th>
+      <th>Panzer IV</th>
+      <th>Назначение</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#road-wheel-prefix">Road Wheel Prefix</a> / <a href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#road-wheel-suffix">Road Wheel Suffix</a></td>
+      <td><code class="language-plaintext highlighter-rouge">LM_Wheel_</code> / пусто</td>
+      <td>Части имени до и после номера: <code class="language-plaintext highlighter-rouge">LM_Wheel_01</code>…<code class="language-plaintext highlighter-rouge">LM_Wheel_08</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#first-road-wheel-index">First Road Wheel Index</a></td>
+      <td>1</td>
+      <td>Начальный номер в имени кости: <code>LM_Wheel_<strong>01</strong></code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#road-wheel-count">Road Wheel Count</a></td>
+      <td>8</td>
+      <td>Количество нижних катков этого борта. В примере — до <code>LM_Wheel_<strong>08</strong></code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#road-wheel-contact-radius">Road Wheel Contact Radius</a></td>
+      <td>32 см</td>
+      <td>Радиус видимого катка.</td>
+    </tr>
+    <tr>
+      <td><a href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#road-wheel-index-digits">Road Wheel Index Digits</a></td>
+      <td>2</td>
+      <td>Минимальная разрядность номера: <code>LM_Wheel_<strong>01</strong></code>.</td>
+    </tr>
+  </tbody>
+</table>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="review-reader-solver-fields" style="max-width: 1320px; --shot-width: 1300">
+  <a class="unreal-shot__image unreal-shot__image--cropped" style="aspect-ratio: 1300 / 300; --shot-full-height: 616.6666666666666%; --shot-crop-top: -142.66666666666666%" data-crop-height="300" data-crop-top="428" href="/Tread_And_Traverse/unreal-shot.html?id=review-reader-solver-fields&amp;annotation=solver-road-fields&amp;directed=1&amp;lang=ru&amp;numbered=0&amp;highlighted=0&amp;measured=0" target="_blank" rel="noopener" aria-label="Panzer IV: нижние катки — открыть полный размер" data-baked-art=""><img src="/Tread_And_Traverse/assets/images/baked/edf05b9728d49a1b83d76671.png" alt="Panzer IV: нижние катки" width="1300" height="1850" loading="lazy" decoding="async" /></a>
+  <figcaption><strong>Panzer IV: нижние катки.</strong> TrackSolver_L → Setup → Road Wheels.
+    
+  </figcaption>
+</figure>
+
+<h3 id="верхние-ролики--top-rollers">Верхние ролики — Top Rollers</h3>
+
+<p><a id="4-верхние-ролики--top-rollers"></a></p>
+
+<p>В <strong>Top Rollers</strong> используется <a href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#generate-top-rollers">Generate Top Rollers</a> <strong>= On</strong>; параметры группы:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Поле</th>
+      <th>Panzer IV</th>
+      <th>Назначение</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#first-top-roller-index">First Top Roller Index</a></td>
+      <td>1</td>
+      <td>Номер первого ролика: <code>TopWheel<strong>01</strong>_L</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#top-roller-count">Top Roller Count</a></td>
+      <td>4</td>
+      <td>Количество роликов этого борта. В примере — до <code>TopWheel<strong>04</strong>_L</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#top-roller-contact-radius">Top Roller Contact Radius</a></td>
+      <td>17 см</td>
+      <td>Радиус обвода вокруг ролика.</td>
+    </tr>
+    <tr>
+      <td><a href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#top-roller-bone-prefix">Top Roller Bone Prefix</a> / <a href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#top-roller-bone-suffix">Top Roller Bone Suffix</a></td>
+      <td><code class="language-plaintext highlighter-rouge">TopWheel</code> / <code class="language-plaintext highlighter-rouge">_L</code></td>
+      <td>Вместе с номером: <code class="language-plaintext highlighter-rouge">TopWheel01_L</code>…<code class="language-plaintext highlighter-rouge">TopWheel04_L</code>.</td>
+    </tr>
+    <tr>
+      <td><a href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#top-roller-index-digits">Top Roller Index Digits</a></td>
+      <td>2</td>
+      <td>Минимальная разрядность номера: <code>TopWheel<strong>01</strong>_L</code>.</td>
+    </tr>
+  </tbody>
+</table>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="review-reader-solver-fields" style="max-width: 1320px; --shot-width: 1300">
+  <a class="unreal-shot__image unreal-shot__image--cropped" style="aspect-ratio: 1300 / 538; --shot-full-height: 343.86617100371745%; --shot-crop-top: -135.31598513011153%" data-crop-height="538" data-crop-top="728" href="/Tread_And_Traverse/unreal-shot.html?id=review-reader-solver-fields&amp;annotation=solver-top-fields&amp;directed=1&amp;lang=ru&amp;numbered=0&amp;highlighted=0&amp;measured=0" target="_blank" rel="noopener" aria-label="Panzer IV: верхние ролики — открыть полный размер" data-baked-art=""><img src="/Tread_And_Traverse/assets/images/baked/02554d5d3784608faaf942b4.png" alt="Panzer IV: верхние ролики" width="1300" height="1850" loading="lazy" decoding="async" /></a>
+  <figcaption><strong>Panzer IV: верхние ролики.</strong> TrackSolver_L → Setup → Top Rollers.
+    
+  </figcaption>
+</figure>
+
+<h3 id="крайние-катки--end-wheels">Крайние катки — End Wheels</h3>
+
+<p><a id="5-крайние-катки--end-wheels"></a></p>
+
+<p>В <strong>End Wheels</strong> используется <a href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#generate-end-wheels">Generate End Wheels</a> <strong>= On</strong>; кости и радиусы двух крайних дуг:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Поле</th>
+      <th>Panzer IV</th>
+      <th>Назначение</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#front-end-wheel-bone">Front End Wheel Bone</a></td>
+      <td><code class="language-plaintext highlighter-rouge">LF_Wheel_00</code></td>
+      <td>Кость переднего крайнего катка.</td>
+    </tr>
+    <tr>
+      <td><a href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#rear-drive-wheel-bone">Rear Drive Wheel Bone</a></td>
+      <td><code class="language-plaintext highlighter-rouge">LB_Wheel_99</code></td>
+      <td>Кость заднего крайнего катка.</td>
+    </tr>
+    <tr>
+      <td><a href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#front-end-wheel-wrap-radius">Front End Wheel Wrap Radius</a></td>
+      <td>50 см</td>
+      <td>Радиус передней дуги.</td>
+    </tr>
+    <tr>
+      <td><a href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#rear-drive-wheel-wrap-radius">Rear Drive Wheel Wrap Radius</a></td>
+      <td>44 см</td>
+      <td>Радиус задней дуги.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Радиусы Solver</strong> задают обвод вокруг катков; размеры физической опоры настроены в <a href="/Tread_And_Traverse/docs/track-manual-integration.ru.html#wheel-dimensions">Blueprint катков</a>.</p>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="review-reader-solver-fields" style="max-width: 1320px; --shot-width: 1300">
+  <a class="unreal-shot__image unreal-shot__image--cropped" style="aspect-ratio: 1300 / 410; --shot-full-height: 451.219512195122%; --shot-crop-top: -287.8048780487805%" data-crop-height="410" data-crop-top="1180" href="/Tread_And_Traverse/unreal-shot.html?id=review-reader-solver-fields&amp;annotation=solver-end-fields&amp;directed=1&amp;lang=ru&amp;numbered=0&amp;highlighted=0&amp;measured=0" target="_blank" rel="noopener" aria-label="Panzer IV: крайние катки — открыть полный размер" data-baked-art=""><img src="/Tread_And_Traverse/assets/images/baked/962f607da426972ccf10a15f.png" alt="Panzer IV: крайние катки" width="1300" height="1850" loading="lazy" decoding="async" /></a>
+  <figcaption><strong>Panzer IV: крайние катки.</strong> TrackSolver_L → Setup → End Wheels: кости и радиусы переднего и заднего катков.
+    
+  </figcaption>
+</figure>
+
+<h2 id="wrap-arcs">Дуга и угол обвода</h2>
+
+<p>Число точек дуги задаётся в <strong>End Wheels</strong>, её угловая длина и поворот — в <strong>Advanced</strong>:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Поле</th>
+      <th>Panzer IV</th>
+      <th>Назначение</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#wrap-points-per-end-wheel">Wrap Points Per End Wheel</a></td>
+      <td>9</td>
+      <td>Число точек дуги каждого крайнего катка.</td>
+    </tr>
+    <tr>
+      <td><a href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#edge-road-wheel-guard-points">Edge Road Wheel Guard Points</a></td>
+      <td>3</td>
+      <td>Дополнительные точки перехода у крайних нижних катков.</td>
+    </tr>
+    <tr>
+      <td><a href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#end-wheel-wrap-arc">Front End Wheel Wrap Arc</a></td>
+      <td>170°</td>
+      <td>Угловая длина исходной дуги между верхней и нижней ветвями.</td>
+    </tr>
+    <tr>
+      <td><a href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#end-wheel-wrap-angle-offset">Front End Wheel Wrap Angle Offset</a></td>
+      <td>10°</td>
+      <td>Поворот исходной передней дуги.</td>
+    </tr>
+    <tr>
+      <td><a href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#rear-end-wheel-wrap-arc">Rear End Wheel Wrap Arc</a></td>
+      <td>170°</td>
+      <td>Угловая длина исходной задней дуги.</td>
+    </tr>
+    <tr>
+      <td><a href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#rear-end-wheel-wrap-angle-offset">Rear End Wheel Wrap Angle Offset</a></td>
+      <td>10°</td>
+      <td>Поворот исходной задней дуги.</td>
+    </tr>
+  </tbody>
+</table>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="review-reader-solver-fields" style="max-width: 1320px; --shot-width: 1300">
+  <a class="unreal-shot__image unreal-shot__image--cropped" style="aspect-ratio: 1300 / 388; --shot-full-height: 476.8041237113402%; --shot-crop-top: -339.17525773195877%" data-crop-height="388" data-crop-top="1316" href="/Tread_And_Traverse/unreal-shot.html?id=review-reader-solver-fields&amp;annotation=solver-arc-fields&amp;directed=1&amp;lang=ru&amp;numbered=0&amp;highlighted=0&amp;measured=0" target="_blank" rel="noopener" aria-label="Panzer IV: параметры дуг — открыть полный размер" data-baked-art=""><img src="/Tread_And_Traverse/assets/images/baked/611bce97e12db0b69e9e5e3d.png" alt="Panzer IV: параметры дуг" width="1300" height="1850" loading="lazy" decoding="async" /></a>
+  <figcaption><strong>Panzer IV: параметры дуг.</strong> TrackSolver_L → Setup → End Wheels: число точек, затем Advanced → длина дуги и угловое смещение.
+    
+  </figcaption>
+</figure>
+
+<p>Слева показан базовый обвод по заданным параметрам, справа — пример подгонки Panzer IV.</p>
+
+<figure class="doc-figure doc-diagram track-native-diagram" data-track-diagram="wrap-transition">
+  <div class="track-ortho-pair">
+    
+    <div class="track-ortho-panel">
+      <p><strong>Дуга по заданным параметрам</strong><br />Wrap Arc = 170° · Angle Offset = 10°</p>
+      <div class="track-native-frame track-play-wrap-crop" data-native-shot="review-front-wrap-before" data-native-crop="160 0 900 682" data-baked-art=""><img src="/Tread_And_Traverse/assets/images/baked/e76fa74afd5ecb08fd21ee5c.png" width="1274" height="682" alt="Передний обвод Panzer IV после генерации управляющих точек" loading="lazy" decoding="async" /></div>
+    </div>
+    
+    <div class="track-ortho-panel">
+      <p><strong>Обвод Panzer IV</strong><br />9 точек · дуга ≈ 150°</p>
+      <div class="track-native-frame track-play-wrap-crop" data-native-shot="review-front-wrap-after" data-native-crop="160 0 900 682" data-baked-art=""><img src="/Tread_And_Traverse/assets/images/baked/7c94189a8d6555bb445ecedf.png" width="1274" height="682" alt="Передний обвод Panzer IV с сохранёнными управляющими точками" loading="lazy" decoding="async" /></div>
+    </div>
+  </div>
+  <figcaption>Жёлтая линия — рассчитанный сплайн. Голубые радиусы отмечают границы дуги; справа — девять сохранённых точек и радиус обвода переднего катка <code>LF_Wheel_00</code>. Слева точки пересозданы по 170°.</figcaption>
+</figure>
+
+<h2 id="ground-contact">Контакт с поверхностью</h2>
+
+<p>Solver проверяет поверхность под нижней ветвью и корректирует контур гусеницы. В <strong>Details → Setup → Trace</strong> используется <a href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#enable-ground-tracing">Enable Ground Tracing</a> <strong>= On</strong> со следующими параметрами:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Поле</th>
+      <th>Panzer IV</th>
+      <th>Назначение</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#track-contact-width">Track Contact Width</a></td>
+      <td>56 см</td>
+      <td>Расстояние между центрами крайних трассировок.</td>
+    </tr>
+    <tr>
+      <td><a href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#ground-contact-offset">Ground Contact Offset</a></td>
+      <td>4,6 см</td>
+      <td>Дополнительный подъём контура над центром сферы при контакте.</td>
+    </tr>
+    <tr>
+      <td><a href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#ground-trace-shape">Ground Trace Shape</a></td>
+      <td>Sphere</td>
+      <td>Сферическая форма трассировки.</td>
+    </tr>
+    <tr>
+      <td><a href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#ground-trace-radius">Ground Trace Radius</a></td>
+      <td>4 см</td>
+      <td>Радиус сферы.</td>
+    </tr>
+  </tbody>
+</table>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="review-reader-panzer-ground-context" style="max-width: 1320px; --shot-width: 1300">
+  <a class="unreal-shot__image unreal-shot__image--cropped" style="aspect-ratio: 1300 / 470; --shot-full-height: 265.9574468085106%; --shot-crop-top: -0.0%" data-crop-height="470" data-crop-top="0" href="/Tread_And_Traverse/unreal-shot.html?id=review-reader-panzer-ground-context&amp;annotation=review-reader-panzer-ground-context&amp;directed=1&amp;lang=ru&amp;numbered=0&amp;highlighted=0&amp;measured=0" target="_blank" rel="noopener" aria-label="Panzer IV: трассировки поверхности — открыть полный размер" data-baked-art=""><img src="/Tread_And_Traverse/assets/images/baked/936a9c9e521e765bd433594f.png" alt="Panzer IV: трассировки поверхности" width="1300" height="1250" loading="lazy" decoding="async" /></a>
+  <figcaption><strong>Panzer IV: трассировки поверхности.</strong> TrackSolver_L → Setup → Trace: ширина, отступ и сферическая форма проверки.
+    
+  </figcaption>
+</figure>
+
+<p>В <strong>Simulation → Physical Chain → Advanced</strong> используется <a href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#wheel-clearance">Wheel Clearance</a> = <strong>0 см</strong>. У <strong>SM_Track</strong> зазор у катков заложен в геометрию.</p>
+
+<p>Радиус <a href="/Tread_And_Traverse/docs/track-manual-integration.ru.html#wheel-dimensions">физической опоры катка</a> согласован с обводом Solver и трассировкой: <strong>40,6 = 32 + 4 + 4,6 см</strong>.</p>
+
+<p>Положение опорной поверхности зависит от пивота звена, <strong>Local Offset</strong> и <strong>Instance Scale</strong> в Builder. Для другого меша <strong>Ground Contact Offset</strong> подбирается по фактическому касанию в <strong>Play</strong>.</p>
+
+<figure class="doc-figure doc-diagram track-native-diagram" data-track-diagram="contact-height">
+  <div class="track-native-frame" data-native-shot="review-wheel-track-section" data-baked-art=""><img src="/Tread_And_Traverse/assets/images/baked/dac4337fc23d3818a679672c.png" width="1400" height="1300" alt="Нижний каток Panzer IV: радиус 32 см, физическая опора 40,6 см; высота трассировки 8,6 см. Радиус Solver 32 см, Wheel Clearance равен нулю. Физический радиус 40,6 см равен 32 плюс радиус сферы 4 плюс Offset 4,6 см. От контура до поверхности 8,6 см. Между центрами крайних сфер 56 см, полный охват 64 см." loading="lazy" decoding="async" /></div>
+  <figcaption>Зелёный контур — физический каток: ширина 64 см, радиус 40,6 см. Жёлтая линия — контур Solver; от него до поверхности 8,6 см. Все размеры показаны в одном масштабе.</figcaption>
+</figure>
+
+<h2 id="surface-filter">Фильтр поверхности</h2>
+
+<p><strong>Surface Query Mode</strong> в <strong>TrackSolver_L → Details → Collision</strong> определяет, какую коллизию Solver учитывает при поиске опоры для гусеницы — в трассировках под нижней ветвью и проверках физической цепи. У Panzer IV выбрано <strong>World Static Only</strong>: учитываются только объекты типа <strong>WorldStatic</strong>.</p>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="review-reader-panzer-ground-context" style="max-width: 1320px; --shot-width: 1300">
+  <a class="unreal-shot__image unreal-shot__image--cropped" style="aspect-ratio: 1300 / 112; --shot-full-height: 1116.0714285714287%; --shot-crop-top: -839.2857142857143%" data-crop-height="112" data-crop-top="940" href="/Tread_And_Traverse/unreal-shot.html?id=review-reader-panzer-ground-context&amp;annotation=solver-surface-filter&amp;directed=1&amp;lang=ru&amp;numbered=0&amp;highlighted=0&amp;measured=0" target="_blank" rel="noopener" aria-label="Panzer IV: фильтрация поверхности — открыть полный размер" data-baked-art=""><img src="/Tread_And_Traverse/assets/images/baked/936a9c9e521e765bd433594f.png" alt="Panzer IV: фильтрация поверхности" width="1300" height="1250" loading="lazy" decoding="async" /></a>
+  <figcaption><strong>Panzer IV: фильтрация поверхности.</strong> TrackSolver_L → Collision → Surface Query Mode.
+    
+  </figcaption>
+</figure>
+
+<h2 id="solver-startup">Автоматический запуск</h2>
+
+<p>Для автозапуска симуляции у <strong>TrackSolver_L</strong> в <strong>Details → Runtime</strong> включены:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Поле</th>
+      <th>Panzer IV</th>
+      <th>Назначение</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#automatic-initialization">Automatic Initialization</a></td>
+      <td>On</td>
+      <td>Начальный расчёт при запуске.</td>
+    </tr>
+    <tr>
+      <td><a href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#solve-every-tick">Solve Every Tick</a></td>
+      <td>On</td>
+      <td>Обновление контура во время работы.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Оба параметра включены по умолчанию.</p>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="review-reader-startup" style="max-width: 1320px; --shot-width: 1300">
+  <a class="unreal-shot__image unreal-shot__image--cropped" style="aspect-ratio: 1300 / 330; --shot-full-height: 333.3333333333333%; --shot-crop-top: -11.212121212121213%" data-crop-height="330" data-crop-top="37" href="/Tread_And_Traverse/unreal-shot.html?id=review-reader-startup&amp;annotation=review-reader-startup&amp;directed=1&amp;lang=ru&amp;numbered=0&amp;highlighted=0&amp;measured=0" target="_blank" rel="noopener" aria-label="Panzer IV: запуск и обновление — открыть полный размер" data-baked-art=""><img src="/Tread_And_Traverse/assets/images/baked/f9b107a48fc454787f0c3576.png" alt="Panzer IV: запуск и обновление" width="1300" height="1100" loading="lazy" decoding="async" /></a>
+  <figcaption><strong>Panzer IV: запуск и обновление.</strong> TrackSolver_L.
+    
+  </figcaption>
+</figure>
+
+<h2 id="solver-tick">Порядок обновления Solver</h2>
+
+<p>У <strong>TrackSolver_L</strong> в <strong>Details → Component Tick → Advanced</strong> выбран
+<a href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#primary-component-tick">Tick Group</a> = <strong>Post Physics</strong>.
+Solver должен читать положения катков после физики Chaos и обновления позы меша.</p>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="reader-solver-tick-context" style="max-width: 1320px; --shot-width: 1300">
+  <a class="unreal-shot__image unreal-shot__image--cropped" style="aspect-ratio: 1300 / 290; --shot-full-height: 248.27586206896552%; --shot-crop-top: -91.72413793103448%" data-crop-height="290" data-crop-top="266" href="/Tread_And_Traverse/unreal-shot.html?id=reader-solver-tick-context&amp;annotation=reader-solver-tick-context&amp;directed=1&amp;lang=ru&amp;numbered=0&amp;highlighted=0&amp;measured=0" target="_blank" rel="noopener" aria-label="Solver: порядок обновления — открыть полный размер" data-baked-art=""><img src="/Tread_And_Traverse/assets/images/baked/1d43d58362c1b3856cbc0b16.png" alt="Solver: порядок обновления" width="1300" height="720" loading="lazy" decoding="async" /></a>
+  <figcaption><strong>Solver: порядок обновления.</strong> Component Tick → Advanced → Tick Group. Post Physics в настройках класса TrackPhysicsSolverComponent.
+    
+  </figcaption>
+</figure>
+
+<h2 id="runtime-quality">Качество расчёта</h2>
+
+<p>Настройки <a href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#simulation-%D1%84%D0%B8%D0%B7%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B5-%D0%BF%D0%BE%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5">Simulation</a> управляют физической цепью, контактом с поверхностью и деформацией гусеницы.</p>
+
+<p>Автоматический выбор профилей <strong>Full Physical</strong> и <strong>Cheap Remote</strong> по владению машиной и расстоянию описан в <a href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#quality-selection">политике качества Solver</a>.</p>
+
+<p><a hidden="" id="quality-policy" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#quality-selection"></a>
+<a hidden="" id="local-ownership" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#quality-policy-example"></a></p>
+
+<p><a hidden="" id="quality-distance" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#remote-near-distance"></a></p>
+
+<p><a hidden="" id="contact-check" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-own-pawn-check.ru.html#contour"></a>
+<a hidden="" id="solver-check" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-own-pawn-check.ru.html#contour"></a></p>
+
+<p><a hidden="" id="example-deltas" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#panzer-example"></a></p>
+
+<p><a hidden="" id="delta-source" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#delta-source"></a><a hidden="" id="delta-upper" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#delta-upper"></a><a hidden="" id="delta-ends" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#delta-ends"></a><a hidden="" id="delta-shape" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#delta-shape"></a><a hidden="" id="delta-contact" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#delta-contact"></a><a hidden="" id="delta-chain" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#delta-chain"></a><a hidden="" id="delta-runtime" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#delta-runtime"></a><a hidden="" id="delta-debug" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#delta-debug"></a></p>
+
+
+          
+
+<nav class="page-nav doc-pagination" data-doc-pagination data-search-ignore aria-label="Переходы по документации">
+  <a rel="prev" href="/Tread_And_Traverse/docs/track-own-pawn-components.ru.html"><span aria-hidden="true">←</span> 2. Добавление компонентов</a>
+  <a rel="next" href="/Tread_And_Traverse/docs/track-own-pawn-builder.ru.html">4. Настройка Builder <span aria-hidden="true">→</span></a>
+</nav>
+
+
+          
+
+
+
+
+<nav class="doc-contribute" aria-label="Исправления документации" data-search-ignore>
+  <a data-doc-correction href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=documentation.yml&amp;page_url=https%3A%2F%2Fjustandante.github.io%2FTread_And_Traverse%2Fdocs%2Ftrack-own-pawn-solver.ru.html&amp;title=%5BDocs%5D%3A+%D0%98%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5+%E2%80%94+Track+%E2%80%94+%D0%A1%D0%B2%D0%BE%D0%B9+Pawn+%E2%80%94+%D0%9D%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B0+Solver" target="_blank" rel="noopener noreferrer">Предложить исправление <span aria-hidden="true">↗</span></a>
+  <a data-doc-inaccuracy href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=documentation.yml&amp;page_url=https%3A%2F%2Fjustandante.github.io%2FTread_And_Traverse%2Fdocs%2Ftrack-own-pawn-solver.ru.html&amp;title=%5BDocs%5D%3A+Track+%E2%80%94+%D0%A1%D0%B2%D0%BE%D0%B9+Pawn+%E2%80%94+%D0%9D%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B0+Solver" target="_blank" rel="noopener noreferrer">Сообщить о неточности <span aria-hidden="true">↗</span></a>
+</nav>
+
+          
+        </article>
+        
+        <aside class="doc-sidebar" aria-label="Содержание страницы">
+          <details id="outline-panel" class="doc-sidebar__panel" data-doc-sidebar open>
+            <summary>
+              <span>На этой странице</span>
+              <span class="doc-sidebar__chevron" aria-hidden="true"></span>
+            </summary>
+            <nav class="doc-sidebar__nav" data-doc-outline></nav>
+          </details>
+        </aside>
+        
+      </div>
+      
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div class="site-footer__masthead">
+          <a class="site-brand site-footer__brand" href="/Tread_And_Traverse/" aria-label="Tread & Traverse">
+            <span class="site-brand__mark">T&T</span>
+            <span class="site-brand__copy">
+              <strong>Tread & Traverse</strong>
+              <small>Unreal Engine Vehicle Systems</small>
+            </span>
+          </a>
+          <nav class="site-footer__social" aria-label="Внешние площадки">
+            <a href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>
+            <a href="https://www.youtube.com/channel/UCYhmcNfCTzbTkSqaNLWj_eQ">YouTube</a>
+            <a href="https://www.linkedin.com/in/jstandante/?locale=en-US">LinkedIn</a>
+            <a href="https://www.artstation.com/andante_project">ArtStation</a>
+          </nav>
+        </div>
+
+        <div class="site-footer__groups">
+          <nav class="site-footer__group" aria-label="Документация">
+  <h2>Документация</h2>
+  <a href="/Tread_And_Traverse/ru/">Все разделы</a>
+  
+    <a href="/Tread_And_Traverse/docs/track-physics-solver.ru.html">Введение</a><a href="/Tread_And_Traverse/docs/quick-start.ru.html">Быстрый старт</a><a href="/Tread_And_Traverse/docs/compatibility.ru.html">Совместимость</a>
+  
+</nav>
+<nav class="site-footer__group" aria-label="Справочник">
+  <h2>Справочник</h2>
+  
+    <a href="/Tread_And_Traverse/docs/track-builder-settings.ru.html">Настройки Builder</a>
+    <a href="/Tread_And_Traverse/docs/track-settings-reference.ru.html">Настройки Solver</a>
+    <a href="/Tread_And_Traverse/docs/track-solver-nodes.ru.html">Blueprint-ноды Solver</a>
+    <a href="/Tread_And_Traverse/docs/track-builder-nodes.ru.html">Blueprint-ноды Builder</a>
+  
+</nav>
+
+          <nav class="site-footer__group" aria-label="Проект">
+            <h2>Проект</h2>
+            <a href="/Tread_And_Traverse/docs/roadmap.ru.html">Roadmap</a>
+            <a href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>
+            <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=bug_report.yml">Сообщить об ошибке</a>
+            <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=feature_request.yml">Предложить идею</a>
+          </nav>
+          <nav class="site-footer__group" aria-label="Andante Project">
+            <h2>Andante Project</h2>
+            <a href="https://www.fab.com/sellers/Andante%20Project">Fab</a>
+            <a href="https://www.artstation.com/andante_project">ArtStation</a>
+            <a href="https://www.youtube.com/channel/UCYhmcNfCTzbTkSqaNLWj_eQ">YouTube</a>
+            <a href="https://www.linkedin.com/in/jstandante/?locale=en-US">LinkedIn</a>
+          </nav>
+        </div>
+
+        <div class="site-footer__bottom">
+          <span>© 2026 JustAndante. All rights reserved.</span>
+          
+          <a class="site-footer__top" href="#top">Наверх <span aria-hidden="true">↑</span></a>
+        </div>
+      </div>
+    </footer>
+
+    
+    <script src="/Tread_And_Traverse/assets/js/blueprint-nodes.js?v="></script>
+    
+    <script src="/Tread_And_Traverse/assets/js/docs-navigation.js?v="></script>
+    <script src="/Tread_And_Traverse/assets/js/site-search.js?v="></script>
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var toggle = document.querySelector("[data-theme-toggle]");
+        var icon = document.querySelector("[data-theme-icon]");
+        var label = document.querySelector("[data-theme-label]");
+        var isRussian = root.lang.toLowerCase().indexOf("ru") === 0;
+
+        function renderTheme() {
+          var dark = root.dataset.theme === "dark";
+          if (icon) icon.textContent = dark ? "☾" : "☀";
+          if (label) label.textContent = dark ? (isRussian ? "Тёмная" : "Dark") : (isRussian ? "Светлая" : "Light");
+          if (toggle) toggle.setAttribute("aria-pressed", dark ? "true" : "false");
+        }
+
+        if (toggle) {
+          toggle.addEventListener("click", function () {
+            root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+            try { localStorage.setItem(root.dataset.themeStorageKey, root.dataset.theme); } catch (error) {}
+            renderTheme();
+          });
+        }
+        renderTheme();
+
+      }());
+    </script>
+  </body>
+</html>
+
+
+

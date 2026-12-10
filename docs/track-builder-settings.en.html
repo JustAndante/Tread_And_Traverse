@@ -1,0 +1,1038 @@
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8">
+    <script>
+      (function () {
+        var key = "tt-docs-theme";
+        var saved;
+        try {
+          saved = localStorage.getItem(key);
+          if (saved !== "dark" && saved !== "light") {
+            saved = localStorage.getItem("tt-track-theme") || localStorage.getItem("tt-theme");
+            if (saved === "dark" || saved === "light") localStorage.setItem(key, saved);
+          }
+        } catch (error) {}
+        var preferred = "dark";
+        document.documentElement.dataset.themeStorageKey = key;
+        document.documentElement.dataset.theme = saved || preferred;
+      }());
+    </script>
+
+<!-- Begin Jekyll SEO tag v2.9.0 -->
+<title>Track Spline Builder — Builder Settings | Tread &amp; Traverse</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Track Spline Builder — Builder Settings" />
+<meta property="og:locale" content="en" />
+<meta name="description" content="Settings for track links, connectors, and track travel" />
+<meta name="twitter:description" property="og:description" content="Settings for track links, connectors, and track travel" />
+<link rel="canonical" href="https://justandante.github.io/Tread_And_Traverse/docs/track-builder-settings.en.html" />
+<meta property="og:url" content="https://justandante.github.io/Tread_And_Traverse/docs/track-builder-settings.en.html" />
+<meta property="og:site_name" content="Tread &amp; Traverse" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Track Spline Builder — Builder Settings" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"Settings for track links, connectors, and track travel","headline":"Track Spline Builder — Builder Settings","url":"https://justandante.github.io/Tread_And_Traverse/docs/track-builder-settings.en.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link rel="preload" href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700,800&display=swap" as="style" type="text/css" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@600;700&amp;display=swap">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111316">
+    <link rel="icon" type="image/svg+xml" href="/Tread_And_Traverse/assets/favicon.svg">
+    <link rel="stylesheet" href="/Tread_And_Traverse/assets/css/style.css?v=">
+    <link rel="stylesheet" href="/Tread_And_Traverse/assets/css/reader.css?v=">
+    <!-- start custom head snippets, customize with your own _includes/head-custom.html file -->
+
+<!-- Setup Google Analytics -->
+
+
+
+<!-- You can set your favicon here -->
+<!-- link rel="shortcut icon" type="image/x-icon" href="/Tread_And_Traverse/favicon.ico" -->
+
+<!-- end custom head snippets -->
+
+  </head>
+  <body class="docs-document has-docs-sidebar track-document">
+    <div id="top" aria-hidden="true"></div>
+    <a id="skip-to-content" href="#content">Skip to content</a>
+
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-brand" href="/Tread_And_Traverse/" aria-label="Tread & Traverse">
+          <span class="site-brand__mark">T&T</span>
+          <span class="site-brand__copy">
+            <strong>Tread & Traverse</strong>
+            <small>Unreal Engine Vehicle Systems</small>
+          </span>
+        </a>
+
+        
+        
+        
+        
+        
+        
+        
+        <nav class="site-nav" aria-label="Main navigation">
+          
+          <div class="site-nav__primary">
+            <a class="site-nav__link" href="/Tread_And_Traverse/en/">Documentation</a>
+            <a class="site-nav__link" href="https://www.fab.com/sellers/Andante%20Project">Fab</a>
+            <a class="site-nav__link site-nav__link--secondary" href="/Tread_And_Traverse/docs/roadmap.en.html">Roadmap</a>
+            <a class="site-nav__link site-nav__link--secondary" href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>
+          </div>
+          <form class="site-search" role="search" data-site-search-form data-search-index="/Tread_And_Traverse/search-index.json">
+            <span class="site-search__icon" aria-hidden="true"></span>
+            <input type="search" data-site-search-input aria-label="Search documentation" aria-expanded="false" aria-controls="site-search-results" autocomplete="off" placeholder="Search">
+            <div id="site-search-results" class="site-search__results" data-site-search-results hidden></div>
+          </form>
+          
+          <div class="site-nav__end">
+          <a data-language-link hreflang="ru" lang="ru" class="site-nav__link " href="/Tread_And_Traverse/docs/track-builder-settings.ru.html">Русский</a>
+          <a data-language-link hreflang="en" lang="en" class="site-nav__link is-active" href="/Tread_And_Traverse/docs/track-builder-settings.en.html">English</a>
+          
+          <details class="site-more">
+            <summary>More</summary>
+            <div>
+              <a href="/Tread_And_Traverse/docs/roadmap.en.html">Roadmap</a>
+              <button type="button" data-site-search-open>Search site</button>
+              <a href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>
+              <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=bug_report.yml">Report a bug</a>
+              
+              <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=feature_request.yml">Suggest an idea</a>
+              <a href="https://www.youtube.com/channel/UCYhmcNfCTzbTkSqaNLWj_eQ">YouTube</a>
+              <a href="https://www.linkedin.com/in/jstandante/?locale=en-US">LinkedIn</a>
+              <a href="https://www.artstation.com/andante_project">ArtStation</a>
+              
+            </div>
+          </details>
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme">
+            <span class="theme-toggle__icon" data-theme-icon aria-hidden="true">◐</span>
+            <span data-theme-label>Theme</span>
+          </button>
+          </div>
+        </nav>
+        
+        <div class="doc-tools">
+          <button type="button" data-doc-toggle="product" aria-controls="product-panel" aria-expanded="false">Sections & search</button>
+          <button type="button" data-doc-toggle="outline" aria-controls="outline-panel" aria-expanded="false">On this page</button>
+        </div>
+        
+      </div>
+    </header>
+
+    <main id="content" class="main-content page-kind-reference docs-reader product-track track-parameter-reference" role="main">
+      
+      <div class="reference-shell has-product">
+        
+        <aside class="product-sidebar" aria-label="Plugin sections">
+          
+          <div class="product-rail" data-product-rail>
+            
+            <button class="product-rail__utility" type="button" data-rail-search aria-controls="product-panel" aria-expanded="false" aria-label="Search this plugin" title="Search this plugin">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+            </button>
+            <nav class="product-rail__groups" data-rail-groups aria-label="Documentation sections"></nav>
+            <button class="product-rail__utility" type="button" data-doc-toggle="outline" aria-controls="outline-panel" aria-expanded="false" aria-label="On this page" title="On this page">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h.01M3 12h.01M3 19h.01"/></svg>
+            </button>
+          </div>
+          
+          <details id="product-panel" class="product-sidebar__panel" data-product-sidebar open>
+            <summary>
+              <span>Track Spline Builder</span>
+              <span class="doc-sidebar__chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="product-sidebar__body">
+              <a class="product-sidebar__back" href="/Tread_And_Traverse/en/">← All documentation</a>
+              
+
+<nav class="docs-entry-nav" data-nav-section="entry" aria-label="Getting started with Track Spline Builder">
+
+  <a data-search-page href="/Tread_And_Traverse/docs/track-physics-solver.en.html" >Introduction</a>
+
+  <a data-search-page href="/Tread_And_Traverse/docs/quick-start.en.html" >Quick Start</a>
+
+  <a data-search-page href="/Tread_And_Traverse/docs/compatibility.en.html" >Compatibility</a>
+
+</nav>
+
+
+
+              <p class="product-version">Unreal Engine 5.4</p>
+
+              <label class="doc-search">
+                <span>Search this plugin</span>
+                <input type="search" data-doc-search  autocomplete="off" placeholder="Search this plugin…">
+              </label>
+              <div class="doc-search-results" data-doc-search-results hidden></div>
+              <p class="doc-search-status" data-doc-search-status role="status" aria-live="polite"></p>
+
+              <nav class="product-nav" aria-label="Documentation sections">
+
+  
+    
+    <details class="product-nav__group" data-nav-section="start" open>
+      <summary>Getting Started</summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-demo-play.en.html" >Run the Demo</a>
+  
+
+  
+    
+    <details class="product-nav__branch" >
+      <summary><span>Examples</span></summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-five-examples.en.html" >Five Track Layouts</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-demo-content.en.html" >Demo Contents</a>
+  
+
+</div>
+    </details>
+  
+
+  
+    
+    <details class="product-nav__branch" open>
+      <summary><span>Your Own Pawn</span></summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-overview.en.html" >0. Prepare the Pawn</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-manual-integration.en.html" >1. Suspension and Animation</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-components.en.html" >2. Add the Components</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-solver.en.html" >3. Set Up Solver</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-builder.en.html" >4. Set Up Builder</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-check.en.html" >5. Check in Play</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-demo-nodes.en.html" >Drive and Steering</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-engine-rpm.en.html" >Engine RPM</a>
+  
+
+</div>
+    </details>
+  
+
+</div>
+    </details>
+  
+    
+    <details class="product-nav__group" data-nav-section="components" open>
+      <summary>Components</summary>
+      <div class="product-nav__children">
+  
+    
+    <details class="product-nav__branch" >
+      <summary><a data-search-page href="/Tread_And_Traverse/docs/track-solver.en.html" >Track Physics Solver</a></summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-wheel-shape.en.html" >Automatic Wheel Setup</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-quality-network.en.html" >Solver Network Profiles</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-settings-reference.en.html" >Solver Settings</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-solver-nodes.en.html" >Solver Blueprint Nodes</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-diagnostics-reference.en.html" >Solver Diagnostics</a>
+  
+
+</div>
+    </details>
+  
+
+  
+    
+    <details class="product-nav__branch" open>
+      <summary><a data-search-page href="/Tread_And_Traverse/docs/track-builder.en.html" >Track Spline Builder</a></summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-links-motion.en.html" >Links and Motion</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-manual-spline.en.html" >Builder Without Solver</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-builder-settings.en.html" aria-current="page">Builder Settings</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-builder-nodes.en.html" >Builder Blueprint Nodes</a>
+  
+
+</div>
+    </details>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-wheel-contact.en.html" >Physical Wheel Contact</a>
+  
+
+</div>
+    </details>
+  
+    
+    <details class="product-nav__group" data-nav-section="help" >
+      <summary>Help</summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-troubleshooting.en.html" >Report a Bug</a>
+  
+
+</div>
+    </details>
+  
+
+</nav>
+
+            </div>
+          </details>
+          
+          <button class="product-rail-toggle" type="button" data-rail-toggle aria-controls="product-panel" aria-expanded="false" aria-label="Expand sidebar" title="Expand sidebar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4v16M4 12h10m-4-4 4 4-4 4"/></svg>
+            <span data-rail-toggle-label>Expand sidebar</span>
+          </button>
+          
+        </aside>
+        
+        <article class="doc-article" data-doc-article>
+          
+          
+
+<nav class="doc-breadcrumb" data-search-ignore aria-label="Breadcrumb">
+  <a href="/Tread_And_Traverse/en/">Documentation</a>
+  
+    / <a href="/Tread_And_Traverse/docs/track-physics-solver.en.html">Track Spline Builder</a>
+     / <span>Components</span> / <a href="/Tread_And_Traverse/docs/track-builder.en.html">Track Spline Builder</a>
+    / <span aria-current="page">Builder Settings</span>
+  
+</nav>
+
+          <h1 id="track-spline-builder-settings">Track Spline Builder Settings</h1>
+
+<p>This reference covers the Details fields of the Track Spline Builder component.</p>
+
+<p><a hidden="" id="without-solver" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-manual-spline.en.html#without-solver"></a></p>
+
+<p><a id="panzer-example"></a></p>
+
+<p>The third column shows the saved values of TrackBuilder_L in BP_PanzerIV as an example. The defaults are the component class defaults.</p>
+
+<h2 id="conventions">Conventions</h2>
+
+<p>Names match the <strong>Details</strong> panel in Unreal Editor 5.4. Conditions appear below dependent fields. Distances are in centimeters.</p>
+
+<p><a id="source-output"></a></p>
+
+<h2 id="main-settings">Main Settings</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th style="text-align: left">Default</th>
+      <th style="text-align: left">Panzer IV (example)</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a id="source-spline"></a> <code class="language-plaintext highlighter-rouge">Source Spline</code></td>
+      <td style="text-align: left">None</td>
+      <td style="text-align: left"><code data-panzer-example="builder" data-source-property="SourceSplineComponentName">TrackSpline_L</code></td>
+      <td>Spline on which Builder places the links. With <code class="language-plaintext highlighter-rouge">None</code>, Builder uses the Actor’s only spline; it does not fall back if a name was specified but not found.</td>
+    </tr>
+    <tr>
+      <td><a id="auto-create-instanced-mesh"></a> <code class="language-plaintext highlighter-rouge">Auto Create Instanced Mesh</code></td>
+      <td style="text-align: left">On</td>
+      <td style="text-align: left"><code data-panzer-example="builder" data-source-property="bAutoCreateInstancedMesh">Off</code></td>
+      <td>Creates an ISM for each enabled layer whose output is empty. A component name that cannot be resolved does not trigger automatic creation.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><a id="placement"></a></p>
+
+<p><a id="limits"></a></p>
+
+<h2 id="количество-и-шаг-звеньев">Link Count and Spacing</h2>
+
+<p><a hidden="" id="spacing-modes" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-links-motion.en.html#spacing-modes"></a></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th style="text-align: left">Default</th>
+      <th style="text-align: left">Panzer IV (example)</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a id="use-fixed-link-count"></a> <code class="language-plaintext highlighter-rouge">Use Fixed Link Count</code></td>
+      <td style="text-align: left">Off</td>
+      <td style="text-align: left"><code data-panzer-example="builder" data-source-property="bUseFixedLinkCount">On</code></td>
+      <td>Uses <a href="#link-count">Link Count</a>. When <code class="language-plaintext highlighter-rouge">Off</code>, Builder calculates the count from <a href="#target-link-spacing">Target Link Spacing</a>.</td>
+    </tr>
+    <tr>
+      <td><a id="link-count"></a> <code class="language-plaintext highlighter-rouge">Link Count</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#use-fixed-link-count">Use Fixed Link Count = On</a></td>
+      <td style="text-align: left">96</td>
+      <td style="text-align: left"><code data-panzer-example="builder" data-source-property="FixedLinkCount">101</code></td>
+      <td>Requested number of links, before the instance cap and any links skipped at the seam.</td>
+    </tr>
+    <tr>
+      <td><a id="target-link-spacing"></a> <code class="language-plaintext highlighter-rouge">Target Link Spacing</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#use-fixed-link-count">Use Fixed Link Count = Off or Distribute Evenly Around Spline = Off</a></td>
+      <td style="text-align: left">28 cm</td>
+      <td style="text-align: left"><code data-panzer-example="builder" data-source-property="LinkSpacing">28</code></td>
+      <td>Target spacing between links. With <a href="#distribute-evenly-around-spline">Distribute Evenly Around Spline</a> off, this is the actual spacing.</td>
+    </tr>
+    <tr>
+      <td><a id="distribute-evenly-around-spline"></a> <code class="language-plaintext highlighter-rouge">Distribute Evenly Around Spline</code></td>
+      <td style="text-align: left">On</td>
+      <td style="text-align: left"><code data-panzer-example="builder" data-source-property="bDistributeEvenly">On</code></td>
+      <td>Places links at equal intervals along the working spline length, including the first and last links.</td>
+    </tr>
+    <tr>
+      <td><a id="track-travel-offset"></a> <code class="language-plaintext highlighter-rouge">Track Travel Offset</code></td>
+      <td style="text-align: left">0 cm</td>
+      <td style="text-align: left"><code data-panzer-example="builder" data-source-property="DistanceOffset">0</code></td>
+      <td>Moves all links along the spline. Positive values follow the spline direction; negative values move against it.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="link-spacing-advanced">Advanced</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th style="text-align: left">Default</th>
+      <th style="text-align: left">Panzer IV (example)</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a id="open-spline-start-padding"></a> <code class="language-plaintext highlighter-rouge">Open Spline Start Padding</code></td>
+      <td style="text-align: left">0 cm</td>
+      <td style="text-align: left"><code data-panzer-example="builder" data-source-property="StartPadding">0</code></td>
+      <td>Length left empty at the start of an open spline. Has no effect on a closed loop.</td>
+    </tr>
+    <tr>
+      <td><a id="open-spline-end-padding"></a> <code class="language-plaintext highlighter-rouge">Open Spline End Padding</code></td>
+      <td style="text-align: left">0 cm</td>
+      <td style="text-align: left"><code data-panzer-example="builder" data-source-property="EndPadding">0</code></td>
+      <td>Length left empty at the end of an open spline. Has no effect on a closed loop.</td>
+    </tr>
+    <tr>
+      <td><a id="max-instances"></a> <code class="language-plaintext highlighter-rouge">Max Instances</code></td>
+      <td style="text-align: left">512</td>
+      <td style="text-align: left"><code data-panzer-example="builder" data-source-property="MaxInstances">512</code></td>
+      <td>Caps the link count before links are skipped at the seam. The hard limit is <code class="language-plaintext highlighter-rouge">8192</code>.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="orientation">Shared Orientation</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th style="text-align: left">Default</th>
+      <th style="text-align: left">Panzer IV (example)</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a id="orientation-mode"></a> <code class="language-plaintext highlighter-rouge">Orientation Mode</code></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">Spline Rotation</code></td>
+      <td style="text-align: left"><code data-panzer-example="builder" data-source-property="OrientationMode">Planar Track</code></td>
+      <td><strong>Options:</strong><br />- <code class="language-plaintext highlighter-rouge">Spline Rotation</code> — uses the spline rotation.<br />- <code class="language-plaintext highlighter-rouge">Planar Track</code> — orients each link using the tangent and normal in the track plane.</td>
+    </tr>
+    <tr>
+      <td><a id="face-spline-center"></a> <code class="language-plaintext highlighter-rouge">Face Spline Center</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#orientation-mode">Orientation Mode = Planar Track</a></td>
+      <td style="text-align: left">On</td>
+      <td style="text-align: left"><code data-panzer-example="builder" data-source-property="bFaceSplineCenter">On</code></td>
+      <td>Chooses the base direction of the link normal: <code class="language-plaintext highlighter-rouge">On</code> toward the center of the loop, <code class="language-plaintext highlighter-rouge">Off</code> away from it.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="builder-orientation-advanced">Advanced</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th style="text-align: left">Default</th>
+      <th style="text-align: left">Panzer IV (example)</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a id="inherit-spline-scale"></a> <code class="language-plaintext highlighter-rouge">Inherit Spline Scale</code></td>
+      <td style="text-align: left">Off</td>
+      <td style="text-align: left"><code data-panzer-example="builder" data-source-property="bInheritSplineScale">Off</code></td>
+      <td>Multiplies <a href="#instance-scale">Link Instance Scale</a> by the spline scale at the link.</td>
+    </tr>
+    <tr>
+      <td><a id="fallback-normal"></a> <code class="language-plaintext highlighter-rouge">Fallback Normal</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#orientation-mode">Orientation Mode = Planar Track</a></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">(0, 0, 1)</code></td>
+      <td style="text-align: left"><code data-panzer-example="builder" data-source-property="FallbackNormal">(0, 0, 1)</code></td>
+      <td>Fallback normal for <code class="language-plaintext highlighter-rouge">Planar Track</code> when it cannot be determined from the loop.</td>
+    </tr>
+    <tr>
+      <td><a id="planar-tangent-sample-distance"></a> <code class="language-plaintext highlighter-rouge">Planar Tangent Sample Distance</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#orientation-mode">Orientation Mode = Planar Track</a></td>
+      <td style="text-align: left">8 cm</td>
+      <td style="text-align: left"><code data-panzer-example="builder" data-source-property="PlanarTangentSampleDistance">0</code></td>
+      <td>Distance along the spline from the link center to each of the two points that define its direction. A value of <code class="language-plaintext highlighter-rouge">0</code> uses the minimum distance: half the actual link pitch.</td>
+    </tr>
+    <tr>
+      <td><a id="planar-normal-smoothing"></a> <code class="language-plaintext highlighter-rouge">Planar Normal Smoothing</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#orientation-mode">Orientation Mode = Planar Track</a></td>
+      <td style="text-align: left">0.55</td>
+      <td style="text-align: left"><code data-panzer-example="builder" data-source-property="PlanarNormalSmoothing">0.55</code></td>
+      <td>Weight of the previous link’s normal during smoothing. Higher values smooth the transition; <code class="language-plaintext highlighter-rouge">0</code> disables smoothing.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><a id="connectors"></a></p>
+
+<h2 id="builder-links">Links</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th style="text-align: left">Default</th>
+      <th style="text-align: left">Panzer IV (example)</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a id="track-output"></a> <code class="language-plaintext highlighter-rouge">Track Output</code></td>
+      <td style="text-align: left">None</td>
+      <td style="text-align: left"><code data-panzer-example="builder" data-source-property="InstancedMeshComponentName">TrackLinks_ISM_L</code></td>
+      <td>ISM or HISM for the links. An unassigned output can be <a href="#auto-create-instanced-mesh">created automatically</a>.</td>
+    </tr>
+    <tr>
+      <td><a id="track-link-mesh"></a> <code class="language-plaintext highlighter-rouge">Track Link Mesh</code></td>
+      <td style="text-align: left">None</td>
+      <td style="text-align: left"><code data-panzer-example="builder" data-source-property="TrackLinkMesh">SM_Track</code></td>
+      <td>Mesh for one link.</td>
+    </tr>
+    <tr>
+      <td><a id="local-offset"></a> <code class="language-plaintext highlighter-rouge">Link Local Offset</code></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">(0, 0, 0)</code></td>
+      <td style="text-align: left"><code data-panzer-example="builder" data-source-property="LocalOffset">(0, 0, 0)</code></td>
+      <td>Offset of each link along its local axes.</td>
+    </tr>
+    <tr>
+      <td><a id="rotation-offset"></a> <code class="language-plaintext highlighter-rouge">Link Rotation Offset</code></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">(0, 0, 0)</code></td>
+      <td style="text-align: left"><code data-panzer-example="builder" data-source-property="RotationOffset">(0, 0, 0)</code></td>
+      <td>Adds a rotation to each link after its orientation is calculated.</td>
+    </tr>
+    <tr>
+      <td><a id="instance-scale"></a> <code class="language-plaintext highlighter-rouge">Link Instance Scale</code></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">(1, 1, 1)</code></td>
+      <td style="text-align: left"><code data-panzer-example="builder" data-source-property="InstanceScale">(1, 1, 1)</code></td>
+      <td>Scales the link along its local axes. The pitch and link count stay the same.</td>
+    </tr>
+    <tr>
+      <td><a id="mesh-forward-axis"></a> <code class="language-plaintext highlighter-rouge">Link Mesh Forward Axis</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#orientation-mode">Orientation Mode = Planar Track</a></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">X</code></td>
+      <td style="text-align: left"><code data-panzer-example="builder" data-source-property="MeshForwardAxis">X</code></td>
+      <td>Local mesh axis along the link. It must not be parallel to <a href="#mesh-normal-axis">Link Mesh Normal Axis</a>.<br /><br /><strong>Options:</strong><br />- <code class="language-plaintext highlighter-rouge">X</code> / <code class="language-plaintext highlighter-rouge">-X</code><br />- <code class="language-plaintext highlighter-rouge">Y</code> / <code class="language-plaintext highlighter-rouge">-Y</code><br />- <code class="language-plaintext highlighter-rouge">Z</code> / <code class="language-plaintext highlighter-rouge">-Z</code>.</td>
+    </tr>
+    <tr>
+      <td><a id="mesh-normal-axis"></a> <code class="language-plaintext highlighter-rouge">Link Mesh Normal Axis</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#orientation-mode">Orientation Mode = Planar Track</a></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">Z</code></td>
+      <td style="text-align: left"><code data-panzer-example="builder" data-source-property="MeshNormalAxis">Z</code></td>
+      <td>Local axis perpendicular to the link surface. It must not be parallel to <a href="#mesh-forward-axis">Link Mesh Forward Axis</a>.<br /><br />Options:<br />- X / -X<br />- Y / -Y<br />- Z / -Z.</td>
+    </tr>
+    <tr>
+      <td><a id="flip-normal"></a> <code class="language-plaintext highlighter-rouge">Flip Link Normal</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#orientation-mode">Orientation Mode = Planar Track</a></td>
+      <td style="text-align: left">Off</td>
+      <td style="text-align: left"><code data-panzer-example="builder" data-source-property="bFlipNormal">Off</code></td>
+      <td>Flips the link normal without reversing track travel.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="builder-link-layer-advanced">Advanced</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th style="text-align: left">Default</th>
+      <th style="text-align: left">Panzer IV (example)</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a id="closed-loop-seam-padding"></a> <code class="language-plaintext highlighter-rouge">Link Closed-Loop Seam Padding</code></td>
+      <td style="text-align: left">0 cm</td>
+      <td style="text-align: left"><code data-panzer-example="builder" data-source-property="SeamPadding">0</code></td>
+      <td>Distance to either side of the closed spline seam within which Builder skips links. <code class="language-plaintext highlighter-rouge">0</code> skips none.</td>
+    </tr>
+    <tr>
+      <td><a id="auto-created-track-ism-name"></a> <code class="language-plaintext highlighter-rouge">Auto-Created Track ISM Name</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#auto-create-instanced-mesh">Auto Create Instanced Mesh = On</a></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">TrackLinks_ISM</code></td>
+      <td style="text-align: left"><code data-panzer-example="builder" data-source-property="AutoCreatedInstancedMeshName">TrackLinks_ISM_L</code></td>
+      <td>Base name for the ISM that Builder creates for links.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="соединители">Connectors</h2>
+
+<p>Connectors share the links’ pitch and orientation mode. Mesh axes, normal flip, seam padding, and output name are set separately.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th style="text-align: left">Default</th>
+      <th style="text-align: left">Panzer IV (example)</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a id="build-connector-layer"></a> <code class="language-plaintext highlighter-rouge">Build Connector Layer</code></td>
+      <td style="text-align: left">Off</td>
+      <td style="text-align: left"><code data-panzer-example="builder" data-source-property="bBuildConnectorLayer">On</code></td>
+      <td>Adds a separate layer of connectors with the same pitch as the links.</td>
+    </tr>
+    <tr>
+      <td><a id="connector-output"></a> <code class="language-plaintext highlighter-rouge">Connector Output</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#build-connector-layer">Build Connector Layer = On</a></td>
+      <td style="text-align: left">None</td>
+      <td style="text-align: left"><code data-panzer-example="builder" data-source-property="ConnectorInstancedMeshComponentName">TrackConnectors_ISM_L</code></td>
+      <td>ISM or HISM for the connectors. An unassigned output can be <a href="#auto-create-instanced-mesh">created automatically</a>.</td>
+    </tr>
+    <tr>
+      <td><a id="connector-mesh"></a> <code class="language-plaintext highlighter-rouge">Connector Mesh</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#build-connector-layer">Build Connector Layer = On</a></td>
+      <td style="text-align: left">None</td>
+      <td style="text-align: left"><code data-panzer-example="builder" data-source-property="ConnectorMesh">SM_Connector</code></td>
+      <td>Mesh for one connector.</td>
+    </tr>
+    <tr>
+      <td><a id="connector-distance-offset"></a> <code class="language-plaintext highlighter-rouge">Connector Distance Offset</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#build-connector-layer">Build Connector Layer = On</a></td>
+      <td style="text-align: left">14 cm</td>
+      <td style="text-align: left"><code data-panzer-example="builder" data-source-property="ConnectorDistanceOffset">7.812905</code></td>
+      <td>Offset from the link pivot to the connector pivot along the spline. Positive values follow the spline direction; negative values go against it.</td>
+    </tr>
+    <tr>
+      <td><a id="connector-local-offset"></a> <code class="language-plaintext highlighter-rouge">Connector Local Offset</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#build-connector-layer">Build Connector Layer = On</a></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">(0, 0, 0)</code></td>
+      <td style="text-align: left"><code data-panzer-example="builder" data-source-property="ConnectorLocalOffset">(0, 0, 0)</code></td>
+      <td>Additional connector offset along its local axes, on top of <a href="#local-offset">Link Local Offset</a>.</td>
+    </tr>
+    <tr>
+      <td><a id="connector-rotation-offset"></a> <code class="language-plaintext highlighter-rouge">Connector Rotation Offset</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#build-connector-layer">Build Connector Layer = On</a></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">(0, 0, 0)</code></td>
+      <td style="text-align: left"><code data-panzer-example="builder" data-source-property="ConnectorRotationOffset">(0, 0, 0)</code></td>
+      <td>Additional connector rotation on top of <a href="#rotation-offset">Link Rotation Offset</a>.</td>
+    </tr>
+    <tr>
+      <td><a id="connector-scale"></a> <code class="language-plaintext highlighter-rouge">Connector Instance Scale</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#build-connector-layer">Build Connector Layer = On</a></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">(1, 1, 1)</code></td>
+      <td style="text-align: left"><code data-panzer-example="builder" data-source-property="ConnectorScale">(1, 1, 1)</code></td>
+      <td>Additional connector scale multiplier on top of <a href="#instance-scale">Link Instance Scale</a>.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="connector-advanced">Advanced</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th style="text-align: left">Default</th>
+      <th style="text-align: left">Panzer IV (example)</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a id="connector-mesh-forward-axis"></a> <code class="language-plaintext highlighter-rouge">Connector Mesh Forward Axis</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#build-connector-layer">Build Connector Layer = On and Orientation Mode = Planar Track</a></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">X</code></td>
+      <td style="text-align: left"><code data-panzer-example="builder" data-source-property="ConnectorMeshForwardAxis">X</code></td>
+      <td>Local mesh axis along the connector. It must not be parallel to <a href="#connector-mesh-normal-axis">Connector Mesh Normal Axis</a>.<br /><br /><strong>Options:</strong><br />- <code class="language-plaintext highlighter-rouge">X</code> / <code class="language-plaintext highlighter-rouge">-X</code><br />- <code class="language-plaintext highlighter-rouge">Y</code> / <code class="language-plaintext highlighter-rouge">-Y</code><br />- <code class="language-plaintext highlighter-rouge">Z</code> / <code class="language-plaintext highlighter-rouge">-Z</code>.</td>
+    </tr>
+    <tr>
+      <td><a id="connector-mesh-normal-axis"></a> <code class="language-plaintext highlighter-rouge">Connector Mesh Normal Axis</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#build-connector-layer">Build Connector Layer = On and Orientation Mode = Planar Track</a></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">Z</code></td>
+      <td style="text-align: left"><code data-panzer-example="builder" data-source-property="ConnectorMeshNormalAxis">Z</code></td>
+      <td>Local axis perpendicular to the connector surface. It must not be parallel to <a href="#connector-mesh-forward-axis">Connector Mesh Forward Axis</a>.<br /><br /><strong>Options:</strong><br />- <code class="language-plaintext highlighter-rouge">X</code> / <code class="language-plaintext highlighter-rouge">-X</code><br />- <code class="language-plaintext highlighter-rouge">Y</code> / <code class="language-plaintext highlighter-rouge">-Y</code><br />- <code class="language-plaintext highlighter-rouge">Z</code> / <code class="language-plaintext highlighter-rouge">-Z</code>.</td>
+    </tr>
+    <tr>
+      <td><a id="connector-flip-normal"></a> <code class="language-plaintext highlighter-rouge">Flip Connector Normal</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#build-connector-layer">Build Connector Layer = On and Orientation Mode = Planar Track</a></td>
+      <td style="text-align: left">Off</td>
+      <td style="text-align: left"><code data-panzer-example="builder" data-source-property="bConnectorFlipNormal">Off</code></td>
+      <td>Flips the connector normal relative to the direction selected by <a href="#face-spline-center">Face Spline Center</a>.</td>
+    </tr>
+    <tr>
+      <td><a id="connector-seam-padding"></a> <code class="language-plaintext highlighter-rouge">Connector Closed-Loop Seam Padding</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#build-connector-layer">Build Connector Layer = On</a></td>
+      <td style="text-align: left">0 cm</td>
+      <td style="text-align: left"><code data-panzer-example="builder" data-source-property="ConnectorSeamPadding">0</code></td>
+      <td>Distance to either side of the closed spline seam within which Builder skips connectors. <code class="language-plaintext highlighter-rouge">0</code> skips none.</td>
+    </tr>
+    <tr>
+      <td><a id="auto-created-connector-ism-name"></a> <code class="language-plaintext highlighter-rouge">Auto-Created Connector ISM Name</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#build-connector-layer">Build Connector Layer = On and Auto Create Instanced Mesh = On</a></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">TrackConnectors_ISM</code></td>
+      <td style="text-align: left"><code data-panzer-example="builder" data-source-property="AutoCreatedConnectorMeshName">TrackConnectors_ISM_L</code></td>
+      <td>Base name for the ISM that Builder creates for connectors.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><a id="drive"></a>
+<a id="startup"></a></p>
+
+<h2 id="движение">Motion</h2>
+
+<p><a hidden="" id="skeletal-radius-help" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-links-motion.en.html#skeletal-radius-help"></a></p>
+
+<p><a href="/Tread_And_Traverse/docs/track-links-motion.en.html#drive-source">Choosing a track travel source</a>.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th style="text-align: left">Default</th>
+      <th style="text-align: left">Panzer IV (example)</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a id="animate-from-track-speed"></a> <code class="language-plaintext highlighter-rouge">Animate From Track Speed</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#drive-offset-from-wheel-rotation">Drive Offset From Wheel Rotation = Off</a></td>
+      <td style="text-align: left">Off</td>
+      <td style="text-align: left"><code data-panzer-example="builder" data-source-property="bUpdateEveryTick">Off</code></td>
+      <td>Moves links at <a href="#track-speed">Track Speed</a>. Wheel drive takes precedence over manual speed.</td>
+    </tr>
+    <tr>
+      <td><a id="track-speed"></a> <code class="language-plaintext highlighter-rouge">Track Speed</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#animate-from-track-speed">Animate From Track Speed = On and Drive Offset From Wheel Rotation = Off</a></td>
+      <td style="text-align: left">0 cm/s</td>
+      <td style="text-align: left"><code data-panzer-example="builder" data-source-property="TrackSpeed">0</code></td>
+      <td>Track travel speed in cm/s. A negative value reverses travel; <code class="language-plaintext highlighter-rouge">0</code> stops it.</td>
+    </tr>
+    <tr>
+      <td><a id="reverse-track-direction"></a> <code class="language-plaintext highlighter-rouge">Reverse Track Direction</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#animate-from-track-speed">Animate From Track Speed = On or Drive Offset From Wheel Rotation = On</a></td>
+      <td style="text-align: left">Off</td>
+      <td style="text-align: left"><code data-panzer-example="builder" data-source-property="bReverseDirection">Off</code></td>
+      <td>Reverses track travel regardless of the source. Does not change the mesh orientation.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="builder-wheel-drive">Wheel Drive</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th style="text-align: left">Default</th>
+      <th style="text-align: left">Panzer IV (example)</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a id="drive-offset-from-wheel-rotation"></a> <code class="language-plaintext highlighter-rouge">Drive Offset From Wheel Rotation</code></td>
+      <td style="text-align: left">Off</td>
+      <td style="text-align: left"><code data-panzer-example="builder" data-source-property="bDriveDistanceOffsetFromWheel">On</code></td>
+      <td>Advances the links using the wheel’s rotation angle and radius instead of <a href="#track-speed">Track Speed</a>.</td>
+    </tr>
+    <tr>
+      <td><a id="rotation-source"></a> <code class="language-plaintext highlighter-rouge">Rotation Source</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#drive-offset-from-wheel-rotation">Drive Offset From Wheel Rotation = On</a></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">Skeletal Bone</code></td>
+      <td style="text-align: left"><code data-panzer-example="builder" data-source-property="DriveRotationSource">Skeletal Bone</code></td>
+      <td><strong>Options:</strong><br />- <code class="language-plaintext highlighter-rouge">Skeletal Bone</code> — angle of a bone or socket.<br />- <code class="language-plaintext highlighter-rouge">Chaos Wheel</code> — angle of the simulated Chaos wheel.</td>
+    </tr>
+    <tr>
+      <td><a id="drive-source-component"></a> <code class="language-plaintext highlighter-rouge">Drive Source Component</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#rotation-source">Drive Offset From Wheel Rotation = On and Rotation Source = Skeletal Bone</a></td>
+      <td style="text-align: left">None</td>
+      <td style="text-align: left"><code data-panzer-example="builder" data-source-property="DriveSourceComponentName">VehicleMesh</code></td>
+      <td>Component containing the drive bone or socket. With <code class="language-plaintext highlighter-rouge">None</code>, Builder uses the Actor’s only Skeletal Mesh Component.</td>
+    </tr>
+    <tr>
+      <td><a id="drive-wheel-name"></a> <code class="language-plaintext highlighter-rouge">Drive Wheel Name</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#rotation-source">Drive Offset From Wheel Rotation = On and Rotation Source = Skeletal Bone</a></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">LB_Wheel_08</code></td>
+      <td style="text-align: left"><code data-panzer-example="builder" data-source-property="DriveSocketOrBoneName">LM_Wheel_01</code></td>
+      <td>Name of the bone or socket whose rotation Builder reads.</td>
+    </tr>
+    <tr>
+      <td><a id="drive-rotation-axis"></a> <code class="language-plaintext highlighter-rouge">Drive Rotation Axis</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#rotation-source">Drive Offset From Wheel Rotation = On and Rotation Source = Skeletal Bone</a></td>
+      <td style="text-align: left"><code class="language-plaintext highlighter-rouge">Y</code></td>
+      <td style="text-align: left"><code data-panzer-example="builder" data-source-property="DriveRotationAxis">Y</code></td>
+      <td>Local rotation axis of the bone or socket.<br /><br /><strong>Options:</strong><br />- <code class="language-plaintext highlighter-rouge">X</code> / <code class="language-plaintext highlighter-rouge">-X</code><br />- <code class="language-plaintext highlighter-rouge">Y</code> / <code class="language-plaintext highlighter-rouge">-Y</code><br />- <code class="language-plaintext highlighter-rouge">Z</code> / <code class="language-plaintext highlighter-rouge">-Z</code>.</td>
+    </tr>
+    <tr>
+      <td><a id="skeletal-drive-radius"></a> <code class="language-plaintext highlighter-rouge">Skeletal Drive Radius</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#rotation-source">Drive Offset From Wheel Rotation = On and Rotation Source = Skeletal Bone</a></td>
+      <td style="text-align: left">0 cm</td>
+      <td style="text-align: left"><code data-panzer-example="builder" data-source-property="SkeletalDriveRadius">32</code></td>
+      <td>Radius used to convert bone or socket rotation into track travel. A larger radius gives more travel for the same angle. <code class="language-plaintext highlighter-rouge">0</code> uses the radius of the wheel at <a href="#chaos-wheel-index">Chaos Wheel Index</a>.</td>
+    </tr>
+    <tr>
+      <td><a id="chaos-wheel-index"></a> <code class="language-plaintext highlighter-rouge">Chaos Wheel Index</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#drive-offset-from-wheel-rotation">Drive Offset From Wheel Rotation = On</a></td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left"><code data-panzer-example="builder" data-source-property="DriveChaosWheelIndex">12</code></td>
+      <td>Zero-based index in <code class="language-plaintext highlighter-rouge">Wheel Setups</code>. Both rotation sources need it, even if <a href="#skeletal-drive-radius">Skeletal Drive Radius</a> is set.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="builder-update-advanced">Advanced</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th style="text-align: left">Default</th>
+      <th style="text-align: left">Panzer IV (example)</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a id="build-links-on-beginplay"></a><a id="initialize-without-solver"></a> <code class="language-plaintext highlighter-rouge">Initialize Without Solver</code></td>
+      <td style="text-align: left">On</td>
+      <td style="text-align: left"><code data-panzer-example="builder" data-source-property="bRebuildOnBeginPlay">On</code></td>
+      <td>Builds links at startup without Solver. Turn it off for manual initialization from Blueprint.</td>
+    </tr>
+    <tr>
+      <td><a id="wrap-distance-offset"></a> <code class="language-plaintext highlighter-rouge">Wrap Distance Offset</code></td>
+      <td style="text-align: left">On</td>
+      <td style="text-align: left"><code data-panzer-example="builder" data-source-property="bWrapDistanceOffset">On</code></td>
+      <td>Wraps the accumulated offset over the usable spline length. On an open spline, <code class="language-plaintext highlighter-rouge">Off</code> prevents the offset from wrapping back to the start.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><a id="output-components"></a></p>
+
+<h2 id="выходные-компоненты">Output Components</h2>
+
+<p>If no output is assigned, <a href="#auto-create-instanced-mesh">Auto Create Instanced Mesh</a> creates an ISM and attaches it to <a href="#source-spline">Source Spline</a>. Each Builder has its own outputs. If the name is already taken, the new ISM gets a suffix.</p>
+
+<h3 id="builder-output-advanced">Advanced</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th style="text-align: left">Default</th>
+      <th style="text-align: left">Panzer IV (example)</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a id="auto-create-ism-in-blueprint-template"></a> <code class="language-plaintext highlighter-rouge">Auto Create ISM In Blueprint Template</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#auto-create-instanced-mesh">Auto Create Instanced Mesh = On</a></td>
+      <td style="text-align: left">Off</td>
+      <td style="text-align: left"><code data-panzer-example="builder" data-source-property="bAutoCreateBlueprintTemplateInstancedMeshes">Off</code></td>
+      <td>Allows Builder to create an ISM in the Blueprint component tree while editing.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>A manually assigned output keeps its parent component. Do not assign the same output to two Builders on one Actor.
+See the <a href="/Tread_And_Traverse/docs/track-builder-nodes.en.html">Blueprint node reference</a> for rebuilding, clearing, speed, and phase controls.</p>
+
+<p><a id="component-tick"></a><a id="primary-component-tick"></a></p>
+
+<nav class="doc-related" data-search-ignore="" aria-label="See also">
+  <p>See also: <a href="/Tread_And_Traverse/docs/track-physics-solver.en.html">Overview</a> · <a href="/Tread_And_Traverse/docs/track-settings-reference.en.html">Solver Settings</a>.</p>
+</nav>
+
+<div hidden="" data-search-ignore="" data-track-parameter-hints="/Tread_And_Traverse/assets/images/track/parameter-hints/"></div>
+<link rel="stylesheet" href="/Tread_And_Traverse/assets/css/track-parameter-hints.css" />
+
+<script defer="" src="/Tread_And_Traverse/assets/js/track-parameter-hints.js"></script>
+
+
+          
+
+<nav class="page-nav doc-pagination" data-doc-pagination data-search-ignore aria-label="Documentation pagination">
+  <a rel="prev" href="/Tread_And_Traverse/docs/track-manual-spline.en.html"><span aria-hidden="true">←</span> Builder Without Solver</a>
+  <a rel="next" href="/Tread_And_Traverse/docs/track-builder-nodes.en.html">Builder Blueprint Nodes <span aria-hidden="true">→</span></a>
+</nav>
+
+
+          
+          
+        </article>
+        
+        <aside class="doc-sidebar" aria-label="On this page">
+          <details id="outline-panel" class="doc-sidebar__panel" data-doc-sidebar open>
+            <summary>
+              <span>On this page</span>
+              <span class="doc-sidebar__chevron" aria-hidden="true"></span>
+            </summary>
+            <nav class="doc-sidebar__nav" data-doc-outline></nav>
+          </details>
+        </aside>
+        
+      </div>
+      
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div class="site-footer__masthead">
+          <a class="site-brand site-footer__brand" href="/Tread_And_Traverse/" aria-label="Tread & Traverse">
+            <span class="site-brand__mark">T&T</span>
+            <span class="site-brand__copy">
+              <strong>Tread & Traverse</strong>
+              <small>Unreal Engine Vehicle Systems</small>
+            </span>
+          </a>
+          <nav class="site-footer__social" aria-label="External profiles">
+            <a href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>
+            <a href="https://www.youtube.com/channel/UCYhmcNfCTzbTkSqaNLWj_eQ">YouTube</a>
+            <a href="https://www.linkedin.com/in/jstandante/?locale=en-US">LinkedIn</a>
+            <a href="https://www.artstation.com/andante_project">ArtStation</a>
+          </nav>
+        </div>
+
+        <div class="site-footer__groups">
+          <nav class="site-footer__group" aria-label="Documentation">
+  <h2>Documentation</h2>
+  <a href="/Tread_And_Traverse/en/">All sections</a>
+  
+    <a href="/Tread_And_Traverse/docs/track-physics-solver.en.html">Introduction</a><a href="/Tread_And_Traverse/docs/quick-start.en.html">Quick Start</a><a href="/Tread_And_Traverse/docs/compatibility.en.html">Compatibility</a>
+  
+</nav>
+<nav class="site-footer__group" aria-label="Reference">
+  <h2>Reference</h2>
+  
+    <a href="/Tread_And_Traverse/docs/track-builder-settings.en.html">Builder Settings</a>
+    <a href="/Tread_And_Traverse/docs/track-settings-reference.en.html">Solver Settings</a>
+    <a href="/Tread_And_Traverse/docs/track-solver-nodes.en.html">Solver Blueprint Nodes</a>
+    <a href="/Tread_And_Traverse/docs/track-builder-nodes.en.html">Builder Blueprint Nodes</a>
+  
+</nav>
+
+          <nav class="site-footer__group" aria-label="Project">
+            <h2>Project</h2>
+            <a href="/Tread_And_Traverse/docs/roadmap.en.html">Roadmap</a>
+            <a href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>
+            <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=bug_report.yml">Report a bug</a>
+            <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=feature_request.yml">Suggest an idea</a>
+          </nav>
+          <nav class="site-footer__group" aria-label="Andante Project">
+            <h2>Andante Project</h2>
+            <a href="https://www.fab.com/sellers/Andante%20Project">Fab</a>
+            <a href="https://www.artstation.com/andante_project">ArtStation</a>
+            <a href="https://www.youtube.com/channel/UCYhmcNfCTzbTkSqaNLWj_eQ">YouTube</a>
+            <a href="https://www.linkedin.com/in/jstandante/?locale=en-US">LinkedIn</a>
+          </nav>
+        </div>
+
+        <div class="site-footer__bottom">
+          <span>© 2026 JustAndante. All rights reserved.</span>
+          <small class="docs-translation-note">English translation generated with AI.</small>
+          <a class="site-footer__top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+        </div>
+      </div>
+    </footer>
+
+    
+    <script src="/Tread_And_Traverse/assets/js/blueprint-nodes.js?v="></script>
+    
+    <script src="/Tread_And_Traverse/assets/js/docs-navigation.js?v="></script>
+    <script src="/Tread_And_Traverse/assets/js/site-search.js?v="></script>
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var toggle = document.querySelector("[data-theme-toggle]");
+        var icon = document.querySelector("[data-theme-icon]");
+        var label = document.querySelector("[data-theme-label]");
+        var isRussian = root.lang.toLowerCase().indexOf("ru") === 0;
+
+        function renderTheme() {
+          var dark = root.dataset.theme === "dark";
+          if (icon) icon.textContent = dark ? "☾" : "☀";
+          if (label) label.textContent = dark ? (isRussian ? "Тёмная" : "Dark") : (isRussian ? "Светлая" : "Light");
+          if (toggle) toggle.setAttribute("aria-pressed", dark ? "true" : "false");
+        }
+
+        if (toggle) {
+          toggle.addEventListener("click", function () {
+            root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+            try { localStorage.setItem(root.dataset.themeStorageKey, root.dataset.theme); } catch (error) {}
+            renderTheme();
+          });
+        }
+        renderTheme();
+
+      }());
+    </script>
+  </body>
+</html>
+
+
+

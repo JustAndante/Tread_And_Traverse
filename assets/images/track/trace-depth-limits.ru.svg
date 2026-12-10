@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="370" viewBox="0 0 720 370" role="img" aria-labelledby="title desc">
+  <title id="title">Три предела трассировки Solver</title>
+  <desc id="desc">Вид сбоку для Line. Луч начинается над исходной точкой. От точки вниз отсчитаны Ground Trace Length (1), Maximum Ground Search Drop (2) и Maximum Ground Snap Drop (3). Найденная опора проходит проверку 2, но лежит ниже предела 3.</desc>
+  <rect width="720" height="370" fill="#17191d"/>
+  <path d="M28 218H102V251H329V343H28Z" fill="#313740" stroke="none"/>
+  <path d="M28 218H102V251H329" fill="none" stroke="#aeb7c5" stroke-width="2"/>
+  <path d="M289 148H628M289 198H377M289 294H493M289 340H611" fill="none" stroke="#808996" stroke-width="1.6" stroke-dasharray="5 6"/>
+  <path d="M277 67V251" fill="none" stroke="#aeb7c5" stroke-width="2" stroke-dasharray="7 5"/>
+  <path d="M277 251V340" stroke="#9aa4af" stroke-opacity=".48" stroke-width="2" stroke-dasharray="4 6"/>
+  <circle cx="277" cy="67" r="5" fill="#17191d" stroke="#aeb7c5" stroke-width="2"/>
+  <path d="M219 148H269" fill="none" stroke="#b6a0e8" stroke-width="1.8"/>
+  <circle cx="277" cy="148" r="7" fill="#b6a0e8" stroke="#17191d" stroke-width="2"/>
+  <path d="M270 244L284 258M284 244L270 258" fill="none" stroke="#e2e5e9" stroke-width="3"/>
+  <path d="M277 259V276H240" fill="none" stroke="#aeb7c5" stroke-width="1.5"/>
+  <g font-family="system-ui, sans-serif" font-size="24" fill="#e2e5e9">
+    <text x="32" y="75">Старт запроса</text>
+    <text x="32" y="155" fill="#c6b5ee">Исходная точка</text>
+    <text x="44" y="298">Найденная опора</text>
+  </g>
+  <g fill="none" stroke-width="2.8">
+    <path d="M375 148H391M383 148V198M375 198H391" stroke="#e8b876"/>
+    <path d="M491 148H507M499 148V294M491 294H507" stroke="#83d2bd"/>
+    <path d="M609 148H625M617 148V340M609 340H625" stroke="#b6a0e8"/>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="28" font-weight="600">
+    <text x="403" y="183" fill="#e8b876">3</text>
+    <text x="519" y="232" fill="#83d2bd">2</text>
+    <text x="637" y="256" fill="#c6b5ee">1</text>
+  </g>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 132">
+  <rect width="300" height="132" rx="5" fill="#1f252d"/>
+  <g fill="#29333e" stroke="#8c99a8" stroke-width="1.5">
+    <circle cx="60" cy="56" r="32"/><circle cx="123" cy="81" r="17"/>
+    <circle cx="173" cy="81" r="17"/><circle cx="223" cy="81" r="17"/>
+  </g>
+  <path d="M261 23H60a33 33 0 0 0 0 66c27 0 39 9 63 9h138" fill="none" stroke="#d6dfe8" stroke-width="3" stroke-linecap="round"/>
+  <g fill="#75dacc" stroke="#75dacc">
+    <path d="M174 98h32" stroke-width="2" fill="none"/><path d="m205 94 7 4-7 4z" stroke="none"/>
+    <circle cx="174" cy="98" r="4" stroke="#1f252d"/>
+  </g>
+  <g fill="#ffcb83" stroke="#ffcb83">
+    <path d="M123 98H96" stroke-width="2" fill="none"/><path d="m97 94-7 4 7 4z" stroke="none"/>
+    <circle cx="123" cy="98" r="4" stroke="#1f252d"/>
+  </g>
+  <g font-family="system-ui,sans-serif" font-size="12">
+    <text x="86" y="119" fill="#ffcb83">Б · переход</text>
+    <text x="171" y="119" fill="#75dacc">А · нижняя ветвь</text>
+  </g>
+</svg>

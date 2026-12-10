@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 132">
+  <rect width="300" height="132" rx="5" fill="#1f252d"/>
+  <circle cx="75" cy="64" r="33" fill="#29333e" stroke="#a2b1c1" stroke-width="1.5"/>
+  <path d="M131 16H75a48 48 0 0 0 0 96h56" fill="none" stroke="#75dacc" stroke-width="2.5"/>
+  <path d="M75 64H27" stroke="#b4c0cb" stroke-width="1.2"/>
+  <path d="M42 50v29M27 59v22" stroke="#b4c0cb" stroke-width="1.2"/>
+  <path d="M27 78h15m-11-3-4 3 4 3m7-6 4 3-4 3" fill="none" stroke="#ffcb83" stroke-width="1.4"/>
+  <circle cx="75" cy="64" r="3" fill="#d6dfe8"/>
+  <g font-family="system-ui,sans-serif" font-size="12">
+    <text x="146" y="31" fill="#75dacc">Контур гусеницы</text>
+    <text x="146" y="56" fill="#d6dfe8">Радиус катка</text>
+    <text x="146" y="81" fill="#ffcb83">Зазор</text>
+  </g>
+  <path d="M143 26h-16m16 25h-38m38 25h-22l-55 22H34V82" fill="none" stroke="#8798ab" stroke-width="1.15" stroke-linecap="round"/>
+</svg>

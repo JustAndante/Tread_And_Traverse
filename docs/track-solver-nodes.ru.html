@@ -1,0 +1,572 @@
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+  <head>
+    <meta charset="UTF-8">
+    <script>
+      (function () {
+        var key = "tt-docs-theme";
+        var saved;
+        try {
+          saved = localStorage.getItem(key);
+          if (saved !== "dark" && saved !== "light") {
+            saved = localStorage.getItem("tt-track-theme") || localStorage.getItem("tt-theme");
+            if (saved === "dark" || saved === "light") localStorage.setItem(key, saved);
+          }
+        } catch (error) {}
+        var preferred = "dark";
+        document.documentElement.dataset.themeStorageKey = key;
+        document.documentElement.dataset.theme = saved || preferred;
+      }());
+    </script>
+
+<!-- Begin Jekyll SEO tag v2.9.0 -->
+<title>Blueprint-ноды Solver | Tread &amp; Traverse</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Blueprint-ноды Solver" />
+<meta property="og:locale" content="ru" />
+<meta name="description" content="Ручной расчёт контура, сетевые профили и диагностика Track Physics Solver" />
+<meta name="twitter:description" property="og:description" content="Ручной расчёт контура, сетевые профили и диагностика Track Physics Solver" />
+<link rel="canonical" href="https://justandante.github.io/Tread_And_Traverse/docs/track-solver-nodes.ru.html" />
+<meta property="og:url" content="https://justandante.github.io/Tread_And_Traverse/docs/track-solver-nodes.ru.html" />
+<meta property="og:site_name" content="Tread &amp; Traverse" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Blueprint-ноды Solver" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"Ручной расчёт контура, сетевые профили и диагностика Track Physics Solver","headline":"Blueprint-ноды Solver","url":"https://justandante.github.io/Tread_And_Traverse/docs/track-solver-nodes.ru.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link rel="preload" href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700,800&display=swap" as="style" type="text/css" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@600;700&amp;display=swap">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111316">
+    <link rel="icon" type="image/svg+xml" href="/Tread_And_Traverse/assets/favicon.svg">
+    <link rel="stylesheet" href="/Tread_And_Traverse/assets/css/style.css?v=">
+    <link rel="stylesheet" href="/Tread_And_Traverse/assets/css/reader.css?v=">
+    <!-- start custom head snippets, customize with your own _includes/head-custom.html file -->
+
+<!-- Setup Google Analytics -->
+
+
+
+<!-- You can set your favicon here -->
+<!-- link rel="shortcut icon" type="image/x-icon" href="/Tread_And_Traverse/favicon.ico" -->
+
+<!-- end custom head snippets -->
+
+  </head>
+  <body class="docs-document has-docs-sidebar track-document">
+    <div id="top" aria-hidden="true"></div>
+    <a id="skip-to-content" href="#content">Перейти к содержанию</a>
+
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-brand" href="/Tread_And_Traverse/" aria-label="Tread & Traverse">
+          <span class="site-brand__mark">T&T</span>
+          <span class="site-brand__copy">
+            <strong>Tread & Traverse</strong>
+            <small>Unreal Engine Vehicle Systems</small>
+          </span>
+        </a>
+
+        
+        
+        
+        
+        
+        
+        
+        <nav class="site-nav" aria-label="Основная навигация">
+          
+          <div class="site-nav__primary">
+            <a class="site-nav__link" href="/Tread_And_Traverse/ru/">Документация</a>
+            <a class="site-nav__link" href="https://www.fab.com/sellers/Andante%20Project">Fab</a>
+            <a class="site-nav__link site-nav__link--secondary" href="/Tread_And_Traverse/docs/roadmap.ru.html">Roadmap</a>
+            <a class="site-nav__link site-nav__link--secondary" href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>
+          </div>
+          <form class="site-search" role="search" data-site-search-form data-search-index="/Tread_And_Traverse/search-index.json">
+            <span class="site-search__icon" aria-hidden="true"></span>
+            <input type="search" data-site-search-input aria-label="Поиск по документации" aria-expanded="false" aria-controls="site-search-results" autocomplete="off" placeholder="Поиск">
+            <div id="site-search-results" class="site-search__results" data-site-search-results hidden></div>
+          </form>
+          
+          <div class="site-nav__end">
+          <a data-language-link hreflang="ru" lang="ru" class="site-nav__link is-active" href="/Tread_And_Traverse/docs/track-solver-nodes.ru.html">Русский</a>
+          <a data-language-link hreflang="en" lang="en" class="site-nav__link " href="/Tread_And_Traverse/docs/track-solver-nodes.en.html">English</a>
+          
+          <details class="site-more">
+            <summary>Ещё</summary>
+            <div>
+              <a href="/Tread_And_Traverse/docs/roadmap.ru.html">Roadmap</a>
+              <button type="button" data-site-search-open>Поиск по сайту</button>
+              <a href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>
+              <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=bug_report.yml">Сообщить об ошибке</a>
+              
+              <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=feature_request.yml">Предложить идею</a>
+              <a href="https://www.youtube.com/channel/UCYhmcNfCTzbTkSqaNLWj_eQ">YouTube</a>
+              <a href="https://www.linkedin.com/in/jstandante/?locale=en-US">LinkedIn</a>
+              <a href="https://www.artstation.com/andante_project">ArtStation</a>
+              
+            </div>
+          </details>
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Переключить тему">
+            <span class="theme-toggle__icon" data-theme-icon aria-hidden="true">◐</span>
+            <span data-theme-label>Тема</span>
+          </button>
+          </div>
+        </nav>
+        
+        <div class="doc-tools">
+          <button type="button" data-doc-toggle="product" aria-controls="product-panel" aria-expanded="false">Разделы и поиск</button>
+          <button type="button" data-doc-toggle="outline" aria-controls="outline-panel" aria-expanded="false">На странице</button>
+        </div>
+        
+      </div>
+    </header>
+
+    <main id="content" class="main-content page-kind-reference docs-reader product-track" role="main">
+      
+      <div class="reference-shell has-product">
+        
+        <aside class="product-sidebar" aria-label="Разделы плагина">
+          
+          <div class="product-rail" data-product-rail>
+            
+            <button class="product-rail__utility" type="button" data-rail-search aria-controls="product-panel" aria-expanded="false" aria-label="Поиск по плагину" title="Поиск по плагину">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+            </button>
+            <nav class="product-rail__groups" data-rail-groups aria-label="Разделы документации"></nav>
+            <button class="product-rail__utility" type="button" data-doc-toggle="outline" aria-controls="outline-panel" aria-expanded="false" aria-label="На этой странице" title="На этой странице">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h.01M3 12h.01M3 19h.01"/></svg>
+            </button>
+          </div>
+          
+          <details id="product-panel" class="product-sidebar__panel" data-product-sidebar open>
+            <summary>
+              <span>Track Spline Builder</span>
+              <span class="doc-sidebar__chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="product-sidebar__body">
+              <a class="product-sidebar__back" href="/Tread_And_Traverse/ru/">← Вся документация</a>
+              
+
+<nav class="docs-entry-nav" data-nav-section="entry" aria-label="Начало работы с Track Spline Builder">
+
+  <a data-search-page href="/Tread_And_Traverse/docs/track-physics-solver.ru.html" >Введение</a>
+
+  <a data-search-page href="/Tread_And_Traverse/docs/quick-start.ru.html" >Быстрый старт</a>
+
+  <a data-search-page href="/Tread_And_Traverse/docs/compatibility.ru.html" >Совместимость</a>
+
+</nav>
+
+
+
+              <p class="product-version">Unreal Engine 5.4</p>
+
+              <label class="doc-search">
+                <span>Поиск по плагину</span>
+                <input type="search" data-doc-search  autocomplete="off" placeholder="Поиск по плагину…">
+              </label>
+              <div class="doc-search-results" data-doc-search-results hidden></div>
+              <p class="doc-search-status" data-doc-search-status role="status" aria-live="polite"></p>
+
+              <nav class="product-nav" aria-label="Разделы документации">
+
+  
+    
+    <details class="product-nav__group" data-nav-section="start" open>
+      <summary>Начало работы</summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-demo-play.ru.html" >Запуск демо</a>
+  
+
+  
+    
+    <details class="product-nav__branch" >
+      <summary><span>Примеры</span></summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-five-examples.ru.html" >Пять ходовых</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-demo-content.ru.html" >Состав демо</a>
+  
+
+</div>
+    </details>
+  
+
+  
+    
+    <details class="product-nav__branch" open>
+      <summary><span>Свой Pawn</span></summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-overview.ru.html" >0. Подготовка Pawn</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-manual-integration.ru.html" >1. Настройка ходовой и анимации</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-components.ru.html" >2. Добавление компонентов</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-solver.ru.html" >3. Настройка Solver</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-builder.ru.html" >4. Настройка Builder</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-check.ru.html" >5. Проверка в Play</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-demo-nodes.ru.html" >Привод и поворот</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-engine-rpm.ru.html" >Обороты двигателя</a>
+  
+
+</div>
+    </details>
+  
+
+</div>
+    </details>
+  
+    
+    <details class="product-nav__group" data-nav-section="components" open>
+      <summary>Компоненты</summary>
+      <div class="product-nav__children">
+  
+    
+    <details class="product-nav__branch" open>
+      <summary><a data-search-page href="/Tread_And_Traverse/docs/track-solver.ru.html" >Track Physics Solver</a></summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-wheel-shape.ru.html" >Автоподсчёт катков</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-quality-network.ru.html" >Сетевые профили Solver</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-settings-reference.ru.html" >Параметры Solver</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-solver-nodes.ru.html" aria-current="page">Blueprint-ноды Solver</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-diagnostics-reference.ru.html" >Диагностика Solver</a>
+  
+
+</div>
+    </details>
+  
+
+  
+    
+    <details class="product-nav__branch" >
+      <summary><a data-search-page href="/Tread_And_Traverse/docs/track-builder.ru.html" >Track Spline Builder</a></summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-links-motion.ru.html" >Звенья и движение</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-manual-spline.ru.html" >Builder без Solver</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-builder-settings.ru.html" >Параметры Builder</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-builder-nodes.ru.html" >Blueprint-ноды Builder</a>
+  
+
+</div>
+    </details>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-wheel-contact.ru.html" >Физический контакт катка</a>
+  
+
+</div>
+    </details>
+  
+    
+    <details class="product-nav__group" data-nav-section="help" >
+      <summary>Помощь</summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-troubleshooting.ru.html" >Сообщить об ошибке</a>
+  
+
+</div>
+    </details>
+  
+
+</nav>
+
+            </div>
+          </details>
+          
+          <button class="product-rail-toggle" type="button" data-rail-toggle aria-controls="product-panel" aria-expanded="false" aria-label="Развернуть панель" title="Развернуть панель">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4v16M4 12h10m-4-4 4 4-4 4"/></svg>
+            <span data-rail-toggle-label>Развернуть панель</span>
+          </button>
+          
+        </aside>
+        
+        <article class="doc-article" data-doc-article>
+          
+          
+
+<nav class="doc-breadcrumb" data-search-ignore aria-label="Положение в документации">
+  <a href="/Tread_And_Traverse/ru/">Документация</a>
+  
+    / <a href="/Tread_And_Traverse/docs/track-physics-solver.ru.html">Track Spline Builder</a>
+     / <span>Компоненты</span> / <a href="/Tread_And_Traverse/docs/track-solver.ru.html">Track Physics Solver</a>
+    / <span aria-current="page">Blueprint-ноды Solver</span>
+  
+</nav>
+
+          <h1 id="solver-nodes">Blueprint-ноды Solver</h1>
+
+<p>Для штатной работы Solver достаточно настроек компонента: вызывать эти ноды из Blueprint следует в особых случаях.</p>
+
+<h2 id="track-physics-solver--core">Управляющие точки и расчёт</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Нода</th>
+      <th>Назначение</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a id="условия-вызова"></a><a id="arrow-review-reader-startup"></a><a id="update-track-physics-spline"></a> <code class="language-plaintext highlighter-rouge">Update Track Physics Spline</code></td>
+      <td>Обновляет <code class="language-plaintext highlighter-rouge">Target Spline</code> с шагом <code class="language-plaintext highlighter-rouge">Delta Time</code>. Используйте, когда частоту и шаг расчёта задаёт Blueprint. В этом случае отключите <a href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#solve-every-tick">Solve Every Tick</a>, чтобы не дублировать расчёт.</td>
+    </tr>
+    <tr>
+      <td><a id="reset-track-physics-state"></a> <code class="language-plaintext highlighter-rouge">Reset Track Physics State</code></td>
+      <td>Сбрасывает физическое состояние симуляции гусеницы, не меняя уже построенный сплайн.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><a id="generate-controls-from-wheel-rig"></a><a id="entry-generate-controls-from-wheel-rig"></a>
+<a id="track-physics-solver--advanced"></a><a id="track-physics-solver--внутренний-вызов"></a><a id="entry-rebuild-track-spline-now"></a><a id="entry-rebuild-track-physics-spline"></a><a id="rebuild-track-physics-spline"></a></p>
+
+<p>После смены меша, костей или радиусов Solver <a href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#automatic-controls">обновляет управляющие точки</a> при следующем расчёте. Отдельного вызова для генерации не нужно.</p>
+
+<p>Для разовой пересборки в текущем событии Blueprint вызовите <code class="language-plaintext highlighter-rouge">Update Track Physics Spline</code> с <strong>Delta Time = 0</strong> и включённым <strong>Reinitialize Track State</strong>. Solver перестроит контур по текущей позе подвески, сбросит скорости точек и сохранённые попадания трассировок; связанный Builder сразу пересоберёт звенья.</p>
+
+<h2 id="track-physics-solver--runtime-quality">Профили качества</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Нода</th>
+      <th>Назначение</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a id="refresh-runtime-quality-selection"></a> <code class="language-plaintext highlighter-rouge">Refresh Runtime Quality Selection</code></td>
+      <td>Повторно выбирает профиль на текущей копии Solver, не дожидаясь <a href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#selection-update-interval">Selection Update Interval</a>. Вызывайте, если необходим новый профиль сразу после смены настроек, камеры или управляемого Pawn.</td>
+    </tr>
+    <tr>
+      <td><a id="get-effective-runtime-quality"></a> <code class="language-plaintext highlighter-rouge">Get Effective Runtime Quality</code></td>
+      <td>Возвращает применённый профиль текущего Solver. Вне игры или до первого выбора возвращает <code class="language-plaintext highlighter-rouge">Manual / Fallback Quality</code>.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><a id="set-external-runtime-quality"></a><a id="clear-external-runtime-quality"></a>Для выбора профиля средствами Blueprint установите <strong>Quality Selection = Manual</strong> и запишите <a href="/Tread_And_Traverse/docs/track-settings-reference.ru.html#manual-fallback-quality">Manual / Fallback Quality</a>. Solver применит значение при следующем Tick. Если профиль нужен в том же событии или Tick выключен, вызовите <a href="#refresh-runtime-quality-selection">Refresh Runtime Quality Selection</a>.</p>
+
+<p><a id="track-physics-solver--setup"></a></p>
+
+<h2 id="track-physics-solver--diagnostics">Диагностика</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Нода</th>
+      <th>Назначение</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a id="auto-assign-components"></a><a id="entry-auto-assign-components"></a><a id="get-solved-track-point-count"></a><a id="entry-get-solved-track-point-count"></a><a id="validate-setup"></a> <code class="language-plaintext highlighter-rouge">Validate Setup</code></td>
+      <td>Возвращает <code class="language-plaintext highlighter-rouge">String</code>: одна строка на каждую найденную проблему. Если проблем не обнаружено, вывод пустой.</td>
+    </tr>
+  </tbody>
+</table>
+
+<figure class="doc-figure unreal-shot" id="validate-setup-output">
+  <a href="/Tread_And_Traverse/assets/images/track-nodes/track-validate-setup-output.png"><img src="/Tread_And_Traverse/assets/images/track-nodes/track-validate-setup-output.png" alt="Output Log: Target Spline not found: TrackSpline_L_Typo." loading="lazy" width="1110" height="176" /></a>
+  <figcaption><strong>Вывод Validate Setup.</strong> В Target Spline указано имя несуществующего компонента.</figcaption>
+</figure>
+
+          
+
+<nav class="page-nav doc-pagination" data-doc-pagination data-search-ignore aria-label="Переходы по документации">
+  <a rel="prev" href="/Tread_And_Traverse/docs/track-settings-reference.ru.html"><span aria-hidden="true">←</span> Параметры Solver</a>
+  <a rel="next" href="/Tread_And_Traverse/docs/track-diagnostics-reference.ru.html">Диагностика Solver <span aria-hidden="true">→</span></a>
+</nav>
+
+
+          
+
+
+
+
+<nav class="doc-contribute" aria-label="Исправления документации" data-search-ignore>
+  <a data-doc-correction href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=documentation.yml&amp;page_url=https%3A%2F%2Fjustandante.github.io%2FTread_And_Traverse%2Fdocs%2Ftrack-solver-nodes.ru.html&amp;title=%5BDocs%5D%3A+%D0%98%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5+%E2%80%94+Blueprint-%D0%BD%D0%BE%D0%B4%D1%8B+Solver" target="_blank" rel="noopener noreferrer">Предложить исправление <span aria-hidden="true">↗</span></a>
+  <a data-doc-inaccuracy href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=documentation.yml&amp;page_url=https%3A%2F%2Fjustandante.github.io%2FTread_And_Traverse%2Fdocs%2Ftrack-solver-nodes.ru.html&amp;title=%5BDocs%5D%3A+Blueprint-%D0%BD%D0%BE%D0%B4%D1%8B+Solver" target="_blank" rel="noopener noreferrer">Сообщить о неточности <span aria-hidden="true">↗</span></a>
+</nav>
+
+          
+        </article>
+        
+        <aside class="doc-sidebar" aria-label="Содержание страницы">
+          <details id="outline-panel" class="doc-sidebar__panel" data-doc-sidebar open>
+            <summary>
+              <span>На этой странице</span>
+              <span class="doc-sidebar__chevron" aria-hidden="true"></span>
+            </summary>
+            <nav class="doc-sidebar__nav" data-doc-outline></nav>
+          </details>
+        </aside>
+        
+      </div>
+      
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div class="site-footer__masthead">
+          <a class="site-brand site-footer__brand" href="/Tread_And_Traverse/" aria-label="Tread & Traverse">
+            <span class="site-brand__mark">T&T</span>
+            <span class="site-brand__copy">
+              <strong>Tread & Traverse</strong>
+              <small>Unreal Engine Vehicle Systems</small>
+            </span>
+          </a>
+          <nav class="site-footer__social" aria-label="Внешние площадки">
+            <a href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>
+            <a href="https://www.youtube.com/channel/UCYhmcNfCTzbTkSqaNLWj_eQ">YouTube</a>
+            <a href="https://www.linkedin.com/in/jstandante/?locale=en-US">LinkedIn</a>
+            <a href="https://www.artstation.com/andante_project">ArtStation</a>
+          </nav>
+        </div>
+
+        <div class="site-footer__groups">
+          <nav class="site-footer__group" aria-label="Документация">
+  <h2>Документация</h2>
+  <a href="/Tread_And_Traverse/ru/">Все разделы</a>
+  
+    <a href="/Tread_And_Traverse/docs/track-physics-solver.ru.html">Введение</a><a href="/Tread_And_Traverse/docs/quick-start.ru.html">Быстрый старт</a><a href="/Tread_And_Traverse/docs/compatibility.ru.html">Совместимость</a>
+  
+</nav>
+<nav class="site-footer__group" aria-label="Справочник">
+  <h2>Справочник</h2>
+  
+    <a href="/Tread_And_Traverse/docs/track-builder-settings.ru.html">Настройки Builder</a>
+    <a href="/Tread_And_Traverse/docs/track-settings-reference.ru.html">Настройки Solver</a>
+    <a href="/Tread_And_Traverse/docs/track-solver-nodes.ru.html">Blueprint-ноды Solver</a>
+    <a href="/Tread_And_Traverse/docs/track-builder-nodes.ru.html">Blueprint-ноды Builder</a>
+  
+</nav>
+
+          <nav class="site-footer__group" aria-label="Проект">
+            <h2>Проект</h2>
+            <a href="/Tread_And_Traverse/docs/roadmap.ru.html">Roadmap</a>
+            <a href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>
+            <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=bug_report.yml">Сообщить об ошибке</a>
+            <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=feature_request.yml">Предложить идею</a>
+          </nav>
+          <nav class="site-footer__group" aria-label="Andante Project">
+            <h2>Andante Project</h2>
+            <a href="https://www.fab.com/sellers/Andante%20Project">Fab</a>
+            <a href="https://www.artstation.com/andante_project">ArtStation</a>
+            <a href="https://www.youtube.com/channel/UCYhmcNfCTzbTkSqaNLWj_eQ">YouTube</a>
+            <a href="https://www.linkedin.com/in/jstandante/?locale=en-US">LinkedIn</a>
+          </nav>
+        </div>
+
+        <div class="site-footer__bottom">
+          <span>© 2026 JustAndante. All rights reserved.</span>
+          
+          <a class="site-footer__top" href="#top">Наверх <span aria-hidden="true">↑</span></a>
+        </div>
+      </div>
+    </footer>
+
+    
+    <script type="application/json" id="track-node-shot-data" data-search-ignore>{"Rebuild Track":{"image":"/assets/images/track-nodes/track-node-rebuild-track.png","width":486,"height":231,"scale":1.5,"function":"/Script/TrackSplineBuilder.TrackSplineBuilderComponent:RebuildTrack"},"Update Track Offset":{"image":"/assets/images/track-nodes/track-node-update-track-offset.png","width":494,"height":303,"scale":1.5,"function":"/Script/TrackSplineBuilder.TrackSplineBuilderComponent:UpdateTrackOffset"},"Get Expected Link Count":{"image":"/assets/images/track-nodes/track-node-get-expected-link-count.png","width":486,"height":183,"scale":1.5,"function":"/Script/TrackSplineBuilder.TrackSplineBuilderComponent:GetExpectedLinkCount"},"Update Track Physics Spline":{"image":"/assets/images/track-nodes/track-node-update-track-physics-spline-reinitialize.png","width":492,"height":335,"scale":1.5,"function":"/Script/TrackSplineBuilder.TrackPhysicsSolverComponent:UpdateTrackSpline"},"Auto Assign Components":{"image":"/assets/images/track-nodes/track-node-auto-assign-components.png","width":492,"height":231,"scale":1.5,"function":"/Script/TrackSplineBuilder.TrackPhysicsSolverComponent:AutoAssignComponents"},"Validate Setup":{"image":"/assets/images/track-nodes/track-node-validate-setup-current.png","width":492,"height":231,"scale":1.5,"function":"/Script/TrackSplineBuilder.TrackPhysicsSolverComponent:ValidateSetup"},"Reset Track Physics State":{"image":"/assets/images/track-nodes/track-node-reset-track-physics-state.png","width":492,"height":231,"scale":1.5,"function":"/Script/TrackSplineBuilder.TrackPhysicsSolverComponent:ResetPhysicsState"},"Refresh Runtime Quality Selection":{"image":"/assets/images/track-nodes/track-node-refresh-runtime-quality-selection.png","width":492,"height":231,"scale":1.5,"function":"/Script/TrackSplineBuilder.TrackPhysicsSolverComponent:RefreshRuntimeQualitySelection"},"Get Effective Runtime Quality":{"image":"/assets/images/track-nodes/track-node-get-effective-runtime-quality.png","width":492,"height":183,"scale":1.5,"function":"/Script/TrackSplineBuilder.TrackPhysicsSolverComponent:GetEffectiveRuntimeQualityMode"},"Apply Tracked Vehicle Differential Drive":{"image":"/assets/images/track-nodes/track-node-apply-tracked-vehicle-differential-drive-internal.png","width":592,"height":564,"scale":1.5,"function":"/Script/TrackSplineBuilder.TrackedVehicleBlueprintLibrary:ApplyTrackedVehicleDifferentialDrive"},"Get Tracked Vehicle Engine RPM":{"image":"/assets/images/track-nodes/track-node-get-tracked-vehicle-engine-rpm.png","width":519,"height":232,"scale":1.5,"function":"/Script/TrackSplineBuilder.TrackedVehicleBlueprintLibrary:GetTrackedVehicleEngineRPM"},"Advance Wheel Rotation Phase":{"image":"/assets/images/track-nodes/track-node-advance-wheel-rotation-phase.png","width":453,"height":227,"scale":1.5,"function":"/Script/TrackSplineBuilder.TrackSplineBlueprintLibrary:AdvanceWheelRotationPhase"},"Advance Track Distance Phase":{"image":"/assets/images/track-nodes/track-node-advance-track-distance-phase.png","width":453,"height":216,"scale":1.5,"function":"/Script/TrackSplineBuilder.TrackSplineBlueprintLibrary:AdvanceTrackDistancePhase"},"Set Tracked Vehicle Automatic Downshift Guard Enabled":{"image":"/assets/images/track-nodes/track-node-set-tracked-vehicle-automatic-downshift-guard-enabled.png","width":656,"height":282,"scale":1.5,"function":"/Script/TrackSplineBuilder.TrackedVehicleRPMComponent:SetAutomaticDownshiftGuardEnabled"},"Rebuild Track Spline Now":{"image":"/assets/images/track-nodes/track-node-rebuild-track-spline-now.png","width":492,"height":231,"scale":1.5,"function":"/Script/TrackSplineBuilder.TrackPhysicsSolverComponent:RebuildTrackSplineNow"}}</script>
+    <script src="/Tread_And_Traverse/assets/js/track-native-nodes.js?v=" data-baseurl="/Tread_And_Traverse"></script>
+    
+    <script src="/Tread_And_Traverse/assets/js/docs-navigation.js?v="></script>
+    <script src="/Tread_And_Traverse/assets/js/site-search.js?v="></script>
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var toggle = document.querySelector("[data-theme-toggle]");
+        var icon = document.querySelector("[data-theme-icon]");
+        var label = document.querySelector("[data-theme-label]");
+        var isRussian = root.lang.toLowerCase().indexOf("ru") === 0;
+
+        function renderTheme() {
+          var dark = root.dataset.theme === "dark";
+          if (icon) icon.textContent = dark ? "☾" : "☀";
+          if (label) label.textContent = dark ? (isRussian ? "Тёмная" : "Dark") : (isRussian ? "Светлая" : "Light");
+          if (toggle) toggle.setAttribute("aria-pressed", dark ? "true" : "false");
+        }
+
+        if (toggle) {
+          toggle.addEventListener("click", function () {
+            root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+            try { localStorage.setItem(root.dataset.themeStorageKey, root.dataset.theme); } catch (error) {}
+            renderTheme();
+          });
+        }
+        renderTheme();
+
+      }());
+    </script>
+  </body>
+</html>
+
+
+

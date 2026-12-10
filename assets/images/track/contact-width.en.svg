@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="360" viewBox="0 0 1000 360" role="img" aria-labelledby="title desc">
+  <title id="title">Visual width and contact query width</title>
+  <desc id="desc">Top view. Builder's transverse Y scale changes link instance width; Solver samples the surface at the center and edges of Track Contact Width. These are separate settings.</desc>
+  <rect width="1000" height="360" fill="#17191d"/>
+  <g font-family="system-ui,sans-serif" font-size="20" fill="#e2e5e9">
+    <text x="80" y="42">Builder · top view</text><text x="560" y="42">Solver · top view</text>
+    <g fill="#313740" stroke="#aeb7c5" stroke-width="2">
+      <rect x="165" y="115" width="190" height="33" rx="3"/><rect x="165" y="155" width="190" height="33" rx="3"/><rect x="165" y="195" width="190" height="33" rx="3"/>
+    </g>
+    <path d="M260 87V253M735 87V253" stroke="#b6a0e8" stroke-width="2" stroke-dasharray="7 6"/>
+    <rect x="640" y="115" width="190" height="113" fill="#83d2bd" fill-opacity=".08" stroke="#83d2bd" stroke-width="2" stroke-dasharray="7 5"/>
+    <g fill="#83d2bd"><circle cx="640" cy="172" r="5"/><circle cx="735" cy="172" r="5"/><circle cx="830" cy="172" r="5"/></g>
+    <g fill="none" stroke="#e8b876" stroke-width="2">
+      <path d="M165 75H355M174 69L165 75L174 81M346 69L355 75L346 81"/>
+      <path d="M640 75H830M649 69L640 75L649 81M821 69L830 75L821 81"/>
+    </g>
+    <text x="80" y="283" fill="#e8b876">Instance Scale · transverse Y axis</text>
+    <text x="560" y="283" fill="#e8b876">Track Contact Width · full width</text>
+    <text x="80" y="319" font-size="18" fill="#aeb7c5">Changes visible link width</text>
+    <text x="560" y="319" font-size="18" fill="#aeb7c5">Changes queries, not the mesh</text>
+  </g>
+</svg>

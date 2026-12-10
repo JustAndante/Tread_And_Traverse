@@ -1,0 +1,794 @@
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8">
+    <script>
+      (function () {
+        var key = "tt-docs-theme";
+        var saved;
+        try {
+          saved = localStorage.getItem(key);
+          if (saved !== "dark" && saved !== "light") {
+            saved = localStorage.getItem("tt-track-theme") || localStorage.getItem("tt-theme");
+            if (saved === "dark" || saved === "light") localStorage.setItem(key, saved);
+          }
+        } catch (error) {}
+        var preferred = "dark";
+        document.documentElement.dataset.themeStorageKey = key;
+        document.documentElement.dataset.theme = saved || preferred;
+      }());
+    </script>
+
+<!-- Begin Jekyll SEO tag v2.9.0 -->
+<title>Track — Demo content | Tread &amp; Traverse</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Track — Demo content" />
+<meta property="og:locale" content="en" />
+<meta name="description" content="Folders and assets for the five demo vehicles" />
+<meta name="twitter:description" property="og:description" content="Folders and assets for the five demo vehicles" />
+<link rel="canonical" href="https://justandante.github.io/Tread_And_Traverse/docs/track-demo-content.en.html" />
+<meta property="og:url" content="https://justandante.github.io/Tread_And_Traverse/docs/track-demo-content.en.html" />
+<meta property="og:site_name" content="Tread &amp; Traverse" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Track — Demo content" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"Folders and assets for the five demo vehicles","headline":"Track — Demo content","url":"https://justandante.github.io/Tread_And_Traverse/docs/track-demo-content.en.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link rel="preload" href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700,800&display=swap" as="style" type="text/css" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@600;700&amp;display=swap">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111316">
+    <link rel="icon" type="image/svg+xml" href="/Tread_And_Traverse/assets/favicon.svg">
+    <link rel="stylesheet" href="/Tread_And_Traverse/assets/css/style.css?v=">
+    <link rel="stylesheet" href="/Tread_And_Traverse/assets/css/reader.css?v=">
+    <!-- start custom head snippets, customize with your own _includes/head-custom.html file -->
+
+<!-- Setup Google Analytics -->
+
+
+
+<!-- You can set your favicon here -->
+<!-- link rel="shortcut icon" type="image/x-icon" href="/Tread_And_Traverse/favicon.ico" -->
+
+<!-- end custom head snippets -->
+
+  </head>
+  <body class="docs-document has-docs-sidebar track-document">
+    <div id="top" aria-hidden="true"></div>
+    <a id="skip-to-content" href="#content">Skip to content</a>
+
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-brand" href="/Tread_And_Traverse/" aria-label="Tread & Traverse">
+          <span class="site-brand__mark">T&T</span>
+          <span class="site-brand__copy">
+            <strong>Tread & Traverse</strong>
+            <small>Unreal Engine Vehicle Systems</small>
+          </span>
+        </a>
+
+        
+        
+        
+        
+        
+        
+        
+        <nav class="site-nav" aria-label="Main navigation">
+          
+          <div class="site-nav__primary">
+            <a class="site-nav__link" href="/Tread_And_Traverse/en/">Documentation</a>
+            <a class="site-nav__link" href="https://www.fab.com/sellers/Andante%20Project">Fab</a>
+            <a class="site-nav__link site-nav__link--secondary" href="/Tread_And_Traverse/docs/roadmap.en.html">Roadmap</a>
+            <a class="site-nav__link site-nav__link--secondary" href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>
+          </div>
+          <form class="site-search" role="search" data-site-search-form data-search-index="/Tread_And_Traverse/search-index.json">
+            <span class="site-search__icon" aria-hidden="true"></span>
+            <input type="search" data-site-search-input aria-label="Search documentation" aria-expanded="false" aria-controls="site-search-results" autocomplete="off" placeholder="Search">
+            <div id="site-search-results" class="site-search__results" data-site-search-results hidden></div>
+          </form>
+          
+          <div class="site-nav__end">
+          <a data-language-link hreflang="ru" lang="ru" class="site-nav__link " href="/Tread_And_Traverse/docs/track-demo-content.ru.html">Русский</a>
+          <a data-language-link hreflang="en" lang="en" class="site-nav__link is-active" href="/Tread_And_Traverse/docs/track-demo-content.en.html">English</a>
+          
+          <details class="site-more">
+            <summary>More</summary>
+            <div>
+              <a href="/Tread_And_Traverse/docs/roadmap.en.html">Roadmap</a>
+              <button type="button" data-site-search-open>Search site</button>
+              <a href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>
+              <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=bug_report.yml">Report a bug</a>
+              
+              <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=feature_request.yml">Suggest an idea</a>
+              <a href="https://www.youtube.com/channel/UCYhmcNfCTzbTkSqaNLWj_eQ">YouTube</a>
+              <a href="https://www.linkedin.com/in/jstandante/?locale=en-US">LinkedIn</a>
+              <a href="https://www.artstation.com/andante_project">ArtStation</a>
+              
+            </div>
+          </details>
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme">
+            <span class="theme-toggle__icon" data-theme-icon aria-hidden="true">◐</span>
+            <span data-theme-label>Theme</span>
+          </button>
+          </div>
+        </nav>
+        
+        <div class="doc-tools">
+          <button type="button" data-doc-toggle="product" aria-controls="product-panel" aria-expanded="false">Sections & search</button>
+          <button type="button" data-doc-toggle="outline" aria-controls="outline-panel" aria-expanded="false">On this page</button>
+        </div>
+        
+      </div>
+    </header>
+
+    <main id="content" class="main-content page-kind-reference docs-reader product-track" role="main">
+      
+      <div class="reference-shell has-product">
+        
+        <aside class="product-sidebar" aria-label="Plugin sections">
+          
+          <div class="product-rail" data-product-rail>
+            
+            <button class="product-rail__utility" type="button" data-rail-search aria-controls="product-panel" aria-expanded="false" aria-label="Search this plugin" title="Search this plugin">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+            </button>
+            <nav class="product-rail__groups" data-rail-groups aria-label="Documentation sections"></nav>
+            <button class="product-rail__utility" type="button" data-doc-toggle="outline" aria-controls="outline-panel" aria-expanded="false" aria-label="On this page" title="On this page">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h.01M3 12h.01M3 19h.01"/></svg>
+            </button>
+          </div>
+          
+          <details id="product-panel" class="product-sidebar__panel" data-product-sidebar open>
+            <summary>
+              <span>Track Spline Builder</span>
+              <span class="doc-sidebar__chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="product-sidebar__body">
+              <a class="product-sidebar__back" href="/Tread_And_Traverse/en/">← All documentation</a>
+              
+
+<nav class="docs-entry-nav" data-nav-section="entry" aria-label="Getting started with Track Spline Builder">
+
+  <a data-search-page href="/Tread_And_Traverse/docs/track-physics-solver.en.html" >Introduction</a>
+
+  <a data-search-page href="/Tread_And_Traverse/docs/quick-start.en.html" >Quick Start</a>
+
+  <a data-search-page href="/Tread_And_Traverse/docs/compatibility.en.html" >Compatibility</a>
+
+</nav>
+
+
+
+              <p class="product-version">Unreal Engine 5.4</p>
+
+              <label class="doc-search">
+                <span>Search this plugin</span>
+                <input type="search" data-doc-search  autocomplete="off" placeholder="Search this plugin…">
+              </label>
+              <div class="doc-search-results" data-doc-search-results hidden></div>
+              <p class="doc-search-status" data-doc-search-status role="status" aria-live="polite"></p>
+
+              <nav class="product-nav" aria-label="Documentation sections">
+
+  
+    
+    <details class="product-nav__group" data-nav-section="start" open>
+      <summary>Getting Started</summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-demo-play.en.html" >Run the Demo</a>
+  
+
+  
+    
+    <details class="product-nav__branch" open>
+      <summary><span>Examples</span></summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-five-examples.en.html" >Five Track Layouts</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-demo-content.en.html" aria-current="page">Demo Contents</a>
+  
+
+</div>
+    </details>
+  
+
+  
+    
+    <details class="product-nav__branch" open>
+      <summary><span>Your Own Pawn</span></summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-overview.en.html" >0. Prepare the Pawn</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-manual-integration.en.html" >1. Suspension and Animation</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-components.en.html" >2. Add the Components</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-solver.en.html" >3. Set Up Solver</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-builder.en.html" >4. Set Up Builder</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-check.en.html" >5. Check in Play</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-demo-nodes.en.html" >Drive and Steering</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-engine-rpm.en.html" >Engine RPM</a>
+  
+
+</div>
+    </details>
+  
+
+</div>
+    </details>
+  
+    
+    <details class="product-nav__group" data-nav-section="components" >
+      <summary>Components</summary>
+      <div class="product-nav__children">
+  
+    
+    <details class="product-nav__branch" >
+      <summary><a data-search-page href="/Tread_And_Traverse/docs/track-solver.en.html" >Track Physics Solver</a></summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-wheel-shape.en.html" >Automatic Wheel Setup</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-quality-network.en.html" >Solver Network Profiles</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-settings-reference.en.html" >Solver Settings</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-solver-nodes.en.html" >Solver Blueprint Nodes</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-diagnostics-reference.en.html" >Solver Diagnostics</a>
+  
+
+</div>
+    </details>
+  
+
+  
+    
+    <details class="product-nav__branch" >
+      <summary><a data-search-page href="/Tread_And_Traverse/docs/track-builder.en.html" >Track Spline Builder</a></summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-links-motion.en.html" >Links and Motion</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-manual-spline.en.html" >Builder Without Solver</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-builder-settings.en.html" >Builder Settings</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-builder-nodes.en.html" >Builder Blueprint Nodes</a>
+  
+
+</div>
+    </details>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-wheel-contact.en.html" >Physical Wheel Contact</a>
+  
+
+</div>
+    </details>
+  
+    
+    <details class="product-nav__group" data-nav-section="help" >
+      <summary>Help</summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-troubleshooting.en.html" >Report a Bug</a>
+  
+
+</div>
+    </details>
+  
+
+</nav>
+
+            </div>
+          </details>
+          
+          <button class="product-rail-toggle" type="button" data-rail-toggle aria-controls="product-panel" aria-expanded="false" aria-label="Expand sidebar" title="Expand sidebar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4v16M4 12h10m-4-4 4 4-4 4"/></svg>
+            <span data-rail-toggle-label>Expand sidebar</span>
+          </button>
+          
+        </aside>
+        
+        <article class="doc-article" data-doc-article>
+          
+          
+
+<nav class="doc-breadcrumb" data-search-ignore aria-label="Breadcrumb">
+  <a href="/Tread_And_Traverse/en/">Documentation</a>
+  
+    / <a href="/Tread_And_Traverse/docs/track-physics-solver.en.html">Track Spline Builder</a>
+     / <span>Getting Started</span> / <span>Examples</span>
+    / <span aria-current="page">Demo Contents</span>
+  
+</nav>
+
+          <h1 id="demo-content">Demo content</h1>
+
+<p>This page lists the demo project’s folders and assets. See <a href="/Tread_And_Traverse/docs/track-demo-play.en.html">Run the demo</a> to start it, or <a href="/Tread_And_Traverse/docs/track-five-examples.en.html">Five layouts</a> to compare the vehicles.</p>
+
+<h2 id="system">Plugin directories</h2>
+
+<p>The assets are under <strong>Track Spline Builder Content → TreadAndTraverseDemo</strong>. In the Content Browser, enable <strong>Settings → Show Plugin Content</strong> to see the folder.</p>
+
+<div class="track-plugin-content-guide">
+
+
+
+
+
+
+
+
+
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="reader-content-browser" style="max-width: 1420px; --shot-width: 1400">
+  <a class="unreal-shot__image" href="/Tread_And_Traverse/assets/images/baked/9152daa788a4c56d9dace8b7.png" target="_blank" rel="noopener" aria-label="Locating Settings — open full size" data-baked-art=""><img src="/Tread_And_Traverse/assets/images/baked/9152daa788a4c56d9dace8b7.png" alt="Locating Settings" width="1400" height="850" loading="lazy" decoding="async" /></a>
+  <figcaption><strong>Locating Settings.</strong> Full Content Browser view. Settings is at the upper right, highlighted in yellow; the adjacent image shows its menu. Open a Content Browser through Window → Content Browser.
+    
+  </figcaption>
+</figure>
+
+<div class="track-settings-menu-shot">
+
+
+
+
+
+
+
+
+
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="five-show-plugin-content" style="max-width: 670px; --shot-width: 650">
+  <a class="unreal-shot__image" href="/Tread_And_Traverse/assets/images/baked/7f8de2ca31e3628d47774458.png" target="_blank" rel="noopener" aria-label="Show Plugin Content — open full size" data-baked-art=""><img src="/Tread_And_Traverse/assets/images/baked/7f8de2ca31e3628d47774458.png" alt="Show Plugin Content" width="650" height="1250" loading="lazy" decoding="async" /></a>
+  <figcaption><strong>Show Plugin Content.</strong> The plugin-content visibility option in the Content Browser Settings menu.
+    
+  </figcaption>
+</figure>
+
+</div>
+</div>
+
+<p>Folders <code class="language-plaintext highlighter-rouge">01_T34_Demo</code> through <code class="language-plaintext highlighter-rouge">05_Sherman_Demo</code> contain the individual vehicle assets. <code class="language-plaintext highlighter-rouge">VehicleCore</code> contains shared Blueprints and input assets; <code class="language-plaintext highlighter-rouge">DemoShared</code> contains the map, meshes, materials, and audio.</p>
+
+<h2 id="examples">Vehicle assets</h2>
+
+<p>The <a href="/Tread_And_Traverse/docs/track-five-examples.en.html#panzer-iv">Panzer IV</a> in <code class="language-plaintext highlighter-rouge">02_PanzerIV_Demo</code> is one example. The other four vehicles have the same kinds of assets: a <a href="https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-assets-in-unreal-engine">Skeletal Mesh</a>, <a href="https://dev.epicgames.com/documentation/unreal-engine/skeletons-in-unreal-engine">Skeleton</a>, <a href="/Tread_And_Traverse/docs/track-manual-integration.en.html#animation-blueprint">Animation Blueprint</a>, <a href="https://dev.epicgames.com/documentation/unreal-engine/physics-asset-editor-in-unreal-engine">Physics Asset</a>, <a href="/Tread_And_Traverse/docs/track-five-examples.en.html#shared">vehicle Blueprint</a>, and <a href="/Tread_And_Traverse/docs/track-manual-integration.en.html#physics-wheels">physical wheel classes</a>.</p>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="five-panzer-assets" style="max-width: 1320px; --shot-width: 1300">
+  <a class="unreal-shot__image" href="/Tread_And_Traverse/assets/images/unreal/five-panzer-assets.png" target="_blank" rel="noopener" aria-label="Panzer IV assets — open full size">
+    <img src="/Tread_And_Traverse/assets/images/unreal/five-panzer-assets.png" alt="Panzer IV assets" width="1300" height="650" loading="lazy" decoding="async" />
+    
+    
+    
+    
+  </a>
+  <figcaption><strong>Panzer IV assets.</strong> Combined assets from the 02_PanzerIV_Demo subfolders: Blueprint, Animation Blueprint, Physics Asset, Skeleton and Skeletal Mesh.
+    
+  </figcaption>
+</figure>
+
+<table>
+  <thead>
+    <tr>
+      <th>Folder</th>
+      <th>Assets</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Mesh/RunningGear</code></td>
+      <td>Skeletal Mesh <code class="language-plaintext highlighter-rouge">SK_PanzerIV</code>, Skeleton <code class="language-plaintext highlighter-rouge">S_PanzerIV</code>, Animation Blueprint <code class="language-plaintext highlighter-rouge">ABP_PanzerIV</code>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Physics</code></td>
+      <td>Physics Asset <code class="language-plaintext highlighter-rouge">P_PanzerIV</code>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Blueprint/Pawn</code></td>
+      <td>Vehicle Blueprint <code class="language-plaintext highlighter-rouge">BP_PanzerIV</code>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Blueprint/Wheels</code></td>
+      <td><code class="language-plaintext highlighter-rouge">BP_Wheel_PanzerIV</code> for the lower road wheels; <code class="language-plaintext highlighter-rouge">BP_PanzerIV_Bogies_EndWheel_Front</code> and <code class="language-plaintext highlighter-rouge">BP_PanzerIV_Bogies_EndWheel_Rear</code> for the front and rear end supports.</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="track-vehicle-gallery">
+
+
+
+
+
+
+
+
+
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="five-panzer-mesh-isometric" style="max-width: 1300px; --shot-width: 1280">
+  <a class="unreal-shot__image" href="/Tread_And_Traverse/assets/images/unreal/five-panzer-mesh-isometric.png" target="_blank" rel="noopener" aria-label="Panzer IV running gear — open full size">
+    <img src="/Tread_And_Traverse/assets/images/unreal/five-panzer-mesh-isometric.png" alt="Panzer IV running gear" width="1280" height="720" loading="lazy" decoding="async" />
+    
+    
+    
+    
+  </a>
+  <figcaption><strong>Panzer IV running gear.</strong> SK_PanzerIV Skeletal Mesh in its reference pose, without the separate hull and track links.
+    
+  </figcaption>
+</figure>
+
+
+
+
+
+
+
+
+
+
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="five-panzer-isometric" style="max-width: 908px; --shot-width: 888">
+  <a class="unreal-shot__image" href="/Tread_And_Traverse/assets/images/unreal/five-panzer-isometric.png" target="_blank" rel="noopener" aria-label="Assembled Panzer IV — open full size">
+    <img src="/Tread_And_Traverse/assets/images/unreal/five-panzer-isometric.png" alt="Assembled Panzer IV" width="888" height="500" loading="lazy" decoding="async" />
+    
+    
+    
+    
+  </a>
+  <figcaption><strong>Assembled Panzer IV.</strong> BP_PanzerIV on VehicleDemo with the shared hull, track links and connectors.
+    
+  </figcaption>
+</figure>
+
+</div>
+
+<h2 id="demo-setup">Shared assets</h2>
+
+<p><code class="language-plaintext highlighter-rouge">DemoShared/Mesh</code> contains the Static Mesh assets for the link (<code class="language-plaintext highlighter-rouge">SM_Track</code>), connector (<code class="language-plaintext highlighter-rouge">SM_Connector</code>), and hull (<code class="language-plaintext highlighter-rouge">SM_DemoHull</code>).</p>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="reader-shared-meshes" style="max-width: 1320px; --shot-width: 1300">
+  <a class="unreal-shot__image" href="/Tread_And_Traverse/assets/images/unreal/reader-shared-meshes.png" target="_blank" rel="noopener" aria-label="Shared demo meshes — open full size">
+    <img src="/Tread_And_Traverse/assets/images/unreal/reader-shared-meshes.png" alt="Shared demo meshes" width="1300" height="450" loading="lazy" decoding="async" />
+    
+    
+    
+    
+  </a>
+  <figcaption><strong>Shared demo meshes.</strong> DemoShared/Mesh contains SM_Connector, SM_DemoHull and SM_Track. The shared hull name is vehicle-neutral.
+    
+  </figcaption>
+</figure>
+
+<div class="track-mesh-gallery">
+
+
+
+
+
+
+
+
+
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="five-mesh-track-isometric" style="max-width: 670px; --shot-width: 650">
+  <a class="unreal-shot__image" href="/Tread_And_Traverse/assets/images/unreal/five-mesh-track-isometric.png" target="_blank" rel="noopener" aria-label="Track link — SM_Track — open full size">
+    <img src="/Tread_And_Traverse/assets/images/unreal/five-mesh-track-isometric.png" alt="Track link — SM_Track" width="650" height="600" loading="lazy" decoding="async" />
+    
+    
+    
+    
+  </a>
+  <figcaption><strong>Track link — SM_Track.</strong> The single track-link Static Mesh, shown in a three-quarter view.
+    
+  </figcaption>
+</figure>
+
+
+
+
+
+
+
+
+
+
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="five-mesh-connector-isometric" style="max-width: 670px; --shot-width: 650">
+  <a class="unreal-shot__image" href="/Tread_And_Traverse/assets/images/unreal/five-mesh-connector-isometric.png" target="_blank" rel="noopener" aria-label="Connector — SM_Connector — open full size">
+    <img src="/Tread_And_Traverse/assets/images/unreal/five-mesh-connector-isometric.png" alt="Connector — SM_Connector" width="650" height="600" loading="lazy" decoding="async" />
+    
+    
+    
+    
+  </a>
+  <figcaption><strong>Connector — SM_Connector.</strong> The connector Static Mesh placed between adjacent track links.
+    
+  </figcaption>
+</figure>
+
+
+
+
+
+
+
+
+
+
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="five-mesh-t80hull-isometric" style="max-width: 670px; --shot-width: 650">
+  <a class="unreal-shot__image" href="/Tread_And_Traverse/assets/images/unreal/five-mesh-t80hull-isometric.png" target="_blank" rel="noopener" aria-label="Hull — SM_DemoHull — open full size">
+    <img src="/Tread_And_Traverse/assets/images/unreal/five-mesh-t80hull-isometric.png" alt="Hull — SM_DemoHull" width="650" height="600" loading="lazy" decoding="async" />
+    
+    
+    
+    
+  </a>
+  <figcaption><strong>Hull — SM_DemoHull.</strong> The shared hull Static Mesh used by the demonstration vehicles.
+    
+  </figcaption>
+</figure>
+
+</div>
+
+<h2 id="input-assets">Input assets</h2>
+
+<p><code class="language-plaintext highlighter-rouge">VehicleCore/Blueprint/Input</code> contains the Enhanced Input Mapping Context <code class="language-plaintext highlighter-rouge">IMC_TrackDemo</code> and eleven Input Actions:</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">IA_MoveForward</code>, <code class="language-plaintext highlighter-rouge">IA_Turn</code>, <code class="language-plaintext highlighter-rouge">IA_Handbrake</code> — movement, steering, and brake.</li>
+  <li><code class="language-plaintext highlighter-rouge">IA_LookYaw</code>, <code class="language-plaintext highlighter-rouge">IA_LookPitch</code>, <code class="language-plaintext highlighter-rouge">IA_Zoom</code> — rotate and zoom the camera.</li>
+  <li><code class="language-plaintext highlighter-rouge">IA_SelectLayout1</code> through <code class="language-plaintext highlighter-rouge">IA_SelectLayout5</code> — select one of the five vehicles.</li>
+</ul>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="five-input-assets" style="max-width: 1170px; --shot-width: 1150">
+  <a class="unreal-shot__image" href="/Tread_And_Traverse/assets/images/unreal/five-input-assets.png" target="_blank" rel="noopener" aria-label="Demo input assets — open full size">
+    <img src="/Tread_And_Traverse/assets/images/unreal/five-input-assets.png" alt="Demo input assets" width="1150" height="730" loading="lazy" decoding="async" />
+    
+    
+    
+    
+  </a>
+  <figcaption><strong>Demo input assets.</strong> IMC_TrackDemo and eleven Input Actions in VehicleCore/Blueprint/Input.
+    
+  </figcaption>
+</figure>
+
+<h2 id="other-assets">Other assets</h2>
+
+<p>The rest of the shared assets are in these folders under <code class="language-plaintext highlighter-rouge">TreadAndTraverseDemo</code>:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Folder</th>
+      <th>Contents</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">DemoShared/Maps</code></td>
+      <td>The <code class="language-plaintext highlighter-rouge">VehicleDemo</code> map and the <code class="language-plaintext highlighter-rouge">Environment</code> folder.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">DemoShared/Materials</code></td>
+      <td><code class="language-plaintext highlighter-rouge">M_Grey</code> and <code class="language-plaintext highlighter-rouge">M_White</code> materials.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">DemoShared/Audio</code></td>
+      <td>The <code class="language-plaintext highlighter-rouge">SW_Ambient</code> sound.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">VehicleCore/Blueprint/Pawn</code></td>
+      <td>The shared <code class="language-plaintext highlighter-rouge">BP_TrackVehicle_Master</code> Blueprint.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">VehicleCore/Blueprint/Game</code></td>
+      <td><code class="language-plaintext highlighter-rouge">BP_LayoutGameMode</code> and <code class="language-plaintext highlighter-rouge">BP_LayoutPlayerController</code>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">VehicleCore/Blueprint/UI</code></td>
+      <td>The <code class="language-plaintext highlighter-rouge">WBP_TrackVehicleUI</code> widget.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">VehicleCore/Physics</code></td>
+      <td>The <code class="language-plaintext highlighter-rouge">EngineTorque</code> curve.</td>
+    </tr>
+  </tbody>
+</table>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="five-level-isometric" style="max-width: 1300px; --shot-width: 1280">
+  <a class="unreal-shot__image" href="/Tread_And_Traverse/assets/images/unreal/five-level-isometric.png" target="_blank" rel="noopener" aria-label="VehicleDemo map — open full size">
+    <img src="/Tread_And_Traverse/assets/images/unreal/five-level-isometric.png" alt="VehicleDemo map" width="1280" height="720" loading="lazy" decoding="async" />
+    
+    
+    
+    
+  </a>
+  <figcaption><strong>VehicleDemo map.</strong> A three-quarter view of the demonstration course with slopes, steps and uneven surfaces.
+    
+  </figcaption>
+</figure>
+
+
+          
+
+<nav class="page-nav doc-pagination" data-doc-pagination data-search-ignore aria-label="Documentation pagination">
+  <a rel="prev" href="/Tread_And_Traverse/docs/track-five-examples.en.html"><span aria-hidden="true">←</span> Five Track Layouts</a>
+  <a rel="next" href="/Tread_And_Traverse/docs/track-own-pawn-overview.en.html">0. Prepare the Pawn <span aria-hidden="true">→</span></a>
+</nav>
+
+
+          
+          
+        </article>
+        
+        <aside class="doc-sidebar" aria-label="On this page">
+          <details id="outline-panel" class="doc-sidebar__panel" data-doc-sidebar open>
+            <summary>
+              <span>On this page</span>
+              <span class="doc-sidebar__chevron" aria-hidden="true"></span>
+            </summary>
+            <nav class="doc-sidebar__nav" data-doc-outline></nav>
+          </details>
+        </aside>
+        
+      </div>
+      
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div class="site-footer__masthead">
+          <a class="site-brand site-footer__brand" href="/Tread_And_Traverse/" aria-label="Tread & Traverse">
+            <span class="site-brand__mark">T&T</span>
+            <span class="site-brand__copy">
+              <strong>Tread & Traverse</strong>
+              <small>Unreal Engine Vehicle Systems</small>
+            </span>
+          </a>
+          <nav class="site-footer__social" aria-label="External profiles">
+            <a href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>
+            <a href="https://www.youtube.com/channel/UCYhmcNfCTzbTkSqaNLWj_eQ">YouTube</a>
+            <a href="https://www.linkedin.com/in/jstandante/?locale=en-US">LinkedIn</a>
+            <a href="https://www.artstation.com/andante_project">ArtStation</a>
+          </nav>
+        </div>
+
+        <div class="site-footer__groups">
+          <nav class="site-footer__group" aria-label="Documentation">
+  <h2>Documentation</h2>
+  <a href="/Tread_And_Traverse/en/">All sections</a>
+  
+    <a href="/Tread_And_Traverse/docs/track-physics-solver.en.html">Introduction</a><a href="/Tread_And_Traverse/docs/quick-start.en.html">Quick Start</a><a href="/Tread_And_Traverse/docs/compatibility.en.html">Compatibility</a>
+  
+</nav>
+<nav class="site-footer__group" aria-label="Reference">
+  <h2>Reference</h2>
+  
+    <a href="/Tread_And_Traverse/docs/track-builder-settings.en.html">Builder Settings</a>
+    <a href="/Tread_And_Traverse/docs/track-settings-reference.en.html">Solver Settings</a>
+    <a href="/Tread_And_Traverse/docs/track-solver-nodes.en.html">Solver Blueprint Nodes</a>
+    <a href="/Tread_And_Traverse/docs/track-builder-nodes.en.html">Builder Blueprint Nodes</a>
+  
+</nav>
+
+          <nav class="site-footer__group" aria-label="Project">
+            <h2>Project</h2>
+            <a href="/Tread_And_Traverse/docs/roadmap.en.html">Roadmap</a>
+            <a href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>
+            <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=bug_report.yml">Report a bug</a>
+            <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=feature_request.yml">Suggest an idea</a>
+          </nav>
+          <nav class="site-footer__group" aria-label="Andante Project">
+            <h2>Andante Project</h2>
+            <a href="https://www.fab.com/sellers/Andante%20Project">Fab</a>
+            <a href="https://www.artstation.com/andante_project">ArtStation</a>
+            <a href="https://www.youtube.com/channel/UCYhmcNfCTzbTkSqaNLWj_eQ">YouTube</a>
+            <a href="https://www.linkedin.com/in/jstandante/?locale=en-US">LinkedIn</a>
+          </nav>
+        </div>
+
+        <div class="site-footer__bottom">
+          <span>© 2026 JustAndante. All rights reserved.</span>
+          <small class="docs-translation-note">English translation generated with AI.</small>
+          <a class="site-footer__top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+        </div>
+      </div>
+    </footer>
+
+    
+    <script src="/Tread_And_Traverse/assets/js/blueprint-nodes.js?v="></script>
+    
+    <script src="/Tread_And_Traverse/assets/js/docs-navigation.js?v="></script>
+    <script src="/Tread_And_Traverse/assets/js/site-search.js?v="></script>
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var toggle = document.querySelector("[data-theme-toggle]");
+        var icon = document.querySelector("[data-theme-icon]");
+        var label = document.querySelector("[data-theme-label]");
+        var isRussian = root.lang.toLowerCase().indexOf("ru") === 0;
+
+        function renderTheme() {
+          var dark = root.dataset.theme === "dark";
+          if (icon) icon.textContent = dark ? "☾" : "☀";
+          if (label) label.textContent = dark ? (isRussian ? "Тёмная" : "Dark") : (isRussian ? "Светлая" : "Light");
+          if (toggle) toggle.setAttribute("aria-pressed", dark ? "true" : "false");
+        }
+
+        if (toggle) {
+          toggle.addEventListener("click", function () {
+            root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+            try { localStorage.setItem(root.dataset.themeStorageKey, root.dataset.theme); } catch (error) {}
+            renderTheme();
+          });
+        }
+        renderTheme();
+
+      }());
+    </script>
+  </body>
+</html>
+
+
+

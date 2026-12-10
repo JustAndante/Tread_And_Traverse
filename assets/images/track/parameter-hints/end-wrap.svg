@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 132">
+  <rect width="300" height="132" rx="5" fill="#1f252d"/>
+  <circle cx="80" cy="66" r="46" fill="#29333e" stroke="#8c99a8" stroke-width="1.4"/>
+  <path d="M76 20A46 46 0 0 0 53 103" fill="none" stroke="#c2cedb" stroke-width="3" stroke-dasharray="3 5"/>
+  <path d="M96 23A46 46 0 0 0 40 89" fill="none" stroke="#75dacc" stroke-width="4" stroke-linecap="round"/>
+  <path d="M96 23 80 66 40 89M76 20l4 46" fill="none" stroke="#a2b1c1" stroke-width="1.4"/>
+  <path d="M88 45A23 23 0 0 0 60 78" fill="none" stroke="#75dacc" stroke-width="1.8"/>
+  <path d="M77 33a33 33 0 0 1 14 2" fill="none" stroke="#ffcb83" stroke-width="2"/>
+  <circle cx="80" cy="66" r="2.5" fill="#d6dfe8"/>
+  <g font-family="system-ui,sans-serif" font-size="13">
+    <text x="62" y="64" fill="#75dacc">α</text><text x="87" y="17" fill="#ffcb83">β</text>
+    <text x="144" y="46" fill="#75dacc">α · угол обхвата</text>
+    <text x="144" y="68" fill="#ffcb83">β · поворот дуги</text>
+    <text x="144" y="92" fill="#c2cedb" font-size="11">Штрих — до поворота</text>
+  </g>
+</svg>

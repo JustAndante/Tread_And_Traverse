@@ -1,0 +1,666 @@
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8">
+    <script>
+      (function () {
+        var key = "tt-docs-theme";
+        var saved;
+        try {
+          saved = localStorage.getItem(key);
+          if (saved !== "dark" && saved !== "light") {
+            saved = localStorage.getItem("tt-track-theme") || localStorage.getItem("tt-theme");
+            if (saved === "dark" || saved === "light") localStorage.setItem(key, saved);
+          }
+        } catch (error) {}
+        var preferred = "dark";
+        document.documentElement.dataset.themeStorageKey = key;
+        document.documentElement.dataset.theme = saved || preferred;
+      }());
+    </script>
+
+<!-- Begin Jekyll SEO tag v2.9.0 -->
+<title>Track — Physical wheel contact | Tread &amp; Traverse</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Track — Physical wheel contact" />
+<meta property="og:locale" content="en" />
+<meta name="description" content="Chaos narrow support sweep shape, its settings, and where it applies" />
+<meta name="twitter:description" property="og:description" content="Chaos narrow support sweep shape, its settings, and where it applies" />
+<link rel="canonical" href="https://justandante.github.io/Tread_And_Traverse/docs/track-wheel-contact.en.html" />
+<meta property="og:url" content="https://justandante.github.io/Tread_And_Traverse/docs/track-wheel-contact.en.html" />
+<meta property="og:site_name" content="Tread &amp; Traverse" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Track — Physical wheel contact" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"Chaos narrow support sweep shape, its settings, and where it applies","headline":"Track — Physical wheel contact","url":"https://justandante.github.io/Tread_And_Traverse/docs/track-wheel-contact.en.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link rel="preload" href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700,800&display=swap" as="style" type="text/css" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@600;700&amp;display=swap">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111316">
+    <link rel="icon" type="image/svg+xml" href="/Tread_And_Traverse/assets/favicon.svg">
+    <link rel="stylesheet" href="/Tread_And_Traverse/assets/css/style.css?v=">
+    <link rel="stylesheet" href="/Tread_And_Traverse/assets/css/reader.css?v=">
+    <!-- start custom head snippets, customize with your own _includes/head-custom.html file -->
+
+<!-- Setup Google Analytics -->
+
+
+
+<!-- You can set your favicon here -->
+<!-- link rel="shortcut icon" type="image/x-icon" href="/Tread_And_Traverse/favicon.ico" -->
+
+<!-- end custom head snippets -->
+
+  </head>
+  <body class="docs-document has-docs-sidebar track-document">
+    <div id="top" aria-hidden="true"></div>
+    <a id="skip-to-content" href="#content">Skip to content</a>
+
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-brand" href="/Tread_And_Traverse/" aria-label="Tread & Traverse">
+          <span class="site-brand__mark">T&T</span>
+          <span class="site-brand__copy">
+            <strong>Tread & Traverse</strong>
+            <small>Unreal Engine Vehicle Systems</small>
+          </span>
+        </a>
+
+        
+        
+        
+        
+        
+        
+        
+        <nav class="site-nav" aria-label="Main navigation">
+          
+          <div class="site-nav__primary">
+            <a class="site-nav__link" href="/Tread_And_Traverse/en/">Documentation</a>
+            <a class="site-nav__link" href="https://www.fab.com/sellers/Andante%20Project">Fab</a>
+            <a class="site-nav__link site-nav__link--secondary" href="/Tread_And_Traverse/docs/roadmap.en.html">Roadmap</a>
+            <a class="site-nav__link site-nav__link--secondary" href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>
+          </div>
+          <form class="site-search" role="search" data-site-search-form data-search-index="/Tread_And_Traverse/search-index.json">
+            <span class="site-search__icon" aria-hidden="true"></span>
+            <input type="search" data-site-search-input aria-label="Search documentation" aria-expanded="false" aria-controls="site-search-results" autocomplete="off" placeholder="Search">
+            <div id="site-search-results" class="site-search__results" data-site-search-results hidden></div>
+          </form>
+          
+          <div class="site-nav__end">
+          <a data-language-link hreflang="ru" lang="ru" class="site-nav__link " href="/Tread_And_Traverse/docs/track-wheel-contact.ru.html">Русский</a>
+          <a data-language-link hreflang="en" lang="en" class="site-nav__link is-active" href="/Tread_And_Traverse/docs/track-wheel-contact.en.html">English</a>
+          
+          <details class="site-more">
+            <summary>More</summary>
+            <div>
+              <a href="/Tread_And_Traverse/docs/roadmap.en.html">Roadmap</a>
+              <button type="button" data-site-search-open>Search site</button>
+              <a href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>
+              <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=bug_report.yml">Report a bug</a>
+              
+              <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=feature_request.yml">Suggest an idea</a>
+              <a href="https://www.youtube.com/channel/UCYhmcNfCTzbTkSqaNLWj_eQ">YouTube</a>
+              <a href="https://www.linkedin.com/in/jstandante/?locale=en-US">LinkedIn</a>
+              <a href="https://www.artstation.com/andante_project">ArtStation</a>
+              
+            </div>
+          </details>
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme">
+            <span class="theme-toggle__icon" data-theme-icon aria-hidden="true">◐</span>
+            <span data-theme-label>Theme</span>
+          </button>
+          </div>
+        </nav>
+        
+        <div class="doc-tools">
+          <button type="button" data-doc-toggle="product" aria-controls="product-panel" aria-expanded="false">Sections & search</button>
+          <button type="button" data-doc-toggle="outline" aria-controls="outline-panel" aria-expanded="false">On this page</button>
+        </div>
+        
+      </div>
+    </header>
+
+    <main id="content" class="main-content page-kind-reference docs-reader product-track" role="main">
+      
+      <div class="reference-shell has-product">
+        
+        <aside class="product-sidebar" aria-label="Plugin sections">
+          
+          <div class="product-rail" data-product-rail>
+            
+            <button class="product-rail__utility" type="button" data-rail-search aria-controls="product-panel" aria-expanded="false" aria-label="Search this plugin" title="Search this plugin">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+            </button>
+            <nav class="product-rail__groups" data-rail-groups aria-label="Documentation sections"></nav>
+            <button class="product-rail__utility" type="button" data-doc-toggle="outline" aria-controls="outline-panel" aria-expanded="false" aria-label="On this page" title="On this page">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h.01M3 12h.01M3 19h.01"/></svg>
+            </button>
+          </div>
+          
+          <details id="product-panel" class="product-sidebar__panel" data-product-sidebar open>
+            <summary>
+              <span>Track Spline Builder</span>
+              <span class="doc-sidebar__chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="product-sidebar__body">
+              <a class="product-sidebar__back" href="/Tread_And_Traverse/en/">← All documentation</a>
+              
+
+<nav class="docs-entry-nav" data-nav-section="entry" aria-label="Getting started with Track Spline Builder">
+
+  <a data-search-page href="/Tread_And_Traverse/docs/track-physics-solver.en.html" >Introduction</a>
+
+  <a data-search-page href="/Tread_And_Traverse/docs/quick-start.en.html" >Quick Start</a>
+
+  <a data-search-page href="/Tread_And_Traverse/docs/compatibility.en.html" >Compatibility</a>
+
+</nav>
+
+
+
+              <p class="product-version">Unreal Engine 5.4</p>
+
+              <label class="doc-search">
+                <span>Search this plugin</span>
+                <input type="search" data-doc-search  autocomplete="off" placeholder="Search this plugin…">
+              </label>
+              <div class="doc-search-results" data-doc-search-results hidden></div>
+              <p class="doc-search-status" data-doc-search-status role="status" aria-live="polite"></p>
+
+              <nav class="product-nav" aria-label="Documentation sections">
+
+  
+    
+    <details class="product-nav__group" data-nav-section="start" open>
+      <summary>Getting Started</summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-demo-play.en.html" >Run the Demo</a>
+  
+
+  
+    
+    <details class="product-nav__branch" >
+      <summary><span>Examples</span></summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-five-examples.en.html" >Five Track Layouts</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-demo-content.en.html" >Demo Contents</a>
+  
+
+</div>
+    </details>
+  
+
+  
+    
+    <details class="product-nav__branch" open>
+      <summary><span>Your Own Pawn</span></summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-overview.en.html" >0. Prepare the Pawn</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-manual-integration.en.html" >1. Suspension and Animation</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-components.en.html" >2. Add the Components</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-solver.en.html" >3. Set Up Solver</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-builder.en.html" >4. Set Up Builder</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-check.en.html" >5. Check in Play</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-demo-nodes.en.html" >Drive and Steering</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-engine-rpm.en.html" >Engine RPM</a>
+  
+
+</div>
+    </details>
+  
+
+</div>
+    </details>
+  
+    
+    <details class="product-nav__group" data-nav-section="components" open>
+      <summary>Components</summary>
+      <div class="product-nav__children">
+  
+    
+    <details class="product-nav__branch" >
+      <summary><a data-search-page href="/Tread_And_Traverse/docs/track-solver.en.html" >Track Physics Solver</a></summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-wheel-shape.en.html" >Automatic Wheel Setup</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-quality-network.en.html" >Solver Network Profiles</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-settings-reference.en.html" >Solver Settings</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-solver-nodes.en.html" >Solver Blueprint Nodes</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-diagnostics-reference.en.html" >Solver Diagnostics</a>
+  
+
+</div>
+    </details>
+  
+
+  
+    
+    <details class="product-nav__branch" >
+      <summary><a data-search-page href="/Tread_And_Traverse/docs/track-builder.en.html" >Track Spline Builder</a></summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-links-motion.en.html" >Links and Motion</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-manual-spline.en.html" >Builder Without Solver</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-builder-settings.en.html" >Builder Settings</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-builder-nodes.en.html" >Builder Blueprint Nodes</a>
+  
+
+</div>
+    </details>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-wheel-contact.en.html" aria-current="page">Physical Wheel Contact</a>
+  
+
+</div>
+    </details>
+  
+    
+    <details class="product-nav__group" data-nav-section="help" >
+      <summary>Help</summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-troubleshooting.en.html" >Report a Bug</a>
+  
+
+</div>
+    </details>
+  
+
+</nav>
+
+            </div>
+          </details>
+          
+          <button class="product-rail-toggle" type="button" data-rail-toggle aria-controls="product-panel" aria-expanded="false" aria-label="Expand sidebar" title="Expand sidebar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4v16M4 12h10m-4-4 4 4-4 4"/></svg>
+            <span data-rail-toggle-label>Expand sidebar</span>
+          </button>
+          
+        </aside>
+        
+        <article class="doc-article" data-doc-article>
+          
+          
+
+<nav class="doc-breadcrumb" data-search-ignore aria-label="Breadcrumb">
+  <a href="/Tread_And_Traverse/en/">Documentation</a>
+  
+    / <a href="/Tread_And_Traverse/docs/track-physics-solver.en.html">Track Spline Builder</a>
+     / <span>Components</span>
+    / <span aria-current="page">Physical Wheel Contact</span>
+  
+</nav>
+
+          <h1 id="physical-wheel-contact">Physical wheel contact</h1>
+
+<p><strong>TrackNarrowWheelMovementComponent</strong> extends <strong>ChaosWheeledVehicleMovementComponent</strong> with a support query that accounts for wheel width. <strong>TrackNarrowWheelPawn</strong> already uses this movement component. Narrow contact also works for wheeled vehicles.</p>
+
+<h2 id="comparison">Why width matters</h2>
+
+<p>In stock UE 5.4, <strong>Spherecast</strong> uses a sphere with radius <strong>Wheel Radius</strong>. <strong>Wheel Width</strong> does not narrow it: a ledge beside the track can enter the sphere and provide support to the vehicle.</p>
+
+<p>With <strong>Use Narrow Wheel Contact</strong> enabled, wheels with <strong>Sweep Shape = Spherecast</strong> use a convex shape with beveled edges. <strong>Wheel Width</strong> sets its lateral size. Other query types retain the default Chaos behavior.</p>
+
+<p><a id="dimensions"></a></p>
+
+<p>Set the wheel class in <strong>Wheel Setups → Wheel Class</strong> on the movement component.</p>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="review-reader-panzer-wheel-road-current" style="max-width: 1320px; --shot-width: 1300">
+  <a class="unreal-shot__image unreal-shot__image--cropped" style="aspect-ratio: 912 / 162; --shot-full-height: 913.5802469135803%; --shot-crop-top: -153.7037037037037%; --shot-full-width: 142.5438596491228%; --shot-crop-left: -0.21929824561403508%" data-crop-height="162" data-crop-top="249" data-crop-width="912" data-crop-left="2" href="/Tread_And_Traverse/unreal-shot.html?id=review-reader-panzer-wheel-road-current&amp;annotation=reader29-wheel-class-spherecast&amp;directed=1&amp;lang=en&amp;numbered=0&amp;highlighted=0&amp;measured=0" target="_blank" rel="noopener" aria-label=" — open full size" data-baked-art=""><img src="/Tread_And_Traverse/assets/images/baked/4d47be7f499487179533ccef.png" alt="" width="1300" height="1480" loading="lazy" decoding="async" /></a>
+  <div data-details-cut="" role="separator" aria-label="Промежуточные поля опущены" title="Промежуточные поля опущены" style="margin:.22rem 0; border-block:1px dashed var(--border-color,#53545b); color:var(--muted,#a8abb5); text-align:center; font-size:.8rem; line-height:1.15">⋯</div>
+  <a class="unreal-shot__image unreal-shot__image--cropped" style="aspect-ratio: 912 / 350; --shot-full-height: 422.85714285714283%; --shot-crop-top: -285.42857142857144%; --shot-full-width: 142.5438596491228%; --shot-crop-left: -0.21929824561403508%" data-crop-height="350" data-crop-top="999" data-crop-width="912" data-crop-left="2" href="/Tread_And_Traverse/unreal-shot.html?id=review-reader-panzer-wheel-road-current&amp;annotation=reader29-wheel-class-spherecast&amp;directed=1&amp;lang=en&amp;numbered=0&amp;highlighted=0&amp;measured=0" target="_blank" rel="noopener" aria-label=" — открыть полный размер" data-baked-art=""><img src="/Tread_And_Traverse/assets/images/baked/4d47be7f499487179533ccef.png" alt="Suspension panel: Sweep Shape = Spherecast" width="1300" height="1480" loading="lazy" decoding="async" /></a>
+  <figcaption><strong>.</strong> BP_Wheel_PanzerIV → Class Defaults. Wheel: radius and width; Suspension: Sweep Shape = Spherecast.
+    
+  </figcaption>
+</figure>
+
+<figure class="doc-figure doc-diagram track-native-diagram" data-track-diagram="wheel-contact-native">
+  <div class="track-ortho-pair">
+  
+    <div class="track-ortho-panel">
+      <p><strong>Chaos · Spherecast</strong></p>
+      <div class="track-native-frame" data-native-shot="review-wheel-track-section" data-baked-art=""><img src="/Tread_And_Traverse/assets/images/baked/7c4f84ee94bced3b33f68618.png" width="1400" height="1300" alt="Panzer IV road wheel, link, and connector with the physical query drawn over their geometry" loading="lazy" decoding="async" /></div>
+    </div>
+  
+    <div class="track-ortho-panel">
+      <p><strong>Narrow contact shape</strong></p>
+      <div class="track-native-frame" data-native-shot="review-wheel-track-section" data-baked-art=""><img src="/Tread_And_Traverse/assets/images/baked/23a7920100e19b771c0a871c.png" width="1400" height="1300" alt="Panzer IV road wheel, link, and connector with the physical query drawn over their geometry" loading="lazy" decoding="async" /></div>
+    </div>
+  
+  </div>
+  <figcaption>The physical radius reaches the outer support surface of the track link. The stock sphere extends laterally by the same radius; the narrow shape uses a separate width.</figcaption>
+</figure>
+
+<p><a id="stock-alternatives"></a></p>
+
+<p>For the stock <strong>Sweep Shape</strong> and <strong>Sweep Type</strong> fields, see the <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/ChaosVehicleWheel?application_version=5.4">ChaosVehicleWheel reference for UE 5.4</a>.</p>
+
+<h2 id="enable">Movement component settings</h2>
+
+<p>Find these fields under <strong>VehicleMovementComp → Details → Track → Wheel Contact</strong>:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Field</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a id="use-narrow-wheel-contact"></a> Use Narrow Wheel Contact</td>
+      <td>Uses a <a href="#comparison">narrow shape instead of Spherecast</a>.</td>
+    </tr>
+    <tr>
+      <td><a id="wheel-contact-segments"></a> Wheel Contact Segments</td>
+      <td>Number of segments around the convex shape.</td>
+    </tr>
+    <tr>
+      <td><a id="wheel-contact-bevel"></a> Wheel Contact Bevel</td>
+      <td>Edge bevel size in centimeters.</td>
+    </tr>
+    <tr>
+      <td><a id="draw-physical-wheel-contact"></a> Draw Physical Wheel Contact</td>
+      <td>Enables <a href="#verify">physical query drawing</a> in Play In Editor.</td>
+    </tr>
+  </tbody>
+</table>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="reader-master-narrow-wheel-context" style="max-width: 2220px; --shot-width: 2200">
+  <a class="unreal-shot__image unreal-shot__image--cropped" style="aspect-ratio: 680 / 134; --shot-full-height: 970.1492537313433%; --shot-crop-top: -284.32835820895525%; --shot-full-width: 323.52941176470586%; --shot-crop-left: -210.88235294117646%" data-crop-height="134" data-crop-top="381" data-crop-width="680" data-crop-left="1434" href="/Tread_And_Traverse/unreal-shot.html?id=reader-master-narrow-wheel-context&amp;annotation=reader-master-narrow-wheel-context&amp;directed=1&amp;lang=en&amp;numbered=0&amp;highlighted=0&amp;measured=0" target="_blank" rel="noopener" aria-label="Wheel Contact panel — open full size" data-baked-art=""><img src="/Tread_And_Traverse/assets/images/baked/c7e91cc09a46bc53184c6102.png" alt="Wheel Contact panel" width="2200" height="1300" loading="lazy" decoding="async" /></a>
+  <figcaption><strong>Wheel Contact panel.</strong> VehicleMovementComp on the master Blueprint.
+    
+  </figcaption>
+</figure>
+
+<p>Query shape comparison at <strong>Wheel Radius = 40.6 cm</strong> and <strong>Wheel Width = 64 cm</strong>:</p>
+
+<div class="track-ortho-pair" data-wheel-contact-shapes="">
+
+
+
+
+
+
+
+
+
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="wheel-contact-bevel-5-segments-32" style="max-width: 860px; --shot-width: 840">
+  <a class="unreal-shot__image" href="/Tread_And_Traverse/assets/images/unreal/wheel-contact-bevel-5-segments-32.png" target="_blank" rel="noopener" aria-label=" — open full size">
+    <img src="/Tread_And_Traverse/assets/images/unreal/wheel-contact-bevel-5-segments-32.png" alt="" width="840" height="660" loading="lazy" decoding="async" />
+    
+    
+    
+    
+  </a>
+  <figcaption><strong>.</strong>
+    
+  </figcaption>
+</figure>
+
+
+
+
+
+
+
+
+
+
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="wheel-contact-bevel-2-segments-12" style="max-width: 860px; --shot-width: 840">
+  <a class="unreal-shot__image" href="/Tread_And_Traverse/assets/images/unreal/wheel-contact-bevel-2-segments-12.png" target="_blank" rel="noopener" aria-label=" — open full size">
+    <img src="/Tread_And_Traverse/assets/images/unreal/wheel-contact-bevel-2-segments-12.png" alt="" width="840" height="660" loading="lazy" decoding="async" />
+    
+    
+    
+    
+  </a>
+  <figcaption><strong>.</strong>
+    
+  </figcaption>
+</figure>
+
+</div>
+
+<h2 id="verify">Verify</h2>
+
+<p>Enable <strong>Draw Physical Wheel Contact</strong> under <strong>Track → Wheel Contact → Debug</strong> and start <strong>Play</strong> in the editor.</p>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="reader-master-narrow-wheel-context" style="max-width: 2220px; --shot-width: 2200">
+  <a class="unreal-shot__image unreal-shot__image--cropped" style="aspect-ratio: 620 / 54; --shot-full-height: 2407.4074074074074%; --shot-crop-top: -953.7037037037037%; --shot-full-width: 354.83870967741933%; --shot-crop-left: -231.29032258064515%" data-crop-height="54" data-crop-top="515" data-crop-width="620" data-crop-left="1434" href="/Tread_And_Traverse/unreal-shot.html?id=reader-master-narrow-wheel-context&amp;annotation=reader29-wheel-contact-debug&amp;directed=1&amp;lang=en&amp;numbered=0&amp;highlighted=0&amp;measured=0" target="_blank" rel="noopener" aria-label="Draw Physical Wheel Contact checkbox in the Debug group — open full size" data-baked-art=""><img src="/Tread_And_Traverse/assets/images/baked/452680adef8de7ba848290c3.png" alt="Draw Physical Wheel Contact checkbox in the Debug group" width="2200" height="1300" loading="lazy" decoding="async" /></a>
+</figure>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="physical-wheel-contact-only" style="max-width: 908px; --shot-width: 888">
+  <a class="unreal-shot__image unreal-shot__image--cropped" style="aspect-ratio: 821 / 461; --shot-full-height: 108.45986984815619%; --shot-crop-top: -7.592190889370933%; --shot-full-width: 108.16077953714982%; --shot-crop-left: -4.141291108404385%" data-crop-height="461" data-crop-top="35" data-crop-width="821" data-crop-left="34" href="/Tread_And_Traverse/assets/images/unreal/physical-wheel-contact-only.png" target="_blank" rel="noopener" aria-label=" — open full size">
+    <img src="/Tread_And_Traverse/assets/images/unreal/physical-wheel-contact-only.png" alt="" width="888" height="500" loading="lazy" decoding="async" />
+    
+    
+    
+    
+  </a>
+  <figcaption><strong>.</strong> Draw Physical Wheel Contact is enabled.
+    
+  </figcaption>
+</figure>
+
+<table>
+  <thead>
+    <tr>
+      <th>What you see</th>
+      <th>What it means</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Green wireframe</strong></td>
+      <td>Suspension query volume</td>
+    </tr>
+    <tr>
+      <td><strong>White lateral segment</strong></td>
+      <td><strong>Wheel Width</strong> of the narrow shape.</td>
+    </tr>
+    <tr>
+      <td><strong>Pink segment</strong></td>
+      <td><strong>Wheel Radius</strong> from current Chaos data.</td>
+    </tr>
+    <tr>
+      <td><strong>Label next to the wheel</strong></td>
+      <td>Class, radius, width, and query type. <code class="language-plaintext highlighter-rouge">no hit/full droop</code> means there is no support and the shape is shown at full suspension droop.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Debug drawing reuses existing Chaos data and runs no additional queries.</p>
+
+          
+
+<nav class="page-nav doc-pagination" data-doc-pagination data-search-ignore aria-label="Documentation pagination">
+  <a rel="prev" href="/Tread_And_Traverse/docs/track-builder-nodes.en.html"><span aria-hidden="true">←</span> Builder Blueprint Nodes</a>
+  <a rel="next" href="/Tread_And_Traverse/docs/track-troubleshooting.en.html">Report a Bug <span aria-hidden="true">→</span></a>
+</nav>
+
+
+          
+          
+        </article>
+        
+        <aside class="doc-sidebar" aria-label="On this page">
+          <details id="outline-panel" class="doc-sidebar__panel" data-doc-sidebar open>
+            <summary>
+              <span>On this page</span>
+              <span class="doc-sidebar__chevron" aria-hidden="true"></span>
+            </summary>
+            <nav class="doc-sidebar__nav" data-doc-outline></nav>
+          </details>
+        </aside>
+        
+      </div>
+      
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div class="site-footer__masthead">
+          <a class="site-brand site-footer__brand" href="/Tread_And_Traverse/" aria-label="Tread & Traverse">
+            <span class="site-brand__mark">T&T</span>
+            <span class="site-brand__copy">
+              <strong>Tread & Traverse</strong>
+              <small>Unreal Engine Vehicle Systems</small>
+            </span>
+          </a>
+          <nav class="site-footer__social" aria-label="External profiles">
+            <a href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>
+            <a href="https://www.youtube.com/channel/UCYhmcNfCTzbTkSqaNLWj_eQ">YouTube</a>
+            <a href="https://www.linkedin.com/in/jstandante/?locale=en-US">LinkedIn</a>
+            <a href="https://www.artstation.com/andante_project">ArtStation</a>
+          </nav>
+        </div>
+
+        <div class="site-footer__groups">
+          <nav class="site-footer__group" aria-label="Documentation">
+  <h2>Documentation</h2>
+  <a href="/Tread_And_Traverse/en/">All sections</a>
+  
+    <a href="/Tread_And_Traverse/docs/track-physics-solver.en.html">Introduction</a><a href="/Tread_And_Traverse/docs/quick-start.en.html">Quick Start</a><a href="/Tread_And_Traverse/docs/compatibility.en.html">Compatibility</a>
+  
+</nav>
+<nav class="site-footer__group" aria-label="Reference">
+  <h2>Reference</h2>
+  
+    <a href="/Tread_And_Traverse/docs/track-builder-settings.en.html">Builder Settings</a>
+    <a href="/Tread_And_Traverse/docs/track-settings-reference.en.html">Solver Settings</a>
+    <a href="/Tread_And_Traverse/docs/track-solver-nodes.en.html">Solver Blueprint Nodes</a>
+    <a href="/Tread_And_Traverse/docs/track-builder-nodes.en.html">Builder Blueprint Nodes</a>
+  
+</nav>
+
+          <nav class="site-footer__group" aria-label="Project">
+            <h2>Project</h2>
+            <a href="/Tread_And_Traverse/docs/roadmap.en.html">Roadmap</a>
+            <a href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>
+            <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=bug_report.yml">Report a bug</a>
+            <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=feature_request.yml">Suggest an idea</a>
+          </nav>
+          <nav class="site-footer__group" aria-label="Andante Project">
+            <h2>Andante Project</h2>
+            <a href="https://www.fab.com/sellers/Andante%20Project">Fab</a>
+            <a href="https://www.artstation.com/andante_project">ArtStation</a>
+            <a href="https://www.youtube.com/channel/UCYhmcNfCTzbTkSqaNLWj_eQ">YouTube</a>
+            <a href="https://www.linkedin.com/in/jstandante/?locale=en-US">LinkedIn</a>
+          </nav>
+        </div>
+
+        <div class="site-footer__bottom">
+          <span>© 2026 JustAndante. All rights reserved.</span>
+          <small class="docs-translation-note">English translation generated with AI.</small>
+          <a class="site-footer__top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+        </div>
+      </div>
+    </footer>
+
+    
+    <script src="/Tread_And_Traverse/assets/js/blueprint-nodes.js?v="></script>
+    
+    <script src="/Tread_And_Traverse/assets/js/docs-navigation.js?v="></script>
+    <script src="/Tread_And_Traverse/assets/js/site-search.js?v="></script>
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var toggle = document.querySelector("[data-theme-toggle]");
+        var icon = document.querySelector("[data-theme-icon]");
+        var label = document.querySelector("[data-theme-label]");
+        var isRussian = root.lang.toLowerCase().indexOf("ru") === 0;
+
+        function renderTheme() {
+          var dark = root.dataset.theme === "dark";
+          if (icon) icon.textContent = dark ? "☾" : "☀";
+          if (label) label.textContent = dark ? (isRussian ? "Тёмная" : "Dark") : (isRussian ? "Светлая" : "Light");
+          if (toggle) toggle.setAttribute("aria-pressed", dark ? "true" : "false");
+        }
+
+        if (toggle) {
+          toggle.addEventListener("click", function () {
+            root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+            try { localStorage.setItem(root.dataset.themeStorageKey, root.dataset.theme); } catch (error) {}
+            renderTheme();
+          });
+        }
+        renderTheme();
+
+      }());
+    </script>
+  </body>
+</html>
+
+
+

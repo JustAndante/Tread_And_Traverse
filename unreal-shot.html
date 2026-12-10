@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Снимок Unreal Engine — Tread &amp; Traverse</title>
+  <link rel="stylesheet" href="/Tread_And_Traverse/assets/css/unreal-shot-viewer.css">
+  <script defer src="/Tread_And_Traverse/assets/js/unreal-shot-viewer.js"></script>
+</head>
+<body data-shot-data="/Tread_And_Traverse/assets/unreal-shots.json" data-baked-shot-data="/Tread_And_Traverse/assets/baked-unreal-shots.json" data-base-url="/Tread_And_Traverse/">
+  <header class="viewer-toolbar">
+    <h1 id="shot-title">Снимок Unreal Engine</h1>
+    <nav aria-label="Масштаб снимка">
+      <button type="button" id="fit" aria-pressed="true">Вписать</button>
+      <button type="button" id="actual" aria-pressed="false">100%</button>
+      <a id="original" hidden target="_blank" rel="noopener">PNG</a>
+    </nav>
+  </header>
+  <main id="viewport" tabindex="0" aria-label="Снимок с пометками">
+    <div id="canvas" hidden>
+      <img id="shot" alt="" draggable="false">
+      <svg id="annotations" aria-hidden="true" focusable="false"></svg>
+    </div>
+    <p id="status" role="status">Загрузка снимка…</p>
+  </main>
+  <p id="caption"></p>
+  <noscript>Для просмотра пометок включите JavaScript. PNG доступны на странице документации.</noscript>
+</body>
+</html>

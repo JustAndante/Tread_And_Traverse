@@ -1,0 +1,564 @@
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8">
+    <script>
+      (function () {
+        var key = "tt-docs-theme";
+        var saved;
+        try {
+          saved = localStorage.getItem(key);
+          if (saved !== "dark" && saved !== "light") {
+            saved = localStorage.getItem("tt-track-theme") || localStorage.getItem("tt-theme");
+            if (saved === "dark" || saved === "light") localStorage.setItem(key, saved);
+          }
+        } catch (error) {}
+        var preferred = "dark";
+        document.documentElement.dataset.themeStorageKey = key;
+        document.documentElement.dataset.theme = saved || preferred;
+      }());
+    </script>
+
+<!-- Begin Jekyll SEO tag v2.9.0 -->
+<title>Engine RPM | Tread &amp; Traverse</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Engine RPM" />
+<meta property="og:locale" content="en" />
+<meta name="description" content="Engine RPM from both sides, HUD integration, and the downshift guard while turning" />
+<meta name="twitter:description" property="og:description" content="Engine RPM from both sides, HUD integration, and the downshift guard while turning" />
+<link rel="canonical" href="https://justandante.github.io/Tread_And_Traverse/docs/track-engine-rpm.en.html" />
+<meta property="og:url" content="https://justandante.github.io/Tread_And_Traverse/docs/track-engine-rpm.en.html" />
+<meta property="og:site_name" content="Tread &amp; Traverse" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Engine RPM" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"Engine RPM from both sides, HUD integration, and the downshift guard while turning","headline":"Engine RPM","url":"https://justandante.github.io/Tread_And_Traverse/docs/track-engine-rpm.en.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link rel="preload" href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700,800&display=swap" as="style" type="text/css" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@600;700&amp;display=swap">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111316">
+    <link rel="icon" type="image/svg+xml" href="/Tread_And_Traverse/assets/favicon.svg">
+    <link rel="stylesheet" href="/Tread_And_Traverse/assets/css/style.css?v=">
+    <link rel="stylesheet" href="/Tread_And_Traverse/assets/css/reader.css?v=">
+    <!-- start custom head snippets, customize with your own _includes/head-custom.html file -->
+
+<!-- Setup Google Analytics -->
+
+
+
+<!-- You can set your favicon here -->
+<!-- link rel="shortcut icon" type="image/x-icon" href="/Tread_And_Traverse/favicon.ico" -->
+
+<!-- end custom head snippets -->
+
+  </head>
+  <body class="docs-document has-docs-sidebar track-document">
+    <div id="top" aria-hidden="true"></div>
+    <a id="skip-to-content" href="#content">Skip to content</a>
+
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-brand" href="/Tread_And_Traverse/" aria-label="Tread & Traverse">
+          <span class="site-brand__mark">T&T</span>
+          <span class="site-brand__copy">
+            <strong>Tread & Traverse</strong>
+            <small>Unreal Engine Vehicle Systems</small>
+          </span>
+        </a>
+
+        
+        
+        
+        
+        
+        
+        
+        <nav class="site-nav" aria-label="Main navigation">
+          
+          <div class="site-nav__primary">
+            <a class="site-nav__link" href="/Tread_And_Traverse/en/">Documentation</a>
+            <a class="site-nav__link" href="https://www.fab.com/sellers/Andante%20Project">Fab</a>
+            <a class="site-nav__link site-nav__link--secondary" href="/Tread_And_Traverse/docs/roadmap.en.html">Roadmap</a>
+            <a class="site-nav__link site-nav__link--secondary" href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>
+          </div>
+          <form class="site-search" role="search" data-site-search-form data-search-index="/Tread_And_Traverse/search-index.json">
+            <span class="site-search__icon" aria-hidden="true"></span>
+            <input type="search" data-site-search-input aria-label="Search documentation" aria-expanded="false" aria-controls="site-search-results" autocomplete="off" placeholder="Search">
+            <div id="site-search-results" class="site-search__results" data-site-search-results hidden></div>
+          </form>
+          
+          <div class="site-nav__end">
+          <a data-language-link hreflang="ru" lang="ru" class="site-nav__link " href="/Tread_And_Traverse/docs/track-engine-rpm.ru.html">Русский</a>
+          <a data-language-link hreflang="en" lang="en" class="site-nav__link is-active" href="/Tread_And_Traverse/docs/track-engine-rpm.en.html">English</a>
+          
+          <details class="site-more">
+            <summary>More</summary>
+            <div>
+              <a href="/Tread_And_Traverse/docs/roadmap.en.html">Roadmap</a>
+              <button type="button" data-site-search-open>Search site</button>
+              <a href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>
+              <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=bug_report.yml">Report a bug</a>
+              
+              <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=feature_request.yml">Suggest an idea</a>
+              <a href="https://www.youtube.com/channel/UCYhmcNfCTzbTkSqaNLWj_eQ">YouTube</a>
+              <a href="https://www.linkedin.com/in/jstandante/?locale=en-US">LinkedIn</a>
+              <a href="https://www.artstation.com/andante_project">ArtStation</a>
+              
+            </div>
+          </details>
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme">
+            <span class="theme-toggle__icon" data-theme-icon aria-hidden="true">◐</span>
+            <span data-theme-label>Theme</span>
+          </button>
+          </div>
+        </nav>
+        
+        <div class="doc-tools">
+          <button type="button" data-doc-toggle="product" aria-controls="product-panel" aria-expanded="false">Sections & search</button>
+          <button type="button" data-doc-toggle="outline" aria-controls="outline-panel" aria-expanded="false">On this page</button>
+        </div>
+        
+      </div>
+    </header>
+
+    <main id="content" class="main-content page-kind-reference docs-reader product-track" role="main">
+      
+      <div class="reference-shell has-product">
+        
+        <aside class="product-sidebar" aria-label="Plugin sections">
+          
+          <div class="product-rail" data-product-rail>
+            
+            <button class="product-rail__utility" type="button" data-rail-search aria-controls="product-panel" aria-expanded="false" aria-label="Search this plugin" title="Search this plugin">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+            </button>
+            <nav class="product-rail__groups" data-rail-groups aria-label="Documentation sections"></nav>
+            <button class="product-rail__utility" type="button" data-doc-toggle="outline" aria-controls="outline-panel" aria-expanded="false" aria-label="On this page" title="On this page">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h.01M3 12h.01M3 19h.01"/></svg>
+            </button>
+          </div>
+          
+          <details id="product-panel" class="product-sidebar__panel" data-product-sidebar open>
+            <summary>
+              <span>Track Spline Builder</span>
+              <span class="doc-sidebar__chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="product-sidebar__body">
+              <a class="product-sidebar__back" href="/Tread_And_Traverse/en/">← All documentation</a>
+              
+
+<nav class="docs-entry-nav" data-nav-section="entry" aria-label="Getting started with Track Spline Builder">
+
+  <a data-search-page href="/Tread_And_Traverse/docs/track-physics-solver.en.html" >Introduction</a>
+
+  <a data-search-page href="/Tread_And_Traverse/docs/quick-start.en.html" >Quick Start</a>
+
+  <a data-search-page href="/Tread_And_Traverse/docs/compatibility.en.html" >Compatibility</a>
+
+</nav>
+
+
+
+              <p class="product-version">Unreal Engine 5.4</p>
+
+              <label class="doc-search">
+                <span>Search this plugin</span>
+                <input type="search" data-doc-search  autocomplete="off" placeholder="Search this plugin…">
+              </label>
+              <div class="doc-search-results" data-doc-search-results hidden></div>
+              <p class="doc-search-status" data-doc-search-status role="status" aria-live="polite"></p>
+
+              <nav class="product-nav" aria-label="Documentation sections">
+
+  
+    
+    <details class="product-nav__group" data-nav-section="start" open>
+      <summary>Getting Started</summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-demo-play.en.html" >Run the Demo</a>
+  
+
+  
+    
+    <details class="product-nav__branch" >
+      <summary><span>Examples</span></summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-five-examples.en.html" >Five Track Layouts</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-demo-content.en.html" >Demo Contents</a>
+  
+
+</div>
+    </details>
+  
+
+  
+    
+    <details class="product-nav__branch" open>
+      <summary><span>Your Own Pawn</span></summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-overview.en.html" >0. Prepare the Pawn</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-manual-integration.en.html" >1. Suspension and Animation</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-components.en.html" >2. Add the Components</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-solver.en.html" >3. Set Up Solver</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-builder.en.html" >4. Set Up Builder</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-check.en.html" >5. Check in Play</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-demo-nodes.en.html" >Drive and Steering</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-engine-rpm.en.html" aria-current="page">Engine RPM</a>
+  
+
+</div>
+    </details>
+  
+
+</div>
+    </details>
+  
+    
+    <details class="product-nav__group" data-nav-section="components" >
+      <summary>Components</summary>
+      <div class="product-nav__children">
+  
+    
+    <details class="product-nav__branch" >
+      <summary><a data-search-page href="/Tread_And_Traverse/docs/track-solver.en.html" >Track Physics Solver</a></summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-wheel-shape.en.html" >Automatic Wheel Setup</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-quality-network.en.html" >Solver Network Profiles</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-settings-reference.en.html" >Solver Settings</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-solver-nodes.en.html" >Solver Blueprint Nodes</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-diagnostics-reference.en.html" >Solver Diagnostics</a>
+  
+
+</div>
+    </details>
+  
+
+  
+    
+    <details class="product-nav__branch" >
+      <summary><a data-search-page href="/Tread_And_Traverse/docs/track-builder.en.html" >Track Spline Builder</a></summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-links-motion.en.html" >Links and Motion</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-manual-spline.en.html" >Builder Without Solver</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-builder-settings.en.html" >Builder Settings</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-builder-nodes.en.html" >Builder Blueprint Nodes</a>
+  
+
+</div>
+    </details>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-wheel-contact.en.html" >Physical Wheel Contact</a>
+  
+
+</div>
+    </details>
+  
+    
+    <details class="product-nav__group" data-nav-section="help" >
+      <summary>Help</summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-troubleshooting.en.html" >Report a Bug</a>
+  
+
+</div>
+    </details>
+  
+
+</nav>
+
+            </div>
+          </details>
+          
+          <button class="product-rail-toggle" type="button" data-rail-toggle aria-controls="product-panel" aria-expanded="false" aria-label="Expand sidebar" title="Expand sidebar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4v16M4 12h10m-4-4 4 4-4 4"/></svg>
+            <span data-rail-toggle-label>Expand sidebar</span>
+          </button>
+          
+        </aside>
+        
+        <article class="doc-article" data-doc-article>
+          
+          
+
+<nav class="doc-breadcrumb" data-search-ignore aria-label="Breadcrumb">
+  <a href="/Tread_And_Traverse/en/">Documentation</a>
+  
+    / <a href="/Tread_And_Traverse/docs/track-physics-solver.en.html">Track Spline Builder</a>
+     / <span>Getting Started</span> / <span>Your Own Pawn</span>
+    / <span aria-current="page">Engine RPM</span>
+  
+</nav>
+
+          <h1 id="rpm-component">Engine RPM</h1>
+
+<p id="rpm-calculation"><strong>Get Tracked Vehicle Engine RPM</strong> estimates engine RPM from the two sides. Use it in Blueprint, for example for a HUD or audio. Under load, Chaos in UE 5.4 gets target RPM from the last wheel marked <strong>Affected by Engine</strong>. In a turn, that wheel may be on the braked side. The plugin instead finds the median of the absolute wheel angular velocities for each side, takes the higher of the two medians, and accounts for the gear ratio. It does not replace the engine RPM inside Chaos.</p>
+
+<h2 id="rpm-hud">Demo example: HUD readout</h2>
+
+<p id="rpm-hud-graph">The graph reads the controlled vehicle’s engine RPM using <strong>Get Tracked Vehicle Engine RPM</strong>. With <strong>First Side Wheel Count = 0</strong>, the node reads the RPM component on the Pawn that owns <strong>Vehicle Movement</strong>. The demo vehicle inherits the component from <code class="language-plaintext highlighter-rouge">BP_TrackVehicle_Master</code>, the same master Blueprint used in <a href="/Tread_And_Traverse/docs/track-demo-nodes.en.html#differential-drive">Drive and steering</a>.</p>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="reader-demo-rpm-hud-graph-expanded" style="max-width: 1970px; --shot-width: 1950">
+  <a class="unreal-shot__image" href="/Tread_And_Traverse/unreal-shot.html?id=reader-demo-rpm-hud-graph-expanded&amp;annotation=reader-demo-rpm-hud-graph-expanded&amp;directed=1&amp;lang=en&amp;numbered=0&amp;highlighted=0&amp;measured=0" target="_blank" rel="noopener" aria-label="HUD text binding — open full size" data-baked-art=""><img src="/Tread_And_Traverse/assets/images/baked/80c4451e66eebecb8df2b26f.png" alt="HUD text binding" width="1950" height="512" loading="lazy" decoding="async" /></a>
+  <figcaption><strong>HUD text binding.</strong> WBP_TrackVehicleUI → GetEngineRPMText.
+    
+  </figcaption>
+</figure>
+
+<p>In the demo, <code class="language-plaintext highlighter-rouge">WBP_TrackVehicleUI</code> rounds the value and displays it in the <strong>ENGINE RPM</strong> row for the controlled vehicle.</p>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="reader-demo-engine-rpm-play" style="max-width: 1300px; --shot-width: 1280">
+  <a class="unreal-shot__image unreal-shot__image--cropped" style="aspect-ratio: 410 / 198; --shot-full-height: 363.6363636363636%; --shot-crop-top: -0.0%; --shot-full-width: 312.1951219512195%; --shot-crop-left: -0.0%" data-crop-height="198" data-crop-top="0" data-crop-width="410" data-crop-left="0" href="/Tread_And_Traverse/assets/images/unreal/reader-demo-engine-rpm-play.png" target="_blank" rel="noopener" aria-label="RPM in the demo — open full size">
+    <img src="/Tread_And_Traverse/assets/images/unreal/reader-demo-engine-rpm-play.png" alt="RPM in the demo" width="1280" height="720" loading="lazy" decoding="async" />
+    
+    
+    
+    
+  </a>
+  <figcaption><strong>RPM in the demo.</strong> The ENGINE RPM readout in the Panzer IV HUD.
+    
+  </figcaption>
+</figure>
+
+<h2 id="rpm-wheel-groups">Wheel groups</h2>
+
+<p>Keep each side’s wheels together in <strong>Wheel Setups</strong>. The group order does not affect the RPM calculation, but the recommended order in <a href="/Tread_And_Traverse/docs/track-manual-integration.en.html#wheel-setups">Your own Pawn → Set up Wheel Setups</a> is right side first, then left side.</p>
+
+<p><strong>First Side Wheel Count</strong> sets the size of the first group. If the seven right-side wheels come first, enter <strong>7</strong>: entries <code class="language-plaintext highlighter-rouge">0–6</code> make up the right group, and the remaining entries make up the left group. The calculation includes every wheel in both groups, including the end wheels, regardless of <strong>Affected by Engine</strong>. With an input of <strong>0</strong>, the node uses the <a href="#rpm-component-wheel-groups">RPM component’s boundary</a> if set. Without an explicit boundary, it splits an even array in half and returns stock Chaos RPM for an odd array.</p>
+
+<h2 id="rpm-reading-component">RPM component</h2>
+
+<p>Without a component, <strong>Get Tracked Vehicle Engine RPM</strong> calculates RPM on each call. Add <strong>Tracked Vehicle Engine RPM</strong> to the Pawn if several consumers, such as the HUD and audio, need the same reading per frame, or if you need to guard against premature downshifts. The component is already on <code class="language-plaintext highlighter-rouge">BP_TrackVehicle_Master</code>.</p>
+
+<h3 id="rpm-component-wheel-groups">Set the wheel boundary on the component</h3>
+
+<p>Set <strong>First Side Wheel Count</strong> under <strong>Details → Tracked Vehicle RPM</strong>. The demo has the same number of wheels on each side, so the component uses <strong>0</strong>.</p>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="reader-demo-engine-rpm-component" style="max-width: 920px; --shot-width: 900">
+  <a class="unreal-shot__image" href="/Tread_And_Traverse/unreal-shot.html?id=reader-demo-engine-rpm-component&amp;annotation=reader-demo-engine-rpm-component&amp;directed=1&amp;lang=en&amp;numbered=0&amp;highlighted=0&amp;measured=0" target="_blank" rel="noopener" aria-label="Tracked Vehicle Engine RPM — open full size" data-baked-art=""><img src="/Tread_And_Traverse/assets/images/baked/b5681bdf2153c90c86d893fb.png" alt="Tracked Vehicle Engine RPM" width="900" height="250" loading="lazy" decoding="async" /></a>
+  <figcaption><strong>Tracked Vehicle Engine RPM.</strong> The component on the demo master Blueprint.
+    
+  </figcaption>
+</figure>
+
+<h3 id="downshift-guard">Guard against premature downshifts</h3>
+
+<p><strong>Experimental feature.</strong> In a turn, the drop in speed on the braked side can cause Chaos to downshift too early. If you enable <strong>Protect Automatic Downshifts While Turning</strong>, the component uses the moving side’s RPM and holds the gear until a downshift is needed.</p>
+
+<p>The guard receives steering input from <a href="/Tread_And_Traverse/docs/track-demo-nodes.en.html#differential-drive"><strong>Apply Tracked Vehicle Differential Drive</strong></a>, which the demo master already calls in <code class="language-plaintext highlighter-rouge">UpdateDriving</code>.</p>
+
+<p>The guard is disabled in the demo. Set its initial state in the RPM component’s <strong>Details</strong>. Leave it disabled with manual gear control; the guard does not affect the RPM readout.</p>
+
+<h2 id="rpm-nodes">RPM Blueprint nodes</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Node</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Get Tracked Vehicle Engine RPM</code></td>
+      <td>Returns engine speed from both sides, in revolutions per minute.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Set Tracked Vehicle Automatic Downshift Guard Enabled</code></td>
+      <td>Switches the <a href="#downshift-guard">downshift guard</a> on or off from Blueprint during gameplay.</td>
+    </tr>
+  </tbody>
+</table>
+
+          
+
+<nav class="page-nav doc-pagination" data-doc-pagination data-search-ignore aria-label="Documentation pagination">
+  <a rel="prev" href="/Tread_And_Traverse/docs/track-demo-nodes.en.html"><span aria-hidden="true">←</span> Drive and Steering</a>
+  <a rel="next" href="/Tread_And_Traverse/docs/track-solver.en.html">Track Physics Solver <span aria-hidden="true">→</span></a>
+</nav>
+
+
+          
+          
+        </article>
+        
+        <aside class="doc-sidebar" aria-label="On this page">
+          <details id="outline-panel" class="doc-sidebar__panel" data-doc-sidebar open>
+            <summary>
+              <span>On this page</span>
+              <span class="doc-sidebar__chevron" aria-hidden="true"></span>
+            </summary>
+            <nav class="doc-sidebar__nav" data-doc-outline></nav>
+          </details>
+        </aside>
+        
+      </div>
+      
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div class="site-footer__masthead">
+          <a class="site-brand site-footer__brand" href="/Tread_And_Traverse/" aria-label="Tread & Traverse">
+            <span class="site-brand__mark">T&T</span>
+            <span class="site-brand__copy">
+              <strong>Tread & Traverse</strong>
+              <small>Unreal Engine Vehicle Systems</small>
+            </span>
+          </a>
+          <nav class="site-footer__social" aria-label="External profiles">
+            <a href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>
+            <a href="https://www.youtube.com/channel/UCYhmcNfCTzbTkSqaNLWj_eQ">YouTube</a>
+            <a href="https://www.linkedin.com/in/jstandante/?locale=en-US">LinkedIn</a>
+            <a href="https://www.artstation.com/andante_project">ArtStation</a>
+          </nav>
+        </div>
+
+        <div class="site-footer__groups">
+          <nav class="site-footer__group" aria-label="Documentation">
+  <h2>Documentation</h2>
+  <a href="/Tread_And_Traverse/en/">All sections</a>
+  
+    <a href="/Tread_And_Traverse/docs/track-physics-solver.en.html">Introduction</a><a href="/Tread_And_Traverse/docs/quick-start.en.html">Quick Start</a><a href="/Tread_And_Traverse/docs/compatibility.en.html">Compatibility</a>
+  
+</nav>
+<nav class="site-footer__group" aria-label="Reference">
+  <h2>Reference</h2>
+  
+    <a href="/Tread_And_Traverse/docs/track-builder-settings.en.html">Builder Settings</a>
+    <a href="/Tread_And_Traverse/docs/track-settings-reference.en.html">Solver Settings</a>
+    <a href="/Tread_And_Traverse/docs/track-solver-nodes.en.html">Solver Blueprint Nodes</a>
+    <a href="/Tread_And_Traverse/docs/track-builder-nodes.en.html">Builder Blueprint Nodes</a>
+  
+</nav>
+
+          <nav class="site-footer__group" aria-label="Project">
+            <h2>Project</h2>
+            <a href="/Tread_And_Traverse/docs/roadmap.en.html">Roadmap</a>
+            <a href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>
+            <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=bug_report.yml">Report a bug</a>
+            <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=feature_request.yml">Suggest an idea</a>
+          </nav>
+          <nav class="site-footer__group" aria-label="Andante Project">
+            <h2>Andante Project</h2>
+            <a href="https://www.fab.com/sellers/Andante%20Project">Fab</a>
+            <a href="https://www.artstation.com/andante_project">ArtStation</a>
+            <a href="https://www.youtube.com/channel/UCYhmcNfCTzbTkSqaNLWj_eQ">YouTube</a>
+            <a href="https://www.linkedin.com/in/jstandante/?locale=en-US">LinkedIn</a>
+          </nav>
+        </div>
+
+        <div class="site-footer__bottom">
+          <span>© 2026 JustAndante. All rights reserved.</span>
+          <small class="docs-translation-note">English translation generated with AI.</small>
+          <a class="site-footer__top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+        </div>
+      </div>
+    </footer>
+
+    
+    <script type="application/json" id="track-node-shot-data" data-search-ignore>{"Rebuild Track":{"image":"/assets/images/track-nodes/track-node-rebuild-track.png","width":486,"height":231,"scale":1.5,"function":"/Script/TrackSplineBuilder.TrackSplineBuilderComponent:RebuildTrack"},"Update Track Offset":{"image":"/assets/images/track-nodes/track-node-update-track-offset.png","width":494,"height":303,"scale":1.5,"function":"/Script/TrackSplineBuilder.TrackSplineBuilderComponent:UpdateTrackOffset"},"Get Expected Link Count":{"image":"/assets/images/track-nodes/track-node-get-expected-link-count.png","width":486,"height":183,"scale":1.5,"function":"/Script/TrackSplineBuilder.TrackSplineBuilderComponent:GetExpectedLinkCount"},"Update Track Physics Spline":{"image":"/assets/images/track-nodes/track-node-update-track-physics-spline-reinitialize.png","width":492,"height":335,"scale":1.5,"function":"/Script/TrackSplineBuilder.TrackPhysicsSolverComponent:UpdateTrackSpline"},"Auto Assign Components":{"image":"/assets/images/track-nodes/track-node-auto-assign-components.png","width":492,"height":231,"scale":1.5,"function":"/Script/TrackSplineBuilder.TrackPhysicsSolverComponent:AutoAssignComponents"},"Validate Setup":{"image":"/assets/images/track-nodes/track-node-validate-setup-current.png","width":492,"height":231,"scale":1.5,"function":"/Script/TrackSplineBuilder.TrackPhysicsSolverComponent:ValidateSetup"},"Reset Track Physics State":{"image":"/assets/images/track-nodes/track-node-reset-track-physics-state.png","width":492,"height":231,"scale":1.5,"function":"/Script/TrackSplineBuilder.TrackPhysicsSolverComponent:ResetPhysicsState"},"Refresh Runtime Quality Selection":{"image":"/assets/images/track-nodes/track-node-refresh-runtime-quality-selection.png","width":492,"height":231,"scale":1.5,"function":"/Script/TrackSplineBuilder.TrackPhysicsSolverComponent:RefreshRuntimeQualitySelection"},"Get Effective Runtime Quality":{"image":"/assets/images/track-nodes/track-node-get-effective-runtime-quality.png","width":492,"height":183,"scale":1.5,"function":"/Script/TrackSplineBuilder.TrackPhysicsSolverComponent:GetEffectiveRuntimeQualityMode"},"Apply Tracked Vehicle Differential Drive":{"image":"/assets/images/track-nodes/track-node-apply-tracked-vehicle-differential-drive-internal.png","width":592,"height":564,"scale":1.5,"function":"/Script/TrackSplineBuilder.TrackedVehicleBlueprintLibrary:ApplyTrackedVehicleDifferentialDrive"},"Get Tracked Vehicle Engine RPM":{"image":"/assets/images/track-nodes/track-node-get-tracked-vehicle-engine-rpm.png","width":519,"height":232,"scale":1.5,"function":"/Script/TrackSplineBuilder.TrackedVehicleBlueprintLibrary:GetTrackedVehicleEngineRPM"},"Advance Wheel Rotation Phase":{"image":"/assets/images/track-nodes/track-node-advance-wheel-rotation-phase.png","width":453,"height":227,"scale":1.5,"function":"/Script/TrackSplineBuilder.TrackSplineBlueprintLibrary:AdvanceWheelRotationPhase"},"Advance Track Distance Phase":{"image":"/assets/images/track-nodes/track-node-advance-track-distance-phase.png","width":453,"height":216,"scale":1.5,"function":"/Script/TrackSplineBuilder.TrackSplineBlueprintLibrary:AdvanceTrackDistancePhase"},"Set Tracked Vehicle Automatic Downshift Guard Enabled":{"image":"/assets/images/track-nodes/track-node-set-tracked-vehicle-automatic-downshift-guard-enabled.png","width":656,"height":282,"scale":1.5,"function":"/Script/TrackSplineBuilder.TrackedVehicleRPMComponent:SetAutomaticDownshiftGuardEnabled"},"Rebuild Track Spline Now":{"image":"/assets/images/track-nodes/track-node-rebuild-track-spline-now.png","width":492,"height":231,"scale":1.5,"function":"/Script/TrackSplineBuilder.TrackPhysicsSolverComponent:RebuildTrackSplineNow"}}</script>
+    <script src="/Tread_And_Traverse/assets/js/track-native-nodes.js?v=" data-baseurl="/Tread_And_Traverse"></script>
+    
+    <script src="/Tread_And_Traverse/assets/js/docs-navigation.js?v="></script>
+    <script src="/Tread_And_Traverse/assets/js/site-search.js?v="></script>
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var toggle = document.querySelector("[data-theme-toggle]");
+        var icon = document.querySelector("[data-theme-icon]");
+        var label = document.querySelector("[data-theme-label]");
+        var isRussian = root.lang.toLowerCase().indexOf("ru") === 0;
+
+        function renderTheme() {
+          var dark = root.dataset.theme === "dark";
+          if (icon) icon.textContent = dark ? "☾" : "☀";
+          if (label) label.textContent = dark ? (isRussian ? "Тёмная" : "Dark") : (isRussian ? "Светлая" : "Light");
+          if (toggle) toggle.setAttribute("aria-pressed", dark ? "true" : "false");
+        }
+
+        if (toggle) {
+          toggle.addEventListener("click", function () {
+            root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+            try { localStorage.setItem(root.dataset.themeStorageKey, root.dataset.theme); } catch (error) {}
+            renderTheme();
+          });
+        }
+        renderTheme();
+
+      }());
+    </script>
+  </body>
+</html>
+
+
+

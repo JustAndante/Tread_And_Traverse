@@ -1,0 +1,1809 @@
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8">
+    <script>
+      (function () {
+        var key = "tt-docs-theme";
+        var saved;
+        try {
+          saved = localStorage.getItem(key);
+          if (saved !== "dark" && saved !== "light") {
+            saved = localStorage.getItem("tt-track-theme") || localStorage.getItem("tt-theme");
+            if (saved === "dark" || saved === "light") localStorage.setItem(key, saved);
+          }
+        } catch (error) {}
+        var preferred = "dark";
+        document.documentElement.dataset.themeStorageKey = key;
+        document.documentElement.dataset.theme = saved || preferred;
+      }());
+    </script>
+
+<!-- Begin Jekyll SEO tag v2.9.0 -->
+<title>Track Spline Builder — Solver Settings | Tread &amp; Traverse</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Track Spline Builder — Solver Settings" />
+<meta property="og:locale" content="en" />
+<meta name="description" content="Shape, contact, simulation, and update settings for Track Physics Solver" />
+<meta name="twitter:description" property="og:description" content="Shape, contact, simulation, and update settings for Track Physics Solver" />
+<link rel="canonical" href="https://justandante.github.io/Tread_And_Traverse/docs/track-settings-reference.en.html" />
+<meta property="og:url" content="https://justandante.github.io/Tread_And_Traverse/docs/track-settings-reference.en.html" />
+<meta property="og:site_name" content="Tread &amp; Traverse" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Track Spline Builder — Solver Settings" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"Shape, contact, simulation, and update settings for Track Physics Solver","headline":"Track Spline Builder — Solver Settings","url":"https://justandante.github.io/Tread_And_Traverse/docs/track-settings-reference.en.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link rel="preload" href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700,800&display=swap" as="style" type="text/css" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@600;700&amp;display=swap">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111316">
+    <link rel="icon" type="image/svg+xml" href="/Tread_And_Traverse/assets/favicon.svg">
+    <link rel="stylesheet" href="/Tread_And_Traverse/assets/css/style.css?v=">
+    <link rel="stylesheet" href="/Tread_And_Traverse/assets/css/reader.css?v=">
+    <!-- start custom head snippets, customize with your own _includes/head-custom.html file -->
+
+<!-- Setup Google Analytics -->
+
+
+
+<!-- You can set your favicon here -->
+<!-- link rel="shortcut icon" type="image/x-icon" href="/Tread_And_Traverse/favicon.ico" -->
+
+<!-- end custom head snippets -->
+
+  </head>
+  <body class="docs-document has-docs-sidebar track-document">
+    <div id="top" aria-hidden="true"></div>
+    <a id="skip-to-content" href="#content">Skip to content</a>
+
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-brand" href="/Tread_And_Traverse/" aria-label="Tread & Traverse">
+          <span class="site-brand__mark">T&T</span>
+          <span class="site-brand__copy">
+            <strong>Tread & Traverse</strong>
+            <small>Unreal Engine Vehicle Systems</small>
+          </span>
+        </a>
+
+        
+        
+        
+        
+        
+        
+        
+        <nav class="site-nav" aria-label="Main navigation">
+          
+          <div class="site-nav__primary">
+            <a class="site-nav__link" href="/Tread_And_Traverse/en/">Documentation</a>
+            <a class="site-nav__link" href="https://www.fab.com/sellers/Andante%20Project">Fab</a>
+            <a class="site-nav__link site-nav__link--secondary" href="/Tread_And_Traverse/docs/roadmap.en.html">Roadmap</a>
+            <a class="site-nav__link site-nav__link--secondary" href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>
+          </div>
+          <form class="site-search" role="search" data-site-search-form data-search-index="/Tread_And_Traverse/search-index.json">
+            <span class="site-search__icon" aria-hidden="true"></span>
+            <input type="search" data-site-search-input aria-label="Search documentation" aria-expanded="false" aria-controls="site-search-results" autocomplete="off" placeholder="Search">
+            <div id="site-search-results" class="site-search__results" data-site-search-results hidden></div>
+          </form>
+          
+          <div class="site-nav__end">
+          <a data-language-link hreflang="ru" lang="ru" class="site-nav__link " href="/Tread_And_Traverse/docs/track-settings-reference.ru.html">Русский</a>
+          <a data-language-link hreflang="en" lang="en" class="site-nav__link is-active" href="/Tread_And_Traverse/docs/track-settings-reference.en.html">English</a>
+          
+          <details class="site-more">
+            <summary>More</summary>
+            <div>
+              <a href="/Tread_And_Traverse/docs/roadmap.en.html">Roadmap</a>
+              <button type="button" data-site-search-open>Search site</button>
+              <a href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>
+              <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=bug_report.yml">Report a bug</a>
+              
+              <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=feature_request.yml">Suggest an idea</a>
+              <a href="https://www.youtube.com/channel/UCYhmcNfCTzbTkSqaNLWj_eQ">YouTube</a>
+              <a href="https://www.linkedin.com/in/jstandante/?locale=en-US">LinkedIn</a>
+              <a href="https://www.artstation.com/andante_project">ArtStation</a>
+              
+            </div>
+          </details>
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme">
+            <span class="theme-toggle__icon" data-theme-icon aria-hidden="true">◐</span>
+            <span data-theme-label>Theme</span>
+          </button>
+          </div>
+        </nav>
+        
+        <div class="doc-tools">
+          <button type="button" data-doc-toggle="product" aria-controls="product-panel" aria-expanded="false">Sections & search</button>
+          <button type="button" data-doc-toggle="outline" aria-controls="outline-panel" aria-expanded="false">On this page</button>
+        </div>
+        
+      </div>
+    </header>
+
+    <main id="content" class="main-content page-kind-reference docs-reader product-track track-parameter-reference" role="main">
+      
+      <div class="reference-shell has-product">
+        
+        <aside class="product-sidebar" aria-label="Plugin sections">
+          
+          <div class="product-rail" data-product-rail>
+            
+            <button class="product-rail__utility" type="button" data-rail-search aria-controls="product-panel" aria-expanded="false" aria-label="Search this plugin" title="Search this plugin">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+            </button>
+            <nav class="product-rail__groups" data-rail-groups aria-label="Documentation sections"></nav>
+            <button class="product-rail__utility" type="button" data-doc-toggle="outline" aria-controls="outline-panel" aria-expanded="false" aria-label="On this page" title="On this page">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h.01M3 12h.01M3 19h.01"/></svg>
+            </button>
+          </div>
+          
+          <details id="product-panel" class="product-sidebar__panel" data-product-sidebar open>
+            <summary>
+              <span>Track Spline Builder</span>
+              <span class="doc-sidebar__chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="product-sidebar__body">
+              <a class="product-sidebar__back" href="/Tread_And_Traverse/en/">← All documentation</a>
+              
+
+<nav class="docs-entry-nav" data-nav-section="entry" aria-label="Getting started with Track Spline Builder">
+
+  <a data-search-page href="/Tread_And_Traverse/docs/track-physics-solver.en.html" >Introduction</a>
+
+  <a data-search-page href="/Tread_And_Traverse/docs/quick-start.en.html" >Quick Start</a>
+
+  <a data-search-page href="/Tread_And_Traverse/docs/compatibility.en.html" >Compatibility</a>
+
+</nav>
+
+
+
+              <p class="product-version">Unreal Engine 5.4</p>
+
+              <label class="doc-search">
+                <span>Search this plugin</span>
+                <input type="search" data-doc-search  autocomplete="off" placeholder="Search this plugin…">
+              </label>
+              <div class="doc-search-results" data-doc-search-results hidden></div>
+              <p class="doc-search-status" data-doc-search-status role="status" aria-live="polite"></p>
+
+              <nav class="product-nav" aria-label="Documentation sections">
+
+  
+    
+    <details class="product-nav__group" data-nav-section="start" open>
+      <summary>Getting Started</summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-demo-play.en.html" >Run the Demo</a>
+  
+
+  
+    
+    <details class="product-nav__branch" >
+      <summary><span>Examples</span></summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-five-examples.en.html" >Five Track Layouts</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-demo-content.en.html" >Demo Contents</a>
+  
+
+</div>
+    </details>
+  
+
+  
+    
+    <details class="product-nav__branch" open>
+      <summary><span>Your Own Pawn</span></summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-overview.en.html" >0. Prepare the Pawn</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-manual-integration.en.html" >1. Suspension and Animation</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-components.en.html" >2. Add the Components</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-solver.en.html" >3. Set Up Solver</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-builder.en.html" >4. Set Up Builder</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-check.en.html" >5. Check in Play</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-demo-nodes.en.html" >Drive and Steering</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-engine-rpm.en.html" >Engine RPM</a>
+  
+
+</div>
+    </details>
+  
+
+</div>
+    </details>
+  
+    
+    <details class="product-nav__group" data-nav-section="components" open>
+      <summary>Components</summary>
+      <div class="product-nav__children">
+  
+    
+    <details class="product-nav__branch" open>
+      <summary><a data-search-page href="/Tread_And_Traverse/docs/track-solver.en.html" >Track Physics Solver</a></summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-wheel-shape.en.html" >Automatic Wheel Setup</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-quality-network.en.html" >Solver Network Profiles</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-settings-reference.en.html" aria-current="page">Solver Settings</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-solver-nodes.en.html" >Solver Blueprint Nodes</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-diagnostics-reference.en.html" >Solver Diagnostics</a>
+  
+
+</div>
+    </details>
+  
+
+  
+    
+    <details class="product-nav__branch" >
+      <summary><a data-search-page href="/Tread_And_Traverse/docs/track-builder.en.html" >Track Spline Builder</a></summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-links-motion.en.html" >Links and Motion</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-manual-spline.en.html" >Builder Without Solver</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-builder-settings.en.html" >Builder Settings</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-builder-nodes.en.html" >Builder Blueprint Nodes</a>
+  
+
+</div>
+    </details>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-wheel-contact.en.html" >Physical Wheel Contact</a>
+  
+
+</div>
+    </details>
+  
+    
+    <details class="product-nav__group" data-nav-section="help" >
+      <summary>Help</summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-troubleshooting.en.html" >Report a Bug</a>
+  
+
+</div>
+    </details>
+  
+
+</nav>
+
+            </div>
+          </details>
+          
+          <button class="product-rail-toggle" type="button" data-rail-toggle aria-controls="product-panel" aria-expanded="false" aria-label="Expand sidebar" title="Expand sidebar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4v16M4 12h10m-4-4 4 4-4 4"/></svg>
+            <span data-rail-toggle-label>Expand sidebar</span>
+          </button>
+          
+        </aside>
+        
+        <article class="doc-article" data-doc-article>
+          
+          
+
+<nav class="doc-breadcrumb" data-search-ignore aria-label="Breadcrumb">
+  <a href="/Tread_And_Traverse/en/">Documentation</a>
+  
+    / <a href="/Tread_And_Traverse/docs/track-physics-solver.en.html">Track Spline Builder</a>
+     / <span>Components</span> / <a href="/Tread_And_Traverse/docs/track-solver.en.html">Track Physics Solver</a>
+    / <span aria-current="page">Solver Settings</span>
+  
+</nav>
+
+          <h1 id="track-physics-solver-settings">Track Physics Solver Settings</h1>
+
+<p>This reference covers the <strong>Details</strong> fields of the Track Physics Solver component.</p>
+
+<p><a id="solver-settings"></a><a id="panzer-example"></a></p>
+
+<p>The third column shows the saved values of <strong>TrackSolver_L</strong> in <strong>BP_PanzerIV</strong>. Defaults are the values of the component class.</p>
+
+<h2 id="обозначения">Conventions</h2>
+
+<p><a id="component-fields"></a><a id="component-tags"></a><a id="editable-when-inherited"></a><a id="is-editor-only"></a><a id="asset-user-data"></a><a id="asset-user-data-editor-only"></a><a id="can-ever-affect-navigation"></a></p>
+
+<p>Field names match Details in Unreal Editor 5.4. Availability conditions are shown under dependent fields. Distances are in centimeters.</p>
+
+<p><a id="delta-source"></a></p>
+
+<h2 id="output-целевой-сплайн">Output</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th style="text-align: left">Default</th>
+      <th style="text-align: left">Panzer IV (example)</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a id="target-spline"></a> <code class="language-plaintext highlighter-rouge">Target Spline</code></td>
+      <td style="text-align: left">None</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="TargetSplineComponentName">TrackSpline_L</code></td>
+      <td>Spline to which Solver writes the track loop. With <code class="language-plaintext highlighter-rouge">None</code>, Solver uses the Actor’s only spline without filling in the field.</td>
+    </tr>
+    <tr>
+      <td><a id="track-builder"></a> <code class="language-plaintext highlighter-rouge">Track Builder</code></td>
+      <td style="text-align: left">None</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="TrackBuilderComponentName">TrackBuilder_L</code></td>
+      <td>Builder for this side, updated by Solver after solving. Both components use the same spline.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="output-рассчитанный-сплайн-и-track-builder">Advanced</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th style="text-align: left">Default</th>
+      <th style="text-align: left">Panzer IV (example)</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a id="entry-spline-point-type-advanced"></a><a id="spline-point-type"></a> <code class="language-plaintext highlighter-rouge">Spline Point Type</code></td>
+      <td style="text-align: left">Curve</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="SplinePointType">Curve</code></td>
+      <td>Interpolation type for spline points.</td>
+    </tr>
+    <tr>
+      <td><a id="entry-skip-stable-builder-updates-advanced"></a><a id="skip-stable-builder-updates"></a> <code class="language-plaintext highlighter-rouge">Skip Stable Builder Updates</code></td>
+      <td style="text-align: left">On</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="bSkipStableTrackBuilderUpdates">On</code></td>
+      <td>Skips updating link positions and orientations when the solved spline has not changed enough to affect the visible result.</td>
+    </tr>
+    <tr>
+      <td><a id="entry-builder-update-movement-threshold-advanced"></a><a id="builder-update-movement-threshold"></a> <code class="language-plaintext highlighter-rouge">Builder Update Movement Threshold</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#skip-stable-builder-updates">Skip Stable Builder Updates = On</a></td>
+      <td style="text-align: left">0.15 cm</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="BuilderUpdateMovementThreshold">0.1</code></td>
+      <td>Largest point movement for which a settled Builder update can still be skipped.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><a id="update-track-builder-after-solve"></a><a id="update-linked-builder"></a>
+With <strong>Track Builder = None</strong>, Solver updates only the spline. Use this when the solved loop drives a custom visualization or Blueprint logic.</p>
+
+<h2 id="setup">Setup</h2>
+
+<p><a id="geometry-source"></a></p>
+
+<h3 id="setup-источник-геометрии">Source</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th style="text-align: left">Default</th>
+      <th style="text-align: left">Panzer IV (example)</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a id="source-mesh-component"></a> <code class="language-plaintext highlighter-rouge">Source Mesh Component</code></td>
+      <td style="text-align: left">None</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="AutoSourceComponentName">VehicleMesh</code></td>
+      <td>Component containing the wheel bones or sockets. With <code class="language-plaintext highlighter-rouge">None</code>, Solver uses the Actor’s only Skeletal Mesh Component without filling in the field.</td>
+    </tr>
+    <tr>
+      <td><a id="auto-detect-wheel-counts"></a> <code class="language-plaintext highlighter-rouge">Auto Detect Wheel Counts</code></td>
+      <td style="text-align: left">On</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="bAutoDetectWheelCounts">Off</code></td>
+      <td>Detects the wheel counts from sequentially numbered bones.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="source-advanced">Advanced</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th style="text-align: left">Default</th>
+      <th style="text-align: left">Panzer IV (example)</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a id="entry-closed-track-loop-advanced"></a><a id="closed-track-loop"></a> <code class="language-plaintext highlighter-rouge">Closed Track Loop</code></td>
+      <td style="text-align: left">On</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="bClosedLoop">On</code></td>
+      <td>Connects the first and last solved points. Keep the loop closed for a continuous track.</td>
+    </tr>
+    <tr>
+      <td><a id="entry-wheel-auto-detection-limit-advanced"></a><a id="wheel-auto-detection-limit"></a> <code class="language-plaintext highlighter-rouge">Wheel Auto-Detection Limit</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#auto-detect-wheel-counts">Auto Detect Wheel Counts = On</a></td>
+      <td style="text-align: left">32</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="MaxAutoDetectedWheelCount">32</code></td>
+      <td>Maximum number of indices checked for each road wheel and return roller prefix.<br /><br />Visible only when <a href="#auto-detect-wheel-counts">Auto Detect Wheel Counts</a> is on.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><a id="road-wheels"></a></p>
+
+<h3 id="setup-опорные-катки">Road Wheels</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th style="text-align: left">Default</th>
+      <th style="text-align: left">Panzer IV (example)</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a id="road-wheel-prefix"></a> <code class="language-plaintext highlighter-rouge">Road Wheel Prefix</code></td>
+      <td style="text-align: left">Empty</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="AutoBonePrefix">LM_Wheel_</code></td>
+      <td>Text before the road wheel bone’s numeric index. Set separately for each side.</td>
+    </tr>
+    <tr>
+      <td><a id="road-wheel-suffix"></a> <code class="language-plaintext highlighter-rouge">Road Wheel Suffix</code></td>
+      <td style="text-align: left">Empty</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="AutoBoneSuffix">—</code></td>
+      <td>Text after the bone’s numeric index. Leave it empty for names such as <code class="language-plaintext highlighter-rouge">LM_Wheel_01</code>.</td>
+    </tr>
+    <tr>
+      <td><a id="first-road-wheel-index"></a> <code class="language-plaintext highlighter-rouge">First Road Wheel Index</code></td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="AutoStartIndex">1</code></td>
+      <td>Index of the first road wheel bone in the sequence.</td>
+    </tr>
+    <tr>
+      <td><a id="road-wheel-count"></a> <code class="language-plaintext highlighter-rouge">Road Wheel Count</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#auto-detect-wheel-counts">Auto Detect Wheel Counts = Off</a></td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="AutoPointCount">8</code></td>
+      <td>Number of road wheels in a manual setup.<br /><br />Visible only when <a href="#auto-detect-wheel-counts">Auto Detect Wheel Counts</a> is off. A manual setup needs at least two wheels.</td>
+    </tr>
+    <tr>
+      <td><a id="trace-ground-between-road-wheels"></a> <code class="language-plaintext highlighter-rouge">Trace Ground Between Road Wheels</code></td>
+      <td style="text-align: left">On</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="bTraceRoadWheelDetails">On</code></td>
+      <td>Traces surfaces for lower intermediate points between adjacent road wheel centers. Disable only for a rigid or purely interpolated lower run.</td>
+    </tr>
+    <tr>
+      <td><a id="road-wheel-contact-radius"></a> <code class="language-plaintext highlighter-rouge">Road Wheel Contact Radius</code></td>
+      <td style="text-align: left">0 cm</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="RoadWheelFallbackRadius">32</code></td>
+      <td>Solver shape and contact radius of the lower road wheel. Set it before <a href="#control-points-array">generating the points</a>.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="road-wheels-advanced">Advanced</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th style="text-align: left">Default</th>
+      <th style="text-align: left">Panzer IV (example)</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a id="entry-road-wheel-index-digits-advanced"></a><a id="road-wheel-index-digits"></a> <code class="language-plaintext highlighter-rouge">Road Wheel Index Digits</code></td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="AutoIndexDigits">2</code></td>
+      <td>Minimum number of index digits: 2 → <code class="language-plaintext highlighter-rouge">01</code>, <code class="language-plaintext highlighter-rouge">02</code>; 3 → <code class="language-plaintext highlighter-rouge">001</code>, <code class="language-plaintext highlighter-rouge">002</code>.</td>
+    </tr>
+    <tr>
+      <td><a id="entry-pin-edge-road-wheel-anchors-guided-advanced"></a><a id="pin-edge-road-wheel-anchors-guided"></a> <code class="language-plaintext highlighter-rouge">Pin Road Wheel Support Anchors</code></td>
+      <td style="text-align: left">Off</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="bPinRoadWheelAnchorsToHelpers">Off</code></td>
+      <td>Pins the points under the road wheels to their anchors, including in <a href="#physical-chain">Physical Chain</a>.</td>
+    </tr>
+    <tr>
+      <td><a id="entry-trace-free-wheel-anchors-advanced"></a><a id="trace-free-wheel-anchors"></a> <code class="language-plaintext highlighter-rouge">Trace Free Wheel Anchors</code></td>
+      <td style="text-align: left">On</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="bTraceFreeRoadWheelAnchors">Off</code></td>
+      <td>Traces from unpinned road wheel support points.<br /><br />Visible in <a href="#physical-chain">Physical Chain</a> when <a href="#enable-ground-tracing">Enable Ground Tracing</a> is on and <a href="#pin-edge-road-wheel-anchors-guided">Pin Road Wheel Support Anchors</a> is off.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><a id="top-rollers"></a><a id="delta-upper"></a></p>
+
+<h3 id="setup-поддерживающие-ролики">Top Rollers</h3>
+
+<p>These settings are hidden when <a href="#generate-top-rollers">Generate Top Rollers</a> is off.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th style="text-align: left">Default</th>
+      <th style="text-align: left">Panzer IV (example)</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a id="generate-top-rollers"></a> <code class="language-plaintext highlighter-rouge">Generate Top Rollers</code></td>
+      <td style="text-align: left">Off</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="bGenerateTopRollers">On</code></td>
+      <td>Includes return rollers when generating the upper run.</td>
+    </tr>
+    <tr>
+      <td><a id="first-top-roller-index"></a> <code class="language-plaintext highlighter-rouge">First Top Roller Index</code></td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="TopRollerStartIndex">1</code></td>
+      <td>Index of the first return roller bone.</td>
+    </tr>
+    <tr>
+      <td><a id="top-roller-count"></a> <code class="language-plaintext highlighter-rouge">Top Roller Count</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#auto-detect-wheel-counts">Auto Detect Wheel Counts = Off</a></td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="TopRollerCount">4</code></td>
+      <td>Number of return rollers in a manual setup.<br /><br />Visible only when <a href="#auto-detect-wheel-counts">Auto Detect Wheel Counts</a> is off.</td>
+    </tr>
+    <tr>
+      <td><a id="top-roller-contact-radius"></a> <code class="language-plaintext highlighter-rouge">Top Roller Contact Radius</code></td>
+      <td style="text-align: left">0 cm</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="TopRollerContactRadius">17</code></td>
+      <td>Solver shape radius of the return rollers. Set it before <a href="#generate-top-rollers">generating the rollers</a>.</td>
+    </tr>
+    <tr>
+      <td><a id="allow-top-roller-detach"></a> <code class="language-plaintext highlighter-rouge">Allow Top Roller Detach</code></td>
+      <td style="text-align: left">Off</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="bAllowTopRollerDetach">On</code></td>
+      <td>Allows the upper points to move away from their exact bone positions while keeping the radial constraint. The upper run can react to impacts and suspension inertia.</td>
+    </tr>
+    <tr>
+      <td><a id="top-run-physics"></a> <code class="language-plaintext highlighter-rouge">Top Run Physics</code></td>
+      <td style="text-align: left">On</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="bEnableTopRunPhysics">On</code></td>
+      <td>Simulates the upper return run. With this off, the upper run keeps its simplified procedural shape.</td>
+    </tr>
+    <tr>
+      <td><a id="speed-tension"></a> <code class="language-plaintext highlighter-rouge">Speed Tension</code></td>
+      <td style="text-align: left">Off</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="bEnableTopSagSpeedTension">On</code></td>
+      <td>Reduces upper-run sag as vehicle speed increases, creating a tension effect. The fields below define its response.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="top-rollers-advanced">Advanced</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th style="text-align: left">Default</th>
+      <th style="text-align: left">Panzer IV (example)</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a id="entry-top-roller-bone-prefix-advanced"></a><a id="top-roller-bone-prefix"></a> <code class="language-plaintext highlighter-rouge">Top Roller Bone Prefix</code></td>
+      <td style="text-align: left">Empty</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="TopRollerBonePrefix">TopWheel</code></td>
+      <td>Text before the return roller bone’s numeric index.</td>
+    </tr>
+    <tr>
+      <td><a id="entry-top-roller-bone-suffix-advanced"></a><a id="top-roller-bone-suffix"></a> <code class="language-plaintext highlighter-rouge">Top Roller Bone Suffix</code></td>
+      <td style="text-align: left">Empty</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="TopRollerBoneSuffix">_L</code></td>
+      <td>Text after the index. Set it explicitly if each side uses a different suffix.</td>
+    </tr>
+    <tr>
+      <td><a id="entry-top-roller-index-digits-advanced"></a><a id="top-roller-index-digits"></a> <code class="language-plaintext highlighter-rouge">Top Roller Index Digits</code></td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="TopRollerIndexDigits">2</code></td>
+      <td>Minimum number of index digits: 2 → 01, 02; 3 → 001, 002.</td>
+    </tr>
+    <tr>
+      <td><a id="entry-detail-points-to-next-advanced"></a><a id="detail-points-to-next"></a> <code class="language-plaintext highlighter-rouge">Detail Points To Next</code></td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="TopRollerSubdivisionsToNext">2</code></td>
+      <td>Number of additional points between this return roller and the next.</td>
+    </tr>
+    <tr>
+      <td><a id="entry-sag-to-next-advanced"></a><a id="sag-to-next"></a> <code class="language-plaintext highlighter-rouge">Sag To Next</code></td>
+      <td style="text-align: left">8 cm</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="TopRollerSagToNext">2</code></td>
+      <td>Additional sag between this return roller and the next.</td>
+    </tr>
+    <tr>
+      <td><a id="entry-upper-run-physics-weight-advanced"></a><a id="upper-run-physics-weight"></a> <code class="language-plaintext highlighter-rouge">Upper Run Physics Weight</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#top-run-physics">Top Run Physics + Allow Top Roller Detach = On</a></td>
+      <td style="text-align: left">0.45</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="TopRollerPhysicsWeight">1</code></td>
+      <td>Weight of simulation and inertia on detached upper points. Visible only when both <a href="#top-run-physics">Top Run Physics</a> and <a href="#allow-top-roller-detach">Allow Top Roller Detach</a> are on. Higher values produce a stronger response to impacts and inertia.</td>
+    </tr>
+    <tr>
+      <td><a id="entry-upper-run-impulse-multiplier-advanced"></a><a id="upper-run-impulse-multiplier"></a> <code class="language-plaintext highlighter-rouge">Upper Run Impulse Multiplier</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#top-run-physics">Top Run Physics = On</a></td>
+      <td style="text-align: left">1.0</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="TopRunImpulseMultiplier">1</code></td>
+      <td>Scales hull and suspension impulses for the simulated upper run only.</td>
+    </tr>
+    <tr>
+      <td><a id="entry-detached-upper-travel-limit-advanced"></a><a id="detached-upper-travel-limit"></a> <code class="language-plaintext highlighter-rouge">Detached Upper Travel Limit</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#top-run-physics">Top Run Physics + Allow Top Roller Detach = On</a></td>
+      <td style="text-align: left">18 cm</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="TopDetachTravelLimit">18</code></td>
+      <td>Maximum distance detached upper points can travel from the generated shape. A value of 0 disables the limit.</td>
+    </tr>
+    <tr>
+      <td><a id="entry-speed-tension-start-advanced"></a><a id="speed-tension-start"></a> <code class="language-plaintext highlighter-rouge">Speed Tension Start</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#speed-tension">Speed Tension = On</a></td>
+      <td style="text-align: left">250 cm/s</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="TopSagSpeedTensionStartSpeed">50</code></td>
+      <td>Speed at which tension begins to reduce sag in the upper run.</td>
+    </tr>
+    <tr>
+      <td><a id="entry-speed-tension-full-advanced"></a><a id="speed-tension-full"></a> <code class="language-plaintext highlighter-rouge">Speed Tension Full</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#speed-tension">Speed Tension = On</a></td>
+      <td style="text-align: left">950 cm/s</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="TopSagSpeedTensionFullSpeed">200</code></td>
+      <td>Speed at which tension reaches its full effect.</td>
+    </tr>
+    <tr>
+      <td><a id="entry-speed-tension-strength-advanced"></a><a id="speed-tension-strength"></a> <code class="language-plaintext highlighter-rouge">Speed Tension Strength</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#speed-tension">Speed Tension = On</a></td>
+      <td style="text-align: left">0.85</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="TopSagSpeedTensionStrength">1</code></td>
+      <td>Fraction of upper-run sag removed at full speed to give the appearance of tension. Higher values leave less sag at full speed.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><a id="end-wheels"></a><a id="delta-ends"></a></p>
+
+<h3 id="setup-концевые-колёса">End Wheels</h3>
+
+<p><a href="#generate-end-wheels">Generate End Wheels</a> enables the other settings in this section.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th style="text-align: left">Default</th>
+      <th style="text-align: left">Panzer IV (example)</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a id="generate-end-wheels"></a> <code class="language-plaintext highlighter-rouge">Generate End Wheels</code></td>
+      <td style="text-align: left">On</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="bGenerateEndRollers">On</code></td>
+      <td>Includes the front and rear end wheels that join the upper and lower runs.</td>
+    </tr>
+    <tr>
+      <td><a id="front-end-wheel-bone"></a> <code class="language-plaintext highlighter-rouge">Front End Wheel Bone</code></td>
+      <td style="text-align: left">None</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="FrontEndRollerBoneName">LF_Wheel_00</code></td>
+      <td>Name of the front end wheel bone.</td>
+    </tr>
+    <tr>
+      <td><a id="rear-drive-wheel-bone"></a> <code class="language-plaintext highlighter-rouge">Rear Drive Wheel Bone</code></td>
+      <td style="text-align: left">None</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="RearEndRollerBoneName">LB_Wheel_99</code></td>
+      <td>Name of the rear end wheel bone.</td>
+    </tr>
+    <tr>
+      <td><a id="front-end-wheel-wrap-radius"></a> <code class="language-plaintext highlighter-rouge">Front End Wheel Wrap Radius</code></td>
+      <td style="text-align: left">0 cm</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="EndRollerWrapRadius">50</code></td>
+      <td>Solver shape radius of the front end wheel. Set it before <a href="#generate-end-wheels">generating the end wheels</a>.</td>
+    </tr>
+    <tr>
+      <td><a id="rear-drive-wheel-wrap-radius"></a> <code class="language-plaintext highlighter-rouge">Rear Drive Wheel Wrap Radius</code></td>
+      <td style="text-align: left">0 cm</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="RearEndRollerWrapRadius">44</code></td>
+      <td>Solver shape radius of the rear end wheel.<br /><br />With 0, uses <a href="#front-end-wheel-wrap-radius">Front End Wheel Wrap Radius</a>.</td>
+    </tr>
+    <tr>
+      <td><a id="wrap-points-per-end-wheel"></a> <code class="language-plaintext highlighter-rouge">Wrap Points Per End Wheel</code></td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="EndRollerWrapPointCount">9</code></td>
+      <td>Number of main control points on each end arc.</td>
+    </tr>
+    <tr>
+      <td><a id="edge-road-wheel-guard-points"></a> <code class="language-plaintext highlighter-rouge">Edge Road Wheel Guard Points</code></td>
+      <td style="text-align: left">3</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="EndRoadWheelGuardPointCount">3</code></td>
+      <td>Adds points near the first and last road wheels to protect the shape of the interpolated spline.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="end-wheels-advanced">Advanced</h4>
+
+<p><a id="entry-end-wheel-physics-weight-advanced"></a><a id="end-wheel-physics-weight"></a></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th style="text-align: left">Default</th>
+      <th style="text-align: left">Panzer IV (example)</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a id="entry-end-wheel-wrap-arc-advanced"></a><a id="end-wheel-wrap-arc"></a> <code class="language-plaintext highlighter-rouge">Front End Wheel Wrap Arc</code></td>
+      <td style="text-align: left">130 degrees</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="EndRollerWrapArcDegrees">170</code></td>
+      <td>Wrap angle around the front end wheel.</td>
+    </tr>
+    <tr>
+      <td><a id="entry-end-wheel-wrap-angle-offset-advanced"></a><a id="end-wheel-wrap-angle-offset"></a> <code class="language-plaintext highlighter-rouge">Front End Wheel Wrap Angle Offset</code></td>
+      <td style="text-align: left">0 degrees</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="EndRollerWrapAngleOffsetDegrees">10</code></td>
+      <td>Rotates the front arc about the wheel center. <code class="language-plaintext highlighter-rouge">0°</code> leaves it unrotated.</td>
+    </tr>
+    <tr>
+      <td><a id="rear-end-wheel-wrap-arc"></a> <code class="language-plaintext highlighter-rouge">Rear End Wheel Wrap Arc</code></td>
+      <td style="text-align: left">130 degrees</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="RearEndRollerArcSpanDegrees">170</code></td>
+      <td>Wrap angle around the rear end wheel.</td>
+    </tr>
+    <tr>
+      <td><a id="rear-end-wheel-wrap-angle-offset"></a> <code class="language-plaintext highlighter-rouge">Rear End Wheel Wrap Angle Offset</code></td>
+      <td style="text-align: left">0 degrees</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="RearEndRollerArcOffsetDegrees">10</code></td>
+      <td>Rotates the rear arc about the wheel center. <code class="language-plaintext highlighter-rouge">0°</code> leaves it unrotated.</td>
+    </tr>
+    <tr>
+      <td><a id="entry-trace-lower-transitions-advanced"></a><a id="trace-lower-transitions"></a> <code class="language-plaintext highlighter-rouge">Trace Lower Transitions</code></td>
+      <td style="text-align: left">On</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="bTraceEndRollerTransitions">Off</code></td>
+      <td>Traces the lower transitions between the outermost road wheel and the end arc. Does not disable contact checks in <a href="#physical-chain">Physical Chain</a>.</td>
+    </tr>
+    <tr>
+      <td><a id="entry-transition-detail-points-advanced"></a><a id="transition-detail-points"></a> <code class="language-plaintext highlighter-rouge">Transition Detail Points</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#trace-lower-transitions">Trace Lower Transitions = On</a></td>
+      <td style="text-align: left">2</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="EndRollerTransitionSubdivisionsToNext">0</code></td>
+      <td>Base number of intermediate points on the lower transition. <a href="#generate-detail-points-by-spacing">Generate Detail Points By Spacing</a> can add more when enabled.</td>
+    </tr>
+    <tr>
+      <td><a id="entry-transition-sag-to-next-advanced"></a><a id="transition-sag-to-next"></a> <code class="language-plaintext highlighter-rouge">Transition Sag To Next</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#trace-lower-transitions">Trace Lower Transitions = On</a></td>
+      <td style="text-align: left">0 cm</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="EndRollerTransitionSagToNext">0</code></td>
+      <td>Sag in the lower transition from the outermost road wheel to the end arc. Used when tracing that transition.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><a id="delta-shape"></a></p>
+
+<h3 id="setup-детализация-формы">Shape</h3>
+
+<p>These fields control the intermediate points and sag of the loop.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th style="text-align: left">Default</th>
+      <th style="text-align: left">Panzer IV (example)</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a id="generate-detail-points-by-spacing"></a> <code class="language-plaintext highlighter-rouge">Generate Detail Points By Spacing</code></td>
+      <td style="text-align: left">On</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="bAutoSubdivideBySpacing">On</code></td>
+      <td>Adds intermediate points on long spans according to the requested spacing.</td>
+    </tr>
+    <tr>
+      <td><a id="target-detail-point-spacing"></a> <code class="language-plaintext highlighter-rouge">Target Detail Point Spacing</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#generate-detail-points-by-spacing">Generate Detail Points By Spacing = On</a></td>
+      <td style="text-align: left">35 cm</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="AutoSubdivisionSpacing">35</code></td>
+      <td>Target spacing for <a href="#generate-detail-points-by-spacing">Generate Detail Points By Spacing</a>. If the <a href="#maximum-detail-points-per-segment">point cap per segment</a> applies, actual spacing may be larger. Smaller values put points closer together.</td>
+    </tr>
+    <tr>
+      <td><a id="trace-generated-detail-points"></a> <code class="language-plaintext highlighter-rouge">Trace Generated Detail Points</code></td>
+      <td style="text-align: left">On</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="bTraceSubdivisions">On</code></td>
+      <td>Enables tracing from intermediate points.</td>
+    </tr>
+    <tr>
+      <td><a id="unsupported-span-sag-ratio"></a> <code class="language-plaintext highlighter-rouge">Unsupported Span Sag Ratio</code></td>
+      <td style="text-align: left">0.08</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="SuspendedSagRatio">0.03</code></td>
+      <td>Sag of an unsupported span as a fraction of its length: in the generated shape, <code class="language-plaintext highlighter-rouge">0.08</code> gives 8 cm of sag at the midpoint of a 100 cm span. In <a href="#physical-chain">Physical Chain</a>, it also scales the chain slack and allowed extra sag.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="базовая-детализация">Advanced</h4>
+
+<p><a id="entry-contact-solve-iterations-advanced"></a><a id="contact-solve-iterations"></a></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th style="text-align: left">Default</th>
+      <th style="text-align: left">Panzer IV (example)</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a id="auto-subdivisions-to-next"></a> <code class="language-plaintext highlighter-rouge">Auto Subdivisions to Next</code></td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="AutoSubdivisionsToNext">1</code></td>
+      <td>Base number of extra points between road wheels. Solver can add more when <a href="#generate-detail-points-by-spacing">Generate Detail Points By Spacing</a> is on.</td>
+    </tr>
+    <tr>
+      <td><a id="auto-sag-to-next"></a> <code class="language-plaintext highlighter-rouge">Auto Sag to Next</code></td>
+      <td style="text-align: left">0 cm</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="AutoSagToNext">0</code></td>
+      <td>Base sag of the lower span between road wheels. Solver uses it when solving the span in Play. The upper run has a separate <a href="#sag-to-next">Sag To Next</a> setting.</td>
+    </tr>
+    <tr>
+      <td><a id="entry-maximum-detail-points-per-segment-advanced"></a><a id="maximum-detail-points-per-segment"></a> <code class="language-plaintext highlighter-rouge">Maximum Detail Points Per Segment</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#generate-detail-points-by-spacing">Generate Detail Points By Spacing = On</a></td>
+      <td style="text-align: left">6</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="MaxAutoSubdivisionsPerSegment">6</code></td>
+      <td>Caps the number of points calculated from the target spacing on any one span.</td>
+    </tr>
+    <tr>
+      <td><a id="entry-runtime-point-merge-radius-advanced"></a><a id="runtime-point-merge-radius"></a> <code class="language-plaintext highlighter-rouge">Runtime Point Merge Radius</code></td>
+      <td style="text-align: left">2 cm</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="RuntimePointMergeRadius">2</code></td>
+      <td>Distance within which Solver merges nearby control points to avoid short spline segments. Does not apply to <a href="#runtime-cheap-remote">Cheap Remote</a>.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><a id="surface-tracing"></a><a id="delta-contact"></a></p>
+
+<h3 id="setup-трассировка-поверхности">Trace</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th style="text-align: left">Default</th>
+      <th style="text-align: left">Panzer IV (example)</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a id="enable-ground-tracing"></a> <code class="language-plaintext highlighter-rouge">Enable Ground Tracing</code></td>
+      <td style="text-align: left">On</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="bAutoTraceGround">On</code></td>
+      <td>Allows generated points with tracing enabled to find world surfaces and establish contact along the lower run.</td>
+    </tr>
+    <tr>
+      <td><a id="snap-trace-points-to-ground"></a> <code class="language-plaintext highlighter-rouge">Snap Trace Points To Ground</code></td>
+      <td style="text-align: left">On</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="bHardGroundAlign">Off</code></td>
+      <td>Moves an accepted point directly to the contact result. With this off, <a href="#ground-alignment-strength">Ground Alignment Strength</a> brings the point toward the contact more gradually.</td>
+    </tr>
+    <tr>
+      <td><a id="ground-trace-length"></a> <code class="language-plaintext highlighter-rouge">Ground Trace Length</code></td>
+      <td style="text-align: left">350 cm</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="AutoTraceLength">380</code></td>
+      <td>Search depth measured from the trace origin. Solver sets it when generating the point.</td>
+    </tr>
+    <tr>
+      <td><a id="ground-trace-start-height"></a> <code class="language-plaintext highlighter-rouge">Ground Trace Start Height</code></td>
+      <td style="text-align: left">120 cm</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="AutoTraceStartHeight">130</code></td>
+      <td>Start height above the generated point. The actual start is at least half of <a href="#ground-trace-length">Ground Trace Length</a> above the point.</td>
+    </tr>
+    <tr>
+      <td><a id="track-contact-width"></a><a id="control-point-half-width"></a> <code class="language-plaintext highlighter-rouge">Track Contact Width</code></td>
+      <td style="text-align: left">0 cm</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="TrackContactWidth">56</code></td>
+      <td>Distance between the centers of the outermost traces across the track. A value of 0 keeps traces on the centerline.</td>
+    </tr>
+    <tr>
+      <td><a id="ground-contact-offset"></a> <code class="language-plaintext highlighter-rouge">Ground Contact Offset</code></td>
+      <td style="text-align: left">0 cm</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="GroundContactOffset">4.6</code></td>
+      <td>Raises the contact target above the trace result by this amount.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="trace-advanced">Advanced</h4>
+
+<p><a id="fan-edge-lift-threshold"></a><a id="fan-edge-lift-bias"></a></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th style="text-align: left">Default</th>
+      <th style="text-align: left">Panzer IV (example)</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a id="auto-trace-fan-count"></a> <code class="language-plaintext highlighter-rouge">Auto Trace Fan Count</code></td>
+      <td style="text-align: left">1</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="AutoTraceFanCount">1</code></td>
+      <td>Number of cross-track probes set when generating points. A nonzero <a href="#track-contact-width">Track Contact Width</a> gives at least three: the center and both edges. <a href="#runtime-cheap-remote">Cheap Remote</a> does not trace. More probes sample the width more densely.</td>
+    </tr>
+    <tr>
+      <td><a id="entry-ground-trace-shape-advanced"></a><a id="ground-trace-shape"></a> <code class="language-plaintext highlighter-rouge">Ground Trace Shape</code></td>
+      <td style="text-align: left">Sphere</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="GroundTraceShape">Sphere</code></td>
+      <td><strong>Options:</strong><br />- <code class="language-plaintext highlighter-rouge">Line</code> traces a zero-radius ray.<br />- <code class="language-plaintext highlighter-rouge">Sphere</code> sweeps a sphere of the specified radius and handles small gaps and sharp mesh details better.</td>
+    </tr>
+    <tr>
+      <td><a id="entry-ground-trace-radius-advanced"></a><a id="ground-trace-radius"></a> <code class="language-plaintext highlighter-rouge">Ground Trace Radius</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#ground-trace-shape">Ground Trace Shape = Sphere</a></td>
+      <td style="text-align: left">3 cm</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="GroundTraceRadius">4</code></td>
+      <td>Trace sphere radius. Larger values widen the search area.</td>
+    </tr>
+    <tr>
+      <td><a id="min-surface-up-dot"></a> <code class="language-plaintext highlighter-rouge">Min Surface Up Dot</code></td>
+      <td style="text-align: left">0.35</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="TraceSurfaceMinUpDot">0.28</code></td>
+      <td>Keeps <a href="#physical-chain">Physical Chain</a> points from accepting a steep slope or wall as ground. Closer to 1 means a smaller permitted slope.</td>
+    </tr>
+    <tr>
+      <td><a id="ignore-attached-actors"></a> <code class="language-plaintext highlighter-rouge">Ignore Attached Actors</code></td>
+      <td style="text-align: left">On</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="bTraceIgnoreAttachedActors">On</code></td>
+      <td>Solver ignores the vehicle itself. With this on, Solver also ignores Actors attached to it.</td>
+    </tr>
+    <tr>
+      <td><a id="recover-initial-penetration"></a> <code class="language-plaintext highlighter-rouge">Recover Initial Penetration</code></td>
+      <td style="text-align: left">On</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="bTraceRecoverInitialPenetration">On</code></td>
+      <td>If a query starts inside collision, recovers the hit instead of rejecting it. With <code class="language-plaintext highlighter-rouge">Off</code>, the hit is rejected.</td>
+    </tr>
+    <tr>
+      <td><a id="entry-ground-alignment-strength-advanced"></a><a id="ground-alignment-strength"></a> <code class="language-plaintext highlighter-rouge">Ground Alignment Strength</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#snap-trace-points-to-ground">Snap Trace Points To Ground = Off</a></td>
+      <td style="text-align: left">0.35</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="AutoGroundBlend">0.35</code></td>
+      <td>Strength of the correction toward the accepted surface. A value of 1 gives the hit full weight.</td>
+    </tr>
+    <tr>
+      <td><a id="entry-maximum-ground-snap-distance-advanced"></a><a id="maximum-ground-snap-distance"></a> <code class="language-plaintext highlighter-rouge">Maximum Ground Snap Drop</code></td>
+      <td style="text-align: left">26 cm</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="AutoMaxGroundSnapDistance">10</code></td>
+      <td>Limits how far a point can be lowered toward the detected support. A value of 0 removes the limit.</td>
+    </tr>
+    <tr>
+      <td><a id="contact-memory"></a><a id="ground-contact-release-hysteresis"></a> <code class="language-plaintext highlighter-rouge">Ground Contact Release Hysteresis</code></td>
+      <td style="text-align: left">6 cm</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="GroundContactReleaseHysteresis">6</code></td>
+      <td>Contact release hysteresis relative to <a href="#maximum-ground-snap-distance">Maximum Ground Snap Drop</a>.</td>
+    </tr>
+    <tr>
+      <td><a id="entry-maximum-ground-search-drop-advanced"></a><a id="maximum-ground-search-drop"></a> <code class="language-plaintext highlighter-rouge">Maximum Ground Search Drop</code></td>
+      <td style="text-align: left">90 cm</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="TraceMaxDropDistance">90</code></td>
+      <td>Rejects hits farther than this limit below the trace origin. A value of 0 disables the limit.</td>
+    </tr>
+    <tr>
+      <td><a id="trace-hit-memory"></a> <code class="language-plaintext highlighter-rouge">Trace Hit Memory</code></td>
+      <td style="text-align: left">On</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="bUseTraceHitMemory">On</code></td>
+      <td>Temporarily reuses the last valid contact if the next trace finds no surface.</td>
+    </tr>
+    <tr>
+      <td><a id="trace-memory-time"></a> <code class="language-plaintext highlighter-rouge">Trace Memory Time</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#trace-hit-memory">Trace Hit Memory = On</a></td>
+      <td style="text-align: left">0.12 s</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="TraceHitMemoryDuration">0.12</code></td>
+      <td>How long Solver can reuse the last valid hit.</td>
+    </tr>
+    <tr>
+      <td><a id="trace-memory-max-distance"></a> <code class="language-plaintext highlighter-rouge">Trace Memory Max Distance</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#trace-hit-memory">Trace Hit Memory = On</a></td>
+      <td style="text-align: left">45 cm</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="TraceHitMemoryMaxDistance">45</code></td>
+      <td>Maximum point movement before the remembered hit is discarded.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><a id="generated-controls"></a></p>
+
+<h2 id="control-points">Generated Controls</h2>
+
+<h3 id="generated-controls-advanced">Advanced</h3>
+
+<p><a id="control-points-array"></a><a id="entry-control-points"></a>
+<a id="automatic-controls"></a><a id="generate-controls-on-beginplay"></a><a id="regenerate-saved-controls-on-start"></a></p>
+
+<p><strong>Solver control points (<code class="language-plaintext highlighter-rouge">Control Points</code>)</strong> are the inputs used to solve the track shape.
+In a typical setup, Solver generates them from the configured wheels.</p>
+
+<p><strong>Spline points</strong> define the final line along which <a href="/Tread_And_Traverse/docs/track-links-motion.en.html">Builder</a> places the links.
+Solver calculates that line from the control points, taking the surface and selected mode into account,
+then writes the result to <a href="#target-spline">Target Spline</a>.</p>
+
+<p>The Control Points array is read-only. To change the shape, configure the bones,
+radii, and other fields under Setup.</p>
+
+<p><a id="delta-debug"></a><a id="отладочная-отрисовка-в-solver"></a></p>
+
+<h2 id="debug-drawing">Debug Drawing</h2>
+
+<p>These fields are available in the editor only. See <a href="/Tread_And_Traverse/docs/track-diagnostics-reference.en.html">Solver debug drawing</a> for colors and examples.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th style="text-align: left">Default</th>
+      <th style="text-align: left">Panzer IV (example)</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a id="draw-wheel-guide-circles"></a> <code class="language-plaintext highlighter-rouge">Draw Wheel Guide Circles</code></td>
+      <td style="text-align: left">Off</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="bDrawDebugWheelGuides">On</code></td>
+      <td>Shows the wheel circles used by Solver to shape the track around the wheels.</td>
+    </tr>
+    <tr>
+      <td><a id="draw-solved-track-loop"></a> <code class="language-plaintext highlighter-rouge">Draw Solved Track Loop</code></td>
+      <td style="text-align: left">Off</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="bDrawDebugSolvedSpline">On</code></td>
+      <td>Shows the solved track loop and the contact crossbars.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="debug-drawing-advanced">Advanced</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th style="text-align: left">Default</th>
+      <th style="text-align: left">Panzer IV (example)</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a id="draw-interval"></a> <code class="language-plaintext highlighter-rouge">Draw Interval</code></td>
+      <td style="text-align: left">0 s</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="DebugDrawInterval">0</code></td>
+      <td>Time between draw updates. A value of 0 draws at each Solver update.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><a id="trace-filtering"></a></p>
+
+<h2 id="collision">Collision</h2>
+
+<p>Selects the surfaces Solver can use for support.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th style="text-align: left">Default</th>
+      <th style="text-align: left">Panzer IV (example)</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a id="surface-query-mode"></a> <code class="language-plaintext highlighter-rouge">Surface Query Mode</code></td>
+      <td style="text-align: left">World Static Only</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="SurfaceQueryMode">World Static Only</code></td>
+      <td><strong>Options:</strong><br />- <code class="language-plaintext highlighter-rouge">World Static Only</code> — only <code class="language-plaintext highlighter-rouge">WorldStatic</code>.<br />- <code class="language-plaintext highlighter-rouge">Object Types</code> — uses <a href="#surface-object-types">Surface Object Types</a>.<br />- <code class="language-plaintext highlighter-rouge">Trace Channel</code> — uses <a href="#surface-trace-channel">Surface Trace Channel</a>.</td>
+    </tr>
+    <tr>
+      <td><a id="surface-object-types"></a> <code class="language-plaintext highlighter-rouge">Surface Object Types</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#surface-query-mode">Surface Query Mode = Object Types</a></td>
+      <td style="text-align: left">Empty</td>
+      <td style="text-align: left">Hidden</td>
+      <td>List of support object types, for example for moving platforms. An empty list accepts no types.</td>
+    </tr>
+    <tr>
+      <td><a id="surface-trace-channel"></a> <code class="language-plaintext highlighter-rouge">Surface Trace Channel</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#surface-query-mode">Surface Query Mode = Trace Channel</a></td>
+      <td style="text-align: left">Visibility</td>
+      <td style="text-align: left">Hidden</td>
+      <td>Trace channel; only objects that block it are eligible.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="collision-advanced">Advanced</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th style="text-align: left">Default</th>
+      <th style="text-align: left">Panzer IV (example)</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a id="trace-complex"></a> <code class="language-plaintext highlighter-rouge">Trace Complex</code></td>
+      <td style="text-align: left">Off</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="bTraceComplex">On</code></td>
+      <td>Uses triangle collision instead of simple collision for Solver queries. This can increase computation cost.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>See <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/traces-in-unreal-engine---overview?application_version=5.4">trace channels and object types</a> and <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/collision-response-reference-in-unreal-engine?application_version=5.4">collision responses</a> in the Unreal Engine 5.4 documentation.</p>
+
+<h2 id="geometry-guard">Safety</h2>
+
+<h3 id="safety-advanced">Advanced</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th style="text-align: left">Default</th>
+      <th style="text-align: left">Panzer IV (example)</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a id="guard-bad-geometry"></a> <code class="language-plaintext highlighter-rouge">Guard Bad Geometry</code></td>
+      <td style="text-align: left">On</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="bGuardBadGeometry">On</code></td>
+      <td>Rejects a new loop if any segment between adjacent spline points is too long.</td>
+    </tr>
+    <tr>
+      <td><a id="snap-recover-bad-geometry"></a> <code class="language-plaintext highlighter-rouge">Snap Recover Bad Geometry</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#guard-bad-geometry">Guard Bad Geometry = On</a></td>
+      <td style="text-align: left">On</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="bSnapRecoverBadGeometry">On</code></td>
+      <td>Retries without accumulated point motion. If the shape still fails validation, Solver retains the previous spline.</td>
+    </tr>
+    <tr>
+      <td><a id="max-segment-length"></a> <code class="language-plaintext highlighter-rouge">Minimum Segment Rejection Threshold</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#guard-bad-geometry">Guard Bad Geometry = On</a></td>
+      <td style="text-align: left">180 cm</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="MaxAllowedSegmentLength">180</code></td>
+      <td>Lower bound on the segment length threshold above which Solver rejects the new loop.</td>
+    </tr>
+    <tr>
+      <td><a id="max-segment-stretch-ratio"></a> <code class="language-plaintext highlighter-rouge">Segment Rejection Median Multiplier</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#guard-bad-geometry">Guard Bad Geometry = On</a></td>
+      <td style="text-align: left">6.0</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="MaxAllowedSegmentStretchRatio">6</code></td>
+      <td>How many times longer than the median a segment can be. Solver uses the larger of this threshold and <a href="#max-segment-length">Minimum Segment Rejection Threshold</a>. The multiplier is at least 6.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><a id="simulation-runtime"></a><a id="delta-chain"></a></p>
+
+<h2 id="simulation-физическое-поведение">Simulation</h2>
+
+<p>Solver uses <a href="#physical-chain">Physical Chain</a>. <a href="#runtime-cheap-remote">Cheap Remote</a> uses a simplified solve.</p>
+
+<h3 id="simulation-advanced">Advanced</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th style="text-align: left">Default</th>
+      <th style="text-align: left">Panzer IV (example)</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a id="entry-traced-point-physics-weight-advanced"></a><a id="traced-point-physics-weight"></a> <code class="language-plaintext highlighter-rouge">Traced Point Physics Weight</code></td>
+      <td style="text-align: left">0.2</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="GroundTracePhysicsWeight">0.86</code></td>
+      <td>Simulation weight of points with tracing enabled. A higher value gives the simulation a stronger effect.</td>
+    </tr>
+    <tr>
+      <td><a id="owner-inertia"></a><a id="carry-simulation-with-owner"></a> <code class="language-plaintext highlighter-rouge">Carry Simulation With Owner</code></td>
+      <td style="text-align: left">On</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="bCarrySimulationWithOwner">On</code></td>
+      <td>Carries the physical state of the chain simulation with the owner.</td>
+    </tr>
+    <tr>
+      <td><a id="owner-inertia-on-free-points"></a> <code class="language-plaintext highlighter-rouge">Owner Inertia On Free Points</code></td>
+      <td style="text-align: left">On</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="bApplyOwnerInertia">On</code></td>
+      <td>Lets free points react to hull acceleration and rotation through inertia.</td>
+    </tr>
+    <tr>
+      <td><a id="linear-inertia-scale"></a> <code class="language-plaintext highlighter-rouge">Linear Inertia Scale</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#owner-inertia-on-free-points">Owner Inertia On Free Points = On</a></td>
+      <td style="text-align: left">0.12</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="OwnerLinearInertiaScale">0.42</code></td>
+      <td>Fraction of the owner’s linear acceleration passed to free points. Higher values give a stronger chain response to acceleration and braking.</td>
+    </tr>
+    <tr>
+      <td><a id="angular-inertia-scale"></a> <code class="language-plaintext highlighter-rouge">Angular Inertia Scale</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#owner-inertia-on-free-points">Owner Inertia On Free Points = On</a></td>
+      <td style="text-align: left">0.08</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="OwnerAngularInertiaScale">0.32</code></td>
+      <td>Scale of the owner’s angular motion on free points. Higher values give a stronger chain response to hull rotation.</td>
+    </tr>
+    <tr>
+      <td><a id="max-inertia-kick-speed"></a> <code class="language-plaintext highlighter-rouge">Max Inertia Kick Speed</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#owner-inertia-on-free-points">Owner Inertia On Free Points = On</a></td>
+      <td style="text-align: left">220 cm/s</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="MaxOwnerInertiaVelocity">950</code></td>
+      <td>Limits the velocity inertia can add to a point in a single update.</td>
+    </tr>
+    <tr>
+      <td><a id="pin-non-trace-points-guided"></a> <code class="language-plaintext highlighter-rouge">Pin Non-Trace Points</code></td>
+      <td style="text-align: left">On</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="bPinNonTracePoints">Off</code></td>
+      <td>Keeps points with neither tracing nor their own simulation on the solved loop. With <code class="language-plaintext highlighter-rouge">Off</code>, those points can participate in simulation.</td>
+    </tr>
+    <tr>
+      <td><a id="free-point-physics-weight"></a> <code class="language-plaintext highlighter-rouge">Free Point Physics Weight</code></td>
+      <td style="text-align: left">0.35</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="FreePointPhysicsWeight">1</code></td>
+      <td>Minimum weight of intermediate points without tracing. A higher value gives the simulation a stronger effect.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="physical-chain">Physical Chain</h3>
+
+<p>A chain segment is the span between two adjacent Solver points.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th style="text-align: left">Default</th>
+      <th style="text-align: left">Panzer IV (example)</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a id="chain-gravity-scale"></a> <code class="language-plaintext highlighter-rouge">Chain Gravity Scale</code></td>
+      <td style="text-align: left">1.0</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="PhysicalGravityScale">1.4</code></td>
+      <td>Gravity multiplier for the physical chain.</td>
+    </tr>
+    <tr>
+      <td><a id="generated-shape-pull"></a> <code class="language-plaintext highlighter-rouge">Generated Shape Pull</code></td>
+      <td style="text-align: left">0.35</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="PhysicalTargetPull">0.01</code></td>
+      <td>Strength of the pull toward the solved shape. Higher values hold the loop shape more closely; lower values give a stronger response to contacts and inertia.</td>
+    </tr>
+    <tr>
+      <td><a id="per-segment-slack-ratio"></a> <code class="language-plaintext highlighter-rouge">Per-Segment Slack Ratio</code></td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="PhysicalSlackRatio">0.02</code></td>
+      <td>Fraction of each segment’s base length added as slack. The upper run does not receive slack. <a href="#unsupported-span-sag-ratio">Unsupported Span Sag Ratio</a> also scales it.</td>
+    </tr>
+    <tr>
+      <td><a id="maximum-extra-sag"></a> <code class="language-plaintext highlighter-rouge">Maximum Extra Sag</code></td>
+      <td style="text-align: left">35 cm</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="PhysicalExtraSagLimit">45</code></td>
+      <td>Allowed extra sag below the solved loop on an unsupported span, in centimeters. <code class="language-plaintext highlighter-rouge">0</code> disables the limit.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="physical-chain-advanced">Advanced</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th style="text-align: left">Default</th>
+      <th style="text-align: left">Panzer IV (example)</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a id="physical-constraints"></a><a id="constraint-iterations"></a> <code class="language-plaintext highlighter-rouge">Constraint Iterations</code></td>
+      <td style="text-align: left">12</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="PhysicalConstraintIterations">18</code></td>
+      <td>Number of length and bend constraint passes per physics substep. More passes preserve the shape more accurately but increase CPU cost.</td>
+    </tr>
+    <tr>
+      <td><a id="max-substep-time"></a> <code class="language-plaintext highlighter-rouge">Max Substep Time</code></td>
+      <td style="text-align: left">0.016 s</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="PhysicalMaxSubstepTime">0.012</code></td>
+      <td>Maximum duration of one physics substep before Solver divides the solve time into smaller steps.</td>
+    </tr>
+    <tr>
+      <td><a id="max-substeps"></a> <code class="language-plaintext highlighter-rouge">Max Substeps</code></td>
+      <td style="text-align: left">4</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="PhysicalMaxSubsteps">4</code></td>
+      <td>Maximum number of substeps per solve. Limits the cost of a long frame.</td>
+    </tr>
+    <tr>
+      <td><a id="length-stiffness"></a> <code class="language-plaintext highlighter-rouge">Length Stiffness</code></td>
+      <td style="text-align: left">0.85</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="PhysicalLengthStiffness">0.94</code></td>
+      <td>Stiffness of the length constraint between neighboring points. Higher values reduce stretching.</td>
+    </tr>
+    <tr>
+      <td><a id="bend-stiffness"></a> <code class="language-plaintext highlighter-rouge">Bend Stiffness</code></td>
+      <td style="text-align: left">0.18</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="PhysicalBendStiffness">0.06</code></td>
+      <td>Bend stiffness of the chain. Higher values smooth kinks between adjacent segments more strongly.</td>
+    </tr>
+    <tr>
+      <td><a id="entry-wheel-guide-pull-advanced"></a><a id="wheel-guide-pull"></a> <code class="language-plaintext highlighter-rouge">Wheel Guide Pull</code></td>
+      <td style="text-align: left">0.10</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="PhysicalGuideAnchorPull">0.24</code></td>
+      <td>Minimum <a href="#generated-shape-pull">Generated Shape Pull</a> for simulated points at return rollers and end wheels. Does not apply to detached upper points.</td>
+    </tr>
+    <tr>
+      <td><a id="max-slack-per-segment"></a> <code class="language-plaintext highlighter-rouge">Max Slack Per Segment</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#per-segment-slack-ratio">Per-Segment Slack Ratio &gt; 0</a></td>
+      <td style="text-align: left">8 cm</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="PhysicalMaxSlackPerSegment">10</code></td>
+      <td>Maximum length that can be added to a single segment’s base length, in centimeters.</td>
+    </tr>
+    <tr>
+      <td><a id="ground-contact-slack-scale"></a> <code class="language-plaintext highlighter-rouge">Ground Contact Slack Scale</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#per-segment-slack-ratio">Per-Segment Slack Ratio &gt; 0</a></td>
+      <td style="text-align: left">0.25</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="PhysicalGroundContactSlackScale">0.12</code></td>
+      <td>Fraction of the length reserve for a segment with at least one point in contact with the surface.</td>
+    </tr>
+    <tr>
+      <td><a id="entry-chain-velocity-damping-advanced"></a><a id="chain-velocity-damping"></a> <code class="language-plaintext highlighter-rouge">Chain Velocity Damping</code></td>
+      <td style="text-align: left">0.15</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="PhysicalVelocityDamping">0.15</code></td>
+      <td>Damps physical point velocity at each step. Higher values settle motion faster; excessive damping makes the track feel rigid.</td>
+    </tr>
+    <tr>
+      <td><a id="rest-length-adapt-speed"></a> <code class="language-plaintext highlighter-rouge">Rest Length Adapt Speed</code></td>
+      <td style="text-align: left">12.0</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="PhysicalRestLengthAdaptSpeed">14</code></td>
+      <td>Rate at which base segment lengths adapt to the calculated contour.</td>
+    </tr>
+    <tr>
+      <td><a id="max-point-speed-cm-s"></a> <code class="language-plaintext highlighter-rouge">Max Point Speed (cm/s)</code></td>
+      <td style="text-align: left">2200</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="PhysicalMaxPointSpeed">2600</code></td>
+      <td>Safety speed limit for physical points.</td>
+    </tr>
+    <tr>
+      <td><a id="max-constraint-correction"></a> <code class="language-plaintext highlighter-rouge">Max Constraint Correction</code></td>
+      <td style="text-align: left">35 cm</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="PhysicalMaxConstraintCorrection">42</code></td>
+      <td>Maximum point position correction by one constraint in one pass.</td>
+    </tr>
+    <tr>
+      <td><a id="entry-physical-contact-hold-strength-advanced"></a><a id="physical-contact-hold-strength"></a> <code class="language-plaintext highlighter-rouge">Physical Contact Hold Strength</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#enable-ground-tracing">Enable Ground Tracing = On</a></td>
+      <td style="text-align: left">1.0</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="PhysicalGroundContactStrength">0.35</code></td>
+      <td>Strength of holding an already accepted physical ground contact. Does not control trace alignment. At <code class="language-plaintext highlighter-rouge">0</code>, physical contacts are off, but tracing remains active.</td>
+    </tr>
+    <tr>
+      <td><a id="ground-contact-friction"></a> <code class="language-plaintext highlighter-rouge">Ground Contact Friction</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#physical-contact-hold-strength">Physical Contact Hold Strength &gt; 0</a></td>
+      <td style="text-align: left">0.5</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="PhysicalGroundContactFriction">0.6</code></td>
+      <td>Damps point velocity along the surface. Higher values reduce sliding.</td>
+    </tr>
+    <tr>
+      <td><a id="ground-normal-damping"></a> <code class="language-plaintext highlighter-rouge">Ground Normal Damping</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#physical-contact-hold-strength">Physical Contact Hold Strength &gt; 0</a></td>
+      <td style="text-align: left">0.85</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="PhysicalGroundNormalDamping">0.92</code></td>
+      <td>Damps point velocity into the surface. Higher values damp that motion faster.</td>
+    </tr>
+    <tr>
+      <td><a id="extra-sag-limit-strength"></a> <code class="language-plaintext highlighter-rouge">Extra Sag Limit Strength</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#maximum-extra-sag">Maximum Extra Sag &gt; 0</a></td>
+      <td style="text-align: left">0.65</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="PhysicalExtraSagLimitStrength">0.45</code></td>
+      <td>Strength of correction for points below <a href="#maximum-extra-sag">Maximum Extra Sag</a>. <code class="language-plaintext highlighter-rouge">0</code> disables correction. Higher values bring points back toward the limit faster.</td>
+    </tr>
+    <tr>
+      <td><a id="entry-wheel-clearance-advanced"></a><a id="wheel-clearance"></a> <code class="language-plaintext highlighter-rouge">Wheel Clearance</code></td>
+      <td style="text-align: left">0 cm</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="WheelAnchorCollisionClearance">0</code></td>
+      <td>Additional clearance between the wheel and the track loop. Solver adds it to the computed radius of every wheel.</td>
+    </tr>
+    <tr>
+      <td><a id="entry-wheel-surface-following-advanced"></a><a id="wheel-surface-following"></a> <code class="language-plaintext highlighter-rouge">Wheel Surface Following</code></td>
+      <td style="text-align: left">0</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="WheelSurfaceGuideStrength">0.22</code></td>
+      <td>Fraction of the radial correction that moves the support points of return rollers and end wheels toward the wheel circle. Higher values make points follow the circle more closely.</td>
+    </tr>
+    <tr>
+      <td><a id="wheel-guides"></a><a id="wheel-surface-guide-band"></a> <code class="language-plaintext highlighter-rouge">Wheel Surface Guide Band</code></td>
+      <td style="text-align: left">18 cm</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="WheelSurfaceGuideBand">22</code></td>
+      <td>Radial tolerance measured from the wheel circle.</td>
+    </tr>
+    <tr>
+      <td><a id="guides-affect-nearby-points"></a> <code class="language-plaintext highlighter-rouge">Guides Affect Nearby Points</code></td>
+      <td style="text-align: left">On</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="bWheelGuidesAffectNearbyPoints">On</code></td>
+      <td>Applies the wheel’s radial constraint to nearby chain points that are not attached to that wheel.</td>
+    </tr>
+    <tr>
+      <td><a id="wheel-limits-use-track-plane"></a> <code class="language-plaintext highlighter-rouge">Wheel Limits Use Track Plane</code></td>
+      <td style="text-align: left">On</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="bWheelLimitsUseTrackPlane">On</code></td>
+      <td>Checks distance to the wheel center in the track plane, ignoring the point’s lateral offset.</td>
+    </tr>
+    <tr>
+      <td><a id="track-plane-strength"></a> <code class="language-plaintext highlighter-rouge">Track Plane Strength</code></td>
+      <td style="text-align: left">0.85</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="PhysicalTrackPlaneStrength">0.9</code></td>
+      <td>Strength of the correction that returns simulated points to the loop plane. Higher values correct lateral displacement more strongly.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><a id="delta-runtime"></a></p>
+
+<h2 id="runtime">Runtime</h2>
+
+<p>Each Solver updates its own track loop and selects a profile independently for its side.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th style="text-align: left">Default</th>
+      <th style="text-align: left">Panzer IV (example)</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a id="solve-track-on-beginplay"></a><a id="automatic-initialization"></a> <code class="language-plaintext highlighter-rouge">Automatic Initialization</code></td>
+      <td style="text-align: left">On</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="bRebuildOnBeginPlay">On</code></td>
+      <td>Starts the first solve after <a href="#initialization-delay">Initialization Delay</a> and updates Builder. Retries if the source is not ready. Disable to start the first solve manually from Blueprint.</td>
+    </tr>
+    <tr>
+      <td><a id="solve-every-tick"></a> <code class="language-plaintext highlighter-rouge">Solve Every Tick</code></td>
+      <td style="text-align: left">On</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="bUpdateEveryTick">On</code></td>
+      <td>Enables automatic contour updates according to <a href="#solve-interval">Solve Interval</a>. With <code class="language-plaintext highlighter-rouge">Off</code>, you can request individual solves. Solver adds tick dependencies on the source components it finds and on Chaos Movement.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><a id="component-tick"></a><a id="primary-component-tick"></a><a id="auto-activate"></a></p>
+
+<p>Enabling <a href="#solve-every-tick">Solve Every Tick</a> at runtime does not enable a disabled component tick. See <a href="/Tread_And_Traverse/docs/track-own-pawn-solver.en.html#solver-tick">Solver and Builder update order</a>.</p>
+
+<h3 id="runtime-quality-selection-fields">Quality Selection</h3>
+
+<p><a id="component-replicates"></a><a id="replicate-using-registered-sub-object-list"></a></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th style="text-align: left">Default</th>
+      <th style="text-align: left">Panzer IV (example)</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a id="quality-selection"></a> <code class="language-plaintext highlighter-rouge">Quality Selection</code></td>
+      <td style="text-align: left">Manual</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="RuntimeQualitySelectionPolicy">Local Ownership</code></td>
+      <td><strong>Options:</strong><br />- <code class="language-plaintext highlighter-rouge">Manual</code> — Solver uses <a href="#manual-fallback-quality">Manual / Fallback Quality</a> regardless of ownership or distance.<br />- <code class="language-plaintext highlighter-rouge">Local Ownership</code> — one profile for the local player’s vehicle and another for other vehicles.<br />- <code class="language-plaintext highlighter-rouge">Local Ownership + Distance</code> — a separate profile for the local player’s vehicle, with distance from the local camera used for other vehicles.</td>
+    </tr>
+    <tr>
+      <td><a id="manual-fallback-quality"></a> <code class="language-plaintext highlighter-rouge">Manual / Fallback Quality</code></td>
+      <td style="text-align: left">Full Physical</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="RuntimeQualityMode">Full Physical</code></td>
+      <td>Profile used in <code class="language-plaintext highlighter-rouge">Manual</code> and before the first automatic selection.<br /><br /><strong>Options:</strong><br />- <code class="language-plaintext highlighter-rouge">Full Physical</code> — physical chain with surface contact.<br />- <a href="#runtime-cheap-remote">Cheap Remote</a> — simplified loop without tracing.</td>
+    </tr>
+    <tr>
+      <td><a id="locally-controlled-quality"></a> <code class="language-plaintext highlighter-rouge">Locally Controlled Quality</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#quality-selection">Quality Selection = Local Ownership / Local Ownership + Distance</a></td>
+      <td style="text-align: left">Full Physical</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="LocallyControlledRuntimeQualityMode">Full Physical</code></td>
+      <td>Quality for Pawns controlled by the local Player Controller.</td>
+    </tr>
+    <tr>
+      <td><a id="remote-near-quality"></a> <code class="language-plaintext highlighter-rouge">Remote / Near Quality</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#quality-selection">Quality Selection = Local Ownership / Local Ownership + Distance</a></td>
+      <td style="text-align: left">Cheap Remote</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="RemoteRuntimeQualityMode">Cheap Remote</code></td>
+      <td>Quality for all non-local Pawns in <code class="language-plaintext highlighter-rouge">Local Ownership</code>, and for nearby non-local Pawns only in <code class="language-plaintext highlighter-rouge">Local Ownership + Distance</code>.</td>
+    </tr>
+    <tr>
+      <td><a id="selection-update-interval"></a> <code class="language-plaintext highlighter-rouge">Selection Update Interval</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#quality-selection">Quality Selection = Local Ownership / Local Ownership + Distance</a></td>
+      <td style="text-align: left">0.25 s</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="RuntimeQualitySelectionInterval">0.25</code></td>
+      <td>Interval between ownership and distance checks. Smaller values check more often.<br /><br />Call <a href="/Tread_And_Traverse/docs/track-solver-nodes.en.html#refresh-runtime-quality-selection">Refresh Runtime Quality Selection</a> to select a profile immediately after switching the controlled Pawn or the camera.</td>
+    </tr>
+    <tr>
+      <td><a id="remote-far-quality"></a> <code class="language-plaintext highlighter-rouge">Remote Far Quality</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#quality-selection">Quality Selection = Local Ownership + Distance</a></td>
+      <td style="text-align: left">Cheap Remote</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="RemoteFarRuntimeQualityMode">Cheap Remote</code></td>
+      <td>Quality for distant non-local Pawns in <code class="language-plaintext highlighter-rouge">Local Ownership + Distance</code>. Also used when the client has no local view. In <code class="language-plaintext highlighter-rouge">Local Ownership</code>, all non-local Pawns use <a href="#remote-near-quality">Remote / Near Quality</a>.</td>
+    </tr>
+    <tr>
+      <td><a id="remote-near-distance"></a> <code class="language-plaintext highlighter-rouge">Remote Near Distance</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#quality-selection">Quality Selection = Local Ownership + Distance</a></td>
+      <td style="text-align: left">5000 cm</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="RemoteRuntimeQualityDistance">5000</code></td>
+      <td>Distance threshold from the local camera in <code class="language-plaintext highlighter-rouge">Local Ownership + Distance</code>: nearby non-local Pawns use Remote / Near Quality, while distant ones use Remote Far Quality. Each client calculates the distance independently.</td>
+    </tr>
+    <tr>
+      <td><a id="distance-hysteresis"></a> <code class="language-plaintext highlighter-rouge">Distance Hysteresis</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#quality-selection">Quality Selection = Local Ownership + Distance</a></td>
+      <td style="text-align: left">500 cm</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="RuntimeQualityDistanceHysteresis">500</code></td>
+      <td>Profile-switching hysteresis in <code class="language-plaintext highlighter-rouge">Local Ownership + Distance</code>, in centimeters.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><a id="quality-policy-example" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-quality-network.en.html#prerequisites">Panzer IV profiles and distance-based selection</a>.</p>
+
+<h3 id="runtime-cheap-remote">Cheap Remote</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th style="text-align: left">Default</th>
+      <th style="text-align: left">Panzer IV (example)</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a id="lower-shoe-tangent-scale"></a> <code class="language-plaintext highlighter-rouge">Lower Shoe Tangent Scale</code></td>
+      <td style="text-align: left">0.55</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="CheapLowerShoeTangentScale">0.55</code></td>
+      <td>Multiplier for spline tangent length below the inner road wheels.</td>
+    </tr>
+    <tr>
+      <td><a id="lower-transition-tangent-scale"></a> <code class="language-plaintext highlighter-rouge">Lower Transition Tangent Scale</code></td>
+      <td style="text-align: left">0.35</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="CheapLowerEdgeTangentScale">0.6</code></td>
+      <td>Multiplier for the spline tangent length on the end-arc side of the outermost road wheel.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="runtime-advanced">Advanced</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Parameter</th>
+      <th style="text-align: left">Default</th>
+      <th style="text-align: left">Panzer IV (example)</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a id="entry-initialization-delay-advanced"></a><a id="beginplay-rebuild-delay"></a><a id="initialization-delay"></a> <code class="language-plaintext highlighter-rouge">Initialization Delay</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#automatic-initialization">Automatic Initialization = On</a></td>
+      <td style="text-align: left">0.2 s</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="BeginPlayRebuildDelay">0.15</code></td>
+      <td>Delay after BeginPlay before the first automatic solve.</td>
+    </tr>
+    <tr>
+      <td><a id="entry-solve-interval-advanced"></a><a id="solve-interval"></a> <code class="language-plaintext highlighter-rouge">Solve Interval</code><br data-search-ignore="" /><a class="track-setting-condition" data-search-ignore="" href="#solve-every-tick">Solve Every Tick = On</a></td>
+      <td style="text-align: left">0.033 s</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="UpdateInterval">0.016</code></td>
+      <td>Minimum time between solves. A value of 0 solves every Tick; larger values reduce load and update frequency.</td>
+    </tr>
+    <tr>
+      <td><a id="entry-max-solve-delta-time-advanced"></a><a id="max-solve-delta-time"></a> <code class="language-plaintext highlighter-rouge">Max Solve Delta Time</code></td>
+      <td style="text-align: left">0.05 s</td>
+      <td style="text-align: left"><code data-panzer-example="solver" data-source-property="MaxSolveDeltaTime">0.05</code></td>
+      <td>Maximum time step for one solve. Caps longer accumulated frame times to prevent sudden simulation jumps.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><a hidden="" id="утилиты-настройки" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-solver-nodes.en.html#track-physics-solver--setup"></a>
+<a hidden="" id="auto-assign-components" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-solver-nodes.en.html#auto-assign-components"></a>
+<a hidden="" id="entry-auto-assign-components" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-solver-nodes.en.html#auto-assign-components"></a>
+<a hidden="" id="validate-setup" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-solver-nodes.en.html#validate-setup"></a>
+<a hidden="" id="entry-validate-setup" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-solver-nodes.en.html#validate-setup"></a>
+<a hidden="" id="generate-controls-from-wheel-rig" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-solver-nodes.en.html#generate-controls-from-wheel-rig"></a>
+<a hidden="" id="entry-generate-controls-from-wheel-rig" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-solver-nodes.en.html#generate-controls-from-wheel-rig"></a></p>
+
+<nav class="doc-related" data-search-ignore="" aria-label="See also">
+  <p>See also: <a href="/Tread_And_Traverse/docs/track-physics-solver.en.html">Overview</a> · <a href="/Tread_And_Traverse/docs/track-builder-settings.en.html">Builder Settings</a>.</p>
+</nav>
+
+<div hidden="" data-search-ignore="" data-track-parameter-hints="/Tread_And_Traverse/assets/images/track/parameter-hints/"></div>
+<link rel="stylesheet" href="/Tread_And_Traverse/assets/css/track-parameter-hints.css" />
+
+<script defer="" src="/Tread_And_Traverse/assets/js/track-parameter-hints.js"></script>
+
+
+          
+
+<nav class="page-nav doc-pagination" data-doc-pagination data-search-ignore aria-label="Documentation pagination">
+  <a rel="prev" href="/Tread_And_Traverse/docs/track-quality-network.en.html"><span aria-hidden="true">←</span> Solver Network Profiles</a>
+  <a rel="next" href="/Tread_And_Traverse/docs/track-solver-nodes.en.html">Solver Blueprint Nodes <span aria-hidden="true">→</span></a>
+</nav>
+
+
+          
+          
+        </article>
+        
+        <aside class="doc-sidebar" aria-label="On this page">
+          <details id="outline-panel" class="doc-sidebar__panel" data-doc-sidebar open>
+            <summary>
+              <span>On this page</span>
+              <span class="doc-sidebar__chevron" aria-hidden="true"></span>
+            </summary>
+            <nav class="doc-sidebar__nav" data-doc-outline></nav>
+          </details>
+        </aside>
+        
+      </div>
+      
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div class="site-footer__masthead">
+          <a class="site-brand site-footer__brand" href="/Tread_And_Traverse/" aria-label="Tread & Traverse">
+            <span class="site-brand__mark">T&T</span>
+            <span class="site-brand__copy">
+              <strong>Tread & Traverse</strong>
+              <small>Unreal Engine Vehicle Systems</small>
+            </span>
+          </a>
+          <nav class="site-footer__social" aria-label="External profiles">
+            <a href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>
+            <a href="https://www.youtube.com/channel/UCYhmcNfCTzbTkSqaNLWj_eQ">YouTube</a>
+            <a href="https://www.linkedin.com/in/jstandante/?locale=en-US">LinkedIn</a>
+            <a href="https://www.artstation.com/andante_project">ArtStation</a>
+          </nav>
+        </div>
+
+        <div class="site-footer__groups">
+          <nav class="site-footer__group" aria-label="Documentation">
+  <h2>Documentation</h2>
+  <a href="/Tread_And_Traverse/en/">All sections</a>
+  
+    <a href="/Tread_And_Traverse/docs/track-physics-solver.en.html">Introduction</a><a href="/Tread_And_Traverse/docs/quick-start.en.html">Quick Start</a><a href="/Tread_And_Traverse/docs/compatibility.en.html">Compatibility</a>
+  
+</nav>
+<nav class="site-footer__group" aria-label="Reference">
+  <h2>Reference</h2>
+  
+    <a href="/Tread_And_Traverse/docs/track-builder-settings.en.html">Builder Settings</a>
+    <a href="/Tread_And_Traverse/docs/track-settings-reference.en.html">Solver Settings</a>
+    <a href="/Tread_And_Traverse/docs/track-solver-nodes.en.html">Solver Blueprint Nodes</a>
+    <a href="/Tread_And_Traverse/docs/track-builder-nodes.en.html">Builder Blueprint Nodes</a>
+  
+</nav>
+
+          <nav class="site-footer__group" aria-label="Project">
+            <h2>Project</h2>
+            <a href="/Tread_And_Traverse/docs/roadmap.en.html">Roadmap</a>
+            <a href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>
+            <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=bug_report.yml">Report a bug</a>
+            <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=feature_request.yml">Suggest an idea</a>
+          </nav>
+          <nav class="site-footer__group" aria-label="Andante Project">
+            <h2>Andante Project</h2>
+            <a href="https://www.fab.com/sellers/Andante%20Project">Fab</a>
+            <a href="https://www.artstation.com/andante_project">ArtStation</a>
+            <a href="https://www.youtube.com/channel/UCYhmcNfCTzbTkSqaNLWj_eQ">YouTube</a>
+            <a href="https://www.linkedin.com/in/jstandante/?locale=en-US">LinkedIn</a>
+          </nav>
+        </div>
+
+        <div class="site-footer__bottom">
+          <span>© 2026 JustAndante. All rights reserved.</span>
+          <small class="docs-translation-note">English translation generated with AI.</small>
+          <a class="site-footer__top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+        </div>
+      </div>
+    </footer>
+
+    
+    <script src="/Tread_And_Traverse/assets/js/blueprint-nodes.js?v="></script>
+    
+    <script src="/Tread_And_Traverse/assets/js/docs-navigation.js?v="></script>
+    <script src="/Tread_And_Traverse/assets/js/site-search.js?v="></script>
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var toggle = document.querySelector("[data-theme-toggle]");
+        var icon = document.querySelector("[data-theme-icon]");
+        var label = document.querySelector("[data-theme-label]");
+        var isRussian = root.lang.toLowerCase().indexOf("ru") === 0;
+
+        function renderTheme() {
+          var dark = root.dataset.theme === "dark";
+          if (icon) icon.textContent = dark ? "☾" : "☀";
+          if (label) label.textContent = dark ? (isRussian ? "Тёмная" : "Dark") : (isRussian ? "Светлая" : "Light");
+          if (toggle) toggle.setAttribute("aria-pressed", dark ? "true" : "false");
+        }
+
+        if (toggle) {
+          toggle.addEventListener("click", function () {
+            root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+            try { localStorage.setItem(root.dataset.themeStorageKey, root.dataset.theme); } catch (error) {}
+            renderTheme();
+          });
+        }
+        renderTheme();
+
+      }());
+    </script>
+  </body>
+</html>
+
+
+

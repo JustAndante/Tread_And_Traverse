@@ -1,0 +1,244 @@
+
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 40 1120 484" width="1120" height="484" role="img" aria-labelledby="panzer-bone-layout-title panzer-bone-layout-desc">
+  <title id="panzer-bone-layout-title">SK_PanzerIV: left-side bones</title>
+  <desc id="panzer-bone-layout-desc">Side view, not to scale. The front is on the left. Full bone names: end wheels at either end, return rollers in one row, and road wheels in two rows below.</desc>
+  <rect y="40" width="1120" height="484" fill="#181a1e"/>
+  <g fill="#25292e" stroke="#747b83" stroke-width="2" stroke-linejoin="round">
+    <path data-profile="barrel" d="M119 124h33l8 5 226-2 24-7v26l-24-5-226-2-8 5h-33l-7-5v-10z"/>
+    <g data-profile="turret">
+      <path d="M420 169h277l-6 11H424z" fill="#202328"/>
+      <path d="M590 106V94h5V84q0-6 10-8h44q9 1 10 8v10h5v14z"/>
+      <path d="M597 86h59m-54 13h9m22 0h15" fill="none" opacity=".53"/>
+      <path d="M686 129l22-10h33l15 9v28l-8 8-46 5-13-11z" fill="#22262b"/>
+      <path d="M402 161l7-34 18-16 38-11h152l49 7 29 18 13 29-9 18H422z"/>
+      <path d="M386 134q6-14 18-16h13l12 7-4 27-9 9h-15l-12-8z" fill="#30353b"/>
+      <path d="M429 122l-7 43m20-48 26-8h148l43 6m6-7 11 14 12 43" fill="none" opacity=".56"/>
+      <path d="M534 125h51l6 6v22l-7 6h-50l-6-6v-22zM552 142h9" fill="none" opacity=".45"/>
+    </g>
+    <path d="M155 278l18-29 96-25 26-44h531l30 12h80l24 46 38 15 12 43-45 62H208l-37-40z"/>
+    <path d="M267 223h35l22-41m407 0h96l30 17h77m-754 53 149-18h501l146 43" fill="none" opacity=".48"/>
+  </g>
+  <path fill="#32373e" stroke="#878e97" stroke-width="2" fill-rule="evenodd" d="
+    M144 308 Q145 269 194 251 L313 231 Q322 228 333 228 H818 Q832 228 847 234
+    L964 276 Q1011 287 1013 327 Q1017 363 986 385 L914 413 Q891 423 866 423
+    H295 Q265 423 242 413 L181 381 Q138 359 144 308 Z
+    M155 310 Q156 278 198 262 L315 242 Q323 239 335 239 H817 Q831 239 843 244
+    L960 286 Q1000 297 1002 328 Q1005 356 980 375 L909 403 Q887 412 866 412
+    H295 Q268 412 247 403 L186 371 Q151 353 155 310 Z"/>
+  <path d="M335 228v11m48-11v11m48-11v11m48-11v11m48-11v11m48-11v11m48-11v11m48-11v11m48-11v11m48-11v11m48-11v11
+    M295 412v11m48-11v11m48-11v11m48-11v11m48-11v11m48-11v11m48-11v11m48-11v11m48-11v11m48-11v11m48-11v11m48-11v11" fill="none" stroke="#979ea5" stroke-width="1.3" opacity=".53"/>
+  
+    <g transform="translate(207 313)">
+      <circle r="55" fill="#343941" stroke="#a4abb4" stroke-width="2"/>
+      <circle r="49" fill="#2b2f35" stroke="#676f79" stroke-width="1.5"/>
+      <circle r="13.2" fill="#434952" stroke="#8a929c" stroke-width="1.5"/>
+    </g>
+  
+    <g transform="translate(331 258)">
+      <circle r="19" fill="#343941" stroke="#a4abb4" stroke-width="2"/>
+      <circle r="13" fill="#2b2f35" stroke="#676f79" stroke-width="1.5"/>
+      <circle r="4.56" fill="#434952" stroke="#8a929c" stroke-width="1.5"/>
+    </g>
+  
+    <g transform="translate(497 258)">
+      <circle r="19" fill="#343941" stroke="#a4abb4" stroke-width="2"/>
+      <circle r="13" fill="#2b2f35" stroke="#676f79" stroke-width="1.5"/>
+      <circle r="4.56" fill="#434952" stroke="#8a929c" stroke-width="1.5"/>
+    </g>
+  
+    <g transform="translate(662 258)">
+      <circle r="19" fill="#343941" stroke="#a4abb4" stroke-width="2"/>
+      <circle r="13" fill="#2b2f35" stroke="#676f79" stroke-width="1.5"/>
+      <circle r="4.56" fill="#434952" stroke="#8a929c" stroke-width="1.5"/>
+    </g>
+  
+    <g transform="translate(827 258)">
+      <circle r="19" fill="#343941" stroke="#a4abb4" stroke-width="2"/>
+      <circle r="13" fill="#2b2f35" stroke="#676f79" stroke-width="1.5"/>
+      <circle r="4.56" fill="#434952" stroke="#8a929c" stroke-width="1.5"/>
+    </g>
+  
+    <g transform="translate(955 330)">
+      <circle r="48" fill="#343941" stroke="#a4abb4" stroke-width="2"/>
+      <circle r="42" fill="#2b2f35" stroke="#676f79" stroke-width="1.5"/>
+      <circle r="11.52" fill="#434952" stroke="#8a929c" stroke-width="1.5"/>
+    </g>
+  
+    <g transform="translate(293 372)">
+      <circle r="38" fill="#343941" stroke="#a4abb4" stroke-width="2"/>
+      <circle r="32" fill="#2b2f35" stroke="#676f79" stroke-width="1.5"/>
+      <circle r="9.12" fill="#434952" stroke="#8a929c" stroke-width="1.5"/>
+    </g>
+  
+    <g transform="translate(375 372)">
+      <circle r="38" fill="#343941" stroke="#a4abb4" stroke-width="2"/>
+      <circle r="32" fill="#2b2f35" stroke="#676f79" stroke-width="1.5"/>
+      <circle r="9.12" fill="#434952" stroke="#8a929c" stroke-width="1.5"/>
+    </g>
+  
+    <g transform="translate(457 372)">
+      <circle r="38" fill="#343941" stroke="#a4abb4" stroke-width="2"/>
+      <circle r="32" fill="#2b2f35" stroke="#676f79" stroke-width="1.5"/>
+      <circle r="9.12" fill="#434952" stroke="#8a929c" stroke-width="1.5"/>
+    </g>
+  
+    <g transform="translate(539 372)">
+      <circle r="38" fill="#343941" stroke="#a4abb4" stroke-width="2"/>
+      <circle r="32" fill="#2b2f35" stroke="#676f79" stroke-width="1.5"/>
+      <circle r="9.12" fill="#434952" stroke="#8a929c" stroke-width="1.5"/>
+    </g>
+  
+    <g transform="translate(621 372)">
+      <circle r="38" fill="#343941" stroke="#a4abb4" stroke-width="2"/>
+      <circle r="32" fill="#2b2f35" stroke="#676f79" stroke-width="1.5"/>
+      <circle r="9.12" fill="#434952" stroke="#8a929c" stroke-width="1.5"/>
+    </g>
+  
+    <g transform="translate(703 372)">
+      <circle r="38" fill="#343941" stroke="#a4abb4" stroke-width="2"/>
+      <circle r="32" fill="#2b2f35" stroke="#676f79" stroke-width="1.5"/>
+      <circle r="9.12" fill="#434952" stroke="#8a929c" stroke-width="1.5"/>
+    </g>
+  
+    <g transform="translate(785 372)">
+      <circle r="38" fill="#343941" stroke="#a4abb4" stroke-width="2"/>
+      <circle r="32" fill="#2b2f35" stroke="#676f79" stroke-width="1.5"/>
+      <circle r="9.12" fill="#434952" stroke="#8a929c" stroke-width="1.5"/>
+    </g>
+  
+    <g transform="translate(867 372)">
+      <circle r="38" fill="#343941" stroke="#a4abb4" stroke-width="2"/>
+      <circle r="32" fill="#2b2f35" stroke="#676f79" stroke-width="1.5"/>
+      <circle r="9.12" fill="#434952" stroke="#8a929c" stroke-width="1.5"/>
+    </g>
+  
+  
+    
+
+<g data-bone="LF_Wheel_00" data-bone-row="end" fill="#e7e9ed">
+  <path d="M 207 313 V 246 L 174 193" fill="none" stroke="#aeb6c0" stroke-width="1.5"/>
+  <circle cx="207" cy="313" r="3"/>
+  <text x="174" y="177" text-anchor="middle" dominant-baseline="central" font-family="Consolas,monospace" font-size="23">LF_Wheel_00</text>
+</g>
+
+  
+    
+
+<g data-bone="TopWheel04_L" data-bone-row="top" fill="#e7e9ed">
+  <path d="M 331 258 V 239 L 291 230" fill="none" stroke="#aeb6c0" stroke-width="1.5"/>
+  <circle cx="331" cy="258" r="3"/>
+  <text x="291" y="214" text-anchor="middle" dominant-baseline="central" font-family="Consolas,monospace" font-size="23">TopWheel04_L</text>
+</g>
+
+  
+    
+
+<g data-bone="TopWheel03_L" data-bone-row="top" fill="#e7e9ed">
+  <path d="M 497 258 V 239 L 474 230" fill="none" stroke="#aeb6c0" stroke-width="1.5"/>
+  <circle cx="497" cy="258" r="3"/>
+  <text x="474" y="214" text-anchor="middle" dominant-baseline="central" font-family="Consolas,monospace" font-size="23">TopWheel03_L</text>
+</g>
+
+  
+    
+
+<g data-bone="TopWheel02_L" data-bone-row="top" fill="#e7e9ed">
+  <path d="M 662 258 V 239 L 657 230" fill="none" stroke="#aeb6c0" stroke-width="1.5"/>
+  <circle cx="662" cy="258" r="3"/>
+  <text x="657" y="214" text-anchor="middle" dominant-baseline="central" font-family="Consolas,monospace" font-size="23">TopWheel02_L</text>
+</g>
+
+  
+    
+
+<g data-bone="TopWheel01_L" data-bone-row="top" fill="#e7e9ed">
+  <path d="M 827 258 V 239 L 840 230" fill="none" stroke="#aeb6c0" stroke-width="1.5"/>
+  <circle cx="827" cy="258" r="3"/>
+  <text x="840" y="214" text-anchor="middle" dominant-baseline="central" font-family="Consolas,monospace" font-size="23">TopWheel01_L</text>
+</g>
+
+  
+    
+
+<g data-bone="LB_Wheel_99" data-bone-row="end" fill="#e7e9ed">
+  <path d="M 955 330 V 249 L 961 193" fill="none" stroke="#aeb6c0" stroke-width="1.5"/>
+  <circle cx="955" cy="330" r="3"/>
+  <text x="961" y="177" text-anchor="middle" dominant-baseline="central" font-family="Consolas,monospace" font-size="23">LB_Wheel_99</text>
+</g>
+
+  
+    
+
+<g data-bone="LM_Wheel_08" data-bone-row="road" fill="#e7e9ed">
+  <path d="M 293 372 V 412 L 244 436" fill="none" stroke="#aeb6c0" stroke-width="1.5"/>
+  <circle cx="293" cy="372" r="3"/>
+  <text x="244" y="452" text-anchor="middle" dominant-baseline="central" font-family="Consolas,monospace" font-size="23">LM_Wheel_08</text>
+</g>
+
+  
+    
+
+<g data-bone="LM_Wheel_07" data-bone-row="road" fill="#e7e9ed">
+  <path d="M 375 372 V 412 L 341 477" fill="none" stroke="#aeb6c0" stroke-width="1.5"/>
+  <circle cx="375" cy="372" r="3"/>
+  <text x="341" y="493" text-anchor="middle" dominant-baseline="central" font-family="Consolas,monospace" font-size="23">LM_Wheel_07</text>
+</g>
+
+  
+    
+
+<g data-bone="LM_Wheel_06" data-bone-row="road" fill="#e7e9ed">
+  <path d="M 457 372 V 412 L 432 436" fill="none" stroke="#aeb6c0" stroke-width="1.5"/>
+  <circle cx="457" cy="372" r="3"/>
+  <text x="432" y="452" text-anchor="middle" dominant-baseline="central" font-family="Consolas,monospace" font-size="23">LM_Wheel_06</text>
+</g>
+
+  
+    
+
+<g data-bone="LM_Wheel_05" data-bone-row="road" fill="#e7e9ed">
+  <path d="M 539 372 V 412 L 528 477" fill="none" stroke="#aeb6c0" stroke-width="1.5"/>
+  <circle cx="539" cy="372" r="3"/>
+  <text x="528" y="493" text-anchor="middle" dominant-baseline="central" font-family="Consolas,monospace" font-size="23">LM_Wheel_05</text>
+</g>
+
+  
+    
+
+<g data-bone="LM_Wheel_04" data-bone-row="road" fill="#e7e9ed">
+  <path d="M 621 372 V 412 L 620 436" fill="none" stroke="#aeb6c0" stroke-width="1.5"/>
+  <circle cx="621" cy="372" r="3"/>
+  <text x="620" y="452" text-anchor="middle" dominant-baseline="central" font-family="Consolas,monospace" font-size="23">LM_Wheel_04</text>
+</g>
+
+  
+    
+
+<g data-bone="LM_Wheel_03" data-bone-row="road" fill="#e7e9ed">
+  <path d="M 703 372 V 412 L 715 477" fill="none" stroke="#aeb6c0" stroke-width="1.5"/>
+  <circle cx="703" cy="372" r="3"/>
+  <text x="715" y="493" text-anchor="middle" dominant-baseline="central" font-family="Consolas,monospace" font-size="23">LM_Wheel_03</text>
+</g>
+
+  
+    
+
+<g data-bone="LM_Wheel_02" data-bone-row="road" fill="#e7e9ed">
+  <path d="M 785 372 V 412 L 808 436" fill="none" stroke="#aeb6c0" stroke-width="1.5"/>
+  <circle cx="785" cy="372" r="3"/>
+  <text x="808" y="452" text-anchor="middle" dominant-baseline="central" font-family="Consolas,monospace" font-size="23">LM_Wheel_02</text>
+</g>
+
+  
+    
+
+<g data-bone="LM_Wheel_01" data-bone-row="road" fill="#e7e9ed">
+  <path d="M 867 372 V 412 L 902 477" fill="none" stroke="#aeb6c0" stroke-width="1.5"/>
+  <circle cx="867" cy="372" r="3"/>
+  <text x="902" y="493" text-anchor="middle" dominant-baseline="central" font-family="Consolas,monospace" font-size="23">LM_Wheel_01</text>
+</g>
+
+  
+</svg>
+

@@ -1,0 +1,676 @@
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8">
+    <script>
+      (function () {
+        var key = "tt-docs-theme";
+        var saved;
+        try {
+          saved = localStorage.getItem(key);
+          if (saved !== "dark" && saved !== "light") {
+            saved = localStorage.getItem("tt-track-theme") || localStorage.getItem("tt-theme");
+            if (saved === "dark" || saved === "light") localStorage.setItem(key, saved);
+          }
+        } catch (error) {}
+        var preferred = "dark";
+        document.documentElement.dataset.themeStorageKey = key;
+        document.documentElement.dataset.theme = saved || preferred;
+      }());
+    </script>
+
+<!-- Begin Jekyll SEO tag v2.9.0 -->
+<title>Track Spline Builder — Solver diagnostics | Tread &amp; Traverse</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Track Spline Builder — Solver diagnostics" />
+<meta property="og:locale" content="en" />
+<meta name="description" content="Solver debug drawing: wheel guides, the solved loop, and contact cross-sections" />
+<meta name="twitter:description" property="og:description" content="Solver debug drawing: wheel guides, the solved loop, and contact cross-sections" />
+<link rel="canonical" href="https://justandante.github.io/Tread_And_Traverse/docs/track-diagnostics-reference.en.html" />
+<meta property="og:url" content="https://justandante.github.io/Tread_And_Traverse/docs/track-diagnostics-reference.en.html" />
+<meta property="og:site_name" content="Tread &amp; Traverse" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Track Spline Builder — Solver diagnostics" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"Solver debug drawing: wheel guides, the solved loop, and contact cross-sections","headline":"Track Spline Builder — Solver diagnostics","url":"https://justandante.github.io/Tread_And_Traverse/docs/track-diagnostics-reference.en.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link rel="preload" href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700,800&display=swap" as="style" type="text/css" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@600;700&amp;display=swap">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111316">
+    <link rel="icon" type="image/svg+xml" href="/Tread_And_Traverse/assets/favicon.svg">
+    <link rel="stylesheet" href="/Tread_And_Traverse/assets/css/style.css?v=">
+    <link rel="stylesheet" href="/Tread_And_Traverse/assets/css/reader.css?v=">
+    <!-- start custom head snippets, customize with your own _includes/head-custom.html file -->
+
+<!-- Setup Google Analytics -->
+
+
+
+<!-- You can set your favicon here -->
+<!-- link rel="shortcut icon" type="image/x-icon" href="/Tread_And_Traverse/favicon.ico" -->
+
+<!-- end custom head snippets -->
+
+  </head>
+  <body class="docs-document has-docs-sidebar track-document">
+    <div id="top" aria-hidden="true"></div>
+    <a id="skip-to-content" href="#content">Skip to content</a>
+
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-brand" href="/Tread_And_Traverse/" aria-label="Tread & Traverse">
+          <span class="site-brand__mark">T&T</span>
+          <span class="site-brand__copy">
+            <strong>Tread & Traverse</strong>
+            <small>Unreal Engine Vehicle Systems</small>
+          </span>
+        </a>
+
+        
+        
+        
+        
+        
+        
+        
+        <nav class="site-nav" aria-label="Main navigation">
+          
+          <div class="site-nav__primary">
+            <a class="site-nav__link" href="/Tread_And_Traverse/en/">Documentation</a>
+            <a class="site-nav__link" href="https://www.fab.com/sellers/Andante%20Project">Fab</a>
+            <a class="site-nav__link site-nav__link--secondary" href="/Tread_And_Traverse/docs/roadmap.en.html">Roadmap</a>
+            <a class="site-nav__link site-nav__link--secondary" href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>
+          </div>
+          <form class="site-search" role="search" data-site-search-form data-search-index="/Tread_And_Traverse/search-index.json">
+            <span class="site-search__icon" aria-hidden="true"></span>
+            <input type="search" data-site-search-input aria-label="Search documentation" aria-expanded="false" aria-controls="site-search-results" autocomplete="off" placeholder="Search">
+            <div id="site-search-results" class="site-search__results" data-site-search-results hidden></div>
+          </form>
+          
+          <div class="site-nav__end">
+          <a data-language-link hreflang="ru" lang="ru" class="site-nav__link " href="/Tread_And_Traverse/docs/track-diagnostics-reference.ru.html">Русский</a>
+          <a data-language-link hreflang="en" lang="en" class="site-nav__link is-active" href="/Tread_And_Traverse/docs/track-diagnostics-reference.en.html">English</a>
+          
+          <details class="site-more">
+            <summary>More</summary>
+            <div>
+              <a href="/Tread_And_Traverse/docs/roadmap.en.html">Roadmap</a>
+              <button type="button" data-site-search-open>Search site</button>
+              <a href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>
+              <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=bug_report.yml">Report a bug</a>
+              
+              <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=feature_request.yml">Suggest an idea</a>
+              <a href="https://www.youtube.com/channel/UCYhmcNfCTzbTkSqaNLWj_eQ">YouTube</a>
+              <a href="https://www.linkedin.com/in/jstandante/?locale=en-US">LinkedIn</a>
+              <a href="https://www.artstation.com/andante_project">ArtStation</a>
+              
+            </div>
+          </details>
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme">
+            <span class="theme-toggle__icon" data-theme-icon aria-hidden="true">◐</span>
+            <span data-theme-label>Theme</span>
+          </button>
+          </div>
+        </nav>
+        
+        <div class="doc-tools">
+          <button type="button" data-doc-toggle="product" aria-controls="product-panel" aria-expanded="false">Sections & search</button>
+          <button type="button" data-doc-toggle="outline" aria-controls="outline-panel" aria-expanded="false">On this page</button>
+        </div>
+        
+      </div>
+    </header>
+
+    <main id="content" class="main-content page-kind-reference docs-reader product-track" role="main">
+      
+      <div class="reference-shell has-product">
+        
+        <aside class="product-sidebar" aria-label="Plugin sections">
+          
+          <div class="product-rail" data-product-rail>
+            
+            <button class="product-rail__utility" type="button" data-rail-search aria-controls="product-panel" aria-expanded="false" aria-label="Search this plugin" title="Search this plugin">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+            </button>
+            <nav class="product-rail__groups" data-rail-groups aria-label="Documentation sections"></nav>
+            <button class="product-rail__utility" type="button" data-doc-toggle="outline" aria-controls="outline-panel" aria-expanded="false" aria-label="On this page" title="On this page">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h.01M3 12h.01M3 19h.01"/></svg>
+            </button>
+          </div>
+          
+          <details id="product-panel" class="product-sidebar__panel" data-product-sidebar open>
+            <summary>
+              <span>Track Spline Builder</span>
+              <span class="doc-sidebar__chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="product-sidebar__body">
+              <a class="product-sidebar__back" href="/Tread_And_Traverse/en/">← All documentation</a>
+              
+
+<nav class="docs-entry-nav" data-nav-section="entry" aria-label="Getting started with Track Spline Builder">
+
+  <a data-search-page href="/Tread_And_Traverse/docs/track-physics-solver.en.html" >Introduction</a>
+
+  <a data-search-page href="/Tread_And_Traverse/docs/quick-start.en.html" >Quick Start</a>
+
+  <a data-search-page href="/Tread_And_Traverse/docs/compatibility.en.html" >Compatibility</a>
+
+</nav>
+
+
+
+              <p class="product-version">Unreal Engine 5.4</p>
+
+              <label class="doc-search">
+                <span>Search this plugin</span>
+                <input type="search" data-doc-search  autocomplete="off" placeholder="Search this plugin…">
+              </label>
+              <div class="doc-search-results" data-doc-search-results hidden></div>
+              <p class="doc-search-status" data-doc-search-status role="status" aria-live="polite"></p>
+
+              <nav class="product-nav" aria-label="Documentation sections">
+
+  
+    
+    <details class="product-nav__group" data-nav-section="start" open>
+      <summary>Getting Started</summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-demo-play.en.html" >Run the Demo</a>
+  
+
+  
+    
+    <details class="product-nav__branch" >
+      <summary><span>Examples</span></summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-five-examples.en.html" >Five Track Layouts</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-demo-content.en.html" >Demo Contents</a>
+  
+
+</div>
+    </details>
+  
+
+  
+    
+    <details class="product-nav__branch" open>
+      <summary><span>Your Own Pawn</span></summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-overview.en.html" >0. Prepare the Pawn</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-manual-integration.en.html" >1. Suspension and Animation</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-components.en.html" >2. Add the Components</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-solver.en.html" >3. Set Up Solver</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-builder.en.html" >4. Set Up Builder</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-check.en.html" >5. Check in Play</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-demo-nodes.en.html" >Drive and Steering</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-engine-rpm.en.html" >Engine RPM</a>
+  
+
+</div>
+    </details>
+  
+
+</div>
+    </details>
+  
+    
+    <details class="product-nav__group" data-nav-section="components" open>
+      <summary>Components</summary>
+      <div class="product-nav__children">
+  
+    
+    <details class="product-nav__branch" open>
+      <summary><a data-search-page href="/Tread_And_Traverse/docs/track-solver.en.html" >Track Physics Solver</a></summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-wheel-shape.en.html" >Automatic Wheel Setup</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-quality-network.en.html" >Solver Network Profiles</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-settings-reference.en.html" >Solver Settings</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-solver-nodes.en.html" >Solver Blueprint Nodes</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-diagnostics-reference.en.html" aria-current="page">Solver Diagnostics</a>
+  
+
+</div>
+    </details>
+  
+
+  
+    
+    <details class="product-nav__branch" >
+      <summary><a data-search-page href="/Tread_And_Traverse/docs/track-builder.en.html" >Track Spline Builder</a></summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-links-motion.en.html" >Links and Motion</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-manual-spline.en.html" >Builder Without Solver</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-builder-settings.en.html" >Builder Settings</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-builder-nodes.en.html" >Builder Blueprint Nodes</a>
+  
+
+</div>
+    </details>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-wheel-contact.en.html" >Physical Wheel Contact</a>
+  
+
+</div>
+    </details>
+  
+    
+    <details class="product-nav__group" data-nav-section="help" >
+      <summary>Help</summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-troubleshooting.en.html" >Report a Bug</a>
+  
+
+</div>
+    </details>
+  
+
+</nav>
+
+            </div>
+          </details>
+          
+          <button class="product-rail-toggle" type="button" data-rail-toggle aria-controls="product-panel" aria-expanded="false" aria-label="Expand sidebar" title="Expand sidebar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4v16M4 12h10m-4-4 4 4-4 4"/></svg>
+            <span data-rail-toggle-label>Expand sidebar</span>
+          </button>
+          
+        </aside>
+        
+        <article class="doc-article" data-doc-article>
+          
+          
+
+<nav class="doc-breadcrumb" data-search-ignore aria-label="Breadcrumb">
+  <a href="/Tread_And_Traverse/en/">Documentation</a>
+  
+    / <a href="/Tread_And_Traverse/docs/track-physics-solver.en.html">Track Spline Builder</a>
+     / <span>Components</span> / <a href="/Tread_And_Traverse/docs/track-solver.en.html">Track Physics Solver</a>
+    / <span aria-current="page">Solver Diagnostics</span>
+  
+</nav>
+
+          <h1 id="отладочная-отрисовка">Solver diagnostics</h1>
+
+<p><a id="отладочная-отрисовка-solver"></a>Debug drawing shows the solved track loop, wheel guides, and Solver contact settings.</p>
+
+<p>Debug drawing is available in the editor, including <strong>Play in Editor (PIE)</strong>. It is not available in packaged <strong>Development</strong> or <strong>Shipping</strong> builds.</p>
+
+<h2 id="inspect-the-spline">Inspect the spline</h2>
+
+<p>On the Solver for the side you want to inspect, open <strong>Details → Debug Drawing</strong>:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Field</th>
+      <th style="text-align: right">Default</th>
+      <th>Layer</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a id="draw-wheel-guide-circles"></a> Draw Wheel Guide Circles</td>
+      <td style="text-align: right">Off</td>
+      <td>Solver wheel guide circles and constraints.</td>
+    </tr>
+    <tr>
+      <td><a id="draw-solved-track-loop"></a> Draw Solved Track Loop</td>
+      <td style="text-align: right">Off</td>
+      <td>The solved loop and contact cross-sections.</td>
+    </tr>
+    <tr>
+      <td><a id="draw-interval"></a> Draw Interval (Advanced)</td>
+      <td style="text-align: right">0 s</td>
+      <td>Debug refresh interval; 0 updates the drawing every time Solver updates.</td>
+    </tr>
+  </tbody>
+</table>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="review-chaos-debug-drawing" style="max-width: 1320px; --shot-width: 1300">
+  <a class="unreal-shot__image unreal-shot__image--cropped" style="aspect-ratio: 950 / 342; --shot-full-height: 321.6374269005848%; --shot-crop-top: -0.0%; --shot-full-width: 136.8421052631579%; --shot-crop-left: -0.0%" data-crop-height="342" data-crop-top="0" data-crop-width="950" data-crop-left="0" href="/Tread_And_Traverse/unreal-shot.html?id=review-chaos-debug-drawing&amp;annotation=review-chaos-debug-drawing&amp;directed=1&amp;lang=en&amp;numbered=0&amp;highlighted=0&amp;measured=0" target="_blank" rel="noopener" aria-label=" — open full size" data-baked-art=""><img src="/Tread_And_Traverse/assets/images/baked/c76eb4bcf6d2fbe7158ef2cf.png" alt="" width="1300" height="1100" loading="lazy" decoding="async" /></a>
+  <figcaption><strong>.</strong> 
+    
+  </figcaption>
+</figure>
+
+<div hidden="">
+  <a id="physical-wheel-contact" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-wheel-contact.en.html#draw-physical-wheel-contact"></a>
+  <a id="physical-contact-legend" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-wheel-contact.en.html#verify"></a>
+  <a id="blueprint-toggle" data-pawn-chapter-target="" href="#draw-wheel-guide-circles"></a>
+</div>
+
+<h2 id="legend">Layer legend</h2>
+
+<p><a id="compare"></a></p>
+
+<p>The first two captures use the Panzer IV’s saved contact settings. The overview shows both Solver debug layers; the close-up shows only <strong>Draw Solved Track Loop</strong>.</p>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="reader01-diagnostic-contour" style="max-width: 1300px; --shot-width: 1280">
+  <a class="unreal-shot__image unreal-shot__image--cropped" style="aspect-ratio: 1212 / 365; --shot-full-height: 197.26027397260273%; --shot-crop-top: -57.534246575342465%; --shot-full-width: 105.61056105610561%; --shot-crop-left: -2.8052805280528053%" data-crop-height="365" data-crop-top="210" data-crop-width="1212" data-crop-left="34" href="/Tread_And_Traverse/assets/images/unreal/reader01-diagnostic-contour.png" target="_blank" rel="noopener" aria-label=" — open full size">
+    <img src="/Tread_And_Traverse/assets/images/unreal/reader01-diagnostic-contour.png" alt="" width="1280" height="720" loading="lazy" decoding="async" />
+    
+    
+    
+    
+  </a>
+  <figcaption><strong>.</strong> 
+    
+  </figcaption>
+</figure>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="reader01-diagnostic-cross-sections" style="max-width: 1300px; --shot-width: 1280">
+  <a class="unreal-shot__image unreal-shot__image--cropped" style="aspect-ratio: 1212 / 555; --shot-full-height: 129.72972972972974%; --shot-crop-top: -27.92792792792793%; --shot-full-width: 105.61056105610561%; --shot-crop-left: -2.8052805280528053%" data-crop-height="555" data-crop-top="155" data-crop-width="1212" data-crop-left="34" href="/Tread_And_Traverse/assets/images/unreal/reader01-diagnostic-cross-sections.png" target="_blank" rel="noopener" aria-label=" — open full size">
+    <img src="/Tread_And_Traverse/assets/images/unreal/reader01-diagnostic-cross-sections.png" alt="" width="1280" height="720" loading="lazy" decoding="async" />
+    
+    
+    
+    
+  </a>
+  <figcaption><strong>.</strong> 
+    
+  </figcaption>
+</figure>
+
+<table>
+  <thead>
+    <tr>
+      <th>Drawing</th>
+      <th>Value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Purple circles</strong></td>
+      <td>Solver guide radii, including constraints for the <strong>Control Points</strong> used to build the track loop.</td>
+    </tr>
+    <tr>
+      <td><strong>Yellow loop</strong></td>
+      <td>The solved loop.</td>
+    </tr>
+    <tr>
+      <td><strong>Cyan crossbars</strong></td>
+      <td>Track Contact Width at the target loop height.</td>
+    </tr>
+    <tr>
+      <td><strong>Short yellow uprights</strong></td>
+      <td><a href="/Tread_And_Traverse/docs/track-settings-reference.en.html#ground-contact-offset">Ground Contact Offset</a>: the distance from the support crossbar to the cyan loop crossbar.</td>
+    </tr>
+    <tr>
+      <td><strong>Orange circles and lateral reach</strong></td>
+      <td>Sphere query radius and total coverage. Shown when <strong>Ground Trace Shape = Sphere</strong> and <strong>Ground Trace Radius</strong> is nonzero.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="support-cross-sections">Support crossbars</h3>
+
+<p><strong>Draw Solved Track Loop</strong> draws support crossbars for both <strong>Line</strong> and <strong>Sphere</strong>. A white crossbar marks a section where Solver uses the surface as support. Solver draws gray crossbars at selected lower-run sections without active support to show the loop width and offset.</p>
+
+<p>The capture uses <strong>Ground Trace Shape = Line</strong> under <strong>Details → Setup → Trace → Advanced</strong>. With <strong>Sphere</strong>, the orange circles and coverage lines overlap the support crossbars.</p>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="reader-solver-trace-line-details" style="max-width: 950px; --shot-width: 950">
+  <a class="unreal-shot__image unreal-shot__image--cropped" style="aspect-ratio: 852 / 162; --shot-full-height: 163.58024691358025%; --shot-crop-top: -21.604938271604937%; --shot-full-width: 100.46948356807512%; --shot-crop-left: -0.2347417840375587%" data-crop-height="162" data-crop-top="35" data-crop-width="852" data-crop-left="2" href="/Tread_And_Traverse/unreal-shot.html?id=reader-solver-trace-line-details&amp;annotation=reader-solver-trace-line-details&amp;directed=1&amp;lang=en&amp;numbered=0&amp;highlighted=0&amp;measured=0" target="_blank" rel="noopener" aria-label="Trace settings for the comparison — open full size" data-baked-art=""><img src="/Tread_And_Traverse/assets/images/baked/ac835d0fb35c139004372498.png" alt="Trace settings for the comparison" width="856" height="265" loading="lazy" decoding="async" /></a>
+  <figcaption><strong>Trace settings for the comparison.</strong> TrackSolver_L → Setup → Trace → Advanced.
+    
+  </figcaption>
+</figure>
+
+<p>On flat ground, <strong>Sphere</strong> measures the offset from the sphere center at contact; <strong>Line</strong> measures it from the surface hit point. To keep the Panzer IV loop at its usual height for this capture, <strong>Ground Contact Offset</strong> was set to <strong>8.6 cm</strong>: the <strong>4 cm</strong> sphere radius plus the <strong>4.6 cm</strong> original offset. See the <a href="/Tread_And_Traverse/docs/track-own-pawn-solver.en.html#ground-contact">diagram and height calculation in Set up Solver</a>.</p>
+
+<div class="track-ortho-pair" data-solver-support-pair="">
+
+
+
+
+
+
+
+
+
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="reader-solver-support-ground-corrected" style="max-width: 1300px; --shot-width: 1280">
+  <a class="unreal-shot__image unreal-shot__image--cropped" style="aspect-ratio: 460 / 406; --shot-full-height: 177.3399014778325%; --shot-crop-top: -51.477832512315274%; --shot-full-width: 278.2608695652174%; --shot-crop-left: -101.30434782608695%" data-crop-height="406" data-crop-top="209" data-crop-width="460" data-crop-left="466" href="/Tread_And_Traverse/assets/images/unreal/reader-solver-support-ground-corrected.png" target="_blank" rel="noopener" aria-label="White crossbar — open full size">
+    <img src="/Tread_And_Traverse/assets/images/unreal/reader-solver-support-ground-corrected.png" alt="White crossbar" width="1280" height="720" loading="lazy" decoding="async" />
+    
+    
+    
+    
+  </a>
+  <figcaption><strong>White crossbar.</strong> Solver uses the low ledge as a surface constraint.
+    
+  </figcaption>
+</figure>
+
+
+
+
+
+
+
+
+
+
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="reader-solver-support-airborne-corrected" style="max-width: 1300px; --shot-width: 1280">
+  <a class="unreal-shot__image unreal-shot__image--cropped" style="aspect-ratio: 460 / 406; --shot-full-height: 177.3399014778325%; --shot-crop-top: -51.477832512315274%; --shot-full-width: 278.2608695652174%; --shot-crop-left: -101.30434782608695%" data-crop-height="406" data-crop-top="209" data-crop-width="460" data-crop-left="466" href="/Tread_And_Traverse/assets/images/unreal/reader-solver-support-airborne-corrected.png" target="_blank" rel="noopener" aria-label="Gray crossbar — open full size">
+    <img src="/Tread_And_Traverse/assets/images/unreal/reader-solver-support-airborne-corrected.png" alt="Gray crossbar" width="1280" height="720" loading="lazy" decoding="async" />
+    
+    
+    
+    
+  </a>
+  <figcaption><strong>Gray crossbar.</strong> The track is in the air. Ground tracing is on, but this section has no active surface constraint.
+    
+  </figcaption>
+</figure>
+
+</div>
+
+<p>In <strong>Play in Editor</strong>, the settings line appears automatically at the bottom of the viewport when <a href="#draw-solved-track-loop">Draw Solved Track Loop</a> is enabled and the loop is being drawn.</p>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="reader-solver-parameters-tracing-disabled" style="max-width: 1300px; --shot-width: 1280">
+  <a class="unreal-shot__image unreal-shot__image--cropped" style="aspect-ratio: 720 / 29; --shot-full-height: 2482.7586206896553%; --shot-crop-top: -2324.137931034483%; --shot-full-width: 177.77777777777777%; --shot-crop-left: -5.972222222222222%" data-crop-height="29" data-crop-top="674" data-crop-width="720" data-crop-left="43" href="/Tread_And_Traverse/assets/images/unreal/reader-solver-parameters-tracing-disabled.png" target="_blank" rel="noopener" aria-label="Solver settings readout — open full size">
+    <img src="/Tread_And_Traverse/assets/images/unreal/reader-solver-parameters-tracing-disabled.png" alt="Solver settings readout" width="1280" height="720" loading="lazy" decoding="async" />
+    
+    
+    
+    
+  </a>
+  <figcaption><strong>Solver settings readout.</strong> width: width; offset: loop height above the support crossbar; sphere: query radius; reach: total coverage. [ground trace disabled] indicates that tracing is off.
+    
+  </figcaption>
+</figure>
+
+
+          
+
+<nav class="page-nav doc-pagination" data-doc-pagination data-search-ignore aria-label="Documentation pagination">
+  <a rel="prev" href="/Tread_And_Traverse/docs/track-solver-nodes.en.html"><span aria-hidden="true">←</span> Solver Blueprint Nodes</a>
+  <a rel="next" href="/Tread_And_Traverse/docs/track-builder.en.html">Track Spline Builder <span aria-hidden="true">→</span></a>
+</nav>
+
+
+          
+          
+        </article>
+        
+        <aside class="doc-sidebar" aria-label="On this page">
+          <details id="outline-panel" class="doc-sidebar__panel" data-doc-sidebar open>
+            <summary>
+              <span>On this page</span>
+              <span class="doc-sidebar__chevron" aria-hidden="true"></span>
+            </summary>
+            <nav class="doc-sidebar__nav" data-doc-outline></nav>
+          </details>
+        </aside>
+        
+      </div>
+      
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div class="site-footer__masthead">
+          <a class="site-brand site-footer__brand" href="/Tread_And_Traverse/" aria-label="Tread & Traverse">
+            <span class="site-brand__mark">T&T</span>
+            <span class="site-brand__copy">
+              <strong>Tread & Traverse</strong>
+              <small>Unreal Engine Vehicle Systems</small>
+            </span>
+          </a>
+          <nav class="site-footer__social" aria-label="External profiles">
+            <a href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>
+            <a href="https://www.youtube.com/channel/UCYhmcNfCTzbTkSqaNLWj_eQ">YouTube</a>
+            <a href="https://www.linkedin.com/in/jstandante/?locale=en-US">LinkedIn</a>
+            <a href="https://www.artstation.com/andante_project">ArtStation</a>
+          </nav>
+        </div>
+
+        <div class="site-footer__groups">
+          <nav class="site-footer__group" aria-label="Documentation">
+  <h2>Documentation</h2>
+  <a href="/Tread_And_Traverse/en/">All sections</a>
+  
+    <a href="/Tread_And_Traverse/docs/track-physics-solver.en.html">Introduction</a><a href="/Tread_And_Traverse/docs/quick-start.en.html">Quick Start</a><a href="/Tread_And_Traverse/docs/compatibility.en.html">Compatibility</a>
+  
+</nav>
+<nav class="site-footer__group" aria-label="Reference">
+  <h2>Reference</h2>
+  
+    <a href="/Tread_And_Traverse/docs/track-builder-settings.en.html">Builder Settings</a>
+    <a href="/Tread_And_Traverse/docs/track-settings-reference.en.html">Solver Settings</a>
+    <a href="/Tread_And_Traverse/docs/track-solver-nodes.en.html">Solver Blueprint Nodes</a>
+    <a href="/Tread_And_Traverse/docs/track-builder-nodes.en.html">Builder Blueprint Nodes</a>
+  
+</nav>
+
+          <nav class="site-footer__group" aria-label="Project">
+            <h2>Project</h2>
+            <a href="/Tread_And_Traverse/docs/roadmap.en.html">Roadmap</a>
+            <a href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>
+            <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=bug_report.yml">Report a bug</a>
+            <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=feature_request.yml">Suggest an idea</a>
+          </nav>
+          <nav class="site-footer__group" aria-label="Andante Project">
+            <h2>Andante Project</h2>
+            <a href="https://www.fab.com/sellers/Andante%20Project">Fab</a>
+            <a href="https://www.artstation.com/andante_project">ArtStation</a>
+            <a href="https://www.youtube.com/channel/UCYhmcNfCTzbTkSqaNLWj_eQ">YouTube</a>
+            <a href="https://www.linkedin.com/in/jstandante/?locale=en-US">LinkedIn</a>
+          </nav>
+        </div>
+
+        <div class="site-footer__bottom">
+          <span>© 2026 JustAndante. All rights reserved.</span>
+          <small class="docs-translation-note">English translation generated with AI.</small>
+          <a class="site-footer__top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+        </div>
+      </div>
+    </footer>
+
+    
+    <script src="/Tread_And_Traverse/assets/js/blueprint-nodes.js?v="></script>
+    
+    <script src="/Tread_And_Traverse/assets/js/docs-navigation.js?v="></script>
+    <script src="/Tread_And_Traverse/assets/js/site-search.js?v="></script>
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var toggle = document.querySelector("[data-theme-toggle]");
+        var icon = document.querySelector("[data-theme-icon]");
+        var label = document.querySelector("[data-theme-label]");
+        var isRussian = root.lang.toLowerCase().indexOf("ru") === 0;
+
+        function renderTheme() {
+          var dark = root.dataset.theme === "dark";
+          if (icon) icon.textContent = dark ? "☾" : "☀";
+          if (label) label.textContent = dark ? (isRussian ? "Тёмная" : "Dark") : (isRussian ? "Светлая" : "Light");
+          if (toggle) toggle.setAttribute("aria-pressed", dark ? "true" : "false");
+        }
+
+        if (toggle) {
+          toggle.addEventListener("click", function () {
+            root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+            try { localStorage.setItem(root.dataset.themeStorageKey, root.dataset.theme); } catch (error) {}
+            renderTheme();
+          });
+        }
+        renderTheme();
+
+      }());
+    </script>
+  </body>
+</html>
+
+
+

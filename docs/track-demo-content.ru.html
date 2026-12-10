@@ -1,0 +1,815 @@
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+  <head>
+    <meta charset="UTF-8">
+    <script>
+      (function () {
+        var key = "tt-docs-theme";
+        var saved;
+        try {
+          saved = localStorage.getItem(key);
+          if (saved !== "dark" && saved !== "light") {
+            saved = localStorage.getItem("tt-track-theme") || localStorage.getItem("tt-theme");
+            if (saved === "dark" || saved === "light") localStorage.setItem(key, saved);
+          }
+        } catch (error) {}
+        var preferred = "dark";
+        document.documentElement.dataset.themeStorageKey = key;
+        document.documentElement.dataset.theme = saved || preferred;
+      }());
+    </script>
+
+<!-- Begin Jekyll SEO tag v2.9.0 -->
+<title>Track — состав демо | Tread &amp; Traverse</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Track — состав демо" />
+<meta property="og:locale" content="ru" />
+<meta name="description" content="Папки и ассеты пяти демонстрационных машин" />
+<meta name="twitter:description" property="og:description" content="Папки и ассеты пяти демонстрационных машин" />
+<link rel="canonical" href="https://justandante.github.io/Tread_And_Traverse/docs/track-demo-content.ru.html" />
+<meta property="og:url" content="https://justandante.github.io/Tread_And_Traverse/docs/track-demo-content.ru.html" />
+<meta property="og:site_name" content="Tread &amp; Traverse" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Track — состав демо" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"Папки и ассеты пяти демонстрационных машин","headline":"Track — состав демо","url":"https://justandante.github.io/Tread_And_Traverse/docs/track-demo-content.ru.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link rel="preload" href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700,800&display=swap" as="style" type="text/css" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@600;700&amp;display=swap">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111316">
+    <link rel="icon" type="image/svg+xml" href="/Tread_And_Traverse/assets/favicon.svg">
+    <link rel="stylesheet" href="/Tread_And_Traverse/assets/css/style.css?v=">
+    <link rel="stylesheet" href="/Tread_And_Traverse/assets/css/reader.css?v=">
+    <!-- start custom head snippets, customize with your own _includes/head-custom.html file -->
+
+<!-- Setup Google Analytics -->
+
+
+
+<!-- You can set your favicon here -->
+<!-- link rel="shortcut icon" type="image/x-icon" href="/Tread_And_Traverse/favicon.ico" -->
+
+<!-- end custom head snippets -->
+
+  </head>
+  <body class="docs-document has-docs-sidebar track-document">
+    <div id="top" aria-hidden="true"></div>
+    <a id="skip-to-content" href="#content">Перейти к содержанию</a>
+
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-brand" href="/Tread_And_Traverse/" aria-label="Tread & Traverse">
+          <span class="site-brand__mark">T&T</span>
+          <span class="site-brand__copy">
+            <strong>Tread & Traverse</strong>
+            <small>Unreal Engine Vehicle Systems</small>
+          </span>
+        </a>
+
+        
+        
+        
+        
+        
+        
+        
+        <nav class="site-nav" aria-label="Основная навигация">
+          
+          <div class="site-nav__primary">
+            <a class="site-nav__link" href="/Tread_And_Traverse/ru/">Документация</a>
+            <a class="site-nav__link" href="https://www.fab.com/sellers/Andante%20Project">Fab</a>
+            <a class="site-nav__link site-nav__link--secondary" href="/Tread_And_Traverse/docs/roadmap.ru.html">Roadmap</a>
+            <a class="site-nav__link site-nav__link--secondary" href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>
+          </div>
+          <form class="site-search" role="search" data-site-search-form data-search-index="/Tread_And_Traverse/search-index.json">
+            <span class="site-search__icon" aria-hidden="true"></span>
+            <input type="search" data-site-search-input aria-label="Поиск по документации" aria-expanded="false" aria-controls="site-search-results" autocomplete="off" placeholder="Поиск">
+            <div id="site-search-results" class="site-search__results" data-site-search-results hidden></div>
+          </form>
+          
+          <div class="site-nav__end">
+          <a data-language-link hreflang="ru" lang="ru" class="site-nav__link is-active" href="/Tread_And_Traverse/docs/track-demo-content.ru.html">Русский</a>
+          <a data-language-link hreflang="en" lang="en" class="site-nav__link " href="/Tread_And_Traverse/docs/track-demo-content.en.html">English</a>
+          
+          <details class="site-more">
+            <summary>Ещё</summary>
+            <div>
+              <a href="/Tread_And_Traverse/docs/roadmap.ru.html">Roadmap</a>
+              <button type="button" data-site-search-open>Поиск по сайту</button>
+              <a href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>
+              <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=bug_report.yml">Сообщить об ошибке</a>
+              
+              <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=feature_request.yml">Предложить идею</a>
+              <a href="https://www.youtube.com/channel/UCYhmcNfCTzbTkSqaNLWj_eQ">YouTube</a>
+              <a href="https://www.linkedin.com/in/jstandante/?locale=en-US">LinkedIn</a>
+              <a href="https://www.artstation.com/andante_project">ArtStation</a>
+              
+            </div>
+          </details>
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Переключить тему">
+            <span class="theme-toggle__icon" data-theme-icon aria-hidden="true">◐</span>
+            <span data-theme-label>Тема</span>
+          </button>
+          </div>
+        </nav>
+        
+        <div class="doc-tools">
+          <button type="button" data-doc-toggle="product" aria-controls="product-panel" aria-expanded="false">Разделы и поиск</button>
+          <button type="button" data-doc-toggle="outline" aria-controls="outline-panel" aria-expanded="false">На странице</button>
+        </div>
+        
+      </div>
+    </header>
+
+    <main id="content" class="main-content page-kind-reference docs-reader product-track" role="main">
+      
+      <div class="reference-shell has-product">
+        
+        <aside class="product-sidebar" aria-label="Разделы плагина">
+          
+          <div class="product-rail" data-product-rail>
+            
+            <button class="product-rail__utility" type="button" data-rail-search aria-controls="product-panel" aria-expanded="false" aria-label="Поиск по плагину" title="Поиск по плагину">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+            </button>
+            <nav class="product-rail__groups" data-rail-groups aria-label="Разделы документации"></nav>
+            <button class="product-rail__utility" type="button" data-doc-toggle="outline" aria-controls="outline-panel" aria-expanded="false" aria-label="На этой странице" title="На этой странице">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h.01M3 12h.01M3 19h.01"/></svg>
+            </button>
+          </div>
+          
+          <details id="product-panel" class="product-sidebar__panel" data-product-sidebar open>
+            <summary>
+              <span>Track Spline Builder</span>
+              <span class="doc-sidebar__chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="product-sidebar__body">
+              <a class="product-sidebar__back" href="/Tread_And_Traverse/ru/">← Вся документация</a>
+              
+
+<nav class="docs-entry-nav" data-nav-section="entry" aria-label="Начало работы с Track Spline Builder">
+
+  <a data-search-page href="/Tread_And_Traverse/docs/track-physics-solver.ru.html" >Введение</a>
+
+  <a data-search-page href="/Tread_And_Traverse/docs/quick-start.ru.html" >Быстрый старт</a>
+
+  <a data-search-page href="/Tread_And_Traverse/docs/compatibility.ru.html" >Совместимость</a>
+
+</nav>
+
+
+
+              <p class="product-version">Unreal Engine 5.4</p>
+
+              <label class="doc-search">
+                <span>Поиск по плагину</span>
+                <input type="search" data-doc-search  autocomplete="off" placeholder="Поиск по плагину…">
+              </label>
+              <div class="doc-search-results" data-doc-search-results hidden></div>
+              <p class="doc-search-status" data-doc-search-status role="status" aria-live="polite"></p>
+
+              <nav class="product-nav" aria-label="Разделы документации">
+
+  
+    
+    <details class="product-nav__group" data-nav-section="start" open>
+      <summary>Начало работы</summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-demo-play.ru.html" >Запуск демо</a>
+  
+
+  
+    
+    <details class="product-nav__branch" open>
+      <summary><span>Примеры</span></summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-five-examples.ru.html" >Пять ходовых</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-demo-content.ru.html" aria-current="page">Состав демо</a>
+  
+
+</div>
+    </details>
+  
+
+  
+    
+    <details class="product-nav__branch" open>
+      <summary><span>Свой Pawn</span></summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-overview.ru.html" >0. Подготовка Pawn</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-manual-integration.ru.html" >1. Настройка ходовой и анимации</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-components.ru.html" >2. Добавление компонентов</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-solver.ru.html" >3. Настройка Solver</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-builder.ru.html" >4. Настройка Builder</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-check.ru.html" >5. Проверка в Play</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-demo-nodes.ru.html" >Привод и поворот</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-engine-rpm.ru.html" >Обороты двигателя</a>
+  
+
+</div>
+    </details>
+  
+
+</div>
+    </details>
+  
+    
+    <details class="product-nav__group" data-nav-section="components" >
+      <summary>Компоненты</summary>
+      <div class="product-nav__children">
+  
+    
+    <details class="product-nav__branch" >
+      <summary><a data-search-page href="/Tread_And_Traverse/docs/track-solver.ru.html" >Track Physics Solver</a></summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-wheel-shape.ru.html" >Автоподсчёт катков</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-quality-network.ru.html" >Сетевые профили Solver</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-settings-reference.ru.html" >Параметры Solver</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-solver-nodes.ru.html" >Blueprint-ноды Solver</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-diagnostics-reference.ru.html" >Диагностика Solver</a>
+  
+
+</div>
+    </details>
+  
+
+  
+    
+    <details class="product-nav__branch" >
+      <summary><a data-search-page href="/Tread_And_Traverse/docs/track-builder.ru.html" >Track Spline Builder</a></summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-links-motion.ru.html" >Звенья и движение</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-manual-spline.ru.html" >Builder без Solver</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-builder-settings.ru.html" >Параметры Builder</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-builder-nodes.ru.html" >Blueprint-ноды Builder</a>
+  
+
+</div>
+    </details>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-wheel-contact.ru.html" >Физический контакт катка</a>
+  
+
+</div>
+    </details>
+  
+    
+    <details class="product-nav__group" data-nav-section="help" >
+      <summary>Помощь</summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-troubleshooting.ru.html" >Сообщить об ошибке</a>
+  
+
+</div>
+    </details>
+  
+
+</nav>
+
+            </div>
+          </details>
+          
+          <button class="product-rail-toggle" type="button" data-rail-toggle aria-controls="product-panel" aria-expanded="false" aria-label="Развернуть панель" title="Развернуть панель">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4v16M4 12h10m-4-4 4 4-4 4"/></svg>
+            <span data-rail-toggle-label>Развернуть панель</span>
+          </button>
+          
+        </aside>
+        
+        <article class="doc-article" data-doc-article>
+          
+          
+
+<nav class="doc-breadcrumb" data-search-ignore aria-label="Положение в документации">
+  <a href="/Tread_And_Traverse/ru/">Документация</a>
+  
+    / <a href="/Tread_And_Traverse/docs/track-physics-solver.ru.html">Track Spline Builder</a>
+     / <span>Начало работы</span> / <span>Примеры</span>
+    / <span aria-current="page">Состав демо</span>
+  
+</nav>
+
+          <h1 id="состав-демо">Состав демо</h1>
+
+<p>Здесь собраны папки и ассеты демонстрационного проекта. Для запуска используйте <a href="/Tread_And_Traverse/docs/track-demo-play.ru.html">«Запуск демо»</a>, для сравнения компоновок — <a href="/Tread_And_Traverse/docs/track-five-examples.ru.html">«Пять ходовых»</a>.</p>
+
+<h2 id="system">Папки плагина</h2>
+
+<p>Контент находится в <strong>Track Spline Builder Content → TreadAndTraverseDemo</strong>.
+Для его отображения в Content Browser включите <strong>Settings → Show Plugin Content</strong>.</p>
+
+<div class="track-plugin-content-guide">
+
+
+
+
+
+
+
+
+
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="reader-content-browser" style="max-width: 1420px; --shot-width: 1400">
+  <a class="unreal-shot__image" href="/Tread_And_Traverse/unreal-shot.html?id=reader-content-browser&amp;numbered=0&amp;highlighted=1&amp;measured=0" target="_blank" rel="noopener" aria-label="Content Browser: TreadAndTraverseDemo — открыть полный размер" data-baked-art=""><img src="/Tread_And_Traverse/assets/images/baked/9152daa788a4c56d9dace8b7.png" alt="Content Browser: TreadAndTraverseDemo" width="1400" height="850" loading="lazy" decoding="async" /></a>
+  <figcaption><strong>Content Browser: TreadAndTraverseDemo.</strong> 
+    
+  </figcaption>
+</figure>
+
+<div class="track-settings-menu-shot">
+
+
+
+
+
+
+
+
+
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="five-show-plugin-content" style="max-width: 670px; --shot-width: 650">
+  <a class="unreal-shot__image" href="/Tread_And_Traverse/unreal-shot.html?id=five-show-plugin-content&amp;numbered=0&amp;highlighted=1&amp;measured=0" target="_blank" rel="noopener" aria-label="Settings → Show Plugin Content — открыть полный размер" data-baked-art=""><img src="/Tread_And_Traverse/assets/images/baked/7f8de2ca31e3628d47774458.png" alt="Settings → Show Plugin Content" width="650" height="1250" loading="lazy" decoding="async" /></a>
+  <figcaption><strong>Settings → Show Plugin Content.</strong> 
+    
+  </figcaption>
+</figure>
+
+</div>
+</div>
+
+<p>Папки <code class="language-plaintext highlighter-rouge">01_T34_Demo</code> — <code class="language-plaintext highlighter-rouge">05_Sherman_Demo</code> содержат ассеты отдельных машин.
+В <code class="language-plaintext highlighter-rouge">VehicleCore</code> собраны общие Blueprint и ассеты ввода,
+в <code class="language-plaintext highlighter-rouge">DemoShared</code> — карта, меши, материалы и звук.</p>
+
+<h2 id="examples">Ассеты машин</h2>
+
+<p>Рассмотрим состав на примере <a href="/Tread_And_Traverse/docs/track-five-examples.ru.html#panzer-iv">Panzer IV</a>, папка <code class="language-plaintext highlighter-rouge">02_PanzerIV_Demo</code>.
+У остальных четырёх машин аналогичный комплект ассетов:
+<a href="https://dev.epicgames.com/documentation/unreal-engine/skeletal-mesh-assets-in-unreal-engine">Skeletal Mesh</a>,
+<a href="https://dev.epicgames.com/documentation/unreal-engine/skeletons-in-unreal-engine">Skeleton</a>,
+<a href="/Tread_And_Traverse/docs/track-manual-integration.ru.html#animation-blueprint">Animation Blueprint</a>,
+<a href="https://dev.epicgames.com/documentation/unreal-engine/physics-asset-editor-in-unreal-engine">Physics Asset</a>,
+<a href="/Tread_And_Traverse/docs/track-five-examples.ru.html#shared">Blueprint машин</a>
+и <a href="/Tread_And_Traverse/docs/track-manual-integration.ru.html#physics-wheels">классы физических катков</a>.</p>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="five-panzer-assets" style="max-width: 1320px; --shot-width: 1300">
+  <a class="unreal-shot__image" href="/Tread_And_Traverse/assets/images/unreal/five-panzer-assets.png" target="_blank" rel="noopener" aria-label="Ассеты Panzer IV — открыть полный размер">
+    <img src="/Tread_And_Traverse/assets/images/unreal/five-panzer-assets.png" alt="Ассеты Panzer IV" width="1300" height="650" loading="lazy" decoding="async" />
+    
+    
+    
+    
+  </a>
+  <figcaption><strong>Ассеты Panzer IV.</strong> 02_PanzerIV_Demo.
+    
+  </figcaption>
+</figure>
+
+<table>
+  <thead>
+    <tr>
+      <th>Папка</th>
+      <th>Ассеты</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Mesh/RunningGear</code></td>
+      <td>Skeletal Mesh <code class="language-plaintext highlighter-rouge">SK_PanzerIV</code>, Skeleton <code class="language-plaintext highlighter-rouge">S_PanzerIV</code>, Animation Blueprint <code class="language-plaintext highlighter-rouge">ABP_PanzerIV</code>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Physics</code></td>
+      <td>Physics Asset <code class="language-plaintext highlighter-rouge">P_PanzerIV</code>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Blueprint/Pawn</code></td>
+      <td>Blueprint машины <code class="language-plaintext highlighter-rouge">BP_PanzerIV</code>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Blueprint/Wheels</code></td>
+      <td><code class="language-plaintext highlighter-rouge">BP_Wheel_PanzerIV</code> — нижние катки; <code class="language-plaintext highlighter-rouge">BP_PanzerIV_Bogies_EndWheel_Front</code> и <code class="language-plaintext highlighter-rouge">BP_PanzerIV_Bogies_EndWheel_Rear</code> — передние и задние крайние опоры.</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="track-vehicle-gallery">
+
+
+
+
+
+
+
+
+
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="five-panzer-mesh-isometric" style="max-width: 1300px; --shot-width: 1280">
+  <a class="unreal-shot__image" href="/Tread_And_Traverse/assets/images/unreal/five-panzer-mesh-isometric.png" target="_blank" rel="noopener" aria-label="SK_PanzerIV: ходовая — открыть полный размер">
+    <img src="/Tread_And_Traverse/assets/images/unreal/five-panzer-mesh-isometric.png" alt="SK_PanzerIV: ходовая" width="1280" height="720" loading="lazy" decoding="async" />
+    
+    
+    
+    
+  </a>
+  <figcaption><strong>SK_PanzerIV: ходовая.</strong> 
+    
+  </figcaption>
+</figure>
+
+
+
+
+
+
+
+
+
+
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="five-panzer-isometric" style="max-width: 908px; --shot-width: 888">
+  <a class="unreal-shot__image" href="/Tread_And_Traverse/assets/images/unreal/five-panzer-isometric.png" target="_blank" rel="noopener" aria-label="BP_PanzerIV: машина в сборе — открыть полный размер">
+    <img src="/Tread_And_Traverse/assets/images/unreal/five-panzer-isometric.png" alt="BP_PanzerIV: машина в сборе" width="888" height="500" loading="lazy" decoding="async" />
+    
+    
+    
+    
+  </a>
+  <figcaption><strong>BP_PanzerIV: машина в сборе.</strong> 
+    
+  </figcaption>
+</figure>
+
+</div>
+
+<h2 id="demo-setup">Общие ассеты</h2>
+
+<p>В <code class="language-plaintext highlighter-rouge">DemoShared/Mesh</code> находятся Static Mesh звена <code class="language-plaintext highlighter-rouge">SM_Track</code>, соединителя
+<code class="language-plaintext highlighter-rouge">SM_Connector</code> и корпуса <code class="language-plaintext highlighter-rouge">SM_DemoHull</code>.</p>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="reader-shared-meshes" style="max-width: 1320px; --shot-width: 1300">
+  <a class="unreal-shot__image" href="/Tread_And_Traverse/assets/images/unreal/reader-shared-meshes.png" target="_blank" rel="noopener" aria-label="Общие меши — открыть полный размер">
+    <img src="/Tread_And_Traverse/assets/images/unreal/reader-shared-meshes.png" alt="Общие меши" width="1300" height="450" loading="lazy" decoding="async" />
+    
+    
+    
+    
+  </a>
+  <figcaption><strong>Общие меши.</strong> DemoShared/Mesh.
+    
+  </figcaption>
+</figure>
+
+<div class="track-mesh-gallery">
+
+
+
+
+
+
+
+
+
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="five-mesh-track-isometric" style="max-width: 670px; --shot-width: 650">
+  <a class="unreal-shot__image" href="/Tread_And_Traverse/assets/images/unreal/five-mesh-track-isometric.png" target="_blank" rel="noopener" aria-label="SM_Track: звено — открыть полный размер">
+    <img src="/Tread_And_Traverse/assets/images/unreal/five-mesh-track-isometric.png" alt="SM_Track: звено" width="650" height="600" loading="lazy" decoding="async" />
+    
+    
+    
+    
+  </a>
+  <figcaption><strong>SM_Track: звено.</strong> 
+    
+  </figcaption>
+</figure>
+
+
+
+
+
+
+
+
+
+
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="five-mesh-connector-isometric" style="max-width: 670px; --shot-width: 650">
+  <a class="unreal-shot__image" href="/Tread_And_Traverse/assets/images/unreal/five-mesh-connector-isometric.png" target="_blank" rel="noopener" aria-label="SM_Connector: соединитель — открыть полный размер">
+    <img src="/Tread_And_Traverse/assets/images/unreal/five-mesh-connector-isometric.png" alt="SM_Connector: соединитель" width="650" height="600" loading="lazy" decoding="async" />
+    
+    
+    
+    
+  </a>
+  <figcaption><strong>SM_Connector: соединитель.</strong> 
+    
+  </figcaption>
+</figure>
+
+
+
+
+
+
+
+
+
+
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="five-mesh-t80hull-isometric" style="max-width: 670px; --shot-width: 650">
+  <a class="unreal-shot__image" href="/Tread_And_Traverse/assets/images/unreal/five-mesh-t80hull-isometric.png" target="_blank" rel="noopener" aria-label="SM_DemoHull: корпус — открыть полный размер">
+    <img src="/Tread_And_Traverse/assets/images/unreal/five-mesh-t80hull-isometric.png" alt="SM_DemoHull: корпус" width="650" height="600" loading="lazy" decoding="async" />
+    
+    
+    
+    
+  </a>
+  <figcaption><strong>SM_DemoHull: корпус.</strong> 
+    
+  </figcaption>
+</figure>
+
+</div>
+
+<h2 id="input-assets">Ассеты ввода</h2>
+
+<p>В <code class="language-plaintext highlighter-rouge">VehicleCore/Blueprint/Input</code> находятся контекст Enhanced Input <code class="language-plaintext highlighter-rouge">IMC_TrackDemo</code> (Input Mapping Context)
+и одиннадцать Input Actions:</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">IA_MoveForward</code>, <code class="language-plaintext highlighter-rouge">IA_Turn</code>, <code class="language-plaintext highlighter-rouge">IA_Handbrake</code> — движение, поворот и тормоз.</li>
+  <li><code class="language-plaintext highlighter-rouge">IA_LookYaw</code>, <code class="language-plaintext highlighter-rouge">IA_LookPitch</code>, <code class="language-plaintext highlighter-rouge">IA_Zoom</code> — вращение и приближение камеры.</li>
+  <li><code class="language-plaintext highlighter-rouge">IA_SelectLayout1</code> — <code class="language-plaintext highlighter-rouge">IA_SelectLayout5</code> — выбор одной из пяти машин.</li>
+</ul>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="five-input-assets" style="max-width: 1170px; --shot-width: 1150">
+  <a class="unreal-shot__image" href="/Tread_And_Traverse/assets/images/unreal/five-input-assets.png" target="_blank" rel="noopener" aria-label="Ассеты ввода — открыть полный размер">
+    <img src="/Tread_And_Traverse/assets/images/unreal/five-input-assets.png" alt="Ассеты ввода" width="1150" height="730" loading="lazy" decoding="async" />
+    
+    
+    
+    
+  </a>
+  <figcaption><strong>Ассеты ввода.</strong> VehicleCore/Blueprint/Input.
+    
+  </figcaption>
+</figure>
+
+<h2 id="other-assets">Другие ассеты</h2>
+
+<p>Остальные общие ассеты находятся в следующих папках <code class="language-plaintext highlighter-rouge">TreadAndTraverseDemo</code>:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Папка</th>
+      <th>Содержимое</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">DemoShared/Maps</code></td>
+      <td>Карта <code class="language-plaintext highlighter-rouge">VehicleDemo</code> и папка окружения <code class="language-plaintext highlighter-rouge">Environment</code>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">DemoShared/Materials</code></td>
+      <td>Материалы <code class="language-plaintext highlighter-rouge">M_Grey</code> и <code class="language-plaintext highlighter-rouge">M_White</code>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">DemoShared/Audio</code></td>
+      <td>Звук <code class="language-plaintext highlighter-rouge">SW_Ambient</code>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">VehicleCore/Blueprint/Pawn</code></td>
+      <td>Общий Blueprint <code class="language-plaintext highlighter-rouge">BP_TrackVehicle_Master</code>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">VehicleCore/Blueprint/Game</code></td>
+      <td><code class="language-plaintext highlighter-rouge">BP_LayoutGameMode</code> и <code class="language-plaintext highlighter-rouge">BP_LayoutPlayerController</code>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">VehicleCore/Blueprint/UI</code></td>
+      <td>Виджет <code class="language-plaintext highlighter-rouge">WBP_TrackVehicleUI</code>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">VehicleCore/Physics</code></td>
+      <td>Кривая <code class="language-plaintext highlighter-rouge">EngineTorque</code>.</td>
+    </tr>
+  </tbody>
+</table>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="five-level-isometric" style="max-width: 1300px; --shot-width: 1280">
+  <a class="unreal-shot__image" href="/Tread_And_Traverse/assets/images/unreal/five-level-isometric.png" target="_blank" rel="noopener" aria-label="VehicleDemo: испытательная площадка — открыть полный размер">
+    <img src="/Tread_And_Traverse/assets/images/unreal/five-level-isometric.png" alt="VehicleDemo: испытательная площадка" width="1280" height="720" loading="lazy" decoding="async" />
+    
+    
+    
+    
+  </a>
+  <figcaption><strong>VehicleDemo: испытательная площадка.</strong> 
+    
+  </figcaption>
+</figure>
+
+
+          
+
+<nav class="page-nav doc-pagination" data-doc-pagination data-search-ignore aria-label="Переходы по документации">
+  <a rel="prev" href="/Tread_And_Traverse/docs/track-five-examples.ru.html"><span aria-hidden="true">←</span> Пять ходовых</a>
+  <a rel="next" href="/Tread_And_Traverse/docs/track-own-pawn-overview.ru.html">0. Подготовка Pawn <span aria-hidden="true">→</span></a>
+</nav>
+
+
+          
+
+
+
+
+<nav class="doc-contribute" aria-label="Исправления документации" data-search-ignore>
+  <a data-doc-correction href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=documentation.yml&amp;page_url=https%3A%2F%2Fjustandante.github.io%2FTread_And_Traverse%2Fdocs%2Ftrack-demo-content.ru.html&amp;title=%5BDocs%5D%3A+%D0%98%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5+%E2%80%94+Track+%E2%80%94+%D1%81%D0%BE%D1%81%D1%82%D0%B0%D0%B2+%D0%B4%D0%B5%D0%BC%D0%BE" target="_blank" rel="noopener noreferrer">Предложить исправление <span aria-hidden="true">↗</span></a>
+  <a data-doc-inaccuracy href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=documentation.yml&amp;page_url=https%3A%2F%2Fjustandante.github.io%2FTread_And_Traverse%2Fdocs%2Ftrack-demo-content.ru.html&amp;title=%5BDocs%5D%3A+Track+%E2%80%94+%D1%81%D0%BE%D1%81%D1%82%D0%B0%D0%B2+%D0%B4%D0%B5%D0%BC%D0%BE" target="_blank" rel="noopener noreferrer">Сообщить о неточности <span aria-hidden="true">↗</span></a>
+</nav>
+
+          
+        </article>
+        
+        <aside class="doc-sidebar" aria-label="Содержание страницы">
+          <details id="outline-panel" class="doc-sidebar__panel" data-doc-sidebar open>
+            <summary>
+              <span>На этой странице</span>
+              <span class="doc-sidebar__chevron" aria-hidden="true"></span>
+            </summary>
+            <nav class="doc-sidebar__nav" data-doc-outline></nav>
+          </details>
+        </aside>
+        
+      </div>
+      
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div class="site-footer__masthead">
+          <a class="site-brand site-footer__brand" href="/Tread_And_Traverse/" aria-label="Tread & Traverse">
+            <span class="site-brand__mark">T&T</span>
+            <span class="site-brand__copy">
+              <strong>Tread & Traverse</strong>
+              <small>Unreal Engine Vehicle Systems</small>
+            </span>
+          </a>
+          <nav class="site-footer__social" aria-label="Внешние площадки">
+            <a href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>
+            <a href="https://www.youtube.com/channel/UCYhmcNfCTzbTkSqaNLWj_eQ">YouTube</a>
+            <a href="https://www.linkedin.com/in/jstandante/?locale=en-US">LinkedIn</a>
+            <a href="https://www.artstation.com/andante_project">ArtStation</a>
+          </nav>
+        </div>
+
+        <div class="site-footer__groups">
+          <nav class="site-footer__group" aria-label="Документация">
+  <h2>Документация</h2>
+  <a href="/Tread_And_Traverse/ru/">Все разделы</a>
+  
+    <a href="/Tread_And_Traverse/docs/track-physics-solver.ru.html">Введение</a><a href="/Tread_And_Traverse/docs/quick-start.ru.html">Быстрый старт</a><a href="/Tread_And_Traverse/docs/compatibility.ru.html">Совместимость</a>
+  
+</nav>
+<nav class="site-footer__group" aria-label="Справочник">
+  <h2>Справочник</h2>
+  
+    <a href="/Tread_And_Traverse/docs/track-builder-settings.ru.html">Настройки Builder</a>
+    <a href="/Tread_And_Traverse/docs/track-settings-reference.ru.html">Настройки Solver</a>
+    <a href="/Tread_And_Traverse/docs/track-solver-nodes.ru.html">Blueprint-ноды Solver</a>
+    <a href="/Tread_And_Traverse/docs/track-builder-nodes.ru.html">Blueprint-ноды Builder</a>
+  
+</nav>
+
+          <nav class="site-footer__group" aria-label="Проект">
+            <h2>Проект</h2>
+            <a href="/Tread_And_Traverse/docs/roadmap.ru.html">Roadmap</a>
+            <a href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>
+            <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=bug_report.yml">Сообщить об ошибке</a>
+            <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=feature_request.yml">Предложить идею</a>
+          </nav>
+          <nav class="site-footer__group" aria-label="Andante Project">
+            <h2>Andante Project</h2>
+            <a href="https://www.fab.com/sellers/Andante%20Project">Fab</a>
+            <a href="https://www.artstation.com/andante_project">ArtStation</a>
+            <a href="https://www.youtube.com/channel/UCYhmcNfCTzbTkSqaNLWj_eQ">YouTube</a>
+            <a href="https://www.linkedin.com/in/jstandante/?locale=en-US">LinkedIn</a>
+          </nav>
+        </div>
+
+        <div class="site-footer__bottom">
+          <span>© 2026 JustAndante. All rights reserved.</span>
+          
+          <a class="site-footer__top" href="#top">Наверх <span aria-hidden="true">↑</span></a>
+        </div>
+      </div>
+    </footer>
+
+    
+    <script src="/Tread_And_Traverse/assets/js/blueprint-nodes.js?v="></script>
+    
+    <script src="/Tread_And_Traverse/assets/js/docs-navigation.js?v="></script>
+    <script src="/Tread_And_Traverse/assets/js/site-search.js?v="></script>
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var toggle = document.querySelector("[data-theme-toggle]");
+        var icon = document.querySelector("[data-theme-icon]");
+        var label = document.querySelector("[data-theme-label]");
+        var isRussian = root.lang.toLowerCase().indexOf("ru") === 0;
+
+        function renderTheme() {
+          var dark = root.dataset.theme === "dark";
+          if (icon) icon.textContent = dark ? "☾" : "☀";
+          if (label) label.textContent = dark ? (isRussian ? "Тёмная" : "Dark") : (isRussian ? "Светлая" : "Light");
+          if (toggle) toggle.setAttribute("aria-pressed", dark ? "true" : "false");
+        }
+
+        if (toggle) {
+          toggle.addEventListener("click", function () {
+            root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+            try { localStorage.setItem(root.dataset.themeStorageKey, root.dataset.theme); } catch (error) {}
+            renderTheme();
+          });
+        }
+        renderTheme();
+
+      }());
+    </script>
+  </body>
+</html>
+
+
+

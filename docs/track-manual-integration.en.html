@@ -1,0 +1,746 @@
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8">
+    <script>
+      (function () {
+        var key = "tt-docs-theme";
+        var saved;
+        try {
+          saved = localStorage.getItem(key);
+          if (saved !== "dark" && saved !== "light") {
+            saved = localStorage.getItem("tt-track-theme") || localStorage.getItem("tt-theme");
+            if (saved === "dark" || saved === "light") localStorage.setItem(key, saved);
+          }
+        } catch (error) {}
+        var preferred = "dark";
+        document.documentElement.dataset.themeStorageKey = key;
+        document.documentElement.dataset.theme = saved || preferred;
+      }());
+    </script>
+
+<!-- Begin Jekyll SEO tag v2.9.0 -->
+<title>Track — Your Own Pawn — Suspension and Animation | Tread &amp; Traverse</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Track — Your Own Pawn — Suspension and Animation" />
+<meta property="og:locale" content="en" />
+<meta name="description" content="Bind the physical wheels and pass rotation angles from the master Pawn to the Animation Blueprint" />
+<meta name="twitter:description" property="og:description" content="Bind the physical wheels and pass rotation angles from the master Pawn to the Animation Blueprint" />
+<link rel="canonical" href="https://justandante.github.io/Tread_And_Traverse/docs/track-manual-integration.en.html" />
+<meta property="og:url" content="https://justandante.github.io/Tread_And_Traverse/docs/track-manual-integration.en.html" />
+<meta property="og:site_name" content="Tread &amp; Traverse" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Track — Your Own Pawn — Suspension and Animation" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"Bind the physical wheels and pass rotation angles from the master Pawn to the Animation Blueprint","headline":"Track — Your Own Pawn — Suspension and Animation","url":"https://justandante.github.io/Tread_And_Traverse/docs/track-manual-integration.en.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link rel="preload" href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700,800&display=swap" as="style" type="text/css" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@600;700&amp;display=swap">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111316">
+    <link rel="icon" type="image/svg+xml" href="/Tread_And_Traverse/assets/favicon.svg">
+    <link rel="stylesheet" href="/Tread_And_Traverse/assets/css/style.css?v=">
+    <link rel="stylesheet" href="/Tread_And_Traverse/assets/css/reader.css?v=">
+    <!-- start custom head snippets, customize with your own _includes/head-custom.html file -->
+
+<!-- Setup Google Analytics -->
+
+
+
+<!-- You can set your favicon here -->
+<!-- link rel="shortcut icon" type="image/x-icon" href="/Tread_And_Traverse/favicon.ico" -->
+
+<!-- end custom head snippets -->
+
+  </head>
+  <body class="docs-document has-docs-sidebar track-document">
+    <div id="top" aria-hidden="true"></div>
+    <a id="skip-to-content" href="#content">Skip to content</a>
+
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-brand" href="/Tread_And_Traverse/" aria-label="Tread & Traverse">
+          <span class="site-brand__mark">T&T</span>
+          <span class="site-brand__copy">
+            <strong>Tread & Traverse</strong>
+            <small>Unreal Engine Vehicle Systems</small>
+          </span>
+        </a>
+
+        
+        
+        
+        
+        
+        
+        
+        <nav class="site-nav" aria-label="Main navigation">
+          
+          <div class="site-nav__primary">
+            <a class="site-nav__link" href="/Tread_And_Traverse/en/">Documentation</a>
+            <a class="site-nav__link" href="https://www.fab.com/sellers/Andante%20Project">Fab</a>
+            <a class="site-nav__link site-nav__link--secondary" href="/Tread_And_Traverse/docs/roadmap.en.html">Roadmap</a>
+            <a class="site-nav__link site-nav__link--secondary" href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>
+          </div>
+          <form class="site-search" role="search" data-site-search-form data-search-index="/Tread_And_Traverse/search-index.json">
+            <span class="site-search__icon" aria-hidden="true"></span>
+            <input type="search" data-site-search-input aria-label="Search documentation" aria-expanded="false" aria-controls="site-search-results" autocomplete="off" placeholder="Search">
+            <div id="site-search-results" class="site-search__results" data-site-search-results hidden></div>
+          </form>
+          
+          <div class="site-nav__end">
+          <a data-language-link hreflang="ru" lang="ru" class="site-nav__link " href="/Tread_And_Traverse/docs/track-manual-integration.ru.html">Русский</a>
+          <a data-language-link hreflang="en" lang="en" class="site-nav__link is-active" href="/Tread_And_Traverse/docs/track-manual-integration.en.html">English</a>
+          
+          <details class="site-more">
+            <summary>More</summary>
+            <div>
+              <a href="/Tread_And_Traverse/docs/roadmap.en.html">Roadmap</a>
+              <button type="button" data-site-search-open>Search site</button>
+              <a href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>
+              <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=bug_report.yml">Report a bug</a>
+              
+              <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=feature_request.yml">Suggest an idea</a>
+              <a href="https://www.youtube.com/channel/UCYhmcNfCTzbTkSqaNLWj_eQ">YouTube</a>
+              <a href="https://www.linkedin.com/in/jstandante/?locale=en-US">LinkedIn</a>
+              <a href="https://www.artstation.com/andante_project">ArtStation</a>
+              
+            </div>
+          </details>
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme">
+            <span class="theme-toggle__icon" data-theme-icon aria-hidden="true">◐</span>
+            <span data-theme-label>Theme</span>
+          </button>
+          </div>
+        </nav>
+        
+        <div class="doc-tools">
+          <button type="button" data-doc-toggle="product" aria-controls="product-panel" aria-expanded="false">Sections & search</button>
+          <button type="button" data-doc-toggle="outline" aria-controls="outline-panel" aria-expanded="false">On this page</button>
+        </div>
+        
+      </div>
+    </header>
+
+    <main id="content" class="main-content page-kind-reference docs-reader product-track" role="main">
+      
+      <div class="reference-shell has-product">
+        
+        <aside class="product-sidebar" aria-label="Plugin sections">
+          
+          <div class="product-rail" data-product-rail>
+            
+            <button class="product-rail__utility" type="button" data-rail-search aria-controls="product-panel" aria-expanded="false" aria-label="Search this plugin" title="Search this plugin">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+            </button>
+            <nav class="product-rail__groups" data-rail-groups aria-label="Documentation sections"></nav>
+            <button class="product-rail__utility" type="button" data-doc-toggle="outline" aria-controls="outline-panel" aria-expanded="false" aria-label="On this page" title="On this page">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h12M9 12h12M9 19h12M3 5h.01M3 12h.01M3 19h.01"/></svg>
+            </button>
+          </div>
+          
+          <details id="product-panel" class="product-sidebar__panel" data-product-sidebar open>
+            <summary>
+              <span>Track Spline Builder</span>
+              <span class="doc-sidebar__chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="product-sidebar__body">
+              <a class="product-sidebar__back" href="/Tread_And_Traverse/en/">← All documentation</a>
+              
+
+<nav class="docs-entry-nav" data-nav-section="entry" aria-label="Getting started with Track Spline Builder">
+
+  <a data-search-page href="/Tread_And_Traverse/docs/track-physics-solver.en.html" >Introduction</a>
+
+  <a data-search-page href="/Tread_And_Traverse/docs/quick-start.en.html" >Quick Start</a>
+
+  <a data-search-page href="/Tread_And_Traverse/docs/compatibility.en.html" >Compatibility</a>
+
+</nav>
+
+
+
+              <p class="product-version">Unreal Engine 5.4</p>
+
+              <label class="doc-search">
+                <span>Search this plugin</span>
+                <input type="search" data-doc-search  autocomplete="off" placeholder="Search this plugin…">
+              </label>
+              <div class="doc-search-results" data-doc-search-results hidden></div>
+              <p class="doc-search-status" data-doc-search-status role="status" aria-live="polite"></p>
+
+              <nav class="product-nav" aria-label="Documentation sections">
+
+  
+    
+    <details class="product-nav__group" data-nav-section="start" open>
+      <summary>Getting Started</summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-demo-play.en.html" >Run the Demo</a>
+  
+
+  
+    
+    <details class="product-nav__branch" >
+      <summary><span>Examples</span></summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-five-examples.en.html" >Five Track Layouts</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-demo-content.en.html" >Demo Contents</a>
+  
+
+</div>
+    </details>
+  
+
+  
+    
+    <details class="product-nav__branch" open>
+      <summary><span>Your Own Pawn</span></summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-overview.en.html" >0. Prepare the Pawn</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-manual-integration.en.html" aria-current="page">1. Suspension and Animation</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-components.en.html" >2. Add the Components</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-solver.en.html" >3. Set Up Solver</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-builder.en.html" >4. Set Up Builder</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-own-pawn-check.en.html" >5. Check in Play</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-demo-nodes.en.html" >Drive and Steering</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-engine-rpm.en.html" >Engine RPM</a>
+  
+
+</div>
+    </details>
+  
+
+</div>
+    </details>
+  
+    
+    <details class="product-nav__group" data-nav-section="components" >
+      <summary>Components</summary>
+      <div class="product-nav__children">
+  
+    
+    <details class="product-nav__branch" >
+      <summary><a data-search-page href="/Tread_And_Traverse/docs/track-solver.en.html" >Track Physics Solver</a></summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-wheel-shape.en.html" >Automatic Wheel Setup</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-quality-network.en.html" >Solver Network Profiles</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-settings-reference.en.html" >Solver Settings</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-solver-nodes.en.html" >Solver Blueprint Nodes</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-diagnostics-reference.en.html" >Solver Diagnostics</a>
+  
+
+</div>
+    </details>
+  
+
+  
+    
+    <details class="product-nav__branch" >
+      <summary><a data-search-page href="/Tread_And_Traverse/docs/track-builder.en.html" >Track Spline Builder</a></summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-links-motion.en.html" >Links and Motion</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-manual-spline.en.html" >Builder Without Solver</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-builder-settings.en.html" >Builder Settings</a>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-builder-nodes.en.html" >Builder Blueprint Nodes</a>
+  
+
+</div>
+    </details>
+  
+
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-wheel-contact.en.html" >Physical Wheel Contact</a>
+  
+
+</div>
+    </details>
+  
+    
+    <details class="product-nav__group" data-nav-section="help" >
+      <summary>Help</summary>
+      <div class="product-nav__children">
+  
+    <a data-search-page href="/Tread_And_Traverse/docs/track-troubleshooting.en.html" >Report a Bug</a>
+  
+
+</div>
+    </details>
+  
+
+</nav>
+
+            </div>
+          </details>
+          
+          <button class="product-rail-toggle" type="button" data-rail-toggle aria-controls="product-panel" aria-expanded="false" aria-label="Expand sidebar" title="Expand sidebar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4v16M4 12h10m-4-4 4 4-4 4"/></svg>
+            <span data-rail-toggle-label>Expand sidebar</span>
+          </button>
+          
+        </aside>
+        
+        <article class="doc-article" data-doc-article>
+          
+          
+
+<nav class="doc-breadcrumb" data-search-ignore aria-label="Breadcrumb">
+  <a href="/Tread_And_Traverse/en/">Documentation</a>
+  
+    / <a href="/Tread_And_Traverse/docs/track-physics-solver.en.html">Track Spline Builder</a>
+     / <span>Getting Started</span> / <span>Your Own Pawn</span>
+    / <span aria-current="page">1. Suspension and Animation</span>
+  
+</nav>
+
+          <h1 id="animation">1. Suspension and Animation</h1>
+
+<p><a id="first-drive-checklist"></a></p>
+
+<h2 id="chaos-component">Mesh and Movement Component</h2>
+
+<p><strong>BP_PanzerIV</strong> inherits two base components:</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">Mesh (VehicleMesh)</code> — the configured vehicle Skeletal Mesh;</li>
+  <li><code class="language-plaintext highlighter-rouge">Vehicle Movement Component (VehicleMovementComp)</code> — <strong>TrackNarrowWheelMovementComponent</strong>.</li>
+</ul>
+
+<p>Assign the vehicle’s Skeletal Mesh in <code class="language-plaintext highlighter-rouge">Mesh (VehicleMesh) → Details → Mesh → Skeletal Mesh Asset</code>. Enable <strong>Simulate Physics</strong> under <strong>Physics</strong>.</p>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="review-reader-panzer-mesh-physics-context" style="max-width: 2020px; --shot-width: 2000">
+  <a class="unreal-shot__image" href="/Tread_And_Traverse/unreal-shot.html?id=review-reader-panzer-mesh-physics-context&amp;annotation=review-reader-panzer-mesh-physics-context&amp;directed=1&amp;lang=en&amp;numbered=0&amp;highlighted=0&amp;measured=0" target="_blank" rel="noopener" aria-label=" — open full size" data-baked-art=""><img src="/Tread_And_Traverse/assets/images/baked/ac7681a9ee0e206c00f7fd47.png" alt="" width="2000" height="1300" loading="lazy" decoding="async" /></a>
+  <figcaption><strong>.</strong> 
+    
+  </figcaption>
+</figure>
+
+<h2 id="physics-wheels">Physical Wheels</h2>
+
+<p><strong>Panzer IV</strong> uses three Blueprint classes derived from <strong>ChaosVehicleWheel</strong>: the road wheels, the front end wheel, and the rear end wheel.</p>
+
+<h3 id="wheel-dimensions">Physical Wheel Dimensions</h3>
+
+<p>For the <strong>lower road wheels</strong>, the contact dimensions account for the track link between the visible wheel and the ground:</p>
+
+<ul>
+  <li><strong>Wheel Radius</strong> — distance from the wheel axle to the outside contact surface of the link, including link thickness.</li>
+  <li><strong>Wheel Width</strong> — full contact width across the track assembly. Includes the link and any connectors that also bear on the ground. It can be wider than the visible wheel.</li>
+</ul>
+
+<figure class="doc-figure doc-diagram track-native-diagram" data-track-diagram="physical-wheel-dimensions">
+  <div class="track-native-frame" data-native-shot="review-wheel-track-section" data-baked-art=""><img src="/Tread_And_Traverse/assets/images/baked/c0059b9133bafd14701d71b4.png" width="1400" height="1300" alt="Panzer IV road wheel with link and connectors: physical radius to the outer contact surface and total contact width. The radius is measured from the wheel axle to the outer contact surface of the track. The space between the visible wheel and that surface accommodates the link. The width covers all parts that bear on the ground, including connectors." loading="lazy" decoding="async" /></div>
+  <figcaption>Panzer IV road wheel: the physical contact dimensions account for the link and connectors.</figcaption>
+</figure>
+
+<p>Set <strong>Wheel Radius</strong> and <strong>Wheel Width</strong> in <strong>Class Defaults</strong> of the corresponding <code class="language-plaintext highlighter-rouge">ChaosVehicleWheel</code> Blueprint.</p>
+
+<h3 id="panzer-wheel-values">Panzer IV Values</h3>
+
+<p><strong>Road wheels — <code class="language-plaintext highlighter-rouge">BP_Wheel_PanzerIV</code>:</strong></p>
+
+<ul>
+  <li><strong>Wheel Radius:</strong> 40.6 cm.</li>
+  <li><strong>Wheel Width:</strong> 64 cm.</li>
+</ul>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="review-reader-panzer-wheel-road-current" style="max-width: 1320px; --shot-width: 1300">
+  <a class="unreal-shot__image" href="/Tread_And_Traverse/unreal-shot.html?id=review-reader-panzer-wheel-road-current&amp;annotation=review-reader-panzer-wheel-road-current&amp;directed=1&amp;lang=en&amp;numbered=0&amp;highlighted=0&amp;measured=0" target="_blank" rel="noopener" aria-label=" — open full size" data-baked-art=""><img src="/Tread_And_Traverse/assets/images/baked/68d59f5ec9c066e3d86a37f0.png" alt="" width="1300" height="1480" loading="lazy" decoding="async" /></a>
+  <figcaption><strong>.</strong> 
+    
+  </figcaption>
+</figure>
+
+<p>On <strong>Panzer IV</strong>, the front and rear end wheel axles are fixed relative to the hull. Their <strong>Wheel Blueprint → Suspension</strong> uses <strong>Suspension Max Raise = 0</strong> and <strong>Suspension Max Drop = 0</strong>.</p>
+
+<p><strong>Front end wheel — <code class="language-plaintext highlighter-rouge">BP_PanzerIV_Bogies_EndWheel_Front</code>:</strong></p>
+
+<ul>
+  <li><strong>Wheel Radius:</strong> 58.6 cm.</li>
+  <li><strong>Wheel Width:</strong> 64 cm.</li>
+</ul>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="review-reader-panzer-wheel-front-current" style="max-width: 1320px; --shot-width: 1300">
+  <a class="unreal-shot__image" href="/Tread_And_Traverse/unreal-shot.html?id=review-reader-panzer-wheel-front-current&amp;annotation=review-reader-panzer-wheel-front-current&amp;directed=1&amp;lang=en&amp;numbered=0&amp;highlighted=0&amp;measured=0" target="_blank" rel="noopener" aria-label=" — open full size" data-baked-art=""><img src="/Tread_And_Traverse/assets/images/baked/b01d687bc9c14ea7f460dbcb.png" alt="" width="1300" height="1480" loading="lazy" decoding="async" /></a>
+  <figcaption><strong>.</strong> 
+    
+  </figcaption>
+</figure>
+
+<p><strong>Rear end wheel — <code class="language-plaintext highlighter-rouge">BP_PanzerIV_Bogies_EndWheel_Rear</code>:</strong></p>
+
+<ul>
+  <li><strong>Wheel Radius:</strong> 52.6 cm.</li>
+  <li><strong>Wheel Width:</strong> 64 cm.</li>
+</ul>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="review-reader-panzer-wheel-rear-current" style="max-width: 1320px; --shot-width: 1300">
+  <a class="unreal-shot__image" href="/Tread_And_Traverse/unreal-shot.html?id=review-reader-panzer-wheel-rear-current&amp;annotation=review-reader-panzer-wheel-rear-current&amp;directed=1&amp;lang=en&amp;numbered=0&amp;highlighted=0&amp;measured=0" target="_blank" rel="noopener" aria-label=" — open full size" data-baked-art=""><img src="/Tread_And_Traverse/assets/images/baked/ea8f9f0aa51e7576cf8951d3.png" alt="" width="1300" height="1480" loading="lazy" decoding="async" /></a>
+  <figcaption><strong>.</strong> 
+    
+  </figcaption>
+</figure>
+
+<p>See the <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/how-to-set-up-vehicles-in-unreal-engine?application_version=5.4#creatingandeditingchaoswheelblueprints">official Chaos Vehicles guide</a> for suspension, drive, braking, and grip.</p>
+
+<h3 id="wheel-setups">Bind Wheels in Wheel Setups</h3>
+
+<p>Bind physical wheels to bones in <strong>VehicleMovementComp → Details → Wheel Setup → Wheel Setups</strong>. Panzer IV has <strong>20 entries</strong>, each pairing a <strong>Wheel Class</strong> with a <strong>Bone Name</strong>.</p>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="reader-panzer-wheel-array-centered" style="max-width: 2020px; --shot-width: 2000">
+  <a class="unreal-shot__image unreal-shot__image--cropped" style="aspect-ratio: 2000 / 1430; --shot-full-height: 132.86713286713288%; --shot-crop-top: -16.783216783216783%" data-crop-height="1430" data-crop-top="240" href="/Tread_And_Traverse/unreal-shot.html?id=reader-panzer-wheel-array-centered&amp;annotation=reader-panzer-wheel-array-centered&amp;directed=1&amp;lang=en&amp;numbered=0&amp;highlighted=0&amp;measured=0" target="_blank" rel="noopener" aria-label=" — open full size" data-baked-art=""><img src="/Tread_And_Traverse/assets/images/baked/5794e6be498ca9e2e88a6fc3.png" alt="" width="2000" height="1900" loading="lazy" decoding="async" /></a>
+  <figcaption><strong>.</strong> 
+    
+  </figcaption>
+</figure>
+
+<p>Panzer IV array layout:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Array indices</th>
+      <th>Side</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">0</code>, <code class="language-plaintext highlighter-rouge">1</code></td>
+      <td>Right</td>
+      <td>Front <code class="language-plaintext highlighter-rouge">RF_Wheel_00</code> and rear <code class="language-plaintext highlighter-rouge">RB_Wheel_99</code> end wheels.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">2–9</code></td>
+      <td>Right</td>
+      <td>Eight road wheels, <code class="language-plaintext highlighter-rouge">RM_Wheel_01</code>…<code class="language-plaintext highlighter-rouge">RM_Wheel_08</code>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">10</code>, <code class="language-plaintext highlighter-rouge">11</code></td>
+      <td>Left</td>
+      <td>Front <code class="language-plaintext highlighter-rouge">LF_Wheel_00</code> and rear <code class="language-plaintext highlighter-rouge">LB_Wheel_99</code> end wheels.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">12–19</code></td>
+      <td>Left</td>
+      <td>Eight road wheels, <code class="language-plaintext highlighter-rouge">LM_Wheel_01</code>…<code class="language-plaintext highlighter-rouge">LM_Wheel_08</code>.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>In <strong>Wheel Setups</strong>, keep the wheels in two consecutive groups: all right-side wheels, then all left-side wheels. Do not interleave the sides. The array contains the physical support wheels for Chaos; the four return roller bones per side are used by Solver and animation.</p>
+
+<h2 id="animation-blueprint">Animation Blueprint</h2>
+
+<p>Solver and Builder read the resulting Skeletal Mesh pose.</p>
+
+<p>The child Pawn inherits the angle calculation and its call from <strong>BP_TrackVehicle_Master</strong>. <strong>ABP_PanzerIV</strong> applies those angles to the bones.</p>
+
+<p>See <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/how-to-set-up-vehicles-in-unreal-engine?application_version=5.4#creatingananimationblueprintwiththewheelcontrollernode">Epic’s guide</a> for suspension animation and <strong>Wheel Controller</strong>.</p>
+
+<details class="doc-config" id="alternative-bone-animation">
+  <summary>Can I animate the wheels another way?</summary>
+  <p>Yes. Solver needs the current positions of the bones assigned to it. If the physical and visible wheels use different bones, transfer the suspension movement to the bone that Solver reads.</p>
+</details>
+
+<h3 id="animation-setup">Calculate Angles in the Master Pawn</h3>
+
+<p>To update the angles, the master first finds the rotation step of the visible road wheels. In <strong>Update Wheel Rotation Angles</strong>, <strong>Get Average Wheel Rotation Step</strong> reads Chaos data and returns one value per side in <strong>degrees per frame</strong>.</p>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="reader-rotation-step-call-context" style="max-width: 1050px; --shot-width: 1030">
+  <a class="unreal-shot__image" href="/Tread_And_Traverse/unreal-shot.html?id=reader-rotation-step-call-context&amp;annotation=reader-rotation-step-call-context&amp;directed=1&amp;lang=en&amp;numbered=0&amp;highlighted=0&amp;measured=0" target="_blank" rel="noopener" aria-label=" — open full size" data-baked-art=""><img src="/Tread_And_Traverse/assets/images/baked/946e47dc5b23269885d9e4dd.png" alt="" width="1030" height="400" loading="lazy" decoding="async" /></a>
+  <figcaption><strong>.</strong> BP_TrackVehicle_Master → Update Wheel Rotation Angles. Call to Get Average Wheel Rotation Step.
+    
+  </figcaption>
+</figure>
+
+<p>The master rescales the step for each group using its Solver radius and adds it to the accumulated angles for the AnimBP.</p>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="reader-rotation-angles-tick-context" style="max-width: 1380px; --shot-width: 1360">
+  <a class="unreal-shot__image" href="/Tread_And_Traverse/unreal-shot.html?id=reader-rotation-angles-tick-context&amp;annotation=reader-rotation-angles-tick-context&amp;directed=1&amp;lang=en&amp;numbered=0&amp;highlighted=0&amp;measured=0" target="_blank" rel="noopener" aria-label=" — open full size" data-baked-art=""><img src="/Tread_And_Traverse/assets/images/baked/dac2b8a152c0e2879c26b3e4.png" alt="" width="1360" height="455" loading="lazy" decoding="async" /></a>
+  <figcaption><strong>.</strong> 
+    
+  </figcaption>
+</figure>
+
+<p>The result is stored separately for each wheel group:</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">RoadWheelRotationAngle_L/R</code> — road wheels;</li>
+  <li><code class="language-plaintext highlighter-rouge">FrontWheelRotationAngle_L/R</code> — front end wheel;</li>
+  <li><code class="language-plaintext highlighter-rouge">RearWheelRotationAngle_L/R</code> — rear end wheel;</li>
+  <li><code class="language-plaintext highlighter-rouge">TopWheelRotationAngle_L/R</code> — return rollers.</li>
+</ul>
+
+<p>These are <strong>accumulated angles in degrees</strong>. The <code class="language-plaintext highlighter-rouge">_L</code> and <code class="language-plaintext highlighter-rouge">_R</code> suffixes identify the sides.</p>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="reader-wheel-angle-groups" style="max-width: 1575px; --shot-width: 1555">
+  <a class="unreal-shot__image" href="/Tread_And_Traverse/unreal-shot.html?id=reader-wheel-angle-groups&amp;annotation=reader-wheel-angle-groups&amp;directed=1&amp;lang=en&amp;numbered=0&amp;highlighted=0&amp;measured=0" target="_blank" rel="noopener" aria-label=" — open full size" data-baked-art=""><img src="/Tread_And_Traverse/assets/images/baked/00fcc6982331ef09f77ff00e.png" alt="" width="1555" height="327" loading="lazy" decoding="async" /></a>
+  <figcaption><strong>.</strong> 
+    
+  </figcaption>
+</figure>
+
+<h3 id="animation-pawn-reference">Pawn Reference in the AnimBP</h3>
+
+<p>Create an <strong>Animation Blueprint</strong> for the suspension skeleton with <strong>Parent Class = VehicleAnimationInstance</strong>. The example uses <a href="/Tread_And_Traverse/docs/track-demo-content.en.html#examples"><strong>ABP_PanzerIV</strong></a>.</p>
+
+<p>Store the Pawn reference in an AnimBP variable. In the example, that is <strong>TrackDemoVehicle</strong>, with <strong>Variable Type = BP_PanzerIV Object Reference</strong> under <strong>My Blueprint → Variables</strong>.</p>
+
+<p>In <strong>Event Blueprint Initialize Animation</strong>, connect <strong>Try Get Pawn Owner</strong> to <strong>Cast To BP_PanzerIV</strong>. Store the <strong>As BP Panzer IV</strong> output in <strong>TrackDemoVehicle</strong>, as shown below.</p>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="reader-anim-pawn-reference" style="max-width: 1470px; --shot-width: 1450">
+  <a class="unreal-shot__image" href="/Tread_And_Traverse/assets/images/unreal/reader-anim-pawn-reference.png" target="_blank" rel="noopener" aria-label="AnimBP Pawn reference — open full size">
+    <img src="/Tread_And_Traverse/assets/images/unreal/reader-anim-pawn-reference.png" alt="AnimBP Pawn reference" width="1450" height="430" loading="lazy" decoding="async" />
+    
+    
+    
+    
+  </a>
+  <figcaption><strong>AnimBP Pawn reference.</strong> ABP_PanzerIV → EventGraph. The animation owner is stored in Track Demo Vehicle.
+    
+  </figcaption>
+</figure>
+
+<h3 id="animation-bone-rotation">Apply Rotation to the Wheel Bones</h3>
+
+<p>In the <strong>AnimGraph</strong>, use the setup below for each wheel and return roller. The right road wheel <code class="language-plaintext highlighter-rouge">RM_Wheel_01</code> is shown: <strong>RoadWheelRotationAngle_R</strong> feeds <strong>Make Rotator → Y (Pitch)</strong>.</p>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="reader-anim-road-example" style="max-width: 1870px; --shot-width: 1850">
+  <a class="unreal-shot__image" href="/Tread_And_Traverse/assets/images/unreal/reader-anim-road-example.png" target="_blank" rel="noopener" aria-label="AnimBP: minimal road-wheel example — open full size">
+    <img src="/Tread_And_Traverse/assets/images/unreal/reader-anim-road-example.png" alt="AnimBP: minimal road-wheel example" width="1850" height="610" loading="lazy" decoding="async" />
+    
+    
+    
+    
+  </a>
+  <figcaption><strong>AnimBP: minimal road-wheel example.</strong> Accumulated right-side angle → Make Rotator (Pitch) → RM_Wheel_01 Transform Bone. Instructional example.
+    
+  </figcaption>
+</figure>
+
+<p>In <strong>Details</strong> for <strong>Transform (Modify) Bone</strong>, use <strong>Rotation Mode = Replace Existing</strong> and <strong>Rotation Space = Component Space</strong>.</p>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="review-reader-anim-bone-settings" style="max-width: 1320px; --shot-width: 1300">
+  <a class="unreal-shot__image unreal-shot__image--cropped" style="aspect-ratio: 1300 / 618; --shot-full-height: 202.26537216828478%; --shot-crop-top: -0.0%" data-crop-height="618" data-crop-top="0" href="/Tread_And_Traverse/unreal-shot.html?id=review-reader-anim-bone-settings&amp;annotation=review-reader-anim-bone-settings&amp;directed=1&amp;lang=en&amp;numbered=0&amp;highlighted=0&amp;measured=0" target="_blank" rel="noopener" aria-label=" — open full size" data-baked-art=""><img src="/Tread_And_Traverse/assets/images/baked/cde31dc70e26126aa03c78a2.png" alt="" width="1300" height="1250" loading="lazy" decoding="async" /></a>
+  <figcaption><strong>.</strong> 
+    
+  </figcaption>
+</figure>
+
+<p>After the rotations are applied, Builder reads the resulting bone transforms.
+This gives the visible wheel rotation and track travel the same source.</p>
+
+<h3 id="animation-assignment">Assign and Check</h3>
+
+<p>In <strong>Mesh (VehicleMesh) → Details → Animation</strong>, use <strong>Animation Mode = Use Animation Blueprint</strong> and <strong>Anim Class = ABP_PanzerIV</strong>.</p>
+
+<figure class="doc-figure unreal-shot" data-unreal-shot="reader-panzer-animation-context" style="max-width: 2579px; --shot-width: 2559">
+  <a class="unreal-shot__image" href="/Tread_And_Traverse/assets/images/unreal/reader-panzer-animation-context.png" target="_blank" rel="noopener" aria-label="Panzer IV Animation Blueprint assignment — open full size">
+    <img src="/Tread_And_Traverse/assets/images/unreal/reader-panzer-animation-context.png" alt="Panzer IV Animation Blueprint assignment" width="2559" height="808" loading="lazy" decoding="async" />
+    
+    
+    
+    
+  </a>
+  <figcaption><strong>Panzer IV Animation Blueprint assignment.</strong> User-supplied Blueprint Editor screenshot showing Mesh (VehicleMesh) selected and its Animation settings in Details.
+    
+  </figcaption>
+</figure>
+
+<p><a hidden="" id="mesh-pose" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-troubleshooting.en.html#mesh-pose-updates"></a></p>
+
+<p><a hidden="" id="shape" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-own-pawn-solver.en.html#shape"></a><a hidden="" id="solver-output" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-own-pawn-solver.en.html#solver-output"></a><a hidden="" id="bindings" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-own-pawn-solver.en.html#bindings"></a><a hidden="" id="solver-source" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-own-pawn-solver.en.html#solver-source"></a><a hidden="" id="ground-contact" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-own-pawn-solver.en.html#ground-contact"></a><a hidden="" id="solver-startup" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-own-pawn-solver.en.html#solver-startup"></a><a hidden="" id="solver-tick" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-own-pawn-solver.en.html#solver-tick"></a><a hidden="" id="runtime-quality" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-own-pawn-solver.en.html#runtime-quality"></a>
+<a hidden="" id="links" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-own-pawn-builder.en.html#links"></a><a hidden="" id="builder-source" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-own-pawn-builder.en.html#builder-source"></a><a hidden="" id="builder-geometry" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-own-pawn-builder.en.html#builder-geometry"></a><a hidden="" id="builder-connectors" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-own-pawn-builder.en.html#builder-connectors"></a><a hidden="" id="builder-output" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-own-pawn-builder.en.html#builder-output"></a><a hidden="" id="other-side" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-own-pawn-builder.en.html#other-side"></a><a hidden="" id="startup" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-own-pawn-builder.en.html#startup"></a><a hidden="" id="verify" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-own-pawn-builder.en.html#verify"></a>
+<a hidden="" id="components" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-own-pawn-components.en.html#components"></a>
+<a hidden="" id="manual-integration" data-pawn-chapter-target="" href="/Tread_And_Traverse/docs/track-own-pawn-overview.en.html#own-pawn"></a></p>
+
+
+          
+
+<nav class="page-nav doc-pagination" data-doc-pagination data-search-ignore aria-label="Documentation pagination">
+  <a rel="prev" href="/Tread_And_Traverse/docs/track-own-pawn-overview.en.html"><span aria-hidden="true">←</span> 0. Prepare the Pawn</a>
+  <a rel="next" href="/Tread_And_Traverse/docs/track-own-pawn-components.en.html">2. Add the Components <span aria-hidden="true">→</span></a>
+</nav>
+
+
+          
+          
+        </article>
+        
+        <aside class="doc-sidebar" aria-label="On this page">
+          <details id="outline-panel" class="doc-sidebar__panel" data-doc-sidebar open>
+            <summary>
+              <span>On this page</span>
+              <span class="doc-sidebar__chevron" aria-hidden="true"></span>
+            </summary>
+            <nav class="doc-sidebar__nav" data-doc-outline></nav>
+          </details>
+        </aside>
+        
+      </div>
+      
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div class="site-footer__masthead">
+          <a class="site-brand site-footer__brand" href="/Tread_And_Traverse/" aria-label="Tread & Traverse">
+            <span class="site-brand__mark">T&T</span>
+            <span class="site-brand__copy">
+              <strong>Tread & Traverse</strong>
+              <small>Unreal Engine Vehicle Systems</small>
+            </span>
+          </a>
+          <nav class="site-footer__social" aria-label="External profiles">
+            <a href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>
+            <a href="https://www.youtube.com/channel/UCYhmcNfCTzbTkSqaNLWj_eQ">YouTube</a>
+            <a href="https://www.linkedin.com/in/jstandante/?locale=en-US">LinkedIn</a>
+            <a href="https://www.artstation.com/andante_project">ArtStation</a>
+          </nav>
+        </div>
+
+        <div class="site-footer__groups">
+          <nav class="site-footer__group" aria-label="Documentation">
+  <h2>Documentation</h2>
+  <a href="/Tread_And_Traverse/en/">All sections</a>
+  
+    <a href="/Tread_And_Traverse/docs/track-physics-solver.en.html">Introduction</a><a href="/Tread_And_Traverse/docs/quick-start.en.html">Quick Start</a><a href="/Tread_And_Traverse/docs/compatibility.en.html">Compatibility</a>
+  
+</nav>
+<nav class="site-footer__group" aria-label="Reference">
+  <h2>Reference</h2>
+  
+    <a href="/Tread_And_Traverse/docs/track-builder-settings.en.html">Builder Settings</a>
+    <a href="/Tread_And_Traverse/docs/track-settings-reference.en.html">Solver Settings</a>
+    <a href="/Tread_And_Traverse/docs/track-solver-nodes.en.html">Solver Blueprint Nodes</a>
+    <a href="/Tread_And_Traverse/docs/track-builder-nodes.en.html">Builder Blueprint Nodes</a>
+  
+</nav>
+
+          <nav class="site-footer__group" aria-label="Project">
+            <h2>Project</h2>
+            <a href="/Tread_And_Traverse/docs/roadmap.en.html">Roadmap</a>
+            <a href="https://github.com/JustAndante/Tread_And_Traverse">GitHub</a>
+            <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=bug_report.yml">Report a bug</a>
+            <a href="https://github.com/JustAndante/Tread_And_Traverse/issues/new?template=feature_request.yml">Suggest an idea</a>
+          </nav>
+          <nav class="site-footer__group" aria-label="Andante Project">
+            <h2>Andante Project</h2>
+            <a href="https://www.fab.com/sellers/Andante%20Project">Fab</a>
+            <a href="https://www.artstation.com/andante_project">ArtStation</a>
+            <a href="https://www.youtube.com/channel/UCYhmcNfCTzbTkSqaNLWj_eQ">YouTube</a>
+            <a href="https://www.linkedin.com/in/jstandante/?locale=en-US">LinkedIn</a>
+          </nav>
+        </div>
+
+        <div class="site-footer__bottom">
+          <span>© 2026 JustAndante. All rights reserved.</span>
+          <small class="docs-translation-note">English translation generated with AI.</small>
+          <a class="site-footer__top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+        </div>
+      </div>
+    </footer>
+
+    
+    <script src="/Tread_And_Traverse/assets/js/blueprint-nodes.js?v="></script>
+    
+    <script src="/Tread_And_Traverse/assets/js/docs-navigation.js?v="></script>
+    <script src="/Tread_And_Traverse/assets/js/site-search.js?v="></script>
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var toggle = document.querySelector("[data-theme-toggle]");
+        var icon = document.querySelector("[data-theme-icon]");
+        var label = document.querySelector("[data-theme-label]");
+        var isRussian = root.lang.toLowerCase().indexOf("ru") === 0;
+
+        function renderTheme() {
+          var dark = root.dataset.theme === "dark";
+          if (icon) icon.textContent = dark ? "☾" : "☀";
+          if (label) label.textContent = dark ? (isRussian ? "Тёмная" : "Dark") : (isRussian ? "Светлая" : "Light");
+          if (toggle) toggle.setAttribute("aria-pressed", dark ? "true" : "false");
+        }
+
+        if (toggle) {
+          toggle.addEventListener("click", function () {
+            root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+            try { localStorage.setItem(root.dataset.themeStorageKey, root.dataset.theme); } catch (error) {}
+            renderTheme();
+          });
+        }
+        renderTheme();
+
+      }());
+    </script>
+  </body>
+</html>
+
+
+
